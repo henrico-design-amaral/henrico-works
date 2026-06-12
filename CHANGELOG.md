@@ -15,7 +15,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
   - Headline principal `Design, produto e sistemas para organizar trabalhos complexos.` e descrição atualizados.
   - Removida a dependência de animação (`fade-in`) da headline principal do Hero para carregamento instantâneo.
   - Terminal de comandos miniaturizado como detalhe secundário no desktop e ocultado em telas menores (<900px).
-  - Adicionados canais de contato para LinkedIn (`https://www.linkedin.com/in/henrico-amaral/`) e WhatsApp (`https://wa.me/5511953970704`) no formulário/seção de contato.
+  - Adicionados canais de contato para LinkedIn (`https://www.linkedin.com/in/henrico-amaral/`) e WhatsApp (`https://wa.me/5511953970704`) nas seções de contato e no rodapé (footer), com ponto final estilizado da marca também no rodapé.
 
 ## [0.2.0] — 2026-06-12
 

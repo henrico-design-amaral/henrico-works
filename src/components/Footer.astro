@@ -6,7 +6,7 @@ const currentYear = new Date().getFullYear();
   <div class="container footer__inner">
     <div class="footer__top">
       <div class="footer__brand">
-        <span class="footer__logo">henrico.works</span>
+        <span class="footer__logo">henrico.works<span class="footer__logo-dot">.</span></span>
         <p class="footer__tagline">
           Interfaces são consequência.<br />Estrutura é o produto.
         </p>
@@ -38,7 +38,27 @@ const currentYear = new Date().getFullYear();
           <ul role="list">
             <li>
               <a href="mailto:henrico@henrico.works" class="footer__link">
-                henrico@henrico.works
+                e-mail
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/henrico-amaral/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer__link"
+              >
+                linkedin
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/5511953970704"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer__link"
+              >
+                whatsapp
               </a>
             </li>
             <li>
@@ -101,6 +121,10 @@ const currentYear = new Date().getFullYear();
     font-weight: 500;
     color: var(--color-text-primary);
     letter-spacing: -0.01em;
+  }
+
+  .footer__logo-dot {
+    color: var(--color-accent);
   }
 
   .footer__tagline {
