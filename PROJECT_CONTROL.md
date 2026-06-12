@@ -7,7 +7,7 @@
 ## Estado Atual
 
 **Fase:** landing v0.2 hero hotfix (desenvolvimento na branch `feature/landing-v0.2-hero-hotfix`)
-**Versão:** v0.2.1 — landing Astro com hero e header ajustados
+**Versão:** v0.2.2 — landing Astro com dobras em altura total (100dvh)
 **Git:** remoto configurado (`henrico-design-amaral/henrico-works`), branch feature/landing-v0.2-hero-hotfix ativa
 **Stack:** Astro v5 + Vanilla CSS
 **Build:** passando (`npm run build` → `dist/`)

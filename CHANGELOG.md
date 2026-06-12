@@ -16,6 +16,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
   - Removida a dependência de animação (`fade-in`) da headline principal do Hero para carregamento instantâneo.
   - Terminal de comandos miniaturizado como detalhe secundário no desktop e ocultado em telas menores (<900px).
   - Adicionados canais de contato para LinkedIn (`https://www.linkedin.com/in/henrico-amaral/`) e WhatsApp (`https://wa.me/5511953970704`) nas seções de contato e no rodapé (footer), com ponto final estilizado da marca também no rodapé.
+  - Dobras de altura total: Ajustada a classe `.section` globalmente para ocupar toda a dobra (`min-height: 100dvh`), com alinhamento flexbox centralizado vertical e horizontalmente para todas as seções (Manifesto, Camadas, Sobre, Estado Atual e Contato).
 
 ## [0.2.0] — 2026-06-12
 

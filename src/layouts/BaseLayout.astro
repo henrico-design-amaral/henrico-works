@@ -172,7 +172,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       }
 
       .section {
-        padding-block: clamp(4rem, 10vw, 7rem);
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-block: clamp(4rem, 8vw, 6rem);
+        position: relative;
+        width: 100%;
       }
 
       .label {
