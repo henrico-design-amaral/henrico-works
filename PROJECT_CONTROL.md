@@ -6,9 +6,9 @@
 
 ## Estado Atual
 
-**Fase:** landing v0.2 (em desenvolvimento na branch `feature/landing-v0.2-astro-foundation`)
-**Versão:** v0.2 — landing Astro versionada
-**Git:** remoto configurado (`henrico-design-amaral/henrico-works`), branch feature criada
+**Fase:** landing v0.2 hero hotfix (desenvolvimento na branch `feature/landing-v0.2-hero-hotfix`)
+**Versão:** v0.2.1 — landing Astro com hero e header ajustados
+**Git:** remoto configurado (`henrico-design-amaral/henrico-works`), branch feature/landing-v0.2-hero-hotfix ativa
 **Stack:** Astro v5 + Vanilla CSS
 **Build:** passando (`npm run build` → `dist/`)
 **Deploy:** pendente (Hostinger, após merge em main)
