@@ -24,6 +24,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
   - Seção do Contato alterada para fundo `#17120E` (bg-root), canais configurados com borda Pearl e destaque tipográfico ampliado no e-mail.
   - Fundo do Footer alterado para `#0B0908` (surface-dark) para ancoragem estrutural escura.
   - Favicon SVG atualizado com o fundo `#17120E` e monograma `#C9B89F`.
+  - Remoção do box (background, borda e padding) do menu de navegação no header, aplicando um espaçamento horizontal sutil e efeito de hover com underline deslizante (motion de escala X via pseudo-elemento).
 
 ## [0.2.4] — 2026-06-12
 
