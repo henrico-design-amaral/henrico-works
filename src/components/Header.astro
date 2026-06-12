@@ -10,7 +10,9 @@
     <nav class="header__nav" aria-label="Navegação principal">
       <ul class="header__nav-list" role="list">
         <li><a href="#manifesto" class="header__nav-link">manifesto</a></li>
+        <li><a href="#camadas" class="header__nav-link">o que existe aqui</a></li>
         <li><a href="#sobre" class="header__nav-link">sobre</a></li>
+        <li><a href="#estado" class="header__nav-link">estado atual</a></li>
         <li><a href="#contato" class="header__nav-link">contato</a></li>
       </ul>
     </nav>
@@ -60,13 +62,13 @@
   }
 
   .header__logo-dot {
-    color: var(--color-accent);
+    color: var(--color-accent-red);
   }
 
   .header__nav-list {
     display: flex;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--space-6);
     list-style: none;
   }
 
@@ -82,7 +84,7 @@
     color: var(--color-text-primary);
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     .header__nav { display: none; }
   }
 </style>

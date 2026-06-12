@@ -65,15 +65,39 @@ Esta frase define o posicionamento real do trabalho: a aparência é resultado d
 
 ---
 
-## Paleta e Visual (referência, não definitivo)
+## Paleta e Visual — Obsidian Signal
 
-A identidade visual será formalizada na fase v0.2.
-Diretrizes provisórias:
-- Preferência por dark mode como padrão
-- Tipografia editorial, sem decoração excessiva
-- Espaçamento generoso
-- Sem gradientes chamativos ou elementos de impacto fácil
-- Hierarquia clara entre título, subtítulo e corpo
+O visual do `henrico.works` herda a identidade proprietária, escura, técnica e editorial do ecossistema:
+
+### Cromia (Obsidian Signal)
+
+- **Base Obsidian**:
+  - `Root`: `#010101` (preto obsidian puro)
+  - `Deep`: `#050606`
+  - `Section`: `#080A0B`
+  - `Surface 01`: `#0D1113`
+  - `Surface 02`: `#11171A`
+  - `Surface 03`: `#151D21`
+
+- **Tipografia**:
+  - `Primary`: `#F2F5F6` (legibilidade editorial técnica)
+  - `Secondary`: `#C8D2D6`
+  - `Muted`: `#8FA1A8`
+  - `Faint`: `#5F6E74`
+
+- **Calor Editorial**:
+  - `Parchment`: `#DACCB7` (calor secundário para blockquotes/destaques de texto)
+  - `Parchment Muted`: `#AFA18E`
+
+- **Sinais e Acentos**:
+  - `Acento Principal (Blue Signal)`: `#ABC5CF` (azul desaturado técnico)
+  - `Acento Raro (Red Signal)`: `#A60311` (vermelho profundo, usado apenas como microacento de decisão/sinal ativo, ex: ponto final de `henrico.works.`)
+  - `Bordas Técnicas`: `rgba(171, 197, 207, 0.10)` a `rgba(171, 197, 207, 0.28)`
+
+### Diretrizes de Design
+- **Foco Editorial & Técnico**: Tipografia elegante, sem decoração excessiva ou atalhos visuais.
+- **Espaçamento e Dobras**: Cada seção ocupa uma dobra inteira (`100dvh`), com alinhamento flex centralizado vertical e grafia limpa.
+- **Microacentos de Decisão**: Foco nos detalhes técnicos. Um sinal ativo discreto (como o ponto em vermelho) indica o rigor e cuidado operacional.
 
 ---
 

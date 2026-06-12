@@ -7,6 +7,17 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- Alinhamento visual com o portfólio (Sistema Visual **Obsidian Signal**):
+  - Extinção total de cores cobre/âmbar/gold na landing page.
+  - Criado o arquivo de estilização global `src/styles/global.css`, unificando tokens e resets e limpando a tag style inline de `BaseLayout.astro`.
+  - Definida paleta de cores obsidianas para bases (`#010101` a `#151D21`), cinzas azulados para textos e azul desaturado (`#ABC5CF`) como acento principal.
+  - Adicionado o vermelho profundo (`#A60311`) como microacento raro de decisão, destacando o ponto final da marca (`henrico.works.`) no Header, Hero e Footer.
+  - Utilizado o tom parchment (`#DACCB7`) para calor secundário em citações editoriais (Manifesto).
+  - Indicador de status no CurrentState alterado para usar azul desaturado com sombra pulsante correspondente.
+  - Favicon SVG atualizado com fundo obsidian (`#010101`) e monograma "h" em azul desaturado (`#ABC5CF`).
+  - Documentação da marca atualizada no arquivo `docs/brand.md`.
+
 ### Fixed
 - Hotfix visual e estrutural do hero e do header (branch `feature/landing-v0.2-hero-hotfix`):
   - Marca `henrico.works.` destacada com ponto final em cobre (`--color-accent`).

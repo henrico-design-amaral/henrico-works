@@ -61,8 +61,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(194, 136, 74, 0.04) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(194, 136, 74, 0.02) 0%, transparent 70%);
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(171, 197, 207, 0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(166, 3, 17, 0.03) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -90,7 +90,7 @@
   }
 
   .hero__eyebrow-dot {
-    color: var(--color-accent);
+    color: var(--color-accent-red);
   }
 
   .hero__heading {
@@ -138,25 +138,26 @@
 
   .btn--ghost {
     color: var(--color-text-secondary);
-    border-color: var(--color-border);
+    border-color: var(--color-border-medium);
     background: transparent;
   }
 
   .btn--ghost:hover {
     color: var(--color-text-primary);
-    border-color: var(--color-text-muted);
-    background: var(--color-surface);
+    border-color: var(--color-accent-blue);
+    background: var(--color-surface-01);
   }
 
   .btn--accent {
-    color: var(--color-bg);
-    background: var(--color-accent);
-    border-color: var(--color-accent);
+    color: var(--color-bg-root);
+    background: var(--color-accent-blue);
+    border-color: var(--color-accent-blue);
+    font-weight: 500;
   }
 
   .btn--accent:hover {
-    background: #d4a06a;
-    border-color: #d4a06a;
+    background: #bcd0d8;
+    border-color: #bcd0d8;
   }
 
   /* Terminal */
