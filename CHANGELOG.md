@@ -7,6 +7,21 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ## [Unreleased]
 
+## [0.2.4] — 2026-06-12
+
+### Changed
+- Alinhamento total com o portfólio de Henrico Amaral (Sistema Visual **Pearl Shadow**):
+  - Substituição total do Obsidian/preto puro e do azul técnico visível por tons quentes terrosos de Sand, Mocha e Cocoa.
+  - Atualização dos tokens globais em `src/styles/global.css` para base terrosa Shadow (`#120F0C` a `#2B2118`) e superfícies quentes (`#1A1410` a `#302419`).
+  - Mapeamento das variáveis de compatibilidade para usar acento primário Sand (`#B69F83`) e secundário Mocha (`#8A6A4E`), eliminando todas as referências a azul ou verde visíveis.
+  - Gradiente radial do Hero atualizado para mesclar cacau profundo e areia quente desbotado.
+  - Botões, prompt do terminal, cursor piscante e linha de scroll do Hero atualizados para usar acento Sand (`var(--color-accent-primary)`).
+  - Indicador pulsante do CurrentState atualizado de azul para Sand (`var(--color-accent-primary)`), com animação de pulsação e sombra correspondentes.
+  - Rótulo de status live em Layers limpo para usar Sand em vez de verde.
+  - Favicon SVG atualizado com fundo Pearl Shadow root (`#120F0C`) e monograma Sand (`#B69F83`).
+  - Criada a nova decisão de design `docs/decisions/0002-pearl-shadow-visual-system.md` detalhando a remoção de cores frias/metálicas e tokens da paleta Pearl Shadow.
+  - Guia de marca em `docs/brand.md` atualizado com as especificações cromáticas e termos proibidos sob a governança Pearl Shadow.
+
 ## [0.2.3] — 2026-06-12
 
 ### Changed

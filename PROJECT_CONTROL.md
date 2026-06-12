@@ -6,9 +6,9 @@
 
 ## Estado Atual
 
-**Fase:** landing v0.2 pearl noir system (desenvolvimento na branch `fix/landing-v0.2-pearl-noir-system`)
-**Versão:** v0.2.3 — landing Astro com sistema visual Pearl Noir integrado
-**Git:** remoto configurado (`henrico-design-amaral/henrico-works`), branch fix/landing-v0.2-pearl-noir-system ativa
+**Fase:** landing v0.2 pearl shadow system (desenvolvimento na branch `fix/landing-v0.2-pearl-shadow-system`)
+**Versão:** v0.2.4 — landing Astro com sistema visual Pearl Shadow integrado
+**Git:** remoto configurado (`henrico-design-amaral/henrico-works`), branch fix/landing-v0.2-pearl-shadow-system ativa
 **Stack:** Astro v5 + Vanilla CSS
 **Build:** passando (`npm run build` → `dist/`)
 **Deploy:** pendente (Hostinger, após merge em main)

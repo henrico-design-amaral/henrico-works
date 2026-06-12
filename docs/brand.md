@@ -65,38 +65,43 @@ Esta frase define o posicionamento real do trabalho: a aparência é resultado d
 
 ---
 
-## Paleta e Visual — Pearl Noir
+## Paleta e Visual — Pearl Shadow
 
 O visual do `henrico.works` é uma extensão direta da linguagem do portfólio principal de Henrico Amaral:
 
 * **Pearl como matriz editorial**: Tipografia clara, legível e elegante em tons de pérola (#F2EFE9, #DAD5CD) para garantir clareza extrema.
-* **Noir como ambiente operacional**: O site adota um ambiente escuro terroso de obsidian cocoa.
-* **Cocoa/Mocha como suporte**: Tons de cacau e marrons quentes profundos (#0B0908, #211C18, #2A211B, #3B2F25) sustentam superfícies, profundidade, cartões e rodapé.
-* **Azul como interferência técnica**: O azul desaturado (#ABC5CF) atua como sinalização cirúrgica em links, status ativo e detalhes técnicos.
-* **Vermelho como decisão**: O vermelho profundo (#A60311) serve apenas para microacentos raros e sinalização crítica (ex: ponto final da marca `henrico.works.`).
+* **Shadow como ambiente escuro**: A inversão escura da matriz Pearl claro (não preto puro) usando tons quentes e terrosos.
+* **Sand/Mocha/Cocoa como suporte**: Tons quentes de marrom, cacau e areia sustentam superfícies, profundidade, cartões, rodapé e acentos de interface.
+* **Azul e Verde proibidos**: Não há uso de azul visível ou verde nesta versão.
+* **Vermelho profundo como microacento de decisão**: Mapeado apenas para uso raro como detalhe cirúrgico opcional (ex: ponto final da marca `henrico.works.`).
 
-### Cromia (Pearl Noir Tokens)
+### Cromia (Pearl Shadow Tokens)
 
-- **Base Noir / Cocoa**:
-  - `Root`: `#0B0908` (preto terroso cocoa)
-  - `Deep`: `#12100E`
-  - `Section`: `#1A1816`
-  - `Surface 01`: `#211C18`
-  - `Surface 02`: `#2A211B`
-  - `Surface 03`: `#3B2F25`
+- **Base Shadow / Cocoa**:
+  - `Root`: `#120F0C` (fundo quente terroso principal)
+  - `Deep`: `#17120E`
+  - `Section`: `#211A14`
+  - `Band`: `#2B2118`
+
+- **Superfícies**:
+  - `Surface 01`: `#1A1410`
+  - `Surface 02`: `#241B15`
+  - `Surface 03`: `#302419`
+  - `Surface Pearl`: `#EDE7DE`
 
 - **Tipografia Pearl**:
   - `Pearl 50`: `#F2EFE9` (leitura principal)
   - `Pearl Base`: `#DAD5CD` (texto secundário)
-  - `Pearl Muted`: `#B69F83` (texto atenuado / legendas)
-  - `Pearl Faint`: `#8C7567` (detalhes finos / bordas suaves)
+  - `Pearl Muted`: `#AFA18E` (texto atenuado / legendas)
+  - `Pearl Faint`: `#7D6F62` (detalhes finos / bordas suaves)
 
-- **Sinais e Acentos**:
-  - `Acento Principal (Signal Blue)`: `#ABC5CF` (azul técnico)
-  - `Acento Raro (Signal Red)`: `#A60311` (vermelho de decisão)
+- **Acentos e Suporte (Sand / Mocha)**:
+  - `Acento Principal (Sand)`: `#B69F83` (Sand-300 / acento primário)
+  - `Acento Secundário (Mocha)`: `#8A6A4E` (Mocha-500)
+  - `Acento Raro (Red)`: `#A60311` (vermelho de decisão)
 
 ### Governança e Restrições de Cores
-Fica terminantemente proibido o uso de tons e variáveis associadas a **âmbar, cobre, laranjas, honey, gold ou gilded** como acento principal ou identidade de marca, para evitar desassociação do ecossistema técnico e editoriais de IA genéricas.
+Fica terminantemente proibido o uso de tons e variáveis associadas a **azul visível, verde, laranjas, cobre, âmbar, honey, gold ou gilded** como acentos principais ou identidade visual ativa do `henrico.works`. O ecossistema operacional deve atuar estritamente como a inversão escura do portfólio Pearl (Pearl Shadow).
 
 ### Diretrizes de Design
 - **Foco Editorial & Técnico**: Tipografia elegante, sem decoração excessiva ou atalhos visuais.

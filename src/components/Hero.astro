@@ -61,7 +61,7 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(171, 197, 207, 0.06) 0%, transparent 75%),
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(182, 159, 131, 0.06) 0%, transparent 75%),
       radial-gradient(ellipse 50% 50% at 25% 75%, rgba(38, 27, 20, 0.45) 0%, transparent 80%);
     pointer-events: none;
   }
@@ -103,7 +103,7 @@
   }
 
   .hero__heading-accent {
-    color: var(--color-signal-blue);
+    color: var(--color-accent-primary);
   }
 
   .hero__subtext {
@@ -144,20 +144,20 @@
 
   .btn--ghost:hover {
     color: var(--color-text-primary);
-    border-color: var(--color-signal-blue);
+    border-color: var(--color-accent-primary);
     background: var(--color-surface-01);
   }
 
   .btn--accent {
     color: var(--color-cocoa-900);
-    background: var(--color-signal-blue);
-    border-color: var(--color-signal-blue);
+    background: var(--color-accent-primary);
+    border-color: var(--color-accent-primary);
     font-weight: 500;
   }
 
   .btn--accent:hover {
-    background: #bcd0d8;
-    border-color: #bcd0d8;
+    background: var(--color-sand-100);
+    border-color: var(--color-sand-100);
   }
 
   /* Terminal */
@@ -210,7 +210,7 @@
   }
 
   .hero__terminal-prompt {
-    color: var(--color-signal-blue);
+    color: var(--color-accent-primary);
     margin-right: var(--space-2);
     user-select: none;
   }
@@ -226,7 +226,7 @@
 
   .hero__terminal-cursor {
     display: inline-block;
-    color: var(--color-signal-blue);
+    color: var(--color-accent-primary);
     animation: blink 1.2s step-end infinite;
   }
 
@@ -247,7 +247,7 @@
     display: block;
     width: 1px;
     height: 3.5rem;
-    background: linear-gradient(to bottom, var(--color-signal-blue), transparent);
+    background: linear-gradient(to bottom, var(--color-accent-primary), transparent);
     animation: scrollPulse 2s ease-in-out infinite;
     margin-inline: auto;
   }

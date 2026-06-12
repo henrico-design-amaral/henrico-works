@@ -168,20 +168,20 @@ const items = [
     gap: var(--space-2);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--color-signal-blue);
+    color: var(--color-accent-primary);
   }
 
   .state__dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--color-signal-blue);
-    animation: pulse-blue 2s ease-in-out infinite;
+    background: var(--color-accent-primary);
+    animation: pulse-sand 2s ease-in-out infinite;
   }
 
-  @keyframes pulse-blue {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(171, 197, 207, 0.4); }
-    50% { opacity: 0.8; box-shadow: 0 0 0 4px rgba(171, 197, 207, 0); }
+  @keyframes pulse-sand {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(182, 159, 131, 0.4); }
+    50% { opacity: 0.8; box-shadow: 0 0 0 4px rgba(182, 159, 131, 0); }
   }
 
   .state__data {
