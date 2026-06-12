@@ -1,0 +1,100 @@
+# Dependências e artefatos de build
+node_modules/
+.next/
+.nuxt/
+dist/
+build/
+out/
+.output/
+.cache/
+.parcel-cache/
+.vite/
+
+# Variáveis de ambiente e secrets
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Dados sensíveis
+*.sqlite
+*.db
+*.db-shm
+*.db-wal
+uploads/
+storage/
+private/
+
+# Sistema operacional
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Arquivos temporários
+*.tmp
+*.temp
+*.bak
+*.orig
+*.backup
+
+# Pacotes comprimidos
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# Arquivos pesados de mídia (versionar via Git LFS se necessário)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.psd
+*.ai
+*.sketch
+*.fig
+
+# Arquivos Office pesados
+*.xls
+*.xlsx
+*.xlsm
+*.doc
+*.docx
+*.ppt
+*.pptx
+
+# Configurações locais de deploy
+infra/hostinger/*.token
+infra/hostinger/*.credentials
+infra/hostinger/*.secret
+infra/hostinger/ftp.md
+infra/hostinger/ssh.md
