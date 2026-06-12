@@ -11,10 +11,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 - Hotfix visual e estrutural do hero e do header (branch `feature/landing-v0.2-hero-hotfix`):
   - Marca `henrico.works.` destacada com ponto final em cobre (`--color-accent`).
   - Legibilidade do Header aprimorada (tamanho e peso do logo aumentados; links com maior contraste).
-  - Hero reduzido em altura (`min-height: 80dvh`) e paddings ajustados para exibição ideal acima da dobra.
+  - Hero ocupando toda a dobra inicial (`min-height: 100dvh`) como destaque principal, com elementos centralizados e respiros aprimorados.
   - Headline principal `Design, produto e sistemas para organizar trabalhos complexos.` e descrição atualizados.
   - Removida a dependência de animação (`fade-in`) da headline principal do Hero para carregamento instantâneo.
   - Terminal de comandos miniaturizado como detalhe secundário no desktop e ocultado em telas menores (<900px).
+  - Adicionados canais de contato para LinkedIn (`https://www.linkedin.com/in/henrico-amaral/`) e WhatsApp (`https://wa.me/5511953970704`) no formulário/seção de contato.
 
 ## [0.2.0] — 2026-06-12
 
