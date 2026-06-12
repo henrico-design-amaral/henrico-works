@@ -7,6 +7,24 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ## [Unreleased]
 
+## [0.2.5] — 2026-06-12
+
+### Changed
+- Refinamento visual da landing page (Sistema Visual **Pearl Shadow v2**):
+  - Atualização dos tokens de cores em `src/styles/global.css` para definir bases terrosas alternadas de `#17120E` a `#34271C` e acentos areia refinados (`#C9B89F` e `#A88767`).
+  - Redirecionamento de variáveis do logotipo e do header para o acento Sand, removendo o vermelho profundo de logos ativos.
+  - Expansão do grid de container máximo de desktop para `84rem` (1344px) para maior escala espacial.
+  - Reduzido o padding vertical superior do Hero para melhor alinhamento acima da dobra.
+  - Inserção de aura radial com brilho terroso Pearl Shadow (`rgba(74, 57, 40, 0.15)`) atrás da headline do Hero.
+  - Hero com títulos expandidos a `30ch` e botões com acentos Sand e contornos Pearl.
+  - Fundo do Manifesto alterado para a faixa editorial quente `#2B2118` (bg-band) e contraste de texto ampliado para Pearl-100.
+  - Lista de Camadas redefinida para fundo `#211A14` (bg-section) com itens expandidos, linhas mais marcantes em `border-medium`, e títulos em escala maior.
+  - Fundo do Sobre alterado para `#34271C` (bg-warm) com tags de skill em maior contraste.
+  - Seção do Estado Atual atualizada para fundo `#211A14` (bg-section) e o JSON card reconfigurado com fundo `#0B0908` (surface-dark) para contraste premium.
+  - Seção do Contato alterada para fundo `#17120E` (bg-root), canais configurados com borda Pearl e destaque tipográfico ampliado no e-mail.
+  - Fundo do Footer alterado para `#0B0908` (surface-dark) para ancoragem estrutural escura.
+  - Favicon SVG atualizado com o fundo `#17120E` e monograma `#C9B89F`.
+
 ## [0.2.4] — 2026-06-12
 
 ### Changed

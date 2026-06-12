@@ -106,8 +106,8 @@
 
 <style>
   .contact {
-    background: var(--color-surface);
-    border-top: 1px solid var(--color-border-soft);
+    background: var(--color-bg-root);
+    border-top: 1px solid var(--color-border-medium);
   }
 
   .contact__inner {
@@ -169,15 +169,15 @@
     gap: var(--space-4);
     align-items: center;
     padding: var(--space-4) var(--space-6);
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
+    background: var(--color-surface-01);
+    border: 1px solid var(--color-border-medium);
     border-radius: var(--radius-lg);
     transition: all var(--transition-fast);
   }
 
   a.contact__channel:hover {
-    border-color: var(--color-accent-dim);
-    background: var(--color-surface-2);
+    border-color: var(--color-accent-primary);
+    background: var(--color-surface-02);
   }
 
   a.contact__channel:hover .contact__channel-arrow {
@@ -216,7 +216,8 @@
 
   .contact__channel-value {
     font-family: var(--font-mono);
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
+    font-weight: 500;
     color: var(--color-text-primary);
   }
 

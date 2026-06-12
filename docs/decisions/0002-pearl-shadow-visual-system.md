@@ -1,4 +1,4 @@
-# ADR 0002 — Sistema Visual Pearl Shadow
+# ADR 0002 — Sistema Visual Pearl Shadow (Refinamento v2)
 
 ## Status
 Aprovado
@@ -7,75 +7,63 @@ Aprovado
 2026-06-12
 
 ## Contexto
-A landing page v0.2 do `henrico.works` passou por uma rodada anterior de correções cromáticas ("Pearl Noir") para remover acentos excessivos de cobre/âmbar que remetiam à estética do Claude/IA. Entretanto, a versão ainda utilizava tons escuros baseados em preto puro/Obsidian e interferências frias em azul desaturado (`#ABC5CF`), resultando em uma aparência "dark-tech genérica" que causava uma ruptura com a identidade quente, editorial e refinada do portfólio de Henrico Amaral (baseado na matriz Pearl/Ivory).
+A landing page v0.2 do `henrico.works` passou por uma transição inicial para o sistema "Pearl Shadow". Contudo, a aplicação cromática ainda resultava em um contraste tímido, com o Pearl atuando apenas como detalhe de tipografia e o fundo excessivamente escuro e homogêneo (dominado por marrons pesados e áreas escuras desvinculadas da autoridade editorial do portfólio de Henrico Amaral). A escala dos componentes em desktop parecia diminuta e o hero estava vazio.
 
-## Problema
-1. **Ruptura de Matriz**: O portfólio principal do ecossistema trabalha com a paleta **Pearl** claro (tons de pérola, pergaminho, cacau e café). Ter a landing em Obsidian e azul criava um produto paralelo, em vez de uma extensão natural do ecossistema.
-2. **Estética Dark-Tech Genérica**: O uso de azul para sinalização técnica, cursor e links e o contraste sobre preto puro geravam um visual típico de console/ferramentas técnicas genéricas, distanciando o projeto da identidade editorial sofisticada e focada em design de produto.
-3. **Erradicação do Azul e Verde**: Para obter uma versão escura coesa, todas as cores frias (azuis e verdes) e tons metálicos saturados (cobre/âmbar) precisavam ser eliminados da interface ativa.
+## Problemas Identificados
+1. **Pearl como Detalhe e não como Campo**: O portfólio principal do ecossistema trabalha com a paleta **Pearl** claro como campo visual ativo e dominante. A versão escura (Shadow) deve herdar essa presença tipográfica forte, e não apenas reduzir os textos a cinzas industriais ou marrons apagados.
+2. **Homogeneidade Escura**: A falta de alternância real entre fundos de seções causava uma perda de profundidade tridimensional, fazendo a página parecer um "dark mode cinza/preto" genérico.
+3. **Escala Visual Tímida**: O grid restrito a `72rem` (1152px) e os espaçamentos curtos criavam uma aparência comprimida, pouco imersiva para o desktop.
+4. **Presença do Vermelho**: O vermelho cirúrgico `#A60311` nos logotipos causava dispersão e dividia atenção com os acentos quentes terrosos.
 
 ## Decisão
-Adotar o sistema visual **"Pearl Shadow"** como a definitiva governança cromática para o `henrico.works`.
-Pearl Shadow estabelece:
+Avançar a governança visual do `henrico.works` para o **"Pearl Shadow v2"**:
 
-* **Pearl como matriz editorial**: A tipografia elegante mantém a primazia de leitura com tons de pérola clara.
-* **Shadow como ambiente operacional**: O fundo do site assume uma inversão escura do Pearl claro, baseando-se em tons terrosos escuros e quentes (`#120F0C`), evitando o preto puro e cinzas industriais.
-* **Sand / Mocha / Cocoa como suporte**: As superfícies dos cartões, bordas e acentos de foco utilizam exclusivamente a gradação quente terrosa de marrons, cacau e areia.
-* **Eliminação de Sinais Frios**: O azul técnico desaturado e o verde de status estão completamente banidos da interface visível nesta versão. Toda sinalização ativa de sistema passa a usar o tom areia (`var(--color-accent-primary)`).
-* **Vermelho de Decisão Mapeado**: O vermelho profundo (`#A60311`) fica disponível apenas para microacentos opcionais e cirúrgicos de decisão extrema (ex: o ponto final no header/footer da marca).
+* **Pearl como campo visual ativo**: A tipografia principal e os elementos de leitura recebem maior peso visual e tons mais contrastantes (`#F2EFE9` e `#EDE7DE`), criando um contraste refinado contra o fundo.
+* **Alternância Tonal de Seções**: O site deixa de ser uma página escura contínua e passa a alternar ritmicamente entre os tons terrosos do Pearl Shadow: `#17120E` (bg-root), `#211A14` (bg-section), `#2B2118` (bg-band) e `#34271C` (bg-warm).
+* **Expansão do Grid**: O container de largura máxima foi estendido para `84rem` (1344px) para maior imponência espacial no desktop.
+* **Erradicação do Vermelho nos Logos**: Toda a interface activa (incluindo o ponto final dos logos no header, footer e hero) foi purificada e passa a usar o acento Sand (`#C9B89F`), tornando a página 100% dependente da paleta de marrons quentes, cocoa e areia.
+* **Aura Pearl Shadow**: Inclusão de um gradiente radial suave em tom de casca terrosa (`#4A3928`) no fundo do Hero, preenchendo o vazio da primeira dobra com calor de estúdio.
 
-## Tokens Principais
+## Tokens Principais (v2)
 
 ```css
 /* Base escura, sem preto puro */
---color-bg-root: #120F0C;
---color-bg-deep: #17120E;
+--color-bg-root: #17120E;
+--color-bg-deep: #120F0C;
 --color-bg-section: #211A14;
 --color-bg-band: #2B2118;
+--color-bg-warm: #34271C;
 
 /* Superfícies */
---color-surface-01: #1A1410;
---color-surface-02: #241B15;
---color-surface-03: #302419;
---color-surface-pearl: #EDE7DE;
+--color-surface-01: #211A14;
+--color-surface-02: #2B2118;
+--color-surface-03: #3A2A1E;
+--color-surface-dark: #0B0908;
+--color-surface-pearl-shadow: #4A3928;
 
 /* Pearl editorial */
 --color-pearl-50: #F2EFE9;
 --color-pearl-100: #EDE7DE;
 --color-pearl-base: #DAD5CD;
 --color-pearl-200: #C9C4BC;
---color-pearl-muted: #AFA18E;
+--color-pearl-muted: #BFAF98;
+--color-pearl-soft: #A89178;
 --color-pearl-faint: #7D6F62;
 
-/* Sand / Mocha / Cocoa */
---color-sand-100: #D8CAB7;
---color-sand-200: #C6B49D;
---color-sand-300: #B69F83;
---color-mocha-500: #8A6A4E;
---color-mocha-600: #6F5139;
---color-cocoa-700: #543221;
---color-cocoa-800: #3A2419;
---color-cocoa-900: #261B14;
-
-/* Ink */
---color-ink-900: #120F0C;
---color-ink-800: #1A1410;
---color-ink-700: #241B15;
-
-/* Acentos permitidos */
---color-accent-primary: #B69F83;
---color-accent-secondary: #8A6A4E;
---color-accent-soft: rgba(182, 159, 131, 0.14);
---color-accent-line: rgba(218, 213, 205, 0.16);
+/* Acentos e Suporte (Sand / Mocha) */
+--color-accent-primary: #C9B89F; /* Sand */
+--color-accent-secondary: #A88767; /* Mocha */
+--color-accent-strong: #DAD5CD;
+--color-accent-soft: rgba(201, 184, 159, 0.16);
 
 /* Bordas */
---color-border-subtle: rgba(218, 213, 205, 0.10);
---color-border-medium: rgba(218, 213, 205, 0.18);
---color-border-strong: rgba(218, 213, 205, 0.28);
+--color-border-subtle: rgba(218, 213, 205, 0.12);
+--color-border-medium: rgba(218, 213, 205, 0.20);
+--color-border-strong: rgba(218, 213, 205, 0.32);
 ```
 
 ## Termos Proibidos
-Fica expressamente proibido o uso de termos, variáveis CSS ou classes baseadas em cores frias ou metálicos saturados na interface ativa:
+Fica expressamente proibido o uso de termos, variáveis CSS ou classes baseadas em cores frias, verde, laranjas ou metálicos saturados na interface ativa:
 * `blue`
 * `cyan`
 * `signal-blue`
@@ -85,6 +73,7 @@ Fica expressamente proibido o uso de termos, variáveis CSS ou classes baseadas 
 * `orange`
 * `gold`
 * `gilded`
+* `honey`
 * `#ABC5CF`
 * `#c2884a`
 * `#C9A96E`
@@ -92,12 +81,6 @@ Fica expressamente proibido o uso de termos, variáveis CSS ou classes baseadas 
 * `#826d46`
 
 ## Consequências
-* O `henrico.works` passa a ter coerência máxima com o portfólio Pearl, parecendo uma variante escura oficial (Shadow) da mesma marca.
-* A interface ganha um ar editorial, maduro e premium, abandonando a estética de ferramenta utilitária/IA.
-* Os acentos Sand/Mocha trazem conforto de leitura sob ambientes com pouca luz, mantendo a sofisticação da tipografia pérola.
-
-## Critérios de Aceite Visual
-1. **Zero Azul e Verde**: Nenhum pixel ou sinal ativo visível em azul ou verde.
-2. **Acentos Areia**: Links, botões de ação e indicadores usam a gradação terrosa de Sand/Mocha.
-3. **Base Suave**: O fundo é um marrom terroso escuro e suave, sem áreas baseadas em preto absoluto ou cinza industrial.
-4. **Respiro**: O Hero e seções preservam o alinhamento flex centralizado, ocupando a dobra completa e mantendo excelente legibilidade.
+* A landing page adquire robustez visual, deixando de parecer uma ferramenta escura padrão e consolidando-se como a extensão Shadow editorial legítima do portfólio.
+* O contraste de leitura e a legibilidade de textos pequenos aumentaram significativamente, mitigando cansaço visual.
+* O Hero ganhou impacto de estúdio com a inserção da aura e expansão do grid de desktop.

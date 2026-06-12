@@ -1,31 +1,32 @@
 /* ── Design Tokens ─────────────────────────────────────── */
 :root {
-  /* Pearl Shadow Visual System Colors */
+  /* Pearl Shadow Visual System Colors (v2 Refinement) */
   
-  /* Base escura, sem preto puro */
-  --color-bg-root: #120F0C;
-  --color-bg-deep: #17120E;
+  /* Base Pearl Shadow */
+  --color-bg-root: #17120E;
+  --color-bg-deep: #120F0C;
   --color-bg-section: #211A14;
   --color-bg-band: #2B2118;
+  --color-bg-warm: #34271C;
 
   /* Superfícies */
-  --color-surface-01: #1A1410;
-  --color-surface-02: #241B15;
-  --color-surface-03: #302419;
-  --color-surface-pearl: #EDE7DE;
+  --color-surface-01: #211A14;
+  --color-surface-02: #2B2118;
+  --color-surface-03: #3A2A1E;
+  --color-surface-dark: #0B0908;
+  --color-surface-pearl-shadow: #4A3928;
 
   /* Pearl editorial */
   --color-pearl-50: #F2EFE9;
   --color-pearl-100: #EDE7DE;
   --color-pearl-base: #DAD5CD;
   --color-pearl-200: #C9C4BC;
-  --color-pearl-muted: #AFA18E;
+  --color-pearl-muted: #BFAF98;
+  --color-pearl-soft: #A89178;
   --color-pearl-faint: #7D6F62;
 
-  /* Sand / Mocha / Cocoa */
-  --color-sand-100: #D8CAB7;
-  --color-sand-200: #C6B49D;
-  --color-sand-300: #B69F83;
+  /* Mocha / Cocoa */
+  --color-mocha-400: #A88767;
   --color-mocha-500: #8A6A4E;
   --color-mocha-600: #6F5139;
   --color-cocoa-700: #543221;
@@ -33,24 +34,19 @@
   --color-cocoa-900: #261B14;
 
   /* Ink */
-  --color-ink-900: #120F0C;
-  --color-ink-800: #1A1410;
-  --color-ink-700: #241B15;
+  --color-ink: #0B0908;
+  --color-ink-soft: #17120E;
 
-  /* Acentos permitidos */
-  --color-accent-primary: #B69F83;
-  --color-accent-secondary: #8A6A4E;
-  --color-accent-soft: rgba(182, 159, 131, 0.14);
-  --color-accent-line: rgba(218, 213, 205, 0.16);
-
-  /* Acento raro opcional */
-  --color-decision-red: #A60311;
-  --color-decision-red-soft: rgba(166, 3, 17, 0.10);
+  /* Acento principal */
+  --color-accent-primary: #C9B89F;
+  --color-accent-secondary: #A88767;
+  --color-accent-strong: #DAD5CD;
+  --color-accent-soft: rgba(201, 184, 159, 0.16);
 
   /* Bordas */
-  --color-border-subtle: rgba(218, 213, 205, 0.10);
-  --color-border-medium: rgba(218, 213, 205, 0.18);
-  --color-border-strong: rgba(218, 213, 205, 0.28);
+  --color-border-subtle: rgba(218, 213, 205, 0.12);
+  --color-border-medium: rgba(218, 213, 205, 0.20);
+  --color-border-strong: rgba(218, 213, 205, 0.32);
 
   /* Shadows */
   --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.45);
@@ -71,8 +67,8 @@
   --color-accent:       var(--color-accent-primary);
   --color-accent-soft:  var(--color-accent-soft);
   --color-accent-dim:   var(--color-pearl-muted);
-  --color-accent-red:   var(--color-decision-red);
-  --color-accent-red-soft: var(--color-decision-red-soft);
+  --color-accent-red:   var(--color-accent-primary); /* Redirected from red to Sand */
+  --color-accent-red-soft: var(--color-accent-soft);
   --color-parchment:    var(--color-pearl-50);
 
   /* Tipografia */
@@ -108,7 +104,7 @@
   --space-32: 8rem;
 
   /* Grid */
-  --container-max: 72rem;
+  --container-max: 84rem;
   --container-pad: clamp(1.5rem, 5vw, 3rem);
 
   /* Bordas e raios */

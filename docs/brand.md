@@ -65,40 +65,43 @@ Esta frase define o posicionamento real do trabalho: a aparência é resultado d
 
 ---
 
-## Paleta e Visual — Pearl Shadow
+## Paleta e Visual — Pearl Shadow v2
 
 O visual do `henrico.works` é uma extensão direta da linguagem do portfólio principal de Henrico Amaral:
 
-* **Pearl como matriz editorial**: Tipografia clara, legível e elegante em tons de pérola (#F2EFE9, #DAD5CD) para garantir clareza extrema.
-* **Shadow como ambiente escuro**: A inversão escura da matriz Pearl claro (não preto puro) usando tons quentes e terrosos.
-* **Sand/Mocha/Cocoa como suporte**: Tons quentes de marrom, cacau e areia sustentam superfícies, profundidade, cartões, rodapé e acentos de interface.
-* **Azul e Verde proibidos**: Não há uso de azul visível ou verde nesta versão.
-* **Vermelho profundo como microacento de decisão**: Mapeado apenas para uso raro como detalhe cirúrgico opcional (ex: ponto final da marca `henrico.works.`).
+* **Pearl como matriz editorial**: Tipografia clara, legível e elegante em tons de pérola (#F2EFE9, #DAD5CD) atuando como o campo visual ativo e dominante de leitura.
+* **Shadow como ambiente escuro**: A inversão escura da matriz Pearl claro (sem uso de preto puro como fundo dominante), organizando as seções por alternância tonal quente.
+* **Sand/Mocha/Cocoa como suporte**: Gradação quente terrosa que organiza superfícies, profundidade, cartões, rodapés e acentos de foco da interface.
+* **Azul, Verde e Vermelho proibidos**: Não há uso de azul ou verde visível na interface activa. O vermelho profundo (#A60311) foi totalmente removido para manter a sobriedade terrosa unificada.
 
-### Cromia (Pearl Shadow Tokens)
+### Cromia (Pearl Shadow v2 Tokens)
 
-- **Base Shadow / Cocoa**:
-  - `Root`: `#120F0C` (fundo quente terroso principal)
-  - `Deep`: `#17120E`
-  - `Section`: `#211A14`
-  - `Band`: `#2B2118`
+- **Base Shadow / Cocoa (Alternância de Seções)**:
+  - `Root`: `#17120E` (fundo quente terroso principal)
+  - `Deep`: `#120F0C` (fundo de suporte / rodapé)
+  - `Section`: `#211A14` (fundo de seções)
+  - `Band`: `#2B2118` (fundo de faixas de destaque)
+  - `Warm`: `#34271C` (seção biográfica / sobre)
 
 - **Superfícies**:
-  - `Surface 01`: `#1A1410`
-  - `Surface 02`: `#241B15`
-  - `Surface 03`: `#302419`
-  - `Surface Pearl`: `#EDE7DE`
+  - `Surface 01`: `#211A14`
+  - `Surface 02`: `#2B2118`
+  - `Surface 03`: `#3A2A1E`
+  - `Surface Dark`: `#0B0908` (preto puro restrito a zonas de contraste de cartões)
+  - `Surface Pearl Shadow`: `#4A3928` (brilhos e auras editoriais de fundo)
 
 - **Tipografia Pearl**:
-  - `Pearl 50`: `#F2EFE9` (leitura principal)
-  - `Pearl Base`: `#DAD5CD` (texto secundário)
-  - `Pearl Muted`: `#AFA18E` (texto atenuado / legendas)
-  - `Pearl Faint`: `#7D6F62` (detalhes finos / bordas suaves)
+  - `Pearl 50`: `#F2EFE9` (leitura principal / títulos)
+  - `Pearl 100`: `#EDE7DE` (parágrafos em destaque)
+  - `Pearl Base`: `#DAD5CD` (texto de apoio)
+  - `Pearl Muted`: `#BFAF98` (texto atenuado / metadados)
+  - `Pearl Soft`: `#A89178` (bordas de foco e textos finos)
+  - `Pearl Faint`: `#7D6F62` (bordas muito sutis)
 
 - **Acentos e Suporte (Sand / Mocha)**:
-  - `Acento Principal (Sand)`: `#B69F83` (Sand-300 / acento primário)
-  - `Acento Secundário (Mocha)`: `#8A6A4E` (Mocha-500)
-  - `Acento Raro (Red)`: `#A60311` (vermelho de decisão)
+  - `Acento Principal (Sand)`: `#C9B89F` (Sand-300 / acento primário da marca)
+  - `Acento Secundário (Mocha)`: `#A88767` (Mocha-500)
+  - `Acento Forte (Strong)`: `#DAD5CD` (contraste de botões)
 
 ### Governança e Restrições de Cores
 Fica terminantemente proibido o uso de tons e variáveis associadas a **azul visível, verde, laranjas, cobre, âmbar, honey, gold ou gilded** como acentos principais ou identidade visual ativa do `henrico.works`. O ecossistema operacional deve atuar estritamente como a inversão escura do portfólio Pearl (Pearl Shadow).
