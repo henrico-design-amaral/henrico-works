@@ -7,6 +7,32 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-06-12
+
+### Added
+- Branch `feature/landing-v0.2-astro-foundation` criada
+- Astro v5 instalado como framework de build
+- `astro.config.mjs` com configuração mínima e site URL
+- `package.json` com scripts `dev`, `build`, `preview`, `check`
+- `tsconfig.json` com configuração base do Astro
+- `src/layouts/BaseLayout.astro` com design tokens completos, reset CSS e tipografia editorial
+- `src/pages/index.astro` com landing one-page estruturada
+- `src/components/Header.astro` — header fixo com backdrop blur e nav monospace
+- `src/components/Hero.astro` — hero com terminal animado, cursor piscante e scroll indicator
+- `src/components/Manifesto.astro` — manifesto editorial com citação serif e sticky heading
+- `src/components/Layers.astro` — 4 camadas do ecossistema em lista editorial
+- `src/components/About.astro` — apresentação com avatar animado e skill tags
+- `src/components/CurrentState.astro` — card de status técnico e link GitHub
+- `src/components/Contact.astro` — contato direto por e-mail com nota editorial
+- `src/components/Footer.astro` — rodapé com navegação e metadados de versão
+- `public/favicon.svg` — favicon SVG minimalista
+- Telemetria Astro desabilitada
+- Build passa: 1 página, 2.03s, output static
+
+### Notes
+- Deploy na Hostinger ainda não configurado (próximo passo: v0.2 deploy)
+- Fonte Inter carregada via system font stack (sem CDN externo)
+
 ## [0.1.0] — 2026-06-12
 
 ### Added

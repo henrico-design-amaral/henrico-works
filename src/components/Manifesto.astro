@@ -1,0 +1,138 @@
+---
+---
+
+<section class="manifesto section" id="manifesto" aria-labelledby="manifesto-heading">
+  <div class="container">
+    <div class="manifesto__inner">
+
+      <div class="manifesto__header">
+        <p class="label">manifesto</p>
+        <div class="divider manifesto__divider"></div>
+      </div>
+
+      <div class="manifesto__grid">
+        <div class="manifesto__left">
+          <h2 class="manifesto__heading" id="manifesto-heading">
+            Pense simples.<br />
+            Faça melhor.<br />
+            <span class="manifesto__heading-accent">Torne-se inevitável.</span>
+          </h2>
+        </div>
+
+        <div class="manifesto__right">
+          <div class="manifesto__body">
+            <p>
+              Trabalho parte de uma premissa simples: sistemas bem estruturados produzem
+              interfaces superiores, não o contrário.
+            </p>
+
+            <p>
+              Design não começa com pixels. Começa com clareza sobre o problema, honestidade
+              sobre as limitações e rigor no processo. O visual é consequência disso.
+            </p>
+
+            <p>
+              IA não é ferramenta de atalho. É camada de ampliação para quem já sabe o que
+              está fazendo. Usada com critério, muda a escala do trabalho possível.
+            </p>
+
+            <blockquote class="manifesto__quote">
+              <p>
+                "Interfaces são consequência.<br />
+                Estrutura é o produto."
+              </p>
+            </blockquote>
+
+            <p>
+              Aqui não há promessas de transformação. Há trabalho real, processo documentado
+              e resultados verificáveis.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .manifesto {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border-soft);
+    border-bottom: 1px solid var(--color-border-soft);
+  }
+
+  .manifesto__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .manifesto__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .manifesto__divider {
+    flex: 1;
+  }
+
+  .manifesto__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(var(--space-12), 6vw, var(--space-20));
+    align-items: start;
+  }
+
+  .manifesto__heading {
+    font-size: clamp(var(--text-3xl), 4.5vw, var(--text-5xl));
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    position: sticky;
+    top: calc(3.5rem + var(--space-6));
+  }
+
+  .manifesto__heading-accent {
+    color: var(--color-accent);
+  }
+
+  .manifesto__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .manifesto__body p {
+    font-size: clamp(var(--text-base), 1.6vw, var(--text-lg));
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    max-width: 55ch;
+  }
+
+  .manifesto__quote {
+    border-left: 2px solid var(--color-accent);
+    padding-left: var(--space-6);
+    margin-block: var(--space-4);
+  }
+
+  .manifesto__quote p {
+    font-size: clamp(var(--text-lg), 2vw, var(--text-xl));
+    font-style: italic;
+    font-family: var(--font-serif);
+    color: var(--color-text-accent);
+    line-height: 1.5;
+    max-width: 40ch;
+  }
+
+  @media (max-width: 768px) {
+    .manifesto__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .manifesto__heading {
+      position: static;
+    }
+  }
+</style>

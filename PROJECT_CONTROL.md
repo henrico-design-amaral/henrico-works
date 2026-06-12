@@ -6,10 +6,12 @@
 
 ## Estado Atual
 
-**Fase:** foundation
-**Versão:** v0.1 (landing temporária na Hostinger/Kodee)
-**Git:** inicializado localmente, remoto GitHub pendente
-**Deploy:** landing temporária ativa em henrico.works via Hostinger/Kodee
+**Fase:** landing v0.2 (em desenvolvimento na branch `feature/landing-v0.2-astro-foundation`)
+**Versão:** v0.2 — landing Astro versionada
+**Git:** remoto configurado (`henrico-design-amaral/henrico-works`), branch feature criada
+**Stack:** Astro v5 + Vanilla CSS
+**Build:** passando (`npm run build` → `dist/`)
+**Deploy:** pendente (Hostinger, após merge em main)
 
 ---
 

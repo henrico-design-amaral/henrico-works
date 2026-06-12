@@ -1,0 +1,205 @@
+---
+---
+
+<section class="contact section" id="contato" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact__inner">
+      <div class="contact__header">
+        <p class="label">contato</p>
+        <div class="divider contact__divider"></div>
+      </div>
+
+      <div class="contact__grid">
+        <div class="contact__left">
+          <h2 class="contact__heading" id="contact-heading">
+            Trabalho real<br />começa com<br />
+            <span class="contact__heading-accent">conversa direta.</span>
+          </h2>
+        </div>
+
+        <div class="contact__right">
+          <p class="contact__desc">
+            Não há formulário de captação, não há pitch de vendas.
+            Se o que você viu aqui faz sentido para um desafio real que você enfrenta,
+            escreva diretamente.
+          </p>
+
+          <div class="contact__channels">
+            <a
+              href="mailto:henrico@henrico.works"
+              class="contact__channel"
+              aria-label="Enviar e-mail para henrico@henrico.works"
+            >
+              <div class="contact__channel-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+              <div class="contact__channel-content">
+                <span class="contact__channel-label label">e-mail</span>
+                <span class="contact__channel-value">henrico@henrico.works</span>
+              </div>
+              <span class="contact__channel-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <div class="contact__channel contact__channel--note">
+              <div class="contact__channel-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 16v-4M12 8h.01"/>
+                </svg>
+              </div>
+              <div class="contact__channel-content">
+                <span class="contact__channel-label label">sobre o contato</span>
+                <span class="contact__channel-note">
+                  Respondo mensagens sobre projetos com escopo real, desafios complexos e contexto claro.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border-soft);
+  }
+
+  .contact__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .contact__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .contact__divider { flex: 1; }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(var(--space-12), 6vw, var(--space-20));
+    align-items: start;
+  }
+
+  .contact__heading {
+    font-size: clamp(var(--text-3xl), 4.5vw, var(--text-5xl));
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    position: sticky;
+    top: calc(3.5rem + var(--space-6));
+  }
+
+  .contact__heading-accent {
+    color: var(--color-accent);
+  }
+
+  .contact__right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .contact__desc {
+    font-size: clamp(var(--text-base), 1.6vw, var(--text-lg));
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    max-width: 52ch;
+  }
+
+  .contact__channels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .contact__channel {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-4) var(--space-6);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-fast);
+  }
+
+  a.contact__channel:hover {
+    border-color: var(--color-accent-dim);
+    background: var(--color-surface-2);
+  }
+
+  a.contact__channel:hover .contact__channel-arrow {
+    opacity: 1;
+    transform: translateX(var(--space-1));
+  }
+
+  .contact__channel--note {
+    grid-template-columns: 2.5rem 1fr;
+    cursor: default;
+    opacity: 0.75;
+  }
+
+  .contact__channel-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .contact__channel-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .contact__channel-label {
+    color: var(--color-text-muted);
+  }
+
+  .contact__channel-value {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+  }
+
+  .contact__channel-note {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+
+  .contact__channel-arrow {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    opacity: 0;
+    transition: all var(--transition-fast);
+  }
+
+  @media (max-width: 768px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact__heading {
+      position: static;
+    }
+  }
+</style>

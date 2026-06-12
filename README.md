@@ -3,7 +3,8 @@
 **Domínio principal:** henrico.works
 **Domínio defensivo:** henricoamaral.com.br
 **Função:** Public ecosystem shell — camada pública do ecossistema de Henrico Amaral
-**Status atual:** foundation
+**Status atual:** landing v0.2 em desenvolvimento (branch: feature/landing-v0.2-astro-foundation)
+**Stack:** Astro + Vanilla CSS
 **Data de criação:** 2026-06-12
 
 ---
@@ -47,7 +48,10 @@ HenricoOPS (governa)
 ## Infraestrutura
 
 - **Hospedagem:** Hostinger
-- **Deploy desejado:** código versionado via Git (migração da landing temporária Kodee)
+- **Stack:** Astro + Vanilla CSS (v0.2+)
+- **Deploy desejado:** deploy via Git para Hostinger (a configurar)
+- **Build:** `npm run build` → gera `dist/`
+- **Dev:** `npm run dev` → servidor local em `localhost:4321`
 - **Documentação de infra:** `infra/hostinger/`
 
 ---
