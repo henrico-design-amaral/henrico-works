@@ -9,6 +9,7 @@ out/
 .cache/
 .parcel-cache/
 .vite/
+.astro/
 
 # Variáveis de ambiente e secrets
 .env

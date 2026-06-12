@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Layers from '../components/Layers.astro';
+import About from '../components/About.astro';
+import CurrentState from '../components/CurrentState.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="henrico.works — Product Design, IA aplicada, sistemas digitais"
+  description="Interfaces são consequência. Estrutura é o produto. Henrico Amaral trabalha no cruzamento entre design, operações complexas e IA aplicada."
+>
+  <Header />
+  <main id="main-content">
+    <Hero />
+    <Manifesto />
+    <Layers />
+    <About />
+    <CurrentState />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

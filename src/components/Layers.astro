@@ -1,0 +1,200 @@
+---
+const layers = [
+  {
+    index: '01',
+    title: 'Portfolio',
+    description:
+      'Trabalho real com evidências. Projetos entregues, processos documentados, resultados mensuráveis. Sem "antes e depois" forçado.',
+    tag: 'cases · processo · resultado',
+    href: '#',
+    status: 'em construção',
+  },
+  {
+    index: '02',
+    title: 'Lab',
+    description:
+      'Experimentos e explorações técnicas. Protótipos, ferramentas, conceitos. Honesto sobre o que é experimento e o que é produto.',
+    tag: 'exploração · ferramentas · conceitos',
+    href: '#',
+    status: 'em construção',
+  },
+  {
+    index: '03',
+    title: 'Systems',
+    description:
+      'Documentação pública de metodologias, frameworks e infraestrutura de trabalho. Como o ecossistema operacional funciona.',
+    tag: 'metodologia · infraestrutura · processos',
+    href: '#',
+    status: 'em construção',
+  },
+  {
+    index: '04',
+    title: 'Products',
+    description:
+      'Produtos digitais construídos ou em construção. CondoLogPro e outros — com status real, sem marketing inflado.',
+    tag: 'SaaS · ferramentas · software real',
+    href: '#',
+    status: 'em construção',
+  },
+];
+---
+
+<section class="layers section" id="camadas" aria-labelledby="layers-heading">
+  <div class="container">
+    <div class="layers__header">
+      <p class="label">o que existe aqui</p>
+      <div class="divider layers__divider"></div>
+    </div>
+
+    <h2 class="layers__heading sr-only" id="layers-heading">Camadas do ecossistema</h2>
+
+    <ol class="layers__list" role="list">
+      {layers.map((layer) => (
+        <li class="layers__item">
+          <div class="layers__item-inner">
+            <div class="layers__item-meta">
+              <span class="layers__index label">{layer.index}</span>
+              <span class={`layers__status ${layer.status === 'disponível' ? 'layers__status--live' : ''}`}>
+                {layer.status}
+              </span>
+            </div>
+
+            <div class="layers__item-content">
+              <h3 class="layers__item-title">{layer.title}</h3>
+              <p class="layers__item-desc">{layer.description}</p>
+              <p class="layers__item-tag label">{layer.tag}</p>
+            </div>
+
+            <div class="layers__item-action" aria-hidden="true">
+              <span class="layers__arrow">→</span>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .layers__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+
+  .layers__divider {
+    flex: 1;
+  }
+
+  .layers {
+    background: var(--color-bg-section);
+  }
+
+  .layers__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-border-medium);
+  }
+
+  .layers__item {
+    border-bottom: 1px solid var(--color-border-medium);
+  }
+
+  .layers__item-inner {
+    display: grid;
+    grid-template-columns: 7rem 1fr auto;
+    gap: var(--space-8);
+    align-items: center;
+    padding-block: clamp(var(--space-10), 4vw, var(--space-12));
+    cursor: default;
+    transition: background var(--transition-fast);
+  }
+
+  .layers__item-inner:hover {
+    background: var(--color-surface-02);
+  }
+
+  .layers__item-inner:hover .layers__arrow {
+    opacity: 1;
+    transform: translateX(var(--space-2));
+  }
+
+  .layers__item-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-left: var(--space-2);
+  }
+
+  .layers__index {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .layers__status {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    padding: 0.2em 0.6em;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    width: fit-content;
+  }
+
+  .layers__status--live {
+    color: var(--color-accent-primary);
+    border-color: rgba(182, 159, 131, 0.25);
+    background: rgba(182, 159, 131, 0.08);
+  }
+
+  .layers__item-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .layers__item-title {
+    font-size: clamp(var(--text-2xl), 3vw, var(--text-3xl));
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .layers__item-desc {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+    max-width: 55ch;
+  }
+
+  .layers__item-tag {
+    margin-top: var(--space-1);
+  }
+
+  .layers__arrow {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    opacity: 0;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+    padding-right: var(--space-4);
+  }
+
+  @media (max-width: 768px) {
+    .layers__item-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    .layers__item-meta {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .layers__arrow { display: none; }
+  }
+</style>

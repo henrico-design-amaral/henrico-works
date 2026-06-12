@@ -6,10 +6,12 @@
 
 ## Estado Atual
 
-**Fase:** foundation
-**Versão:** v0.1 (landing temporária na Hostinger/Kodee)
-**Git:** inicializado localmente, remoto GitHub pendente
-**Deploy:** landing temporária ativa em henrico.works via Hostinger/Kodee
+**Fase:** landing v0.2 pearl shadow refinement (desenvolvimento na branch `fix/landing-v0.2-pearl-shadow-refinement`)
+**Versão:** v0.2.5 — landing Astro com refinamentos Pearl Shadow v2 e menu sem box integrados
+**Git:** remoto configurado (`henrico-design-amaral/henrico-works`), branch fix/landing-v0.2-pearl-shadow-refinement ativa
+**Stack:** Astro v5 + Vanilla CSS
+**Build:** passando (`npm run build` → `dist/`)
+**Deploy:** pendente (Hostinger, após merge em main)
 
 ---
 

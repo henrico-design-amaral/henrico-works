@@ -1,0 +1,222 @@
+---
+const skills = [
+  'Product Design',
+  'Design Systems',
+  'IA aplicada',
+  'Operações complexas',
+  'Arquitetura de produto',
+  'Documentação técnica',
+];
+---
+
+<section class="about section" id="sobre" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about__header">
+      <p class="label">sobre</p>
+      <div class="divider about__divider"></div>
+    </div>
+
+    <div class="about__grid">
+      <div class="about__left">
+        <div class="about__avatar-wrapper" aria-hidden="true">
+          <div class="about__avatar-placeholder">
+            <span class="about__avatar-initials">H</span>
+          </div>
+          <div class="about__avatar-ring"></div>
+        </div>
+      </div>
+
+      <div class="about__right">
+        <h2 class="about__heading" id="about-heading">
+          Henrico Amaral
+        </h2>
+
+        <p class="about__role label">
+          Product Designer · Operador de sistemas · Criador de henrico.works
+        </p>
+
+        <div class="about__body">
+          <p>
+            Trabalho no cruzamento entre design e operações — onde produtos complexos precisam de
+            mais do que boa aparência.
+          </p>
+
+          <p>
+            Minha prática parte de estrutura: antes de qualquer tela, existe um sistema funcional.
+            Arquitetura de produto, lógica de processo, clareza de decisão. O design emerge disso.
+          </p>
+
+          <p>
+            Uso IA como camada de ampliação, não de substituição. Automação onde faz sentido.
+            Julgamento onde é insubstituível.
+          </p>
+        </div>
+
+        <ul class="about__skills" role="list" aria-label="Áreas de atuação">
+          {skills.map((skill) => (
+            <li class="about__skill-tag">{skill}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--color-bg-warm);
+    border-top: 1px solid var(--color-border-medium);
+    border-bottom: 1px solid var(--color-border-medium);
+  }
+
+  .about__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+
+  .about__divider {
+    flex: 1;
+  }
+
+  .about__grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(var(--space-10), 6vw, var(--space-20));
+    align-items: start;
+  }
+
+  /* Avatar */
+  .about__left {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-2);
+  }
+
+  .about__avatar-wrapper {
+    position: relative;
+    width: 7rem;
+    height: 7rem;
+  }
+
+  .about__avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about__avatar-initials {
+    font-family: var(--font-mono);
+    font-size: var(--text-3xl);
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .about__avatar-ring {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid var(--color-accent-soft);
+    animation: rotateRing 8s linear infinite;
+  }
+
+  .about__avatar-ring::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    transform: translateX(-50%);
+  }
+
+  @keyframes rotateRing {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Content */
+  .about__right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .about__heading {
+    font-size: clamp(var(--text-2xl), 3.5vw, var(--text-4xl));
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+
+  .about__role {
+    color: var(--color-accent);
+  }
+
+  .about__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .about__body p {
+    font-size: clamp(var(--text-sm), 1.5vw, var(--text-base));
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    max-width: 58ch;
+  }
+
+  /* Skills */
+  .about__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin-top: var(--space-2);
+  }
+
+  .about__skill-tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    color: var(--color-pearl-100);
+    background: var(--color-surface-02);
+    border: 1px solid var(--color-border-medium);
+    padding: 0.4em 0.85em;
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .about__skill-tag:hover {
+    border-color: var(--color-accent-dim);
+    color: var(--color-text-primary);
+  }
+
+  @media (max-width: 640px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about__left {
+      justify-content: flex-start;
+    }
+
+    .about__avatar-wrapper {
+      width: 5rem;
+      height: 5rem;
+    }
+
+    .about__avatar-initials {
+      font-size: var(--text-2xl);
+    }
+  }
+</style>

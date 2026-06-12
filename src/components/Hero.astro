@@ -1,0 +1,283 @@
+---
+---
+
+<section class="hero section" aria-labelledby="hero-heading">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="hero__eyebrow fade-in">henrico.works<span class="hero__eyebrow-dot">.</span></p>
+
+      <h1 class="hero__heading" id="hero-heading">
+        Design, produto e sistemas para <span class="hero__heading-accent">organizar trabalhos complexos.</span>
+      </h1>
+
+      <p class="hero__subtext">
+        Um ecossistema criado por Henrico Amaral para reunir portfolio, cases, laboratório de IA, produtos digitais, métodos e sistemas operacionais aplicados a problemas reais.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#manifesto" class="btn btn--ghost">ler manifesto</a>
+        <a href="#contato" class="btn btn--accent">entrar em contato</a>
+      </div>
+    </div>
+
+    <div class="hero__aside fade-in" aria-hidden="true">
+      <div class="hero__terminal">
+        <div class="hero__terminal-bar">
+          <span class="hero__terminal-dot"></span>
+          <span class="hero__terminal-dot"></span>
+          <span class="hero__terminal-dot"></span>
+          <span class="hero__terminal-title">henrico.works</span>
+        </div>
+        <div class="hero__terminal-body">
+          <p><span class="hero__terminal-prompt">$</span> <span class="hero__terminal-cmd">cat manifesto.md</span></p>
+          <p class="hero__terminal-out">Pense simples.</p>
+          <p class="hero__terminal-out">Faça melhor.</p>
+          <p class="hero__terminal-out">Torne-se inevitável.</p>
+          <p class="hero__terminal-blank">&nbsp;</p>
+          <p><span class="hero__terminal-prompt">$</span> <span class="hero__terminal-cursor">_</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll-indicator" aria-hidden="true">
+    <span class="hero__scroll-line"></span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: calc(3.5rem + clamp(2rem, 5vw, 4rem));
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, var(--color-bg-root) 0%, var(--color-bg-section) 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(182, 159, 131, 0.04) 0%, transparent 75%),
+      radial-gradient(ellipse 50% 50% at 25% 75%, rgba(74, 57, 40, 0.15) 0%, transparent 80%),
+      radial-gradient(ellipse 50% 50% at 50% 50%, rgba(74, 57, 40, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: var(--space-16);
+    align-items: center;
+    padding-bottom: 0;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero__eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .hero__eyebrow-dot {
+    color: var(--color-accent-primary);
+  }
+
+  .hero__heading {
+    font-size: clamp(var(--text-3xl), 4.2vw, var(--text-5xl));
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--color-text-primary);
+    max-width: 30ch;
+  }
+
+  .hero__heading-accent {
+    color: var(--color-accent-primary);
+  }
+
+  .hero__subtext {
+    font-size: clamp(var(--text-sm), 1.6vw, var(--text-base));
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    max-width: 55ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  /* Botões */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+  }
+
+  .btn--ghost {
+    color: var(--color-pearl-100);
+    border-color: var(--color-pearl-muted);
+    background: transparent;
+  }
+
+  .btn--ghost:hover {
+    color: var(--color-pearl-50);
+    border-color: var(--color-pearl-100);
+    background: var(--color-surface-01);
+  }
+
+  .btn--accent {
+    color: var(--color-ink);
+    background: var(--color-accent-primary);
+    border-color: var(--color-accent-primary);
+    font-weight: 500;
+  }
+
+  .btn--accent:hover {
+    background: var(--color-pearl-100);
+    border-color: var(--color-pearl-100);
+  }
+
+  /* Terminal */
+  .hero__aside {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .hero__terminal {
+    width: 100%;
+    max-width: 21rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    font-family: var(--font-mono);
+  }
+
+  .hero__terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero__terminal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-border);
+  }
+
+  .hero__terminal-title {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-left: auto;
+    letter-spacing: 0.05em;
+  }
+
+  .hero__terminal-body {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+
+  .hero__terminal-prompt {
+    color: var(--color-accent-primary);
+    margin-right: var(--space-2);
+    user-select: none;
+  }
+
+  .hero__terminal-cmd {
+    color: var(--color-text-primary);
+  }
+
+  .hero__terminal-out {
+    padding-left: calc(var(--text-xs) + var(--space-2));
+    color: var(--color-text-secondary);
+  }
+
+  .hero__terminal-cursor {
+    display: inline-block;
+    color: var(--color-accent-primary);
+    animation: blink 1.2s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Scroll indicator */
+  .hero__scroll-indicator {
+    position: absolute;
+    bottom: var(--space-8);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hero__scroll-line {
+    display: block;
+    width: 1px;
+    height: 3.5rem;
+    background: linear-gradient(to bottom, var(--color-accent-primary), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+    margin-inline: auto;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.7); }
+  }
+
+  @media (max-width: 900px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .hero__aside {
+      display: none; /* Hide terminal on mobile to avoid layout clutter and keep focus above the fold */
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero__heading {
+      max-width: unset;
+    }
+
+    .hero__actions { flex-direction: column; }
+    .btn { justify-content: center; }
+  }
+</style>
