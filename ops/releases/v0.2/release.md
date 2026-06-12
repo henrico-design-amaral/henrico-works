@@ -30,8 +30,9 @@ Astro static build versionado via GitHub.
 - [x] build local passou
 - [x] Verify-HenricoWorksFoundation passou
 - [x] working tree limpa
-- [ ] Hostinger conectada ao GitHub
-- [ ] build configurado no hPanel
-- [ ] deploy concluído
-- [ ] https://henrico.works validado
+- [x] Hostinger conectada ao GitHub
+- [x] build configurado no hPanel
+- [x] deploy concluído
+- [x] https://henrico.works validado
 - [ ] rollback documentado
+
