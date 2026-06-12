@@ -6,9 +6,9 @@
 
 ## Estado Atual
 
-**Fase:** landing v0.2 hero hotfix (desenvolvimento na branch `feature/landing-v0.2-hero-hotfix`)
-**Versão:** v0.2.2 — landing Astro com dobras em altura total (100dvh)
-**Git:** remoto configurado (`henrico-design-amaral/henrico-works`), branch feature/landing-v0.2-hero-hotfix ativa
+**Fase:** landing v0.2 pearl noir system (desenvolvimento na branch `fix/landing-v0.2-pearl-noir-system`)
+**Versão:** v0.2.3 — landing Astro com sistema visual Pearl Noir integrado
+**Git:** remoto configurado (`henrico-design-amaral/henrico-works`), branch fix/landing-v0.2-pearl-noir-system ativa
 **Stack:** Astro v5 + Vanilla CSS
 **Build:** passando (`npm run build` → `dist/`)
 **Deploy:** pendente (Hostinger, após merge em main)

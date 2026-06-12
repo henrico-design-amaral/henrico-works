@@ -1,59 +1,62 @@
 /* ── Design Tokens ─────────────────────────────────────── */
 :root {
-  /* Obsidian Signal Color Palette */
+  /* Pearl Noir Visual System Colors */
   
   /* Base */
-  --color-bg-root: #010101;
-  --color-bg-deep: #050606;
-  --color-bg-section: #080A0B;
-  --color-surface-01: #0D1113;
-  --color-surface-02: #11171A;
-  --color-surface-03: #151D21;
+  --color-bg-root: #0B0908;
+  --color-bg-deep: #12100E;
+  --color-bg-section: #1A1816;
+  --color-surface-01: #211C18;
+  --color-surface-02: #2A211B;
+  --color-surface-03: #3B2F25;
 
-  /* Texto */
-  --color-text-primary: #F2F5F6;
-  --color-text-secondary: #C8D2D6;
-  --color-text-muted: #8FA1A8;
-  --color-text-faint: #5F6E74;
+  /* Pearl (Editorial reading layer) */
+  --color-pearl-50: #F2EFE9;
+  --color-pearl-100: #EDE7DE;
+  --color-pearl-base: #DAD5CD;
+  --color-pearl-200: #D8CAB7;
+  --color-pearl-muted: #B69F83;
+  --color-pearl-faint: #8C7567;
 
-  /* Calor editorial secundário */
-  --color-parchment: #DACCB7;
-  --color-parchment-muted: #AFA18E;
+  /* Cocoa/Mocha */
+  --color-cocoa-500: #80654B;
+  --color-cocoa-700: #543221;
+  --color-cocoa-800: #3A2419;
+  --color-cocoa-900: #261B14;
 
-  /* Acento principal do portfolio */
-  --color-accent-blue: #ABC5CF;
-  --color-accent-blue-muted: #5F7D88;
-  --color-accent-blue-deep: #263A42;
-  --color-accent-blue-ghost: rgba(171, 197, 207, 0.12);
+  /* Technical signals */
+  --color-signal-blue: #ABC5CF;
+  --color-signal-blue-soft: rgba(171, 197, 207, 0.12);
+  --color-signal-red: #A60311;
+  --color-signal-red-soft: rgba(166, 3, 17, 0.14);
 
-  /* Acento raro de decisão */
-  --color-accent-red: #A60311;
-  --color-accent-red-dark: #680A08;
-  --color-accent-red-soft: rgba(166, 3, 17, 0.18);
+  /* Borders */
+  --color-border-subtle: rgba(218, 213, 205, 0.10);
+  --color-border-medium: rgba(218, 213, 205, 0.18);
+  --color-border-strong: rgba(218, 213, 205, 0.28);
 
-  /* Bordas */
-  --color-border-subtle: rgba(171, 197, 207, 0.10);
-  --color-border-medium: rgba(171, 197, 207, 0.18);
-  --color-border-strong: rgba(171, 197, 207, 0.28);
-
-  /* Sombras */
+  /* Shadows */
   --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.45);
   --shadow-red-signal: 0 0 48px rgba(166, 3, 17, 0.12);
   --shadow-blue-signal: 0 0 48px rgba(171, 197, 207, 0.10);
 
-  /* Mapeamento de Legados para Retrocompatibilidade Sem Cobre/Âmbar */
+  /* Legacy Mapping for backward compatibility */
   --color-bg:          var(--color-bg-root);
   --color-surface:     var(--color-surface-01);
   --color-surface-2:   var(--color-surface-02);
   --color-border:      var(--color-border-medium);
   --color-border-soft: var(--color-border-subtle);
   
-  --color-text-accent:    var(--color-text-primary);
+  --color-text-primary:   var(--color-pearl-50);
+  --color-text-secondary: var(--color-pearl-base);
+  --color-text-muted:     var(--color-pearl-muted);
+  --color-text-accent:    var(--color-pearl-50);
   
-  /* Acento cobre/âmbar totalmente substituído por Obsidian Signal Blue */
-  --color-accent:       var(--color-accent-blue);
-  --color-accent-soft:  var(--color-accent-blue-ghost);
-  --color-accent-dim:   var(--color-accent-blue-muted);
+  --color-accent:       var(--color-signal-blue);
+  --color-accent-soft:  var(--color-signal-blue-soft);
+  --color-accent-dim:   var(--color-pearl-muted);
+  --color-accent-red:   var(--color-signal-red);
+  --color-accent-red-soft: var(--color-signal-red-soft);
 
   /* Tipografia */
   --font-sans:   'Inter', 'Helvetica Neue', Arial, sans-serif;

@@ -215,6 +215,10 @@ $SecretFound = $false
 
 $AllFiles = Get-ChildItem -LiteralPath $ProjectRoot -Recurse -File -ErrorAction SilentlyContinue |
     Where-Object {
+        $Path = $_.FullName
+        if ($Path -like "*\node_modules\*" -or $Path -like "*\.git\*" -or $Path -like "*\.astro\*" -or $Path -like "*\dist\*") {
+            return $false
+        }
         $ext = $_.Extension.ToLowerInvariant()
         $TextExtensions -contains $ext
     }

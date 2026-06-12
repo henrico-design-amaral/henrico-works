@@ -65,34 +65,38 @@ Esta frase define o posicionamento real do trabalho: a aparência é resultado d
 
 ---
 
-## Paleta e Visual — Obsidian Signal
+## Paleta e Visual — Pearl Noir
 
-O visual do `henrico.works` herda a identidade proprietária, escura, técnica e editorial do ecossistema:
+O visual do `henrico.works` é uma extensão direta da linguagem do portfólio principal de Henrico Amaral:
 
-### Cromia (Obsidian Signal)
+* **Pearl como matriz editorial**: Tipografia clara, legível e elegante em tons de pérola (#F2EFE9, #DAD5CD) para garantir clareza extrema.
+* **Noir como ambiente operacional**: O site adota um ambiente escuro terroso de obsidian cocoa.
+* **Cocoa/Mocha como suporte**: Tons de cacau e marrons quentes profundos (#0B0908, #211C18, #2A211B, #3B2F25) sustentam superfícies, profundidade, cartões e rodapé.
+* **Azul como interferência técnica**: O azul desaturado (#ABC5CF) atua como sinalização cirúrgica em links, status ativo e detalhes técnicos.
+* **Vermelho como decisão**: O vermelho profundo (#A60311) serve apenas para microacentos raros e sinalização crítica (ex: ponto final da marca `henrico.works.`).
 
-- **Base Obsidian**:
-  - `Root`: `#010101` (preto obsidian puro)
-  - `Deep`: `#050606`
-  - `Section`: `#080A0B`
-  - `Surface 01`: `#0D1113`
-  - `Surface 02`: `#11171A`
-  - `Surface 03`: `#151D21`
+### Cromia (Pearl Noir Tokens)
 
-- **Tipografia**:
-  - `Primary`: `#F2F5F6` (legibilidade editorial técnica)
-  - `Secondary`: `#C8D2D6`
-  - `Muted`: `#8FA1A8`
-  - `Faint`: `#5F6E74`
+- **Base Noir / Cocoa**:
+  - `Root`: `#0B0908` (preto terroso cocoa)
+  - `Deep`: `#12100E`
+  - `Section`: `#1A1816`
+  - `Surface 01`: `#211C18`
+  - `Surface 02`: `#2A211B`
+  - `Surface 03`: `#3B2F25`
 
-- **Calor Editorial**:
-  - `Parchment`: `#DACCB7` (calor secundário para blockquotes/destaques de texto)
-  - `Parchment Muted`: `#AFA18E`
+- **Tipografia Pearl**:
+  - `Pearl 50`: `#F2EFE9` (leitura principal)
+  - `Pearl Base`: `#DAD5CD` (texto secundário)
+  - `Pearl Muted`: `#B69F83` (texto atenuado / legendas)
+  - `Pearl Faint`: `#8C7567` (detalhes finos / bordas suaves)
 
 - **Sinais e Acentos**:
-  - `Acento Principal (Blue Signal)`: `#ABC5CF` (azul desaturado técnico)
-  - `Acento Raro (Red Signal)`: `#A60311` (vermelho profundo, usado apenas como microacento de decisão/sinal ativo, ex: ponto final de `henrico.works.`)
-  - `Bordas Técnicas`: `rgba(171, 197, 207, 0.10)` a `rgba(171, 197, 207, 0.28)`
+  - `Acento Principal (Signal Blue)`: `#ABC5CF` (azul técnico)
+  - `Acento Raro (Signal Red)`: `#A60311` (vermelho de decisão)
+
+### Governança e Restrições de Cores
+Fica terminantemente proibido o uso de tons e variáveis associadas a **âmbar, cobre, laranjas, honey, gold ou gilded** como acento principal ou identidade de marca, para evitar desassociação do ecossistema técnico e editoriais de IA genéricas.
 
 ### Diretrizes de Design
 - **Foco Editorial & Técnico**: Tipografia elegante, sem decoração excessiva ou atalhos visuais.

@@ -7,16 +7,22 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ## [Unreleased]
 
+## [0.2.3] — 2026-06-12
+
 ### Changed
-- Alinhamento visual com o portfólio (Sistema Visual **Obsidian Signal**):
-  - Extinção total de cores cobre/âmbar/gold na landing page.
-  - Criado o arquivo de estilização global `src/styles/global.css`, unificando tokens e resets e limpando a tag style inline de `BaseLayout.astro`.
-  - Definida paleta de cores obsidianas para bases (`#010101` a `#151D21`), cinzas azulados para textos e azul desaturado (`#ABC5CF`) como acento principal.
-  - Adicionado o vermelho profundo (`#A60311`) como microacento raro de decisão, destacando o ponto final da marca (`henrico.works.`) no Header, Hero e Footer.
-  - Utilizado o tom parchment (`#DACCB7`) para calor secundário em citações editoriais (Manifesto).
-  - Indicador de status no CurrentState alterado para usar azul desaturado com sombra pulsante correspondente.
-  - Favicon SVG atualizado com fundo obsidian (`#010101`) e monograma "h" em azul desaturado (`#ABC5CF`).
-  - Documentação da marca atualizada no arquivo `docs/brand.md`.
+- Alinhamento visual com o portfólio de Henrico Amaral (Sistema Visual **Pearl Noir**):
+  - Extinção total de variáveis e referências a cobre, âmbar, laranjas, honey, gold e gilded.
+  - Implementados tokens Pearl Noir no `src/styles/global.css`: base terrosa escura Cocoa/Mocha (`#0B0908` a `#3B2F25`), tipografia refinada Pearl (`#F2EFE9` a `#8C7567`), sinal técnico azul desaturado (`#ABC5CF`) e vermelho de decisão (`#A60311`).
+  - Atualizado o gradiente de fundo do Hero para cacau profundo e azul desbotado.
+  - O ponto da marca (`henrico.works.`) no Header, Hero e Footer passa a usar o acento vermelho de decisão.
+  - Citação do Manifesto ajustada para usar tom parchment para calor tipográfico.
+  - Indicador pulsante do CurrentState atualizado para usar sinal azul desaturado com sombra correspondente.
+  - Favicon SVG atualizado com fundo Pearl Noir (`#0B0908`) e monograma azul.
+  - Criado o ADR `docs/decisions/0002-pearl-noir-visual-system.md` formalizando a decisão e a governança de cores.
+  - Atualizada a documentação de guia de marca em `docs/brand.md`.
+  - Corrigido o script `Verify-HenricoWorksFoundation.ps1` para ignorar `node_modules`, `.git`, `.astro` e `dist` na verificação de secrets.
+
+## [0.2.2] — 2026-06-12
 
 ### Fixed
 - Hotfix visual e estrutural do hero e do header (branch `feature/landing-v0.2-hero-hotfix`):
