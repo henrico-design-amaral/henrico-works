@@ -1,200 +1,296 @@
 ---
+const introTitle = 'Design, produto, IA e opera\u00e7\u00e3o no mesmo sistema.';
+
+const introParagraphs = [
+  'henrico.works re\u00fane portfolio, produtos digitais, laborat\u00f3rio t\u00e9cnico, m\u00e9todo, infraestrutura e bastidores de execu\u00e7\u00e3o.',
+  'A proposta n\u00e3o \u00e9 empilhar projetos soltos. \u00c9 tornar vis\u00edvel como cada camada ajuda a transformar problemas reais em sistemas mais claros, test\u00e1veis e public\u00e1veis.'
+];
+
 const layers = [
   {
     index: '01',
-    title: 'Portfolio',
+    title: 'Portfolio e cases reais',
+    status: 'integra\u00e7\u00e3o progressiva',
     description:
-      'Trabalho real com evidências. Projetos entregues, processos documentados, resultados mensuráveis. Sem "antes e depois" forçado.',
-    tag: 'cases · processo · resultado',
-    href: '#',
-    status: 'em construção',
+      'Cases de Product Design, UX, sistemas internos, opera\u00e7\u00f5es complexas e plataformas B2B. O foco n\u00e3o \u00e9 vender telas bonitas; \u00e9 mostrar racioc\u00ednio, restri\u00e7\u00f5es, decis\u00f5es e impacto.',
+    detail:
+      'Petrobras, Bayer, Ambev, BMG e outros projetos em organiza\u00e7\u00e3o.'
   },
   {
     index: '02',
-    title: 'Lab',
+    title: 'Produtos digitais pr\u00f3prios',
+    status: 'em constru\u00e7\u00e3o',
     description:
-      'Experimentos e explorações técnicas. Protótipos, ferramentas, conceitos. Honesto sobre o que é experimento e o que é produto.',
-    tag: 'exploração · ferramentas · conceitos',
-    href: '#',
-    status: 'em construção',
+      'Produtos criados como laborat\u00f3rio real de decis\u00e3o, design, arquitetura e opera\u00e7\u00e3o. Iniciativas como o CondoLogPro nascem de problemas concretos e avan\u00e7am com valida\u00e7\u00e3o.',
+    detail:
+      'MVPs, SaaS locais, ferramentas internas e produtos em valida\u00e7\u00e3o.'
   },
   {
     index: '03',
-    title: 'Systems',
+    title: 'IA aplicada',
+    status: 'experimental',
     description:
-      'Documentação pública de metodologias, frameworks e infraestrutura de trabalho. Como o ecossistema operacional funciona.',
-    tag: 'metodologia · infraestrutura · processos',
-    href: '#',
-    status: 'em construção',
+      'Uso pr\u00e1tico de IA generativa, agentes, CLIs, automa\u00e7\u00f5es, OCR, an\u00e1lise de documenta\u00e7\u00e3o e copilotos operacionais. IA entra como camada de amplia\u00e7\u00e3o, n\u00e3o como atalho.',
+    detail:
+      'Prompts, agentes, skills, OCR, automa\u00e7\u00f5es e prot\u00f3tipos.'
   },
   {
     index: '04',
-    title: 'Products',
+    title: 'Sistemas de trabalho',
+    status: 'em consolida\u00e7\u00e3o',
     description:
-      'Produtos digitais construídos ou em construção. CondoLogPro e outros — com status real, sem marketing inflado.',
-    tag: 'SaaS · ferramentas · software real',
-    href: '#',
-    status: 'em construção',
+      'Governan\u00e7a, mem\u00f3ria operacional, handoffs, decis\u00f5es registradas, valida\u00e7\u00e3o local e documenta\u00e7\u00e3o viva para reduzir retrabalho e perda de contexto.',
+    detail:
+      'HenricoOPS, Henrico Agent OS, Obsidian/Vault e rotinas de projeto.'
   },
+  {
+    index: '05',
+    title: 'M\u00e9todo e documenta\u00e7\u00e3o',
+    status: 'abertura gradual',
+    description:
+      'Textos, decis\u00f5es e aprendizados que mostram como o trabalho \u00e9 pensado: o que foi testado, descartado e transformado em padr\u00e3o.',
+    detail:
+      'Princ\u00edpios, arquitetura de decis\u00e3o, notas de produto e crit\u00e9rios operacionais.'
+  },
+  {
+    index: '06',
+    title: 'Infraestrutura e publica\u00e7\u00e3o',
+    status: 'funda\u00e7\u00e3o ativa',
+    description:
+      'Base t\u00e9cnica para manter o ecossistema public\u00e1vel, versionado e sustent\u00e1vel: dom\u00ednio pr\u00f3prio, deploy, ambiente local, stack Astro-first e servi\u00e7os de apoio.',
+    detail:
+      'henrico.works, portfolio, banco local, GitHub, deploys e automa\u00e7\u00f5es.'
+  }
 ];
 ---
 
 <section class="layers section" id="camadas" aria-labelledby="layers-heading">
-  <div class="container">
-    <div class="layers__header">
+  <div class="layers__inner landing-shell">
+    <header class="layers__header">
       <p class="label">o que existe aqui</p>
-      <div class="divider layers__divider"></div>
-    </div>
 
-    <h2 class="layers__heading sr-only" id="layers-heading">Camadas do ecossistema</h2>
+      <div class="layers__header-grid">
+        <h2 id="layers-heading">{introTitle}</h2>
 
-    <ol class="layers__list" role="list">
-      {layers.map((layer) => (
-        <li class="layers__item">
-          <div class="layers__item-inner">
-            <div class="layers__item-meta">
-              <span class="layers__index label">{layer.index}</span>
-              <span class={`layers__status ${layer.status === 'disponível' ? 'layers__status--live' : ''}`}>
-                {layer.status}
-              </span>
-            </div>
+        <div class="layers__copy">
+          {introParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </header>
 
-            <div class="layers__item-content">
-              <h3 class="layers__item-title">{layer.title}</h3>
-              <p class="layers__item-desc">{layer.description}</p>
-              <p class="layers__item-tag label">{layer.tag}</p>
-            </div>
+    <ol class="layers__list" role="list" aria-label="Camadas do ecossistema henrico.works">
+      {
+        layers.map((layer) => (
+          <li class="layers__item">
+            <article class="layers__row">
+              <span class="layers__index label" aria-hidden="true">{layer.index}</span>
 
-            <div class="layers__item-action" aria-hidden="true">
-              <span class="layers__arrow">→</span>
-            </div>
-          </div>
-        </li>
-      ))}
+              <div class="layers__title-block">
+                <h3>{layer.title}</h3>
+                <p>{layer.status}</p>
+              </div>
+
+              <p class="layers__description">{layer.description}</p>
+
+              <p class="layers__detail">
+                <span>Inclui</span>
+                {layer.detail}
+              </p>
+            </article>
+          </li>
+        ))
+      }
     </ol>
   </div>
 </section>
 
 <style>
-  .layers__header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-6);
-    margin-bottom: var(--space-12);
-  }
-
-  .layers__divider {
-    flex: 1;
-  }
-
   .layers {
-    background: var(--color-bg-section);
+    position: relative;
+  }
+
+  .layers__inner {
+    display: grid;
+    gap: var(--landing-section-gap, clamp(3rem, 7vw, 5.5rem));
+  }
+
+  .layers__header {
+    display: grid;
+    gap: clamp(2.25rem, 5vw, 4rem);
+  }
+
+  .layers__header-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: var(--landing-column-gap, clamp(2.5rem, 7vw, 7rem));
+    align-items: start;
+  }
+
+  .layers .layers__header-grid h2 {
+    max-width: 16ch;
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .layers__copy {
+    display: grid;
+    gap: 1.45rem;
+    max-width: var(--landing-copy-width, 680px);
+    padding-top: 0.18rem;
+  }
+
+  .layers__copy p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: var(--landing-body-size, clamp(1rem, 1.12vw, 1.14rem));
+    line-height: var(--landing-body-line, 1.74);
   }
 
   .layers__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--color-border-medium);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 
   .layers__item {
-    border-bottom: 1px solid var(--color-border-medium);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .layers__item-inner {
+  .layers__row {
     display: grid;
-    grid-template-columns: 7rem 1fr auto;
-    gap: var(--space-8);
-    align-items: center;
-    padding-block: clamp(var(--space-10), 4vw, var(--space-12));
-    cursor: default;
-    transition: background var(--transition-fast);
-  }
-
-  .layers__item-inner:hover {
-    background: var(--color-surface-02);
-  }
-
-  .layers__item-inner:hover .layers__arrow {
-    opacity: 1;
-    transform: translateX(var(--space-2));
-  }
-
-  .layers__item-meta {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding-left: var(--space-2);
+    grid-template-columns:
+      minmax(2.5rem, 0.16fr)
+      minmax(12rem, 0.62fr)
+      minmax(21rem, 1.1fr)
+      minmax(13rem, 0.62fr);
+    gap: clamp(1.35rem, 2.8vw, 2.75rem);
+    align-items: start;
+    padding: clamp(1.55rem, 3vw, 2.35rem) 0;
   }
 
   .layers__index {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+    color: rgba(171, 197, 207, 0.82);
   }
 
-  .layers__status {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.05em;
-    color: var(--color-text-muted);
-    background: var(--color-surface-2);
-    border: 1px solid var(--color-border);
-    padding: 0.2em 0.6em;
-    border-radius: var(--radius-sm);
-    white-space: nowrap;
+  .layers__title-block {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .layers__title-block h3 {
+    max-width: 16ch;
+    margin: 0;
+    font-size: clamp(1.22rem, 1.55vw, 1.72rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .layers__title-block p {
     width: fit-content;
+    margin: 0;
+    border: 1px solid rgba(171, 197, 207, 0.22);
+    border-radius: 999px;
+    padding: 0.34rem 0.62rem;
+    color: rgba(171, 197, 207, 0.88);
+    font-size: 0.64rem;
+    line-height: 1;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
   }
 
-  .layers__status--live {
-    color: var(--color-accent-primary);
-    border-color: rgba(182, 159, 131, 0.25);
-    background: rgba(182, 159, 131, 0.08);
+  .layers__description {
+    max-width: 62ch;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: clamp(0.94rem, 1vw, 1.04rem);
+    line-height: 1.72;
   }
 
-  .layers__item-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+  .layers__detail {
+    display: grid;
+    gap: 0.42rem;
+    max-width: 34ch;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.82rem;
+    line-height: 1.58;
   }
 
-  .layers__item-title {
-    font-size: clamp(var(--text-2xl), 3vw, var(--text-3xl));
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    color: var(--color-text-primary);
+  .layers__detail span {
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 0.64rem;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
-  .layers__item-desc {
-    font-size: var(--text-base);
-    color: var(--color-text-secondary);
-    line-height: 1.65;
-    max-width: 55ch;
-  }
-
-  .layers__item-tag {
-    margin-top: var(--space-1);
-  }
-
-  .layers__arrow {
-    font-size: var(--text-lg);
-    color: var(--color-text-muted);
-    opacity: 0;
-    transition: opacity var(--transition-fast), transform var(--transition-fast);
-    padding-right: var(--space-4);
-  }
-
-  @media (max-width: 768px) {
-    .layers__item-inner {
+  @media (max-width: 980px) {
+    .layers__header-grid {
       grid-template-columns: 1fr;
-      gap: var(--space-4);
+      gap: 1.5rem;
     }
 
-    .layers__item-meta {
-      flex-direction: row;
-      align-items: center;
+    .layers .layers__header-grid h2 {
+      max-width: 18ch;
+      font-size: 40px;
     }
 
-    .layers__arrow { display: none; }
+    .layers__copy {
+      max-width: 720px;
+    }
+
+    .layers__row {
+      grid-template-columns: minmax(2.25rem, auto) minmax(0, 1fr);
+      gap: 1rem 1.5rem;
+    }
+
+    .layers__description,
+    .layers__detail {
+      grid-column: 2;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .layers__inner {
+      gap: 2.5rem;
+    }
+
+    .layers__header {
+      gap: 1.5rem;
+    }
+
+    .layers .layers__header-grid h2 {
+      max-width: none;
+      font-size: 40px;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .layers__copy p {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .layers__row {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      padding: 1.55rem 0;
+    }
+
+    .layers__description,
+    .layers__detail {
+      grid-column: auto;
+    }
+
+    .layers__title-block h3 {
+      max-width: none;
+    }
   }
 </style>

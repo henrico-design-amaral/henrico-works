@@ -270,3 +270,74 @@ code {
   src: local('Inter');
   font-display: swap;
 }
+
+/* landing rhythm standardization */
+:root {
+  --landing-shell-width: 1080px;
+  --landing-shell-gutter: clamp(1.5rem, 7vw, 7.5rem);
+  --landing-column-gap: clamp(2.5rem, 7vw, 7rem);
+  --landing-section-gap: clamp(3rem, 7vw, 5.5rem);
+  --landing-heading-size: clamp(2.35rem, 4.2vw, 4.55rem);
+  --landing-heading-line: 0.98;
+  --landing-heading-tracking: -0.055em;
+  --landing-body-size: clamp(1rem, 1.12vw, 1.14rem);
+  --landing-body-line: 1.74;
+  --landing-copy-width: 680px;
+}
+
+.landing-shell,
+.hero__inner,
+.manifesto__inner,
+.layers__inner,
+.about__inner,
+.state__inner,
+.contact__inner {
+  width: min(calc(100% - (var(--landing-shell-gutter) * 2)), var(--landing-shell-width));
+  margin-inline: auto;
+}
+
+.hero__title,
+.hero__heading,
+.hero h1,
+.manifesto__title,
+.manifesto h2,
+.layers h2,
+.about h2,
+.state h2,
+.contact h2 {
+  font-size: var(--landing-heading-size);
+  line-height: var(--landing-heading-line);
+  letter-spacing: var(--landing-heading-tracking);
+  text-wrap: balance;
+}
+
+.hero__text,
+.hero__lead,
+.hero p:not(.label),
+.manifesto p:not(.label),
+.about p:not(.label),
+.state p:not(.label),
+.contact p:not(.label) {
+  font-size: var(--landing-body-size);
+  line-height: var(--landing-body-line);
+}
+
+.manifesto__content,
+.manifesto__copy,
+.about__content,
+.about__copy,
+.state__content,
+.state__copy,
+.contact__content,
+.contact__copy {
+  max-width: var(--landing-copy-width);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --landing-shell-gutter: clamp(1.25rem, 6vw, 2rem);
+    --landing-heading-size: clamp(2.05rem, 11vw, 3.3rem);
+    --landing-body-size: 1rem;
+    --landing-body-line: 1.7;
+  }
+}
