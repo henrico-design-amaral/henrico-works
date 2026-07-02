@@ -99,3 +99,6 @@ infra/hostinger/*.credentials
 infra/hostinger/*.secret
 infra/hostinger/ftp.md
 infra/hostinger/ssh.md
+
+# Local Claude settings
+.claude/settings.local.json
