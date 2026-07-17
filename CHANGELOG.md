@@ -9,6 +9,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ### Changed
 - Atualizado o bloco `Portfolio e cases reais` para refletir a publicação dos cases de Petrobras, Ambev e Bayer e incluir acesso direto a `https://portfolio.henrico.works/`.
+- Atualizado o bloco `Estado atual` para registrar a landing publicada, o deploy ativo na Hostinger e a próxima frente de lab e conteúdos.
 
 ## [0.2.5] — 2026-06-12
 
