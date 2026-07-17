@@ -1,6 +1,6 @@
 # Roadmap — henrico.works
 
-Última atualização: 2026-06-12
+Última atualização: 2026-07-16
 
 ---
 
@@ -12,10 +12,10 @@ Não existe "v1.0" sem todas as fases anteriores funcionando.
 
 ---
 
-## v0.1 — Landing Temporária *(atual)*
+## v0.1 — Landing Temporária
 
-**Status:** ativo
-**Hospedagem:** Hostinger / Kodee (builder visual)
+**Status:** concluído e substituído pela v0.2
+**Hospedagem histórica:** Hostinger / Kodee (builder visual)
 **Domínio:** henrico.works
 
 **O que é:**
@@ -32,8 +32,8 @@ Landing criada no builder da Hostinger como solução temporária enquanto a ver
 
 ## v0.2 — Landing Versionada em Código
 
-**Status:** planejado
-**Dependência:** Repositório GitHub configurado + deploy Hostinger via Git ou CI
+**Status:** concluído em 2026-06-12
+**Resultado:** repositório GitHub ativo, stack Astro definida e deploy Hostinger conectado a `main`
 
 **O que entrega:**
 - Landing em HTML/CSS (stack a definir)
@@ -46,23 +46,26 @@ Landing criada no builder da Hostinger como solução temporária enquanto a ver
 
 ---
 
-## v0.3 — Portfolio Integrado
+## v0.3 — Portfolio Integrado *(atual)*
 
-**Status:** planejado
-**Dependência:** v0.2 completo + cases documentados em `content/portfolio/`
+**Status:** concluído em 2026-07-16
+**Dependência:** v0.2 completo + portfolio publicado com cases reais
 
 **O que entrega:**
-- Seção `/portfolio` com cases reais
-- Mínimo: 3 cases documentados com contexto, processo e resultado
-- Filtros básicos por área
+- Integração da landing com `https://portfolio.henrico.works/`
+- Cases publicados de Petrobras, Ambev e Bayer
+- Acesso ao portfolio no bloco de camadas e no rodapé
+- Repositório Portfolio preservado como fonte dos cases
 
-**Critério de saída:** 3 cases publicados e acessíveis.
+**Critério de saída:** portfolio acessível pela landing e 3 cases publicados.
+
+**Decisão:** a integração usa subdomínio; não há cópia dos cases para uma rota interna.
 
 ---
 
-## v0.4 — Lab
+## v0.4 — Lab *(próximo)*
 
-**Status:** planejado
+**Status:** próximo marco
 **Dependência:** v0.3 completo
 
 **O que entrega:**

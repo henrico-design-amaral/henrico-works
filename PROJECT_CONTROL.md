@@ -1,17 +1,17 @@
 # PROJECT_CONTROL — henrico-works
 
-Última atualização: 2026-06-12
+Última atualização: 2026-07-16
 
 ---
 
 ## Estado Atual
 
-**Fase:** landing v0.2 pearl shadow refinement (desenvolvimento na branch `fix/landing-v0.2-pearl-shadow-refinement`)
-**Versão:** v0.2.5 — landing Astro com refinamentos Pearl Shadow v2 e menu sem box integrados
-**Git:** remoto configurado (`henrico-design-amaral/henrico-works`), branch fix/landing-v0.2-pearl-shadow-refinement ativa
+**Fase:** v0.3 — portfolio integrado por subdomínio
+**Versão:** v0.3.0
+**Git:** remoto `henrico-design-amaral/henrico-works`; branch de produção `main`
 **Stack:** Astro v5 + Vanilla CSS
 **Build:** passando (`npm run build` → `dist/`)
-**Deploy:** pendente (Hostinger, após merge em main)
+**Deploy:** ativo; merge/push em `main` publica automaticamente na Hostinger
 
 ---
 
@@ -21,10 +21,16 @@
 
 - `henrico-works` criado como camada pública do ecossistema de Henrico Amaral.
 - Decisão arquitetural: **HenricoOPS governa, henrico.works publica.**
-- Portfolio existente (`01_ACTIVE/Portfolio`) é legado ativo — continua sob própria governança.
-- Landing atual (Hostinger/Kodee) é versão temporária até migração para código versionado.
+- Portfolio existente (`01_ACTIVE/Portfolio`) continua sob própria governança.
 - Produtos como CondoLogPro poderão ser expostos futuramente dentro de henrico.works.
 - Agent OS é camada metodológica, não se confunde com a camada pública.
+
+### 2026-07-16 — Portfolio integrado e publicação versionada
+
+- A landing Astro versionada substituiu o builder Kodee como fonte principal.
+- `main` no GitHub passou a acionar o deploy da Hostinger.
+- O portfolio foi integrado por `https://portfolio.henrico.works/`, preservando repositório e publicação próprios.
+- A release corrente foi consolidada como `v0.3.0`.
 
 ### Domínios e contatos
 - Domínio principal: `henrico.works`
@@ -38,21 +44,19 @@
 
 | Risco | Nível | Mitigação |
 |---|---|---|
-| Landing temporária sem versionamento | Médio | Roadmap v0.2 prevê migração para código |
-| Remoto GitHub não configurado | Baixo | Registrado como próximo passo |
-| Overlap entre Portfolio e henrico.works | Baixo | Portfolio é legado; migração futura planejada |
+| Disponibilidade do portfolio externo | Baixo | Verificar `portfolio.henrico.works` em cada publicação que altere seus links |
+| Deriva entre versão visível e pacote | Médio | Atualizar pacote, UI, changelog e documentos no mesmo lote de release |
+| Sobreposição entre Portfolio e henrico.works | Baixo | Manter cases no projeto Portfolio e usar henrico.works apenas como integração |
 | Secrets versionados acidentalmente | Alto | .gitignore + Verify script + revisão manual |
 
 ---
 
 ## Próximos Passos
 
-- [ ] Criar repositório GitHub `henrico-works` em `henrico-design-amaral`
-- [ ] Configurar remoto Git e fazer primeiro push
-- [ ] Migrar landing para código versionado (v0.2)
-- [ ] Definir stack técnica da landing (HTML/CSS vanilla ou framework)
-- [ ] Documentar cases iniciais em `content/portfolio/`
-- [ ] Conectar domínio `henrico.works` ao deploy versionado
+- [x] Criar repositório GitHub `henrico-works` em `henrico-design-amaral`
+- [x] Publicar landing Astro versionada na Hostinger
+- [x] Integrar o portfolio publicado por subdomínio
+- [ ] Publicar a primeira versão do Lab (v0.4)
 - [ ] Criar primeiro post/nota em `content/notes/`
 
 ---

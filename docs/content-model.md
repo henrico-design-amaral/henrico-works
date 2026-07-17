@@ -1,6 +1,6 @@
 # Content Model — henrico.works
 
-Última atualização: 2026-06-12
+Última atualização: 2026-07-16
 
 ---
 
@@ -15,8 +15,14 @@ Sem lorem ipsum. Sem placeholder permanente. Sem promessa sem evidência.
 
 ### Case (Portfolio)
 
-**Local:** `content/portfolio/`
-**Formato:** Markdown (`.md`)
+**Fonte de verdade:** projeto `Portfolio` (repositório separado)
+**Publicação:** `https://portfolio.henrico.works/`
+**Integração em henrico.works:** links editoriais no bloco de camadas e no rodapé
+**Reserva local:** `content/portfolio/` pode guardar metadados de integração futuros, mas não duplica os cases publicados
+
+O schema abaixo continua como referência se uma camada local de indexação for criada:
+
+**Formato previsto:** Markdown (`.md`)
 **Campos obrigatórios:**
 - `title`: Nome do projeto
 - `category`: Área (product design, IA, sistemas, operações)
@@ -107,9 +113,9 @@ Sem lorem ipsum. Sem placeholder permanente. Sem promessa sem evidência.
 ```
 content/
 ├── landing/
-│   └── v0.1.md              # Descrição da landing atual
+│   └── v0.1.md              # Registro histórico da landing temporária
 ├── portfolio/
-│   └── [slug-do-case].md    # Um arquivo por case
+│   └── [integração].md     # Metadados futuros; cases vivem no projeto Portfolio
 ├── lab/
 │   └── [slug-do-exp].md     # Um arquivo por experimento
 ├── systems/

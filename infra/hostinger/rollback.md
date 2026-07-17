@@ -1,6 +1,6 @@
 # Rollback — henrico.works
 
-Última atualização: 2026-06-12
+Última atualização: 2026-07-16
 
 > [!CAUTION]
 > Não registrar senhas, tokens de acesso, credenciais de FTP/SSH ou chaves privadas neste arquivo.
@@ -15,9 +15,9 @@ Se não há plano de rollback, não há autorização para deploy.
 
 ---
 
-## Rollback v0.1 (Landing Temporária — Kodee)
+## Rollback histórico v0.1 (Landing Temporária — Kodee)
 
-**Situação:** A landing atual foi criada no builder Kodee da Hostinger.
+**Situação histórica:** A landing v0.1 foi criada no builder Kodee da Hostinger e já não é a versão ativa.
 
 **Limitações:**
 - Não há versionamento Git da landing atual
@@ -32,7 +32,7 @@ Se não há plano de rollback, não há autorização para deploy.
 
 ---
 
-## Rollback v0.2+ (Deploy Versionado — Git)
+## Rollback atual (deploy versionado por Git)
 
 **Procedimento padrão:**
 
@@ -43,21 +43,18 @@ git log --oneline -10
 # 2. Fazer revert do commit problemático (preferido — preserva histórico)
 git revert <hash-do-commit>
 
-# OU retornar ao commit anterior (apenas se necessário e aprovado)
-git reset --hard <hash-do-commit-estável>
+# 3. Validar build e diff do revert
+npm run build
+git diff --check HEAD^ HEAD
 
-# 3. Commit de rollback via hcommit
-# hcommit henrico-works -Message "revert: rollback to [hash] - [motivo]"
+# 4. Push do revert para main após o gate aplicável
+git push origin main
 
-# 4. Push forçado (apenas se necessário — requer aprovação explícita)
-# git push --force-with-lease
-
-# 5. Redeploy na Hostinger com a versão revertida
+# 5. Verificar o redeploy automático na Hostinger
 ```
 
 > [!IMPORTANT]
-> `git reset --hard` e `git push --force` **nunca** sem aprovação explícita do responsável.
-> Preferir sempre `git revert` para manter histórico auditável.
+> Usar `git revert` para preservar o histórico auditável. Reescrita de histórico e push forçado permanecem bloqueados.
 
 ---
 
@@ -79,6 +76,6 @@ Qualquer rollback executado deve ser documentado em:
 
 ## Status
 
-- [ ] Plano de rollback da v0.2 documentado antes do primeiro deploy
+- [x] Plano de rollback Git documentado
 - [ ] Backup Hostinger verificado
-- [ ] Procedimento de revert testado em ambiente local
+- [ ] Rehearsal de rollback completo registrado

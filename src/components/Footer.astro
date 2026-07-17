@@ -24,10 +24,21 @@ const currentYear = new Date().getFullYear();
         </div>
 
         <div class="footer__nav-group">
-          <p class="footer__nav-title label">em construção</p>
+          <p class="footer__nav-title label">ecossistema</p>
           <ul role="list">
-            <li><span class="footer__link footer__link--disabled">portfolio</span></li>
+            <li>
+              <a
+                href="https://portfolio.henrico.works/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer__link"
+                aria-label="Acessar portfolio (abre em nova aba)"
+              >
+                portfolio ↗
+              </a>
+            </li>
             <li><span class="footer__link footer__link--disabled">lab</span></li>
+            <li><span class="footer__link footer__link--disabled">notes</span></li>
             <li><span class="footer__link footer__link--disabled">systems</span></li>
             <li><span class="footer__link footer__link--disabled">products</span></li>
           </ul>
@@ -83,7 +94,7 @@ const currentYear = new Date().getFullYear();
         © {currentYear} Henrico Amaral. henrico.works
       </p>
       <p class="footer__meta label">
-        v0.2 · Astro · feito com estrutura
+        v0.3 · Astro · feito com estrutura
       </p>
     </div>
   </div>
