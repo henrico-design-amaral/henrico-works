@@ -7,9 +7,17 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-07-16
+
+### Added
+- Integração oficial com o portfolio publicado em `https://portfolio.henrico.works/` no bloco de camadas e no rodapé.
+- Decisão arquitetural para manter o portfolio em subdomínio e repositório próprios.
+
 ### Changed
 - Atualizado o bloco `Portfolio e cases reais` para refletir a publicação dos cases de Petrobras, Ambev e Bayer e incluir acesso direto a `https://portfolio.henrico.works/`.
 - Atualizado o bloco `Estado atual` para registrar a landing publicada, o deploy ativo na Hostinger e a próxima frente de lab e conteúdos.
+- Normalizadas as referências ativas de versão, fase, deploy, roadmap, arquitetura de informação e modelo de conteúdo para a release `v0.3.0`.
+- O próximo marco público passa a ser o Lab `v0.4`.
 
 ## [0.2.5] — 2026-06-12
 

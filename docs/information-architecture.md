@@ -1,22 +1,28 @@
 # Information Architecture — henrico.works
 
-Última atualização: 2026-06-12
+Última atualização: 2026-07-16
 
 ---
 
-## Estrutura de Navegação
+## Estrutura publicada
 
 ```
 henrico.works
-├── Home
-├── Portfolio
-├── Lab
-├── Systems
-├── Products
-├── Notes
-├── About
-└── Contact
+├── /                  landing editorial
+│   ├── #manifesto
+│   ├── #camadas
+│   ├── #sobre
+│   ├── #estado
+│   └── #contato
+└── portfolio.henrico.works   portfolio integrado por subdomínio
 ```
+
+## Rotas planejadas
+
+- `/lab`
+- `/notes`
+- `/systems`
+- `/products`
 
 ---
 
@@ -36,18 +42,20 @@ henrico.works
 
 ### Portfolio
 
-**URL:** `henrico.works/portfolio`
+**URL:** `https://portfolio.henrico.works/`
 **Função:** Cases de trabalho real — projetos entregues, processos documentados, resultados concretos.
 **Conteúdo esperado:**
-- Cards de cases com categoria, contexto, solução e resultado
-- Filtros por área (design, produto, sistemas, IA)
-- Sem lorem ipsum — apenas trabalho real ou declaração de ausência
+- Cases completos de Petrobras, Ambev e Bayer
+- Contexto, processo, decisões, impacto e navegação entre cases
+- Repositório e publicação próprios, integrados pela landing principal
+
+**Fonte de verdade:** projeto `Portfolio`, separado de `henrico-works`.
 
 ---
 
 ### Lab
 
-**URL:** `henrico.works/lab`
+**URL planejada:** `henrico.works/lab`
 **Função:** Experimentos públicos, protótipos, testes de ferramentas e explorações técnicas.
 **Conteúdo esperado:**
 - Projetos em progresso ou finalizados com caráter experimental
@@ -58,7 +66,7 @@ henrico.works
 
 ### Systems
 
-**URL:** `henrico.works/systems`
+**URL planejada:** `henrico.works/systems`
 **Função:** Documentação de sistemas, metodologias e infraestrutura de trabalho.
 **Conteúdo esperado:**
 - Como o ecossistema operacional funciona
@@ -70,7 +78,7 @@ henrico.works
 
 ### Products
 
-**URL:** `henrico.works/products`
+**URL planejada:** `henrico.works/products`
 **Função:** Produtos digitais construídos ou em construção.
 **Conteúdo esperado:**
 - CondoLogPro (futuramente)
@@ -82,7 +90,7 @@ henrico.works
 
 ### Notes
 
-**URL:** `henrico.works/notes`
+**URL planejada:** `henrico.works/notes`
 **Função:** Notas editoriais, reflexões técnicas, textos curtos.
 **Conteúdo esperado:**
 - Curtos: entre 200–800 palavras
@@ -94,7 +102,7 @@ henrico.works
 
 ### About
 
-**URL:** `henrico.works/about`
+**URL atual:** `henrico.works/#sobre`
 **Função:** Quem é Henrico Amaral, o que faz e como pensa.
 **Conteúdo esperado:**
 - Posicionamento claro (não é bio de LinkedIn)
@@ -106,7 +114,7 @@ henrico.works
 
 ### Contact
 
-**URL:** `henrico.works/contact`
+**URL atual:** `henrico.works/#contato`
 **Função:** Canal de contato direto.
 **Conteúdo esperado:**
 - E-mail público: `henrico@henrico.works`
@@ -117,7 +125,8 @@ henrico.works
 
 ## Notas de Arquitetura
 
-- Cada seção é independente — pode ser desenvolvida em fases separadas.
+- A landing é one-page; rotas independentes entram apenas quando houver conteúdo real suficiente.
+- O portfolio é a exceção publicada: usa subdomínio e repositório próprios.
 - Roadmap de implementação em `docs/roadmap.md`.
 - Conteúdo de cada seção documentado em `content/`.
 - A estrutura pode expandir, mas o tronco principal deve se manter estável.

@@ -3,7 +3,7 @@
 **Domínio principal:** henrico.works
 **Domínio defensivo:** henricoamaral.com.br
 **Função:** Public ecosystem shell — camada pública do ecossistema de Henrico Amaral
-**Status atual:** landing v0.2 em desenvolvimento (branch: feature/landing-v0.2-astro-foundation)
+**Status atual:** v0.3.0 publicada, com portfolio integrado por subdomínio
 **Stack:** Astro + Vanilla CSS
 **Data de criação:** 2026-06-12
 
@@ -37,7 +37,7 @@ HenricoOPS (governa)
 | Seção | Função |
 |---|---|
 | `content/landing/` | Versões da landing principal |
-| `content/portfolio/` | Cases e trabalhos publicados |
+| `content/portfolio/` | Metadados futuros de integração; cases vivem no projeto Portfolio |
 | `content/lab/` | Experimentos, explorações e testes públicos |
 | `content/systems/` | Documentação de sistemas e metodologias |
 | `content/products/` | Produtos digitais (ex: CondoLogPro, futuros) |
@@ -48,18 +48,22 @@ HenricoOPS (governa)
 ## Infraestrutura
 
 - **Hospedagem:** Hostinger
-- **Stack:** Astro + Vanilla CSS (v0.2+)
-- **Deploy desejado:** deploy via Git para Hostinger (a configurar)
+- **Stack:** Astro + Vanilla CSS
+- **Deploy ativo:** push em `main` no GitHub aciona a publicação na Hostinger
 - **Build:** `npm run build` → gera `dist/`
 - **Dev:** `npm run dev` → servidor local em `localhost:4321`
 - **Documentação de infra:** `infra/hostinger/`
 
 ---
 
-## Portfolio e Legado
+## Portfolio integrado
 
-O portfólio atual (`01_ACTIVE/Portfolio`) é um projeto legado ativo que permanece sob própria governança Git.
-A migração para `henrico.works` é roadmap futuro, sem prazo fixo.
+O portfolio permanece como projeto ativo sob governança Git própria e é publicado em
+`https://portfolio.henrico.works/`. A landing principal integra esse trabalho por links
+diretos, sem duplicar cases nem transformar `henrico-works` na fonte dos arquivos do portfolio.
+
+Essa separação é intencional: `henrico.works` organiza o ecossistema e o subdomínio
+`portfolio.henrico.works` concentra a experiência completa de cases.
 
 ---
 

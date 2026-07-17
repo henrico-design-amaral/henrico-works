@@ -1,6 +1,6 @@
 # Deploy — henrico.works
 
-Última atualização: 2026-06-12
+Última atualização: 2026-07-16
 
 > [!CAUTION]
 > Não registrar senhas, tokens de FTP/SSH, credenciais de painel ou chaves privadas neste arquivo.
@@ -10,47 +10,49 @@
 
 ## Estado Atual
 
-**Versão em produção:** v0.1 (landing temporária)
-**Método de deploy atual:** Builder visual Kodee (Hostinger)
-**Método de deploy desejado:** Código versionado via Git (a partir da v0.2)
+**Versão em produção:** v0.3.0
+**Método de deploy atual:** GitHub `main` → Hostinger
+**Fonte de verdade:** repositório `henrico-design-amaral/henrico-works`
 
 ---
 
-## Deploy Atual (v0.1 — Temporário)
+## Deploy atual
 
-- A landing está publicada via builder Kodee no painel Hostinger.
-- Edições são feitas diretamente no builder — sem controle de versão.
-- Este método **não é auditável** e **não é reversível** de forma controlada.
-- Continuará ativo até que a v0.2 esteja aprovada e deployada.
-
----
-
-## Deploy Desejado (v0.2+ — Versionado)
-
-### Opções a avaliar
-
-| Opção | Prós | Contras |
-|---|---|---|
-| Hostinger Git Deploy | Nativo na Hostinger, simples | Limitado a push no branch |
-| Hostinger + GitHub Actions | CI/CD completo, auditável | Requer configuração |
-| Upload manual via hPanel | Controle total, sem depender de CI | Menos automatizado |
-
-### Critérios de escolha
-- Deploy auditável e reversível
-- Sem dependência de tokens permanentes no repositório
-- Compatível com o protocolo hcommit do HenricoOPS
+- A landing é construída em Astro e versionada no GitHub.
+- A Hostinger acompanha a branch `main`.
+- Merge ou push autorizado em `main` aciona a publicação.
+- A URL pública deve ser verificada após cada deploy.
+- O builder Kodee não é mais a fonte principal.
 
 ---
 
-## Protocolo de Deploy (v0.2+)
+## Arquitetura
+
+```text
+branch de trabalho
+  └── pull request
+       └── main
+            └── Hostinger
+                 └── https://henrico.works/
+```
+
+- Git preserva histórico e rollback.
+- PR concentra revisão e gates antes de produção.
+- Credenciais permanecem no provedor e não são versionadas.
+
+---
+
+## Protocolo de deploy
 
 1. `Verify-HenricoWorksFoundation.ps1` passa sem erros
-2. Commit via `hcommit henrico-works` com mensagem descritiva
-3. Push para GitHub (`origin main`)
-4. Trigger do deploy na Hostinger (Git Deploy ou manual)
-5. Verificação da URL pública `henrico.works`
-6. Registro de evidência em `ops/evidence/YYYY-MM-DD-deploy.md`
-7. Atualização do `CHANGELOG.md`
+2. Build e QA visual local passam
+3. Commit descritivo em branch dedicada
+4. Push da branch e abertura de PR para `main`
+5. Merge somente com diff e checks limpos
+6. Hostinger publica a nova `main`
+7. Verificação da URL pública `henrico.works`
+8. Registro de evidência em `ops/evidence/YYYY-MM-DD-deploy.md`
+9. Atualização do `CHANGELOG.md`
 
 ---
 
@@ -65,8 +67,8 @@
 
 ## Status
 
-- [ ] Deploy v0.2 planejado e especificado
-- [ ] Método de deploy escolhido
-- [ ] Pipeline de CI/CD configurado (se aplicável)
-- [ ] Primeiro deploy versionado executado
+- [x] Método de deploy versionado definido
+- [x] GitHub configurado como fonte de verdade
+- [x] Hostinger conectada à branch `main`
+- [x] Deploy versionado executado e verificado
 - [ ] Rollback testado
