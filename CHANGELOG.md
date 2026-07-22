@@ -26,6 +26,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 - Deploy automático da Hostinger verificado em `https://henrico.works/` com HTTP 200.
 - Portfolio externo verificado em `https://portfolio.henrico.works/` com HTTP 200.
 
+
 ## [0.3.0] — 2026-07-16
 
 ### Added
@@ -52,7 +53,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
   - Lista de Camadas redefinida para fundo `#211A14` (bg-section) com itens expandidos, linhas mais marcantes em `border-medium`, e títulos em escala maior.
   - Fundo do Sobre alterado para `#34271C` (bg-warm) com tags de skill em maior contraste.
   - Seção do Estado Atual atualizada para fundo `#211A14` (bg-section) e o JSON card reconfigurado com fundo `#0B0908` (surface-dark) para contraste premium.
-  - Seção do Contato alterada para `#17120E` (bg-root), canais configurados com borda Pearl e destaque tipográfico ampliado no e-mail.
+  - Seção do Contato alterada para fundo `#17120E` (bg-root), canais configurados com borda Pearl e destaque tipográfico ampliado no e-mail.
   - Fundo do Footer alterado para `#0B0908` (surface-dark) para ancoragem estrutural escura.
   - Favicon SVG atualizado com o fundo `#17120E` e monograma `#C9B89F`.
   - Remoção do box (background, borda e padding) do menu de navegação no header, aplicando um espaçamento horizontal sutil e efeito de hover com underline deslizante (motion de escala X via pseudo-elemento).
@@ -62,35 +63,90 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 ### Changed
 - Alinhamento total com o portfólio de Henrico Amaral (Sistema Visual **Pearl Shadow**):
   - Substituição total do Obsidian/preto puro e do azul técnico visível por tons quentes terrosos de Sand, Mocha e Cocoa.
-  - Atualização dos tokens globais em `src/styles/global.css` para definir bases terrosas escuras e superfícies quentes.
-  - Remapeamento dos tokens de compatibilidade para usar acento primário Sand e secundário Mocha, eliminando referências a azul ou verde visíveis.
-  - Criada a decisão de design `docs/decisions/0002-pearl-shadow-visual-system.md`.
+  - Atualização dos tokens globais em `src/styles/global.css` para base terrosa Shadow (`#120F0C` a `#2B2118`) e superfícies quentes (`#1A1410` a `#302419`).
+  - Mapeamento das variáveis de compatibilidade para usar acento primário Sand (`#B69F83`) e secundário Mocha (`#8A6A4E`), eliminando todas as referências a azul ou verde visíveis.
+  - Gradiente radial do Hero atualizado para mesclar cacau profundo e areia quente desbotado.
+  - Botões, prompt do terminal, cursor piscante e linha de scroll do Hero atualizados para usar acento Sand (`var(--color-accent-primary)`).
+  - Indicador pulsante do CurrentState atualizado de azul para Sand (`var(--color-accent-primary)`), com animação de pulsação e sombra correspondentes.
+  - Rótulo de status live em Layers limpo para usar Sand em vez de verde.
+  - Favicon SVG atualizado com fundo Pearl Shadow root (`#120F0C`) e monograma Sand (`#B69F83`).
+  - Criada a nova decisão de design `docs/decisions/0002-pearl-shadow-visual-system.md` detalhando a remoção de cores frias/metálicas e tokens da paleta Pearl Shadow.
+  - Guia de marca em `docs/brand.md` atualizado com as especificações cromáticas e termos proibidos sob a governança Pearl Shadow.
 
 ## [0.2.3] — 2026-06-12
 
 ### Changed
-- Alinhamento visual com o portfólio de Henrico Amaral (Sistema Visual **Pearl Noir**).
-- Implementados tokens Pearl Noir, sinal técnico azul desaturado e vermelho de decisão.
-- Criado o ADR `docs/decisions/0002-pearl-noir-visual-system.md`.
+- Alinhamento visual com o portfólio de Henrico Amaral (Sistema Visual **Pearl Noir**):
+  - Extinção total de variáveis e referências a cobre, âmbar, laranjas, honey, gold e gilded.
+  - Implementados tokens Pearl Noir no `src/styles/global.css`: base terrosa escura Cocoa/Mocha (`#0B0908` a `#3B2F25`), tipografia refinada Pearl (`#F2EFE9` a `#8C7567`), sinal técnico azul desaturado (`#ABC5CF`) e vermelho de decisão (`#A60311`).
+  - Atualizado o gradiente de fundo do Hero para cacau profundo e azul desbotado.
+  - O ponto da marca (`henrico.works.`) no Header, Hero e Footer passa a usar o acento vermelho de decisão.
+  - Citação do Manifesto ajustada para usar tom parchment para calor tipográfico.
+  - Indicador pulsante do CurrentState atualizado para usar sinal azul desaturado com sombra correspondente.
+  - Favicon SVG atualizado com fundo Pearl Noir (`#0B0908`) e monograma azul.
+  - Criado o ADR `docs/decisions/0002-pearl-noir-visual-system.md` formalizando a decisão e a governança de cores.
+  - Atualizada a documentação de guia de marca em `docs/brand.md`.
+  - Corrigido o script `Verify-HenricoWorksFoundation.ps1` para ignorar `node_modules`, `.git`, `.astro` e `dist` na verificação de secrets.
 
 ## [0.2.2] — 2026-06-12
 
 ### Fixed
-- Hotfix visual e estrutural do hero e do header.
-- Melhorias de legibilidade, navegação, contato e carregamento imediato da headline.
+- Hotfix visual e estrutural do hero e do header (branch `feature/landing-v0.2-hero-hotfix`):
+  - Marca `henrico.works.` destacada com ponto final em cobre (`--color-accent`).
+  - Legibilidade do Header aprimorada (tamanho e peso do logo aumentados; links com maior contraste).
+  - Hero ocupando toda a dobra inicial (`min-height: 100dvh`) como destaque principal, com elementos centralizados e respiros aprimorados.
+  - Headline principal `Design, produto e sistemas para organizar trabalhos complexos.` e descrição atualizados.
+  - Removida a dependência de animação (`fade-in`) da headline principal do Hero para carregamento instantâneo.
+  - Terminal de comandos miniaturizado como detalhe secundário no desktop e ocultado em telas menores (<900px).
+  - Adicionados canais de contato para LinkedIn (`https://www.linkedin.com/in/henrico-amaral/`) e WhatsApp (`https://wa.me/5511953970704`) nas seções de contato e no rodapé (footer), com ponto final estilizado da marca também no rodapé.
+  - Dobras de altura total: Ajustada a classe `.section` globalmente para ocupar toda a dobra (`min-height: 100dvh`), com alinhamento flexbox centralizado vertical e horizontalmente para todas as seções (Manifesto, Camadas, Sobre, Estado Atual e Contato).
 
 ## [0.2.0] — 2026-06-12
 
 ### Added
-- Fundação Astro v5, landing one-page, componentes base e configuração de build estático.
-- Telemetria Astro desabilitada.
-- Build passando: uma página estática gerada.
+- Branch `feature/landing-v0.2-astro-foundation` criada
+- Astro v5 instalado como framework de build
+- `astro.config.mjs` com configuração mínima e site URL
+- `package.json` com scripts `dev`, `build`, `preview`, `check`
+- `tsconfig.json` com configuração base do Astro
+- `src/layouts/BaseLayout.astro` com design tokens completos, reset CSS e tipografia editorial
+- `src/pages/index.astro` com landing one-page estruturada
+- `src/components/Header.astro` — header fixo com backdrop blur e nav monospace
+- `src/components/Hero.astro` — hero com terminal animado, cursor piscante e scroll indicator
+- `src/components/Manifesto.astro` — manifesto editorial com citação serif e sticky heading
+- `src/components/Layers.astro` — 4 camadas do ecossistema em lista editorial
+- `src/components/About.astro` — apresentação com avatar animado e skill tags
+- `src/components/CurrentState.astro` — card de status técnico e link GitHub
+- `src/components/Contact.astro` — contato direto por e-mail com nota editorial
+- `src/components/Footer.astro` — rodapé com navegação e metadados de versão
+- `public/favicon.svg` — favicon SVG minimalista
+- Telemetria Astro desabilitada
+- Build passa: 1 página, 2.03s, output static
+
+### Notes
+- Deploy na Hostinger ainda não configurado (próximo passo: v0.2 deploy)
+- Fonte Inter carregada via system font stack (sem CDN externo)
 
 ## [0.1.0] — 2026-06-12
 
 ### Added
-- Fundação operacional do projeto `henrico-works`.
-- Estrutura de diretórios, documentação, governança, infraestrutura Hostinger e scripts de verificação.
+- Fundação operacional do projeto `henrico-works`
+- Estrutura de diretórios completa (docs, infra, content, public, src, scripts, ops)
+- README.md com declaração de função, relações e regras
+- PROJECT_CONTROL.md com governança, riscos e próximos passos
+- docs/brand.md com identidade e tom do projeto
+- docs/information-architecture.md com arquitetura de conteúdo
+- docs/roadmap.md com versões planejadas
+- docs/content-model.md com modelo de conteúdo
+- docs/decisions/0001-project-foundation.md com decisão arquitetural
+- infra/hostinger/ com documentação de DNS, deploy, email, redirects e rollback
+- content/landing/v0.1.md descrevendo a landing temporária
+- scripts/Initialize-HenricoWorksFoundation.ps1
+- scripts/Verify-HenricoWorksFoundation.ps1
+- .gitignore com padrões de segurança
+- Git inicializado localmente
+- Projeto registrado no HenricoOPS
 
 ### Notes
-- Landing inicial temporária.
+- Landing atual é versão temporária (Hostinger/Kodee)
+- Remoto GitHub pendente de criação
