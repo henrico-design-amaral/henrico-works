@@ -7,6 +7,26 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-07-21
+
+### Added
+- Hub público do ecossistema com entradas de Portfolio, CondoLogPro, PersonalOPS e LavaPro.
+- Mapa visual do ecossistema e apresentação explícita do HenricoOPS como camada de orquestração sem identidade visual.
+- Contexto, estado e cor semântica próprios para cada projeto visível.
+- Navegação mobile, progressão visual, reveals e modal de visão dos produtos em construção.
+
+### Changed
+- Recriada a landing principal para comunicar projetos e evidências, não apenas camadas institucionais.
+- Aplicada a identidade-mãe em grafite, prata e dourado, com bordô, teal, índigo e azul-aço por contexto de produto.
+- Atualizadas as seções de manifesto, ecossistema, arquitetura, método, sobre, estado atual e contato.
+- Estado público normalizado para `v0.4.0 / hub`.
+
+### Deployment
+- PR #4 mesclado em `main` com o commit `7b8d7280e003fa6391efec770930456157c3103e`.
+- Deploy automático da Hostinger verificado em `https://henrico.works/` com HTTP 200.
+- Portfolio externo verificado em `https://portfolio.henrico.works/` com HTTP 200.
+
+
 ## [0.3.0] — 2026-07-16
 
 ### Added
