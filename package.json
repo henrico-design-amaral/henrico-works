@@ -1,7 +1,7 @@
 {
   "name": "henrico-works-site",
   "type": "module",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "henrico.works — Astro public ecosystem entrypoint for portfolio and product branches.",
   "scripts": {
     "dev": "astro dev",
