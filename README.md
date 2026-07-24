@@ -1,10 +1,10 @@
 # henrico-works
 
-**Domínio principal:** henrico.works
-**Domínio defensivo:** henricoamaral.com.br
-**Função:** Public ecosystem shell — camada pública do ecossistema de Henrico Amaral
-**Status atual:** v0.3.0 publicada, com portfolio integrado por subdomínio
-**Stack:** Astro + Vanilla CSS
+**Domínio principal:** henrico.works  
+**Domínio defensivo:** henricoamaral.com.br  
+**Função:** Porta pública do ecossistema Henrico Amaral  
+**Status atual:** v0.4.0 — entrypoint operacional do ecossistema  
+**Stack:** Astro + Vanilla CSS  
 **Data de criação:** 2026-06-12
 
 ---
@@ -12,16 +12,31 @@
 ## O que é henrico-works
 
 `henrico-works` é o projeto público principal do ecossistema de Henrico Amaral.
-Concentra marca, landing, portfolio, lab, products, systems e conteúdo editorial sob o domínio `henrico.works`.
+Concentra a matriz visual, a narrativa principal, o acesso ao portfolio, a apresentação dos produtos próprios e o estado público do sistema.
 
 henrico.works **não é** uma agência. **não é** um portfólio comum. **não é** uma startup exagerada.
 É a superfície pública de um sistema de trabalho real.
 
 ---
 
+## Direção atual
+
+A prioridade do ecossistema é estabilizar `henrico.works` como porta de entrada antes de avançar nos demais produtos.
+
+Decisões vigentes:
+
+- `henrico.works` e `portfolio.henrico.works` compartilham o mesmo style guide.
+- Todos os projetos web do ecossistema seguem Astro Framework como padrão.
+- Portfolio continua publicado em subdomínio próprio e governança Git própria.
+- PersonalOps e CondoLogPro entram em redesign visual e estrutural completo.
+- PersonalOps e CondoLogPro serão versionados em GitHub, publicados em subdomínios e conectados a base de dados na Hostinger por camada segura de backend/API.
+- LavaPro está pausado indefinidamente e não entra em sprint, redesign, refactor ou deploy até nova decisão explícita.
+
+---
+
 ## Relação com HenricoOPS
 
-```
+```txt
 HenricoOPS (governa)
   └── henrico.works (publica)
 ```
@@ -40,7 +55,7 @@ HenricoOPS (governa)
 | `content/portfolio/` | Metadados futuros de integração; cases vivem no projeto Portfolio |
 | `content/lab/` | Experimentos, explorações e testes públicos |
 | `content/systems/` | Documentação de sistemas e metodologias |
-| `content/products/` | Produtos digitais (ex: CondoLogPro, futuros) |
+| `content/products/` | Produtos digitais, incluindo CondoLogPro e PersonalOps |
 | `content/notes/` | Notas editoriais, reflexões, textos curtos |
 
 ---
@@ -70,15 +85,20 @@ Essa separação é intencional: `henrico.works` organiza o ecossistema e o subd
 ## Regra fundamental
 
 > Nada vai para produção sem:
-> 1. Validação local (Verify-HenricoWorksFoundation.ps1 passa)
-> 2. Commit seguro via protocolo hcommit
-> 3. Push para GitHub (quando remoto configurado)
-> 4. Deploy verificável na Hostinger
-> 5. Registro de evidência no HenricoOPS
+> 1. Validação local (`npm run check` e `npm run build` passam)
+> 2. Revisão visual desktop/mobile
+> 3. Nenhum secret no diff
+> 4. Commit seguro via protocolo hcommit ou PR governado
+> 5. Push para GitHub
+> 6. Deploy verificável na Hostinger
+> 7. Registro de evidência no HenricoOPS
 
 ---
 
 ## Próximos passos
 
-Ver `docs/roadmap.md` para o plano de versões.
-Ver `PROJECT_CONTROL.md` para estado atual e governança.
+1. Validar localmente o redesign do entrypoint.
+2. Revisar responsividade e hierarquia visual.
+3. Alinhar o Portfolio ao mesmo style guide.
+4. Abrir fundações separadas de redesign para PersonalOps e CondoLogPro.
+5. Executar inventário governado dos repositórios GitHub antes de arquivar, renomear ou consolidar qualquer projeto.
