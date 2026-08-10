@@ -1,0 +1,105 @@
+{
+  "schema": "henricoops.public-squad.v0.1",
+  "updatedAt": "2026-08-10T20:31:00-03:00",
+  "sync": {
+    "mode": "public-safe projection",
+    "status": "PARTIAL"
+  },
+  "missions": [
+    {
+      "id": "condologpro-sellable-mvp",
+      "project": "CondoLogPro",
+      "goal": "Recuperar a aplicação operacional e levá-la até um candidato de piloto comercial.",
+      "phase": "Architecture Reconciliation",
+      "status": "ACTIVE",
+      "currentTask": "Reconciliar baseline, autoridade de arquitetura e plano de recovery.",
+      "nextAction": "Preparar a baseline operacional limpa.",
+      "progress": 22,
+      "leadAgent": "orion-campos"
+    },
+    {
+      "id": "henrico-visual-system-v1",
+      "project": "Henrico Visual System",
+      "goal": "Transformar a identidade do ecossistema em um sistema visual executável e testável.",
+      "phase": "Visual Forensics",
+      "status": "ACTIVE",
+      "currentTask": "Inventariar tipografia, spacing, containers, cores e padrões existentes.",
+      "nextAction": "Consolidar Visual Constitution e Foundation Tokens.",
+      "progress": 12,
+      "leadAgent": "lumen-costa"
+    }
+  ],
+  "agents": [
+    {
+      "id": "orion-campos",
+      "name": "Orion Campos",
+      "role": "Producer",
+      "executor": "Codex / Product Engineering",
+      "status": "ACTIVE",
+      "missionId": "condologpro-sellable-mvp",
+      "task": "Architecture Reconciliation",
+      "avatar": "OR"
+    },
+    {
+      "id": "coda-martins",
+      "name": "Coda Martins",
+      "role": "Editor / QA",
+      "executor": "Codex / QA",
+      "status": "WAITING",
+      "missionId": "condologpro-sellable-mvp",
+      "task": "Aguardando baseline limpa para QA",
+      "avatar": "CD"
+    },
+    {
+      "id": "lumen-costa",
+      "name": "Lumen Costa",
+      "role": "Art Director",
+      "executor": "Codex / Design Systems",
+      "status": "ACTIVE",
+      "missionId": "henrico-visual-system-v1",
+      "task": "Visual Forensics",
+      "avatar": "LM"
+    },
+    {
+      "id": "fluxo-reis",
+      "name": "Fluxo Reis",
+      "role": "Storyboarder",
+      "executor": "Codex / Design Systems",
+      "status": "WAITING",
+      "missionId": "henrico-visual-system-v1",
+      "task": "Aguardando Foundation Tokens",
+      "avatar": "FX"
+    }
+  ],
+  "flow": [
+    { "label": "CondoLogPro / Recovery Baseline", "status": "DONE" },
+    { "label": "CondoLogPro / Architecture Reconciliation", "status": "ACTIVE" },
+    { "label": "HVS / Visual Forensics", "status": "ACTIVE" },
+    { "label": "HVS / Foundation Tokens", "status": "QUEUED" },
+    { "label": "CondoLogPro / Clean App Recovery", "status": "QUEUED" }
+  ],
+  "health": [
+    { "label": "GitHub", "status": "ok", "value": "connected" },
+    { "label": "Browser QA", "status": "ok", "value": "available" },
+    { "label": "Supabase / CondoLogPro", "status": "warn", "value": "inactive" },
+    { "label": "Hostinger admin", "status": "warn", "value": "validation pending" }
+  ],
+  "humanAttention": [],
+  "events": [
+    {
+      "at": "2026-08-10T20:31:00-03:00",
+      "type": "MISSION",
+      "message": "Squad Board online inicializado como projeção operacional sanitizada."
+    },
+    {
+      "at": "2026-08-10T20:29:00-03:00",
+      "type": "MISSION",
+      "message": "CondoLogPro: Recovery Baseline concluída; Architecture Reconciliation ativa."
+    },
+    {
+      "at": "2026-08-10T20:27:00-03:00",
+      "type": "MISSION",
+      "message": "Henrico Visual System v1 iniciado em Visual Forensics."
+    }
+  ]
+}

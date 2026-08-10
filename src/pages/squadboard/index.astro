@@ -1,0 +1,274 @@
+---
+import '../../styles/global.css';
+
+const canonicalURL = new URL('/squadboard/', Astro.site);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="HenricoOPS Squad Board — central operacional do ecossistema Henrico." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#151313" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Squad Board — HenricoOPS</title>
+  </head>
+  <body class="squad-body">
+    <a class="skip-link" href="#main-content">Ir para conteúdo principal</a>
+
+    <header class="control-header">
+      <div class="control-shell header-inner-live">
+        <a class="wordmark" href="/" aria-label="Voltar para henrico.works">
+          <span class="brand-mark" aria-hidden="true">H</span><span>henrico</span><i>.</i><span>works</span>
+        </a>
+        <div class="header-status" aria-live="polite">
+          <span class="pulse-dot" id="system-dot"></span>
+          <span id="system-label">carregando telemetria</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="control-shell dashboard-shell">
+      <section class="control-hero" aria-labelledby="squad-title">
+        <div>
+          <p class="eyebrow">HenricoOPS / Live Operations</p>
+          <h1 id="squad-title">Squad <em>Board</em></h1>
+          <p class="hero-copy-live">Central de controle das Missions, agentes, executores, loops, QA, bloqueios e decisões que realmente precisam de atenção humana.</p>
+        </div>
+        <aside class="sync-card" aria-label="Sincronização do painel">
+          <span class="micro-label">sync</span>
+          <strong id="sync-mode">—</strong>
+          <span id="last-update">—</span>
+          <span id="freshness" class="chip">—</span>
+        </aside>
+      </section>
+
+      <section class="kpi-grid" aria-label="Resumo operacional">
+        <article class="kpi"><span>missions ativas</span><strong id="kpi-missions">—</strong><small>frentes em execução</small></article>
+        <article class="kpi"><span>agentes ativos</span><strong id="kpi-agents">—</strong><small>trabalho em andamento</small></article>
+        <article class="kpi"><span>verificando</span><strong id="kpi-verifying">—</strong><small>QA / review</small></article>
+        <article class="kpi"><span>aguardando</span><strong id="kpi-waiting">—</strong><small>dependências</small></article>
+        <article class="kpi"><span>bloqueados</span><strong id="kpi-blocked">—</strong><small>impedimentos reais</small></article>
+        <article class="kpi attention-kpi"><span>human gates</span><strong id="kpi-human">—</strong><small>sua atenção</small></article>
+      </section>
+
+      <section class="attention-panel panel-live" id="attention-panel" aria-labelledby="attention-title">
+        <div class="panel-heading-live">
+          <div>
+            <p class="eyebrow">Human Attention</p>
+            <h2 id="attention-title">Atenção humana</h2>
+          </div>
+          <span id="attention-state" class="chip success">livre</span>
+        </div>
+        <div id="attention-content" class="attention-content"></div>
+      </section>
+
+      <section class="panel-live" aria-labelledby="missions-title">
+        <div class="panel-heading-live">
+          <div>
+            <p class="eyebrow">Missions</p>
+            <h2 id="missions-title">Frentes em movimento</h2>
+          </div>
+          <span class="panel-note">progresso derivado de gates, não estimativa subjetiva</span>
+        </div>
+        <div id="missions" class="missions-grid"></div>
+      </section>
+
+      <section class="operations-grid">
+        <section class="panel-live" aria-labelledby="agents-title">
+          <div class="panel-heading-live">
+            <div>
+              <p class="eyebrow">Squad</p>
+              <h2 id="agents-title">Quem está operando</h2>
+            </div>
+            <span class="panel-note">agente lógico + executor real</span>
+          </div>
+          <div id="agents" class="agents-grid"></div>
+        </section>
+
+        <aside class="side-stack">
+          <section class="panel-live" aria-labelledby="flow-title">
+            <div class="panel-heading-live compact">
+              <div>
+                <p class="eyebrow">Flow</p>
+                <h2 id="flow-title">Onde está a bola</h2>
+              </div>
+            </div>
+            <div id="flow" class="flow-list"></div>
+          </section>
+
+          <section class="panel-live" aria-labelledby="health-title">
+            <div class="panel-heading-live compact">
+              <div>
+                <p class="eyebrow">System</p>
+                <h2 id="health-title">Saúde do ecossistema</h2>
+              </div>
+            </div>
+            <div id="health" class="health-list"></div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="panel-live" aria-labelledby="events-title">
+        <div class="panel-heading-live event-heading">
+          <div>
+            <p class="eyebrow">Timeline</p>
+            <h2 id="events-title">Log operacional</h2>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filtrar eventos">
+            <button type="button" class="filter active" data-filter="ALL">todos</button>
+            <button type="button" class="filter" data-filter="MISSION">mission</button>
+            <button type="button" class="filter" data-filter="QA">qa</button>
+            <button type="button" class="filter" data-filter="GIT">git</button>
+            <button type="button" class="filter" data-filter="CI">ci</button>
+            <button type="button" class="filter" data-filter="HUMAN">human</button>
+          </div>
+        </div>
+        <ol id="events" class="event-timeline"></ol>
+      </section>
+
+      <section class="disclosure panel-live" aria-labelledby="disclosure-title">
+        <div>
+          <p class="eyebrow">Public-safe projection</p>
+          <h2 id="disclosure-title">Telemetria sem expor o território.</h2>
+        </div>
+        <p>Esta página mostra uma projeção sanitizada do HenricoOPS. Segredos, caminhos locais, credenciais, dados pessoais e logs sensíveis ficam fora da superfície pública. A fonte operacional continua sendo o HenricoOPS e os repositórios dos projetos.</p>
+      </section>
+    </main>
+
+    <footer class="control-footer">
+      <div class="control-shell footer-live">
+        <span>HenricoOPS Squad Board</span>
+        <span>henrico.works / operational dark</span>
+        <a href="/">voltar ao ecossistema ↗</a>
+      </div>
+    </footer>
+
+    <script src="/squadboard/app.js" defer></script>
+  </body>
+</html>
+
+<style>
+  :global(html) { background: var(--base); }
+  :global(body.squad-body) {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 8% 0%, rgba(255,200,61,.10), transparent 28rem),
+      radial-gradient(circle at 92% 8%, rgba(46,168,255,.08), transparent 28rem),
+      linear-gradient(180deg, #151313 0%, #191716 55%, #151313 100%);
+  }
+  .skip-link { position: fixed; left: 1rem; top: 1rem; z-index: 500; transform: translateY(-180%); padding: .75rem 1rem; background: var(--gold); color: var(--base); }
+  .skip-link:focus { transform: none; }
+  .control-shell { width: min(1480px, calc(100vw - 48px)); margin-inline: auto; }
+  .control-header { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--line); background: rgba(21,19,19,.86); backdrop-filter: blur(20px); }
+  .header-inner-live { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .header-status { display: inline-flex; align-items: center; gap: .6rem; color: var(--silver-400); font: .65rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--silver-500); box-shadow: 0 0 0 5px rgba(255,255,255,.04); }
+  .pulse-dot.live { background: var(--success); box-shadow: 0 0 0 5px rgba(55,227,140,.10), 0 0 18px rgba(55,227,140,.45); }
+  .pulse-dot.warn { background: var(--warning); box-shadow: 0 0 0 5px rgba(255,159,28,.10); }
+  .dashboard-shell { padding: clamp(3rem, 6vw, 6rem) 0 5rem; }
+  .control-hero { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: clamp(2rem, 7vw, 7rem); align-items: end; margin-bottom: 1rem; }
+  .control-hero h1 { margin-top: .85rem; max-width: 10ch; font-size: clamp(3.6rem, 7vw, 7.3rem); line-height: .88; letter-spacing: -.08em; }
+  .hero-copy-live { max-width: 65ch; margin-top: 1.5rem; color: var(--silver-300); font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.7; }
+  .sync-card, .panel-live, .kpi { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(35,32,30,.92), rgba(25,23,22,.96)); box-shadow: 0 24px 70px rgba(0,0,0,.22); }
+  .sync-card { min-height: 190px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .sync-card strong { font-size: clamp(1.35rem, 2vw, 2rem); letter-spacing: -.04em; }
+  .sync-card > span:not(.micro-label):not(.chip) { color: var(--silver-400); font-size: .78rem; }
+  .micro-label, .kpi span, .panel-note, .mission-label, .agent-meta, .event-type, .health-label, .flow-state { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .micro-label, .kpi span { color: var(--gold); font-size: .62rem; text-transform: uppercase; letter-spacing: .12em; }
+  .chip { display: inline-flex; width: fit-content; align-items: center; gap: .4rem; border: 1px solid var(--line); padding: .45rem .65rem; color: var(--silver-300); font: 700 .58rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
+  .chip.success { color: var(--success); border-color: rgba(55,227,140,.28); background: rgba(55,227,140,.05); }
+  .chip.warn { color: var(--warning); border-color: rgba(255,159,28,.32); background: rgba(255,159,28,.06); }
+  .chip.danger { color: var(--error); border-color: rgba(255,77,90,.32); background: rgba(255,77,90,.06); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin: 1rem 0; background: var(--line); border: 1px solid var(--line); }
+  .kpi { min-height: 128px; padding: 1rem; border: 0; display: flex; flex-direction: column; }
+  .kpi strong { margin-top: auto; font-size: clamp(2rem, 3vw, 3.2rem); letter-spacing: -.07em; line-height: .9; }
+  .kpi small { margin-top: .45rem; color: var(--silver-500); font-size: .68rem; }
+  .attention-kpi strong { color: var(--gold); }
+  .panel-live { padding: clamp(1rem, 2.2vw, 1.5rem); margin-top: 1rem; }
+  .panel-heading-live { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+  .panel-heading-live.compact { margin-bottom: 1rem; }
+  .panel-heading-live h2, .disclosure h2 { margin-top: .35rem; font-size: clamp(1.7rem, 2.6vw, 2.6rem); letter-spacing: -.055em; line-height: 1; }
+  .panel-note { color: var(--silver-500); font-size: .58rem; text-transform: uppercase; letter-spacing: .08em; }
+  .attention-content { color: var(--silver-300); }
+  .attention-clear { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: center; padding: .9rem 1rem; border: 1px solid rgba(55,227,140,.2); background: rgba(55,227,140,.035); }
+  .attention-clear b { color: var(--success); }
+  .attention-item { padding: 1rem; border-left: 3px solid var(--warning); background: rgba(255,159,28,.055); }
+  .attention-item + .attention-item { margin-top: .6rem; }
+  .attention-item p { margin-top: .4rem; color: var(--silver-300); }
+  .missions-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .mission-card { min-width: 0; border: 1px solid var(--line); padding: 1.1rem; background: rgba(21,19,19,.5); }
+  .mission-card.active { border-color: rgba(255,200,61,.25); }
+  .mission-card-top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+  .mission-label { color: var(--silver-500); font-size: .6rem; text-transform: uppercase; letter-spacing: .09em; }
+  .mission-card h3 { margin-top: .55rem; max-width: 26ch; font-size: clamp(1.35rem, 2vw, 2.05rem); line-height: 1.05; letter-spacing: -.05em; overflow-wrap: anywhere; }
+  .mission-card p { margin-top: .85rem; max-width: 64ch; color: var(--silver-400); line-height: 1.55; }
+  .progress-track { height: 6px; margin-top: 1rem; overflow: hidden; background: rgba(255,255,255,.06); }
+  .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--warning)); transition: width .35s var(--ease); }
+  .mission-foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: .65rem; color: var(--silver-500); font: .6rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .mission-now { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+  .mission-now span { display: block; color: var(--gold); font: .58rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
+  .mission-now strong { display: block; margin-top: .35rem; color: var(--silver-200); font-size: .88rem; font-weight: 600; }
+  .operations-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, .75fr); gap: 1rem; }
+  .side-stack { min-width: 0; }
+  .agents-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  .agent-card { min-width: 0; padding: 1rem; border: 1px solid var(--line); background: rgba(21,19,19,.48); position: relative; overflow: hidden; }
+  .agent-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--agent-signal, var(--silver-600)); }
+  .agent-top { display: flex; gap: .9rem; align-items: start; }
+  .agent-avatar { width: 46px; height: 46px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--agent-signal) 55%, transparent); background: color-mix(in srgb, var(--agent-signal) 12%, var(--surface-1)); color: var(--agent-signal); font: 800 .72rem ui-monospace, monospace; }
+  .agent-card h3 { font-size: 1.08rem; letter-spacing: -.04em; line-height: 1.05; }
+  .agent-role { margin-top: .3rem; color: var(--silver-500); font-size: .72rem; }
+  .agent-task { margin-top: .9rem; min-height: 44px; color: var(--silver-300); font-size: .82rem; line-height: 1.5; }
+  .agent-meta { display: grid; grid-template-columns: 1fr auto; gap: .6rem; margin-top: .9rem; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--silver-500); font-size: .56rem; text-transform: uppercase; letter-spacing: .06em; }
+  .status-dot-small { display: inline-block; width: 7px; height: 7px; margin-right: .42rem; border-radius: 50%; background: var(--agent-signal); }
+  .flow-list, .health-list { display: grid; gap: .55rem; }
+  .flow-item, .health-item { display: grid; grid-template-columns: auto 1fr auto; gap: .7rem; align-items: center; padding: .75rem; border: 1px solid var(--line); background: rgba(21,19,19,.42); }
+  .flow-index { width: 26px; height: 26px; display: grid; place-items: center; background: var(--surface-4); color: var(--gold); font: 700 .6rem ui-monospace, monospace; }
+  .flow-item strong, .health-item strong { font-size: .78rem; letter-spacing: -.02em; }
+  .flow-state, .health-label { color: var(--silver-500); font-size: .52rem; text-transform: uppercase; letter-spacing: .07em; }
+  .health-signal { width: 7px; height: 7px; border-radius: 50%; background: var(--silver-600); }
+  .health-signal.ok { background: var(--success); }
+  .health-signal.warn { background: var(--warning); }
+  .health-signal.bad { background: var(--error); }
+  .event-heading { align-items: center; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .filter { border: 1px solid var(--line); padding: .48rem .62rem; background: transparent; color: var(--silver-500); cursor: pointer; font: .56rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em; }
+  .filter.active, .filter:hover, .filter:focus-visible { border-color: rgba(255,200,61,.45); color: var(--gold); outline: none; }
+  .event-timeline { margin: 0; padding: 0; list-style: none; }
+  .event { display: grid; grid-template-columns: 90px 100px minmax(0, 1fr); gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+  .event:first-child { border-top: 0; }
+  .event time, .event-type { color: var(--silver-500); font: .58rem ui-monospace, monospace; text-transform: uppercase; }
+  .event-type { color: var(--gold); }
+  .event p { color: var(--silver-300); font-size: .82rem; line-height: 1.5; }
+  .disclosure { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 7vw, 6rem); align-items: end; }
+  .disclosure p { color: var(--silver-400); line-height: 1.7; }
+  .control-footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; }
+  .footer-live { display: flex; justify-content: space-between; gap: 1rem; color: var(--silver-500); font: .58rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em; }
+  .footer-live a { color: var(--gold); }
+  @media (max-width: 1120px) {
+    .control-hero, .operations-grid, .disclosure { grid-template-columns: 1fr; }
+    .sync-card { min-height: 140px; }
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    .missions-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .control-shell { width: min(100% - 28px, 1480px); }
+    .header-inner-live { min-height: 64px; }
+    .header-status { max-width: 48%; justify-content: flex-end; text-align: right; font-size: .55rem; }
+    .control-hero h1 { font-size: clamp(3.2rem, 16vw, 5.2rem); overflow-wrap: anywhere; }
+    .kpi-grid, .agents-grid { grid-template-columns: 1fr 1fr; }
+    .panel-heading-live, .mission-card-top, .mission-foot, .footer-live { align-items: flex-start; flex-direction: column; }
+    .event { grid-template-columns: 70px 70px minmax(0, 1fr); gap: .65rem; }
+  }
+  @media (max-width: 480px) {
+    .kpi-grid, .agents-grid { grid-template-columns: 1fr; }
+    .control-hero h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
+    .event { grid-template-columns: 1fr; gap: .2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  }
+</style>
