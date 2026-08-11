@@ -1,274 +1,151 @@
 ---
 import '../../styles/global.css';
-
 const canonicalURL = new URL('/squadboard/', Astro.site);
+const roster = [
+  ['AT','Atlas Vale','Planner','Cartógrafo operacional','#2b8cff','#103d87'],
+  ['RD','Radar Moura','Scout','Batedor de sinais','#00d1b2','#0b5d57'],
+  ['PR','Prisma Luz','Creative Director','Curador de direção','#a78bfa','#4c2f8e'],
+  ['VB','Verbo Nunes','Scriptwriter','Arquiteto de linguagem','#ff9f1c','#8a4c00'],
+  ['LM','Lumen Costa','Art Director','Guardião da forma','#ffc83d','#8b5a00'],
+  ['FX','Fluxo Reis','Storyboarder','Desenhista de passagem','#ff6b8a','#7b2041'],
+  ['OR','Orion Campos','Producer','Orquestrador de campo','#7dd3fc','#155e75'],
+  ['CD','Coda Martins','Editor / QA','Editor de precisão','#c084fc','#6b21a8'],
+  ['PL','Pulse Azevedo','Social Manager','Pulso de distribuição','#fb7185','#9f1239'],
+  ['EC','Eco Vidal','Content Multiplier','Reverberador de conteúdo','#34d399','#065f46']
+];
 ---
-
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="HenricoOPS Squad Board — central operacional do ecossistema Henrico." />
-    <meta name="robots" content="noindex, nofollow, noarchive" />
-    <meta name="theme-color" content="#151313" />
-    <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Squad Board — HenricoOPS</title>
-  </head>
-  <body class="squad-body">
-    <a class="skip-link" href="#main-content">Ir para conteúdo principal</a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HenricoOPS Squad Board — central operacional do ecossistema Henrico." />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#121111" />
+  <link rel="canonical" href={canonicalURL} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Squad Board — HenricoOPS</title>
+</head>
+<body class="squad-body">
+  <a class="skip-link" href="#main-content">Ir para conteúdo principal</a>
 
-    <header class="control-header">
-      <div class="control-shell header-inner-live">
-        <a class="wordmark" href="/" aria-label="Voltar para henrico.works">
-          <span class="brand-mark" aria-hidden="true">H</span><span>henrico</span><i>.</i><span>works</span>
-        </a>
-        <div class="header-status" aria-live="polite">
-          <span class="pulse-dot" id="system-dot"></span>
-          <span id="system-label">carregando telemetria</span>
-        </div>
+  <header class="control-header">
+    <div class="board-shell topbar">
+      <a class="wordmark" href="/" aria-label="Voltar para henrico.works"><span class="brand-mark">H</span><span>henrico</span><i>.</i><span>works</span></a>
+      <div class="live-state"><span class="pulse-dot" id="system-dot"></span><span id="system-label">carregando telemetria</span></div>
+    </div>
+  </header>
+
+  <main id="main-content" class="board-shell">
+    <section class="hero-local">
+      <div>
+        <p class="eyebrow">HenricoOPS / Squad</p>
+        <h1>Squad Board</h1>
+        <p class="lead">Visualização operacional viva do esquadrão, com Missions, jogadores, executores, estados, handoffs, checkpoints, QA e contexto carregado.</p>
       </div>
-    </header>
+      <aside class="run-summary">
+        <span class="label">Sistema</span>
+        <strong id="sync-mode">—</strong>
+        <span id="last-update" class="muted">—</span>
+        <span id="freshness" class="chip">—</span>
+      </aside>
+    </section>
 
-    <main id="main-content" class="control-shell dashboard-shell">
-      <section class="control-hero" aria-labelledby="squad-title">
-        <div>
-          <p class="eyebrow">HenricoOPS / Live Operations</p>
-          <h1 id="squad-title">Squad <em>Board</em></h1>
-          <p class="hero-copy-live">Central de controle das Missions, agentes, executores, loops, QA, bloqueios e decisões que realmente precisam de atenção humana.</p>
-        </div>
-        <aside class="sync-card" aria-label="Sincronização do painel">
-          <span class="micro-label">sync</span>
-          <strong id="sync-mode">—</strong>
-          <span id="last-update">—</span>
-          <span id="freshness" class="chip">—</span>
-        </aside>
-      </section>
-
-      <section class="kpi-grid" aria-label="Resumo operacional">
-        <article class="kpi"><span>missions ativas</span><strong id="kpi-missions">—</strong><small>frentes em execução</small></article>
-        <article class="kpi"><span>agentes ativos</span><strong id="kpi-agents">—</strong><small>trabalho em andamento</small></article>
-        <article class="kpi"><span>verificando</span><strong id="kpi-verifying">—</strong><small>QA / review</small></article>
-        <article class="kpi"><span>aguardando</span><strong id="kpi-waiting">—</strong><small>dependências</small></article>
-        <article class="kpi"><span>bloqueados</span><strong id="kpi-blocked">—</strong><small>impedimentos reais</small></article>
-        <article class="kpi attention-kpi"><span>human gates</span><strong id="kpi-human">—</strong><small>sua atenção</small></article>
-      </section>
-
-      <section class="attention-panel panel-live" id="attention-panel" aria-labelledby="attention-title">
-        <div class="panel-heading-live">
-          <div>
-            <p class="eyebrow">Human Attention</p>
-            <h2 id="attention-title">Atenção humana</h2>
-          </div>
-          <span id="attention-state" class="chip success">livre</span>
-        </div>
-        <div id="attention-content" class="attention-content"></div>
-      </section>
-
-      <section class="panel-live" aria-labelledby="missions-title">
-        <div class="panel-heading-live">
-          <div>
-            <p class="eyebrow">Missions</p>
-            <h2 id="missions-title">Frentes em movimento</h2>
-          </div>
-          <span class="panel-note">progresso derivado de gates, não estimativa subjetiva</span>
-        </div>
-        <div id="missions" class="missions-grid"></div>
-      </section>
-
-      <section class="operations-grid">
-        <section class="panel-live" aria-labelledby="agents-title">
-          <div class="panel-heading-live">
-            <div>
-              <p class="eyebrow">Squad</p>
-              <h2 id="agents-title">Quem está operando</h2>
-            </div>
-            <span class="panel-note">agente lógico + executor real</span>
-          </div>
-          <div id="agents" class="agents-grid"></div>
-        </section>
-
-        <aside class="side-stack">
-          <section class="panel-live" aria-labelledby="flow-title">
-            <div class="panel-heading-live compact">
-              <div>
-                <p class="eyebrow">Flow</p>
-                <h2 id="flow-title">Onde está a bola</h2>
-              </div>
-            </div>
-            <div id="flow" class="flow-list"></div>
-          </section>
-
-          <section class="panel-live" aria-labelledby="health-title">
-            <div class="panel-heading-live compact">
-              <div>
-                <p class="eyebrow">System</p>
-                <h2 id="health-title">Saúde do ecossistema</h2>
-              </div>
-            </div>
-            <div id="health" class="health-list"></div>
-          </section>
-        </aside>
-      </section>
-
-      <section class="panel-live" aria-labelledby="events-title">
-        <div class="panel-heading-live event-heading">
-          <div>
-            <p class="eyebrow">Timeline</p>
-            <h2 id="events-title">Log operacional</h2>
-          </div>
-          <div class="filter-row" role="group" aria-label="Filtrar eventos">
-            <button type="button" class="filter active" data-filter="ALL">todos</button>
-            <button type="button" class="filter" data-filter="MISSION">mission</button>
-            <button type="button" class="filter" data-filter="QA">qa</button>
-            <button type="button" class="filter" data-filter="GIT">git</button>
-            <button type="button" class="filter" data-filter="CI">ci</button>
-            <button type="button" class="filter" data-filter="HUMAN">human</button>
-          </div>
-        </div>
-        <ol id="events" class="event-timeline"></ol>
-      </section>
-
-      <section class="disclosure panel-live" aria-labelledby="disclosure-title">
-        <div>
-          <p class="eyebrow">Public-safe projection</p>
-          <h2 id="disclosure-title">Telemetria sem expor o território.</h2>
-        </div>
-        <p>Esta página mostra uma projeção sanitizada do HenricoOPS. Segredos, caminhos locais, credenciais, dados pessoais e logs sensíveis ficam fora da superfície pública. A fonte operacional continua sendo o HenricoOPS e os repositórios dos projetos.</p>
-      </section>
-    </main>
-
-    <footer class="control-footer">
-      <div class="control-shell footer-live">
-        <span>HenricoOPS Squad Board</span>
-        <span>henrico.works / operational dark</span>
-        <a href="/">voltar ao ecossistema ↗</a>
+    <section class="panel squad-banner">
+      <div class="section-head"><div><p class="eyebrow">Esquadrão</p><h2>Time em campo</h2></div><span class="muted">estrutura permanente do squad</span></div>
+      <div class="roster-grid">
+        {roster.map(([symbol,name,role,motif,a,b]) => (
+          <article class="roster-card" style={`--avatar-a:${a};--avatar-b:${b}`}>
+            <div class="avatar" data-symbol={symbol}></div>
+            <div class="roster-copy"><strong>{name}</strong><span>{role} · {motif}</span></div>
+          </article>
+        ))}
       </div>
-    </footer>
+    </section>
 
-    <script src="/squadboard/app.js" defer></script>
-  </body>
+    <section class="control-grid">
+      <article class="panel objective-card">
+        <span class="label">Objetivo atual</span>
+        <h2>Operar o ecossistema com autonomia, evidência e atenção humana por exceção.</h2>
+        <div class="progress-track"><div class="progress-bar"></div></div>
+        <p class="muted">CondoLogPro + Henrico Visual System em execução paralela.</p>
+      </article>
+      <article class="panel mini-card"><span class="label">Líder atual</span><h3>Orion + Lumen</h3><p class="muted">Produto e sistema visual em paralelo.</p></article>
+      <article class="panel mini-card"><span class="label">Gargalo</span><h3>sync live</h3><p class="muted">Telemetria Hostinger em ativação segura.</p></article>
+    </section>
+
+    <section class="metrics-grid" aria-label="Resumo operacional">
+      <article class="metric"><span class="label">Missions ativas</span><strong id="kpi-missions">—</strong></article>
+      <article class="metric"><span class="label">Agentes ativos</span><strong id="kpi-agents">—</strong></article>
+      <article class="metric"><span class="label">Verificando</span><strong id="kpi-verifying">—</strong></article>
+      <article class="metric"><span class="label">Aguardando</span><strong id="kpi-waiting">—</strong></article>
+      <article class="metric"><span class="label">Bloqueados</span><strong id="kpi-blocked">—</strong></article>
+      <article class="metric human"><span class="label">Human Gates</span><strong id="kpi-human">—</strong></article>
+    </section>
+
+    <section class="panel attention-panel" id="attention-panel">
+      <div class="section-head"><div><p class="eyebrow">Human Attention</p><h2>Atenção humana</h2></div><span id="attention-state" class="chip success">livre</span></div>
+      <div id="attention-content"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">Missions</p><h2>Frentes em movimento</h2></div><span class="muted">progresso derivado de gates</span></div>
+      <div id="missions" class="missions-grid"></div>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel">
+        <div class="section-head"><div><p class="eyebrow">Jogadores</p><h2>Status detalhado</h2></div><span class="muted">agente lógico + executor real</span></div>
+        <div id="agents" class="agents-grid"></div>
+      </section>
+      <aside class="side-stack">
+        <section class="panel"><div class="section-head compact"><div><p class="eyebrow">Passe</p><h2>Fluxo da rodada</h2></div></div><div id="flow" class="flow-list"></div></section>
+        <section class="panel"><div class="section-head compact"><div><p class="eyebrow">Sistema</p><h2>Saúde</h2></div></div><div id="health" class="health-list"></div></section>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <div class="section-head event-head"><div><p class="eyebrow">Eventos</p><h2>Log operacional</h2></div>
+        <div class="filter-row"><button class="filter active" data-filter="ALL">todos</button><button class="filter" data-filter="MISSION">mission</button><button class="filter" data-filter="QA">qa</button><button class="filter" data-filter="GIT">git</button><button class="filter" data-filter="CI">ci</button><button class="filter" data-filter="HUMAN">human</button></div>
+      </div>
+      <ol id="events" class="event-timeline"></ol>
+    </section>
+
+    <section class="panel memory-panel">
+      <div class="section-head"><div><p class="eyebrow">Contexto</p><h2>Memória carregada</h2></div></div>
+      <div class="context-grid">
+        <article class="context-box"><span class="label">Style Guide</span><h3>HenricoOPS / Operational Dark</h3></article>
+        <article class="context-box"><span class="label">Constraints</span><ul><li>Não expor secrets ou caminhos locais.</li><li>Não executar agentes automaticamente.</li><li>Human Gate apenas por exceção.</li><li>Preservar legibilidade e rastreabilidade.</li></ul></article>
+        <article class="context-box"><span class="label">Fontes carregadas</span><ul><li>Product Delivery Operating Model</li><li>Ops Squad model</li><li>Henrico Visual System</li><li>Mission telemetry</li></ul></article>
+      </div>
+    </section>
+
+    <section class="panel disclosure"><div><p class="eyebrow">Public-safe projection</p><h2>Telemetria sem expor o território.</h2></div><p>Esta superfície pública recebe apenas estado sanitizado. Git, CI, QA, HenricoOPS e os repositórios continuam sendo a fonte operacional de verdade.</p></section>
+  </main>
+
+  <footer class="footer"><div class="board-shell footer-inner"><span>HenricoOPS Squad Board</span><span>henrico.works / operational dark</span><a href="/">voltar ao ecossistema ↗</a></div></footer>
+  <script src="/squadboard/app.js" defer></script>
+</body>
 </html>
 
 <style>
-  :global(html) { background: var(--base); }
-  :global(body.squad-body) {
-    min-height: 100vh;
-    background:
-      radial-gradient(circle at 8% 0%, rgba(255,200,61,.10), transparent 28rem),
-      radial-gradient(circle at 92% 8%, rgba(46,168,255,.08), transparent 28rem),
-      linear-gradient(180deg, #151313 0%, #191716 55%, #151313 100%);
-  }
-  .skip-link { position: fixed; left: 1rem; top: 1rem; z-index: 500; transform: translateY(-180%); padding: .75rem 1rem; background: var(--gold); color: var(--base); }
-  .skip-link:focus { transform: none; }
-  .control-shell { width: min(1480px, calc(100vw - 48px)); margin-inline: auto; }
-  .control-header { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--line); background: rgba(21,19,19,.86); backdrop-filter: blur(20px); }
-  .header-inner-live { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-  .header-status { display: inline-flex; align-items: center; gap: .6rem; color: var(--silver-400); font: .65rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
-  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--silver-500); box-shadow: 0 0 0 5px rgba(255,255,255,.04); }
-  .pulse-dot.live { background: var(--success); box-shadow: 0 0 0 5px rgba(55,227,140,.10), 0 0 18px rgba(55,227,140,.45); }
-  .pulse-dot.warn { background: var(--warning); box-shadow: 0 0 0 5px rgba(255,159,28,.10); }
-  .dashboard-shell { padding: clamp(3rem, 6vw, 6rem) 0 5rem; }
-  .control-hero { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: clamp(2rem, 7vw, 7rem); align-items: end; margin-bottom: 1rem; }
-  .control-hero h1 { margin-top: .85rem; max-width: 10ch; font-size: clamp(3.6rem, 7vw, 7.3rem); line-height: .88; letter-spacing: -.08em; }
-  .hero-copy-live { max-width: 65ch; margin-top: 1.5rem; color: var(--silver-300); font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.7; }
-  .sync-card, .panel-live, .kpi { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(35,32,30,.92), rgba(25,23,22,.96)); box-shadow: 0 24px 70px rgba(0,0,0,.22); }
-  .sync-card { min-height: 190px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; }
-  .sync-card strong { font-size: clamp(1.35rem, 2vw, 2rem); letter-spacing: -.04em; }
-  .sync-card > span:not(.micro-label):not(.chip) { color: var(--silver-400); font-size: .78rem; }
-  .micro-label, .kpi span, .panel-note, .mission-label, .agent-meta, .event-type, .health-label, .flow-state { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .micro-label, .kpi span { color: var(--gold); font-size: .62rem; text-transform: uppercase; letter-spacing: .12em; }
-  .chip { display: inline-flex; width: fit-content; align-items: center; gap: .4rem; border: 1px solid var(--line); padding: .45rem .65rem; color: var(--silver-300); font: 700 .58rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
-  .chip.success { color: var(--success); border-color: rgba(55,227,140,.28); background: rgba(55,227,140,.05); }
-  .chip.warn { color: var(--warning); border-color: rgba(255,159,28,.32); background: rgba(255,159,28,.06); }
-  .chip.danger { color: var(--error); border-color: rgba(255,77,90,.32); background: rgba(255,77,90,.06); }
-  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin: 1rem 0; background: var(--line); border: 1px solid var(--line); }
-  .kpi { min-height: 128px; padding: 1rem; border: 0; display: flex; flex-direction: column; }
-  .kpi strong { margin-top: auto; font-size: clamp(2rem, 3vw, 3.2rem); letter-spacing: -.07em; line-height: .9; }
-  .kpi small { margin-top: .45rem; color: var(--silver-500); font-size: .68rem; }
-  .attention-kpi strong { color: var(--gold); }
-  .panel-live { padding: clamp(1rem, 2.2vw, 1.5rem); margin-top: 1rem; }
-  .panel-heading-live { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
-  .panel-heading-live.compact { margin-bottom: 1rem; }
-  .panel-heading-live h2, .disclosure h2 { margin-top: .35rem; font-size: clamp(1.7rem, 2.6vw, 2.6rem); letter-spacing: -.055em; line-height: 1; }
-  .panel-note { color: var(--silver-500); font-size: .58rem; text-transform: uppercase; letter-spacing: .08em; }
-  .attention-content { color: var(--silver-300); }
-  .attention-clear { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: center; padding: .9rem 1rem; border: 1px solid rgba(55,227,140,.2); background: rgba(55,227,140,.035); }
-  .attention-clear b { color: var(--success); }
-  .attention-item { padding: 1rem; border-left: 3px solid var(--warning); background: rgba(255,159,28,.055); }
-  .attention-item + .attention-item { margin-top: .6rem; }
-  .attention-item p { margin-top: .4rem; color: var(--silver-300); }
-  .missions-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .mission-card { min-width: 0; border: 1px solid var(--line); padding: 1.1rem; background: rgba(21,19,19,.5); }
-  .mission-card.active { border-color: rgba(255,200,61,.25); }
-  .mission-card-top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
-  .mission-label { color: var(--silver-500); font-size: .6rem; text-transform: uppercase; letter-spacing: .09em; }
-  .mission-card h3 { margin-top: .55rem; max-width: 26ch; font-size: clamp(1.35rem, 2vw, 2.05rem); line-height: 1.05; letter-spacing: -.05em; overflow-wrap: anywhere; }
-  .mission-card p { margin-top: .85rem; max-width: 64ch; color: var(--silver-400); line-height: 1.55; }
-  .progress-track { height: 6px; margin-top: 1rem; overflow: hidden; background: rgba(255,255,255,.06); }
-  .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--warning)); transition: width .35s var(--ease); }
-  .mission-foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: .65rem; color: var(--silver-500); font: .6rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .mission-now { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--line); }
-  .mission-now span { display: block; color: var(--gold); font: .58rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
-  .mission-now strong { display: block; margin-top: .35rem; color: var(--silver-200); font-size: .88rem; font-weight: 600; }
-  .operations-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, .75fr); gap: 1rem; }
-  .side-stack { min-width: 0; }
-  .agents-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-  .agent-card { min-width: 0; padding: 1rem; border: 1px solid var(--line); background: rgba(21,19,19,.48); position: relative; overflow: hidden; }
-  .agent-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--agent-signal, var(--silver-600)); }
-  .agent-top { display: flex; gap: .9rem; align-items: start; }
-  .agent-avatar { width: 46px; height: 46px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--agent-signal) 55%, transparent); background: color-mix(in srgb, var(--agent-signal) 12%, var(--surface-1)); color: var(--agent-signal); font: 800 .72rem ui-monospace, monospace; }
-  .agent-card h3 { font-size: 1.08rem; letter-spacing: -.04em; line-height: 1.05; }
-  .agent-role { margin-top: .3rem; color: var(--silver-500); font-size: .72rem; }
-  .agent-task { margin-top: .9rem; min-height: 44px; color: var(--silver-300); font-size: .82rem; line-height: 1.5; }
-  .agent-meta { display: grid; grid-template-columns: 1fr auto; gap: .6rem; margin-top: .9rem; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--silver-500); font-size: .56rem; text-transform: uppercase; letter-spacing: .06em; }
-  .status-dot-small { display: inline-block; width: 7px; height: 7px; margin-right: .42rem; border-radius: 50%; background: var(--agent-signal); }
-  .flow-list, .health-list { display: grid; gap: .55rem; }
-  .flow-item, .health-item { display: grid; grid-template-columns: auto 1fr auto; gap: .7rem; align-items: center; padding: .75rem; border: 1px solid var(--line); background: rgba(21,19,19,.42); }
-  .flow-index { width: 26px; height: 26px; display: grid; place-items: center; background: var(--surface-4); color: var(--gold); font: 700 .6rem ui-monospace, monospace; }
-  .flow-item strong, .health-item strong { font-size: .78rem; letter-spacing: -.02em; }
-  .flow-state, .health-label { color: var(--silver-500); font-size: .52rem; text-transform: uppercase; letter-spacing: .07em; }
-  .health-signal { width: 7px; height: 7px; border-radius: 50%; background: var(--silver-600); }
-  .health-signal.ok { background: var(--success); }
-  .health-signal.warn { background: var(--warning); }
-  .health-signal.bad { background: var(--error); }
-  .event-heading { align-items: center; }
-  .filter-row { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .filter { border: 1px solid var(--line); padding: .48rem .62rem; background: transparent; color: var(--silver-500); cursor: pointer; font: .56rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em; }
-  .filter.active, .filter:hover, .filter:focus-visible { border-color: rgba(255,200,61,.45); color: var(--gold); outline: none; }
-  .event-timeline { margin: 0; padding: 0; list-style: none; }
-  .event { display: grid; grid-template-columns: 90px 100px minmax(0, 1fr); gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--line); }
-  .event:first-child { border-top: 0; }
-  .event time, .event-type { color: var(--silver-500); font: .58rem ui-monospace, monospace; text-transform: uppercase; }
-  .event-type { color: var(--gold); }
-  .event p { color: var(--silver-300); font-size: .82rem; line-height: 1.5; }
-  .disclosure { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 7vw, 6rem); align-items: end; }
-  .disclosure p { color: var(--silver-400); line-height: 1.7; }
-  .control-footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; }
-  .footer-live { display: flex; justify-content: space-between; gap: 1rem; color: var(--silver-500); font: .58rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em; }
-  .footer-live a { color: var(--gold); }
-  @media (max-width: 1120px) {
-    .control-hero, .operations-grid, .disclosure { grid-template-columns: 1fr; }
-    .sync-card { min-height: 140px; }
-    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
-    .missions-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 760px) {
-    .control-shell { width: min(100% - 28px, 1480px); }
-    .header-inner-live { min-height: 64px; }
-    .header-status { max-width: 48%; justify-content: flex-end; text-align: right; font-size: .55rem; }
-    .control-hero h1 { font-size: clamp(3.2rem, 16vw, 5.2rem); overflow-wrap: anywhere; }
-    .kpi-grid, .agents-grid { grid-template-columns: 1fr 1fr; }
-    .panel-heading-live, .mission-card-top, .mission-foot, .footer-live { align-items: flex-start; flex-direction: column; }
-    .event { grid-template-columns: 70px 70px minmax(0, 1fr); gap: .65rem; }
-  }
-  @media (max-width: 480px) {
-    .kpi-grid, .agents-grid { grid-template-columns: 1fr; }
-    .control-hero h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
-    .event { grid-template-columns: 1fr; gap: .2rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
-  }
+:global(:root){--sb-bg:#121111;--sb-surface:#1b1718;--sb-surface2:#241f20;--sb-line:rgba(255,255,255,.09);--sb-text:#f5f2ea;--sb-muted:#b8aea0;--sb-soft:#ddd6cb;--sb-gold:#ffc83d;--sb-amber:#ff9f1c;--sb-blue:#3ba7ff;--sb-teal:#00d1b2;--sb-violet:#a78bfa;--sb-red:#ff5a6f;--sb-green:#36de8b;--sb-gray:#756d62;--sb-radius:24px;--sb-shadow:0 24px 72px rgba(0,0,0,.32)}
+:global(html){background:var(--sb-bg)}
+:global(body.squad-body){margin:0;background:radial-gradient(circle at 10% 0%,rgba(255,200,61,.1),transparent 28rem),radial-gradient(circle at 90% 10%,rgba(59,167,255,.1),transparent 26rem),var(--sb-bg);color:var(--sb-text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.skip-link{position:fixed;left:1rem;top:1rem;z-index:500;transform:translateY(-180%);padding:.75rem 1rem;background:var(--sb-gold);color:var(--sb-bg)}.skip-link:focus{transform:none}
+.board-shell{width:min(1440px,calc(100% - 48px));margin:0 auto;padding:48px 0 64px}.control-header{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--sb-line);background:rgba(18,17,17,.86);backdrop-filter:blur(20px)}.topbar{padding:0;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:2rem}.live-state{display:flex;align-items:center;gap:.6rem;color:var(--sb-muted);font:.65rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--sb-gray)}.pulse-dot.live{background:var(--sb-green);box-shadow:0 0 18px rgba(54,222,139,.55)}.pulse-dot.warn{background:var(--sb-amber)}
+.hero-local,.control-grid,.metrics-grid,.content-grid,.context-grid{display:grid;gap:16px}.hero-local{grid-template-columns:1fr 300px;align-items:stretch;margin-bottom:20px}.hero-local h1{margin:0 0 12px;font-size:clamp(52px,8vw,108px);line-height:.92;letter-spacing:-.08em}.lead,.muted{color:var(--sb-muted);line-height:1.55}.lead{max-width:760px;font-size:clamp(18px,2vw,24px)}.eyebrow,.label{display:inline-block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;color:var(--sb-gold)}
+.panel,.run-summary,.metric,.roster-card,.mission-card,.agent-card{background:linear-gradient(145deg,rgba(36,31,32,.96),rgba(27,23,24,.95));border:1px solid var(--sb-line);border-radius:var(--sb-radius);box-shadow:var(--sb-shadow)}.run-summary{padding:24px;display:flex;flex-direction:column;justify-content:space-between}.run-summary strong{font-size:28px;line-height:1}.panel{padding:22px;margin-bottom:16px}.section-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:18px}.section-head h2,.panel h2{margin:0;letter-spacing:-.04em}.section-head.compact{margin-bottom:12px}
+.roster-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.roster-card{padding:16px;display:flex;align-items:center;gap:14px}.avatar{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--avatar-a),var(--avatar-b));display:grid;place-items:center;flex:0 0 auto}.avatar::after{content:attr(data-symbol);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(0,0,0,.18);color:#fff;font-weight:900;font-size:18px;border:1px solid rgba(255,255,255,.14)}.roster-copy strong{display:block;font-size:15px;line-height:1.15}.roster-copy span{display:block;color:var(--sb-muted);font-size:12px;margin-top:4px}
+.control-grid{grid-template-columns:2fr 1fr 1fr;margin-bottom:16px}.objective-card{min-height:180px}.objective-card h2{font-size:clamp(26px,4vw,44px);line-height:1.05;margin:6px 0 16px}.mini-card{min-height:180px}.mini-card h3{font-size:28px;margin:.2rem 0 .6rem}.progress-track{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin:14px 0}.progress-bar{height:100%;width:68%;background:linear-gradient(90deg,var(--sb-gold),var(--sb-amber));border-radius:inherit}
+.metrics-grid{grid-template-columns:repeat(6,1fr);margin-bottom:16px}.metric{padding:18px}.metric strong{display:block;margin-top:8px;font-size:30px;letter-spacing:-.04em}.metric.human strong{color:var(--sb-gold)}.chip{display:inline-flex;width:fit-content;align-items:center;border:1px solid var(--sb-line);padding:7px 11px;border-radius:999px;color:var(--sb-soft);font:800 11px ui-monospace,monospace;text-transform:uppercase}.chip.success{color:var(--sb-green);border-color:rgba(54,222,139,.3)}.chip.warn{color:var(--sb-amber);border-color:rgba(255,159,28,.3)}
+.attention-clear{padding:12px;border:1px solid rgba(54,222,139,.2);background:rgba(54,222,139,.035);color:var(--sb-muted)}.attention-clear b{color:var(--sb-green);margin-right:8px}.attention-item{padding:12px;border-left:3px solid var(--sb-amber);background:rgba(255,159,28,.055)}
+.missions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mission-card{padding:18px;min-width:0}.mission-card-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.mission-label{color:var(--sb-muted);font:700 10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}.mission-card h3{margin:.5rem 0 0;font-size:clamp(22px,2.2vw,34px);line-height:1.05;letter-spacing:-.05em;overflow-wrap:anywhere}.mission-card p{color:var(--sb-muted);line-height:1.5}.mission-foot{display:flex;justify-content:space-between;gap:1rem;color:var(--sb-muted);font:10px ui-monospace,monospace}.mission-now{border-top:1px solid var(--sb-line);padding-top:12px;margin-top:12px}.mission-now span{color:var(--sb-gold);font:700 10px ui-monospace,monospace;text-transform:uppercase}.mission-now strong{display:block;margin-top:4px}
+.content-grid{grid-template-columns:1fr 360px;margin-bottom:16px}.side-stack{display:grid;gap:0;align-content:start}.agents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.agent-card{padding:18px;position:relative;overflow:hidden}.agent-card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--agent-signal,var(--sb-gray))}.agent-top{display:flex;gap:14px}.agent-avatar{width:56px;height:56px;display:grid;place-items:center;border-radius:18px;background:color-mix(in srgb,var(--agent-signal) 16%,#151313);border:1px solid color-mix(in srgb,var(--agent-signal) 45%,transparent);color:var(--agent-signal);font-weight:900}.agent-card h3{margin:0;font-size:22px;letter-spacing:-.04em}.agent-role{color:var(--sb-muted);font-size:12px}.agent-task{color:var(--sb-soft);line-height:1.5;min-height:48px}.agent-meta{display:flex;justify-content:space-between;gap:8px;color:var(--sb-muted);font:10px ui-monospace,monospace;text-transform:uppercase;border-top:1px solid var(--sb-line);padding-top:10px}.status-dot-small{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--agent-signal);margin-right:6px}
+.flow-list,.health-list{display:grid;gap:10px}.flow-item,.health-item{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--sb-line);border-radius:16px;background:rgba(255,255,255,.03)}.flow-index{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:var(--sb-surface2);color:var(--sb-gold);font:900 11px ui-monospace,monospace}.flow-state,.health-label{font:800 9px ui-monospace,monospace;text-transform:uppercase}.health-signal{width:8px;height:8px;border-radius:50%;background:var(--sb-gray)}.health-signal.ok{background:var(--sb-green)}.health-signal.warn{background:var(--sb-amber)}.health-signal.bad{background:var(--sb-red)}
+.event-head{align-items:center}.filter-row{display:flex;flex-wrap:wrap;gap:6px}.filter{border:1px solid var(--sb-line);background:transparent;color:var(--sb-muted);padding:7px 9px;border-radius:999px;font:700 9px ui-monospace,monospace;text-transform:uppercase;cursor:pointer}.filter.active,.filter:hover{color:var(--sb-gold);border-color:rgba(255,200,61,.45)}.event-timeline{list-style:none;margin:0;padding:0}.event{display:grid;grid-template-columns:90px 100px 1fr;gap:1rem;padding:13px 0;border-top:1px solid var(--sb-line)}.event:first-child{border-top:0}.event time,.event-type{color:var(--sb-muted);font:10px ui-monospace,monospace;text-transform:uppercase}.event-type{color:var(--sb-gold)}.event p{margin:0;color:var(--sb-soft)}
+.context-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.context-box{padding:18px;border-radius:18px;border:1px solid var(--sb-line);background:rgba(255,255,255,.03)}.context-box h3{margin:.3rem 0 0}.context-box ul{margin:10px 0 0;padding-left:18px;color:var(--sb-soft);line-height:1.65}.disclosure{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:end}.disclosure p{color:var(--sb-muted);line-height:1.7}.footer{border-top:1px solid var(--sb-line)}.footer-inner{padding:20px 0;display:flex;justify-content:space-between;gap:1rem;color:var(--sb-muted);font:10px ui-monospace,monospace;text-transform:uppercase}.footer-inner a{color:var(--sb-gold)}
+@media(max-width:1180px){.hero-local,.control-grid,.content-grid,.context-grid{grid-template-columns:1fr}.metrics-grid{grid-template-columns:repeat(3,1fr)}.roster-grid{grid-template-columns:repeat(2,1fr)}.agents-grid{grid-template-columns:1fr}.missions-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.board-shell{width:min(100% - 28px,1440px);padding:28px 0 40px}.topbar{padding:0}.hero-local h1{font-size:clamp(48px,15vw,72px);overflow-wrap:anywhere}.metrics-grid,.roster-grid{grid-template-columns:1fr}.section-head,.mission-card-top,.mission-foot,.footer-inner{flex-direction:column;align-items:flex-start}.event{grid-template-columns:1fr;gap:4px}.run-summary{min-height:150px}.roster-card{min-width:0}.roster-copy{min-width:0}.roster-copy span{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
