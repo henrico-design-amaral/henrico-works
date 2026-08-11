@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - feature/**
+      - feat/**
       - fix/**
       - chore/**
       - governance/**
@@ -36,3 +37,21 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: PHP syntax check
+        run: php -l public/api/squadboard.php
+
+      - name: PowerShell syntax check
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            "ops/squadboard/Publish-SquadTelemetry.ps1",
+            [ref]$tokens,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.Message }
+            exit 1
+          }
