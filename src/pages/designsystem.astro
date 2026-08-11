@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/designsystem.css';
+
+const colors = [
+  { name: 'Canvas', token: '--hvs-color-bg-canvas', value: '#F3F0EA', role: 'Base clara' },
+  { name: 'Inverse', token: '--hvs-color-bg-inverse', value: '#151313', role: 'Base escura' },
+  { name: 'Surface', token: '--hvs-color-surface', value: '#FBF9F5', role: 'Superfície' },
+  { name: 'Text', token: '--hvs-color-text', value: '#1A1715', role: 'Texto principal' },
+  { name: 'Accent', token: '--hvs-color-accent', value: '#006F65', role: 'Ação / foco' },
+  { name: 'Success', token: '--hvs-color-success', value: '#236B46', role: 'Sucesso' },
+  { name: 'Warning', token: '--hvs-color-warning', value: '#785000', role: 'Atenção' },
+  { name: 'Danger', token: '--hvs-color-danger', value: '#A72D34', role: 'Erro / risco' },
+];
+
+const spacing = [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128];
+
+const themes = [
+  {
+    key: 'henrico-works',
+    name: 'henrico.works',
+    type: 'marketing / editorial',
+    accent: '#C9B89F',
+    background: '#17120E',
+    surface: '#211A14',
+    text: '#F2EFE9',
+    note: 'Sober, technical-editorial, direct, human.',
+  },
+  {
+    key: 'portfolio',
+    name: 'Portfolio',
+    type: 'case studies / credibility',
+    accent: '#80644A',
+    background: '#F3F0EA',
+    surface: '#FBF9F5',
+    text: '#1A1715',
+    note: 'Editorial, evidence-led and deliberately distinct.',
+  },
+  {
+    key: 'condologpro',
+    name: 'CondoLogPro',
+    type: 'operational product',
+    accent: '#006F65',
+    background: '#F3F0EA',
+    surface: '#FBF9F5',
+    text: '#1A1715',
+    note: 'Operational clarity, status visibility and low error risk.',
+  },
+  {
+    key: 'personalops',
+    name: 'PersonalOps',
+    type: 'personal system',
+    accent: '#725000',
+    background: '#F3F0EA',
+    surface: '#FBF9F5',
+    text: '#1A1715',
+    note: 'Calm hierarchy for planning, action and reflection.',
+  },
+  {
+    key: 'lavapro',
+    name: 'LavaPro',
+    type: 'paused / provisional',
+    accent: '#22D3EE',
+    background: '#070A10',
+    surface: '#11151F',
+    text: '#F5F6F8',
+    note: 'Provisional theme only. Product remains paused.',
+  },
+];
+---
+
+<BaseLayout
+  title="Henrico Visual System — henrico.works"
+  description="Reference gallery for the Henrico Visual System: foundations, tokens, component anatomy, themes and visual validation."
+>
+  <main id="main-content" class="hvs-page">
+    <header class="hvs-topbar">
+      <a class="hvs-brand" href="/" aria-label="Voltar para henrico.works">
+        <span class="hvs-mark">H</span>
+        <span>Henrico Visual System</span>
+      </a>
+      <nav class="hvs-nav" aria-label="Navegação do design system">
+        <a href="#foundations">foundations</a>
+        <a href="#components">components</a>
+        <a href="#themes">themes</a>
+        <a href="#validation">validation</a>
+      </nav>
+      <span class="hvs-version">v0.1.0</span>
+    </header>
+
+    <section class="hvs-hero">
+      <div class="hvs-shell hvs-hero-grid">
+        <div>
+          <p class="hvs-kicker"><span></span> canonical visual reference</p>
+          <h1>Um sistema visual<br /><em>que pode ser visto.</em></h1>
+          <p class="hvs-lead">
+            A superfície pública de validação do ecossistema Henrico. Foundations compartilhadas,
+            temas distintos e componentes comparáveis em uma única página.
+          </p>
+        </div>
+        <div class="hvs-system-map" aria-label="Mapa do Henrico Visual System">
+          <div class="hvs-map-meta"><span>system / visual</span><b>0.1.0</b></div>
+          <div class="hvs-map-core"><span>HVS</span><small>foundation</small></div>
+          <span class="hvs-map-node n1">works</span>
+          <span class="hvs-map-node n2">portfolio</span>
+          <span class="hvs-map-node n3">condolog</span>
+          <span class="hvs-map-node n4">personal</span>
+          <span class="hvs-map-node n5">lavapro</span>
+          <div class="hvs-map-line line-a"></div>
+          <div class="hvs-map-line line-b"></div>
+        </div>
+      </div>
+      <div class="hvs-shell hvs-principles" aria-label="Princípios do sistema">
+        <div><span>01</span><b>estrutura antes do ornamento</b></div>
+        <div><span>02</span><b>tema sem perder foundation</b></div>
+        <div><span>03</span><b>evidência antes da opinião</b></div>
+        <div><span>04</span><b>acessibilidade como contrato</b></div>
+      </div>
+    </section>
+
+    <section class="hvs-section hvs-light" id="foundations">
+      <div class="hvs-shell">
+        <div class="hvs-section-head">
+          <div><span>/ 01</span><p>foundations</p></div>
+          <h2>A régua comum.</h2>
+          <p>Cor, tipografia, espaço, forma e comportamento. O que deve permanecer previsível mesmo quando a personalidade do produto muda.</p>
+        </div>
+
+        <div class="hvs-subsection">
+          <div class="hvs-subhead"><h3>Color foundation</h3><code>semantic / accessible / themeable</code></div>
+          <div class="hvs-color-grid">
+            {colors.map((color) => (
+              <article class="hvs-color-card">
+                <div class="hvs-swatch" style={`--swatch:${color.value}`}></div>
+                <div><strong>{color.name}</strong><span>{color.role}</span></div>
+                <code>{color.value}</code>
+                <small>{color.token}</small>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="hvs-two-col">
+          <div class="hvs-subsection">
+            <div class="hvs-subhead"><h3>Typography</h3><code>Inter / Syne / Space Mono</code></div>
+            <div class="hvs-type-board">
+              <div class="type-row display-xl"><span>Display XL</span><b>Estrutura é o produto.</b></div>
+              <div class="type-row heading-xl"><span>Heading XL</span><b>Decisão antes da interface.</b></div>
+              <div class="type-row body-lg"><span>Body LG</span><p>Interfaces claras tornam sistemas complexos mais operáveis e verificáveis.</p></div>
+              <div class="type-row mono"><span>Mono</span><code>system.status = operational</code></div>
+            </div>
+          </div>
+
+          <div class="hvs-subsection">
+            <div class="hvs-subhead"><h3>Spacing scale</h3><code>4 px base rhythm</code></div>
+            <div class="hvs-spacing-board">
+              {spacing.map((value) => (
+                <div class="space-row"><span>{value}</span><i style={`--space:${Math.min(value, 128)}px`}></i><code>{value}px</code></div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="hvs-subsection">
+          <div class="hvs-subhead"><h3>Shape & depth</h3><code>quiet geometry</code></div>
+          <div class="hvs-shape-grid">
+            <div class="shape-card radius-sm"><span>radius sm</span><b>6px</b></div>
+            <div class="shape-card radius-md"><span>radius md</span><b>10px</b></div>
+            <div class="shape-card radius-lg"><span>radius lg</span><b>14px</b></div>
+            <div class="shape-card radius-xl"><span>radius xl</span><b>20px</b></div>
+            <div class="shape-card shadow-card"><span>overlay shadow</span><b>18%</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hvs-section hvs-dark" id="components">
+      <div class="hvs-shell">
+        <div class="hvs-section-head inverse">
+          <div><span>/ 02</span><p>component contracts</p></div>
+          <h2>Anatomia antes da decoração.</h2>
+          <p>Estados e hierarquia precisam sobreviver à troca de tema. Estes exemplos são contratos visuais, não uma biblioteca fechada.</p>
+        </div>
+
+        <div class="hvs-component-grid">
+          <article class="component-demo">
+            <header><span>buttons</span><code>default / hover / disabled</code></header>
+            <div class="demo-row">
+              <button class="demo-button primary">ação principal</button>
+              <button class="demo-button secondary">ação secundária</button>
+              <button class="demo-button ghost">ação terciária</button>
+              <button class="demo-button primary" disabled>indisponível</button>
+            </div>
+          </article>
+
+          <article class="component-demo">
+            <header><span>status</span><code>semantic states</code></header>
+            <div class="demo-row">
+              <span class="status success">operacional</span>
+              <span class="status warning">atenção</span>
+              <span class="status danger">bloqueado</span>
+              <span class="status neutral">pausado</span>
+            </div>
+          </article>
+
+          <article class="component-demo">
+            <header><span>form controls</span><code>44–48 px minimum</code></header>
+            <div class="form-demo">
+              <label>Nome do projeto<input type="text" value="Henrico Visual System" /></label>
+              <label>Estado<select><option>Em validação</option><option>Aprovado</option></select></label>
+            </div>
+          </article>
+
+          <article class="component-demo">
+            <header><span>information card</span><code>title / data / action</code></header>
+            <div class="info-card">
+              <div><small>foundation coverage</small><strong>139</strong><span>token leaves resolvidas</span></div>
+              <a href="#validation">ver evidência ↓</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="hvs-section hvs-light" id="themes">
+      <div class="hvs-shell">
+        <div class="hvs-section-head">
+          <div><span>/ 03</span><p>product themes</p></div>
+          <h2>Uma foundation.<br />Cinco contextos.</h2>
+          <p>A identidade não precisa ser uniforme. O sistema fixa relações; cada produto preserva ritmo, densidade, tipografia e sinal próprios.</p>
+        </div>
+
+        <div class="hvs-theme-stack">
+          {themes.map((theme, index) => (
+            <article
+              class={`theme-panel theme-${theme.key}`}
+              style={`--theme-bg:${theme.background};--theme-surface:${theme.surface};--theme-text:${theme.text};--theme-accent:${theme.accent};`}
+            >
+              <div class="theme-index">0{index + 1}</div>
+              <div class="theme-copy">
+                <small>{theme.type}</small>
+                <h3>{theme.name}</h3>
+                <p>{theme.note}</p>
+                <div class="theme-actions"><button>primary action</button><span>status / active</span></div>
+              </div>
+              <div class="theme-sample" aria-hidden="true">
+                <div class="sample-top"><span>surface</span><i></i></div>
+                <strong>Aa</strong>
+                <p>Structure<br />before ornament.</p>
+                <div class="sample-bars"><i></i><i></i><i></i></div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="hvs-section hvs-validation" id="validation">
+      <div class="hvs-shell">
+        <div class="hvs-section-head inverse">
+          <div><span>/ 04</span><p>validation surface</p></div>
+          <h2>O sistema precisa provar<br />que aguenta o uso.</h2>
+          <p>Esta página existe para encontrar deriva antes que ela se espalhe pelos produtos.</p>
+        </div>
+
+        <div class="validation-grid">
+          <article><span>viewport matrix</span><strong>360 → 1920</strong><p>Sem overflow horizontal ou clipping crítico no baseline HVS.</p></article>
+          <article><span>accessibility</span><strong>WCAG 2.2 AA</strong><p>Contraste foundation, foco visível e controles com área mínima.</p></article>
+          <article><span>motion</span><strong>reduced-ready</strong><p>Durações zeradas quando o sistema operacional pede movimento reduzido.</p></article>
+          <article class="validation-alert"><span>decision to reconcile</span><strong>Sand × Gold</strong><p>O HVS usa Pearl Shadow + Sand para henrico.works. A home pública ainda usa Signature Gold. A revisão deve escolher a autoridade antes de propagar.</p></article>
+        </div>
+
+        <div class="hvs-final-note">
+          <span>HVS / reference gallery</span>
+          <p>Não é uma página de marketing. É uma ferramenta de decisão: olhar, comparar, tensionar e aprovar o sistema antes de replicá-lo.</p>
+          <a href="/">voltar para henrico.works ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
