@@ -11,62 +11,11 @@ const STATUS = {
   OFFLINE: { label: 'offline', signal: '#5f5d51' }
 };
 
-const SAFE_FALLBACK = {
-  schema: 'henricoops.public-squad.v0.1',
-  updatedAt: new Date().toISOString(),
-  sync: { mode: 'bootstrap', status: 'PARTIAL' },
-  missions: [
-    {
-      id: 'condologpro-sellable-mvp',
-      project: 'CondoLogPro',
-      goal: 'Recuperar a aplicação operacional e levá-la até um candidato de piloto comercial.',
-      phase: 'Architecture Reconciliation',
-      status: 'ACTIVE',
-      currentTask: 'Reconciliar baseline, autoridade de arquitetura e plano de recovery.',
-      nextAction: 'Preparar a baseline operacional limpa.',
-      progress: 22,
-      leadAgent: 'orion-campos'
-    },
-    {
-      id: 'henrico-visual-system-v1',
-      project: 'Henrico Visual System',
-      goal: 'Transformar a identidade do ecossistema em um sistema visual executável e testável.',
-      phase: 'Visual Forensics',
-      status: 'ACTIVE',
-      currentTask: 'Inventariar tipografia, spacing, containers, cores e padrões existentes.',
-      nextAction: 'Consolidar Visual Constitution e Foundation Tokens.',
-      progress: 12,
-      leadAgent: 'lumen-costa'
-    }
-  ],
-  agents: [
-    { id: 'orion-campos', name: 'Orion Campos', role: 'Producer', executor: 'Codex / Product Engineering', status: 'ACTIVE', missionId: 'condologpro-sellable-mvp', task: 'Architecture Reconciliation', avatar: 'OR' },
-    { id: 'coda-martins', name: 'Coda Martins', role: 'Editor / QA', executor: 'Codex / QA', status: 'WAITING', missionId: 'condologpro-sellable-mvp', task: 'Aguardando baseline limpa para QA', avatar: 'CD' },
-    { id: 'lumen-costa', name: 'Lumen Costa', role: 'Art Director', executor: 'Codex / Design Systems', status: 'ACTIVE', missionId: 'henrico-visual-system-v1', task: 'Visual Forensics', avatar: 'LM' },
-    { id: 'fluxo-reis', name: 'Fluxo Reis', role: 'Storyboarder', executor: 'Codex / Design Systems', status: 'WAITING', missionId: 'henrico-visual-system-v1', task: 'Aguardando Foundation Tokens', avatar: 'FX' }
-  ],
-  flow: [
-    { label: 'CondoLogPro / Recovery Baseline', status: 'DONE' },
-    { label: 'CondoLogPro / Architecture Reconciliation', status: 'ACTIVE' },
-    { label: 'HVS / Visual Forensics', status: 'ACTIVE' },
-    { label: 'HVS / Foundation Tokens', status: 'QUEUED' },
-    { label: 'CondoLogPro / Clean App Recovery', status: 'QUEUED' }
-  ],
-  health: [
-    { label: 'GitHub', status: 'ok', value: 'connected' },
-    { label: 'Browser QA', status: 'ok', value: 'available' },
-    { label: 'Supabase / CondoLogPro', status: 'warn', value: 'inactive' },
-    { label: 'Hostinger admin', status: 'warn', value: 'validation pending' }
-  ],
-  humanAttention: [],
-  events: [
-    { at: new Date().toISOString(), type: 'MISSION', message: 'Squad Board online inicializado como projeção operacional sanitizada.' },
-    { at: new Date(Date.now() - 60000).toISOString(), type: 'MISSION', message: 'CondoLogPro: Recovery Baseline concluída; Architecture Reconciliation ativa.' },
-    { at: new Date(Date.now() - 120000).toISOString(), type: 'MISSION', message: 'Henrico Visual System v1 iniciado em Visual Forensics.' }
-  ]
-};
+const FALLBACK_URL = '/squadboard/state.json';
+const LIVE_URL = '/api/squadboard.php';
+const POLL_MS = 10000;
 
-let state = SAFE_FALLBACK;
+let state = null;
 let filter = 'ALL';
 
 const $ = (id) => document.getElementById(id);
@@ -93,7 +42,7 @@ function formatAge(iso) {
   return `${Math.floor(m / 60)}h atrás`;
 }
 
-function renderStatusChip(status) {
+function chip(status) {
   const meta = statusMeta(status);
   return `<span class="chip" style="border-color:${meta.signal}55;color:${meta.signal}">${esc(meta.label)}</span>`;
 }
@@ -102,11 +51,8 @@ function renderMissions() {
   $('missions').innerHTML = (state.missions || []).map((m) => `
     <article class="mission-card ${m.status === 'ACTIVE' ? 'active' : ''}">
       <div class="mission-card-top">
-        <div>
-          <span class="mission-label">${esc(m.project)} / ${esc(m.phase)}</span>
-          <h3>${esc(m.goal)}</h3>
-        </div>
-        ${renderStatusChip(m.status)}
+        <div><span class="mission-label">${esc(m.project)} / ${esc(m.phase)}</span><h3>${esc(m.goal)}</h3></div>
+        ${chip(m.status)}
       </div>
       <p>${esc(m.currentTask || '')}</p>
       <div class="progress-track"><div class="progress-bar" style="width:${Math.max(0, Math.min(100, Number(m.progress || 0)))}%"></div></div>
@@ -122,10 +68,7 @@ function renderAgents() {
       <article class="agent-card" style="--agent-signal:${meta.signal}">
         <div class="agent-top">
           <div class="agent-avatar">${esc(a.avatar || 'AI')}</div>
-          <div>
-            <h3>${esc(a.name)}</h3>
-            <p class="agent-role"><span class="status-dot-small"></span>${esc(a.role)} · ${esc(meta.label)}</p>
-          </div>
+          <div><h3>${esc(a.name)}</h3><p class="agent-role"><span class="status-dot-small"></span>${esc(a.role)} · ${esc(meta.label)}</p></div>
         </div>
         <p class="agent-task">${esc(a.task || 'Disponível')}</p>
         <div class="agent-meta"><span>${esc(a.executor || 'standby')}</span><span>${esc(a.missionId || 'idle')}</span></div>
@@ -142,11 +85,7 @@ function renderFlow() {
 
 function renderHealth() {
   $('health').innerHTML = (state.health || []).map((item) => `
-    <div class="health-item">
-      <span class="health-signal ${esc(item.status)}"></span>
-      <strong>${esc(item.label)}</strong>
-      <span class="health-label">${esc(item.value)}</span>
-    </div>`).join('');
+    <div class="health-item"><span class="health-signal ${esc(item.status)}"></span><strong>${esc(item.label)}</strong><span class="health-label">${esc(item.value)}</span></div>`).join('');
 }
 
 function renderAttention() {
@@ -162,11 +101,7 @@ function renderAttention() {
 function renderEvents() {
   const events = (state.events || []).filter((e) => filter === 'ALL' || String(e.type).toUpperCase() === filter).slice(0, 40);
   $('events').innerHTML = events.map((e) => `
-    <li class="event">
-      <time>${esc(new Date(e.at).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}))}</time>
-      <span class="event-type">${esc(e.type)}</span>
-      <p>${esc(e.message)}</p>
-    </li>`).join('');
+    <li class="event"><time>${esc(new Date(e.at).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}))}</time><span class="event-type">${esc(e.type)}</span><p>${esc(e.message)}</p></li>`).join('');
 }
 
 function renderKpis() {
@@ -190,6 +125,7 @@ function renderSync() {
 }
 
 function render() {
+  if (!state) return;
   renderSync();
   renderKpis();
   renderAttention();
@@ -200,14 +136,27 @@ function render() {
   renderEvents();
 }
 
+async function fetchState(url) {
+  const response = await fetch(`${url}?ts=${Date.now()}`, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  const payload = await response.json();
+  if (!payload || payload.schema !== 'henricoops.public-squad.v0.1') throw new Error(`${url}: invalid schema`);
+  return payload;
+}
+
 async function loadState() {
   try {
-    const response = await fetch(`/squadboard/state.json?ts=${Date.now()}`, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const remote = await response.json();
-    if (remote && remote.schema === 'henricoops.public-squad.v0.1') state = remote;
-  } catch (error) {
-    console.warn('Squad Board using safe fallback state.', error);
+    state = await fetchState(LIVE_URL);
+  } catch (liveError) {
+    try {
+      state = await fetchState(FALLBACK_URL);
+      state.sync = { ...(state.sync || {}), status: 'PARTIAL', mode: 'static fallback' };
+    } catch (fallbackError) {
+      console.error('Squad Board state unavailable.', liveError, fallbackError);
+      $('system-label').textContent = 'telemetria indisponível';
+      $('system-dot').className = 'pulse-dot warn';
+      return;
+    }
   }
   render();
 }
@@ -222,4 +171,4 @@ document.querySelectorAll('.filter').forEach((button) => {
 });
 
 loadState();
-setInterval(loadState, 30000);
+setInterval(loadState, POLL_MS);
