@@ -1,0 +1,207 @@
+/* henrico.works foundation balance layer
+   Orchestrator review 2026-08-28
+   Goal: reduce typographic extremes and make the public base feel stable, legible and structural. */
+
+:root {
+  --hw-type-display: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --hw-type-body: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --hw-type-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body {
+  font-family: var(--hw-type-body);
+  font-size: 1rem;
+  line-height: 1.62;
+  letter-spacing: -.006em;
+}
+
+.hero-primary h1,
+.statement-grid h2,
+.section-intro h2,
+.system-copy h2,
+.proof-grid h2,
+.architecture-grid h2,
+.contact-grid h2,
+.product-name h3,
+.product-thesis,
+.evidence-row strong,
+.product-number > span {
+  font-family: var(--hw-type-display);
+}
+
+.wordmark,
+.main-nav a,
+.nav-contact,
+.micro-label,
+.section-marker,
+.index-head,
+.index-foot,
+.hero-index dt,
+.button-solid,
+.button-link,
+.product-number,
+.product-name > span,
+.product-links a,
+.product-meta > span,
+.architecture-row.head,
+.architecture-row em,
+.site-footer small {
+  font-family: var(--hw-type-mono);
+}
+
+/* The homepage is the base of the ecosystem, not a poster. Keep emphasis inside a controlled band. */
+.dossier-hero {
+  padding-top: clamp(8.4rem, 11vw, 10.25rem);
+  padding-bottom: clamp(4.5rem, 6.5vw, 6rem);
+}
+
+.dossier-hero-grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, .62fr);
+  gap: clamp(3rem, 6vw, 6rem);
+}
+
+.hero-primary h1 {
+  max-width: 14ch;
+  margin-top: 1.25rem;
+  font-size: clamp(3.45rem, 5.25vw, 4.5rem);
+  line-height: .99;
+  letter-spacing: -.047em;
+  font-weight: 600;
+}
+
+.hero-copy {
+  max-width: 58ch;
+  margin-top: 1.75rem;
+  font-size: clamp(1.04rem, 1.15vw, 1.13rem);
+  line-height: 1.68;
+}
+
+.hero-actions { margin-top: 2rem; }
+
+.wordmark { font-size: .82rem; }
+.main-nav a,
+.nav-contact { font-size: .74rem; letter-spacing: .045em; }
+.micro-label,
+.section-marker { font-size: .72rem; letter-spacing: .085em; }
+.index-head { font-size: .64rem; }
+.index-foot { font-size: .61rem; }
+.hero-index dt { font-size: .66rem; }
+.hero-index dd { font-size: .92rem; line-height: 1.52; }
+.button-solid,
+.button-link { font-size: .73rem; }
+
+.evidence-row { margin-top: clamp(3.75rem, 5.5vw, 5rem); }
+.evidence-row > div { min-height: 104px; }
+.evidence-row strong { font-size: clamp(1.9rem, 2.5vw, 2.35rem); letter-spacing: -.035em; }
+.evidence-row span { font-size: .86rem; line-height: 1.5; }
+
+.statement-band,
+.products-section,
+.system-section,
+.proof-section,
+.architecture-section,
+.contact-section {
+  padding-top: clamp(5.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(5.5rem, 8vw, 7.5rem);
+}
+
+.statement-grid h2 {
+  max-width: 11ch;
+  font-size: clamp(2.65rem, 3.7vw, 3.7rem);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  font-weight: 600;
+}
+
+.statement-copy p,
+.section-intro > p,
+.system-copy > p,
+.proof-copy p,
+.contact-side p,
+.product-text {
+  font-size: clamp(1rem, 1.02vw, 1.08rem);
+  line-height: 1.66;
+}
+
+.section-intro h2,
+.system-copy h2,
+.proof-grid h2,
+.architecture-grid h2,
+.contact-grid h2 {
+  max-width: 14ch;
+  font-size: clamp(2.55rem, 3.65vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  font-weight: 600;
+}
+
+.product-ledger { margin-top: clamp(3.75rem, 5vw, 5rem); }
+.product-row {
+  grid-template-columns: 5.75rem minmax(0, 1.28fr) minmax(230px, .5fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  padding: clamp(2.5rem, 3.8vw, 3.6rem) 0;
+}
+.product-number > span { font-size: 1.72rem; }
+.product-number small { font-size: .61rem; }
+.product-name > span { font-size: .64rem; }
+.product-name h3 {
+  font-size: clamp(1.75rem, 2.25vw, 2.35rem);
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+.product-thesis {
+  max-width: 31ch;
+  margin-top: 1.65rem;
+  font-size: clamp(1.45rem, 2.15vw, 2.08rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  font-weight: 500;
+}
+.product-meta > span { font-size: .63rem; }
+.product-meta li { font-size: .87rem; }
+.product-links a { font-size: .68rem; }
+
+.architecture-row,
+.cases-strip a,
+.process-list article,
+.contact-side a {
+  font-size: .93rem;
+}
+
+/* Keep technical metadata secondary, but never microscopic. */
+.architecture-row.head,
+.architecture-row em,
+.site-footer small { font-size: .67rem; }
+
+@media (max-width: 980px) {
+  .hero-primary h1 { font-size: clamp(3.15rem, 7.2vw, 4.15rem); max-width: 13ch; }
+  .statement-grid h2,
+  .section-intro h2,
+  .system-copy h2,
+  .proof-grid h2,
+  .architecture-grid h2,
+  .contact-grid h2 { font-size: clamp(2.35rem, 5.5vw, 3.25rem); }
+}
+
+@media (max-width: 760px) {
+  .dossier-hero { padding-top: 7.25rem; padding-bottom: 4.25rem; }
+  .hero-primary h1 {
+    max-width: 12.5ch;
+    font-size: clamp(2.65rem, 12vw, 3.45rem);
+    line-height: 1.01;
+  }
+  .hero-copy { font-size: 1.02rem; }
+  .micro-label,
+  .section-marker { font-size: .68rem; }
+  .hero-index dt { font-size: .64rem; }
+  .hero-index dd { font-size: .9rem; }
+  .evidence-row strong { font-size: 1.9rem; }
+  .statement-grid h2,
+  .section-intro h2,
+  .system-copy h2,
+  .proof-grid h2,
+  .architecture-grid h2,
+  .contact-grid h2 { font-size: clamp(2.15rem, 9vw, 2.8rem); }
+  .product-name h3 { font-size: 1.85rem; }
+  .product-thesis { font-size: clamp(1.35rem, 6vw, 1.7rem); }
+}
