@@ -2,46 +2,69 @@
 
 ## Objetivo
 
-Atualizar o henrico.works para refletir o estado canônico atual do ecossistema e melhorar a hierarquia visual da landing pública.
+Atualizar o henrico.works para refletir a arquitetura oficial do ecossistema após a consolidação da família de produtos OPS.
 
-## Arquitetura pública
+## Arquitetura pública oficial
 
-A página passa a distinguir quatro níveis:
+A estrutura pública passa a ser simples e deliberada:
 
-1. **HenricoOPS** — núcleo operacional: contexto, memória, agentes, governança, gates, referências, versionamento e continuidade entre ferramentas.
-2. **Projetos canônicos** — henrico.works, Portfolio, MotoristaOPS, CondoLogPro, CondoLogProApp, PersonalOps e LavaPro em standby.
-3. **Operating lanes** — Vida em Revisão, LinkedIn / Repositioning, Uber Materials e Tool Radar.
-4. **Estado operacional** — leitura compacta do papel e status atual de cada frente.
+1. **henrico.works** — base pública do ecossistema.
+2. **HenricoOPS** — infraestrutura operacional interna: contexto, memória, agentes, governança, gates, referências, versionamento e continuidade entre ferramentas.
+3. **MotoristaOPS** — produto + serviço para motorista particular, com landing pública e dashboard operacional.
+4. **CondoLogOPS** — produto condominial que unifica a frente de marketing e a aplicação operacional anteriormente tratadas como CondoLogPro e CondoLogProApp.
+5. **PersonalTrainerOPS** — evolução nominal e estrutural do antigo PersonalOps.
+6. **Portfolio** — prova profissional e de repertório, fora da família de produtos OPS.
+
+## Decisões de nomenclatura
+
+- `CondoLogPro` passa a se chamar **CondoLogOPS**.
+- `PersonalOps` passa a se chamar **PersonalTrainerOPS**.
+- `LavaPro` fica **pausado indefinidamente** e deixa de ser apresentado como produto do ecossistema.
+
+## Família de produtos
+
+A família pública de produtos passa a ter somente três integrantes:
+
+- **MotoristaOPS**
+- **CondoLogOPS**
+- **PersonalTrainerOPS**
+
+Todos seguem a mesma lógica de marca: o sufixo `OPS` indica que o produto organiza operação, rotina, decisão e evidência — não apenas interface.
 
 ## MotoristaOPS
 
-MotoristaOPS passa a ser apresentado como um sistema de produto + serviço com duas superfícies complementares:
+MotoristaOPS permanece como sistema de produto + serviço com duas superfícies complementares:
 
 - `www.motoristaops.com.br`: presença pública, marca, serviços, confiança e conversão.
 - `dashboard.motoristaops.com.br`: operação, fechamento, corridas, receita, custos, previsão, trânsito, contexto, importações e inteligência operacional.
 
 O bloco também registra a ligação entre Google Sheets, pipeline de dados, branch `live-data` e dashboard publicado.
 
-## CondoLogPro
+## CondoLogOPS
 
-A arquitetura agora deixa explícita a separação entre:
+A nova arquitetura de marca unifica duas superfícies sob um único produto:
 
-- `CondoLogPro`: site de marketing em Astro/static.
-- `CondoLogProApp`: aplicação operacional em Next.js + TypeScript + Prisma + PostgreSQL/Supabase.
+- **marketing/presença pública**: Astro/static;
+- **aplicação operacional**: Next.js + TypeScript + Prisma + PostgreSQL/Supabase.
+
+O produto continua cobrindo o fluxo operacional de receber, identificar, associar, notificar, retirar e manter evidência.
+
+## PersonalTrainerOPS
+
+PersonalTrainerOPS herda a base funcional do PersonalOps e passa a operar sob a família OPS. A direção atual preserva agenda, foco, hábitos, energia, progresso e revisão, com refinamento de produto posterior.
 
 ## Metodologia integrada
 
-`henrico-agent-os` deixa de aparecer como projeto público/canônico. Sua função é tratada como metodologia integrada ao HenricoOPS.
+`henrico-agent-os` permanece fora do catálogo público/canônico como projeto. Sua função segue absorvida como metodologia integrada ao HenricoOPS.
 
 ## Direção visual
 
-- preservação da base dark/grafite + dourado do henrico.works;
-- grid mais editorial e menos uniforme;
-- maior espaçamento vertical e melhor separação de níveis de informação;
-- cards com densidade proporcional à importância e complexidade de cada projeto;
+- base dark/grafite + dourado preservada;
+- grid editorial e assimétrico;
+- maior espaçamento vertical e separação de níveis;
+- hierarquia explícita entre base, infraestrutura, produtos e prova profissional;
 - cores semânticas usadas como sinal, não como decoração;
-- responsividade reorganizada para tablet e mobile;
-- novo mapa de sistema com HenricoOPS no centro da hierarquia conceitual.
+- responsividade reorganizada para tablet e mobile.
 
 ## Governança
 
