@@ -4,353 +4,113 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="henrico.works — sistema, trabalho e prova"
-  description="A porta de entrada do ecossistema Henrico Amaral: portfolio, produtos próprios e uma matriz visual para transformar complexidade em sistemas publicáveis."
+  description="Base pública do ecossistema Henrico Amaral: HenricoOPS como infraestrutura operacional e MotoristaOPS, CondoLogOPS e PersonalTrainerOPS como produtos."
 >
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <header class="site-header" data-header>
     <div class="shell header-inner">
-      <a class="wordmark" href="#top" aria-label="henrico.works — início">
-        <span class="brand-mark" aria-hidden="true">H</span>
-        <span>henrico</span><i>.</i><span>works</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
-        <span>menu</span><b aria-hidden="true"><i></i><i></i></b>
-      </button>
+      <a class="wordmark" href="#top" aria-label="henrico.works — início"><span class="brand-mark" aria-hidden="true">H</span><span>henrico</span><i>.</i><span>works</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span>menu</span><b aria-hidden="true"><i></i><i></i></b></button>
       <nav id="main-navigation" class="main-nav" aria-label="Navegação principal">
-        <a href="#sistema">sistema</a>
-        <a href="#projetos">projetos</a>
-        <a href="#metodo">método</a>
-        <a href="#estado">estado</a>
-        <a class="nav-contact" href="#contato">contato <span>↗</span></a>
+        <a href="#base">base</a><a href="#produtos">produtos</a><a href="#prova">prova</a><a href="#estado">estado</a><a class="nav-contact" href="#contato">contato <span>↗</span></a>
       </nav>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="hero section-shell" id="top" aria-labelledby="hero-title">
-      <div class="shell hero-grid">
+    <section class="ew-hero section-shell" id="top" aria-labelledby="hero-title">
+      <div class="shell ew-hero-grid">
         <div class="hero-copy reveal">
-          <p class="kicker"><span class="signal-dot"></span> henrico.works / entrypoint</p>
-          <h1 id="hero-title">Clareza para trabalho que ficou complexo demais.</h1>
-          <p class="hero-lead">Uma matriz pública para organizar portfolio, produtos próprios e decisões de sistema sem transformar tudo em vitrine.</p>
-          <div class="hero-actions">
-            <a class="button button-gold" href="#projetos">ver projetos <span>↓</span></a>
-            <a class="button button-ghost" href="https://portfolio.henrico.works/" target="_blank" rel="noopener noreferrer">abrir portfolio <span>↗</span></a>
-          </div>
+          <p class="kicker"><span class="signal-dot"></span> henrico.works / base do ecossistema</p>
+          <h1 id="hero-title">Uma base.<br /><em>Três produtos.</em></h1>
+          <p class="hero-lead">henrico.works organiza a estrutura pública. HenricoOPS sustenta contexto, memória e governança por trás dela. MotoristaOPS, CondoLogOPS e PersonalTrainerOPS transformam essa base em produtos reais.</p>
+          <div class="hero-actions"><a class="button button-gold" href="#produtos">ver produtos <span>↓</span></a><a class="button button-ghost" href="https://portfolio.henrico.works/" target="_blank" rel="noopener noreferrer">ver prova profissional <span>↗</span></a></div>
         </div>
 
-        <div class="hero-panel reveal reveal-delay" aria-label="Mapa operacional do ecossistema">
-          <div class="panel-topline"><span>system map</span><span>v0.4.2</span></div>
-          <div class="matrix-orbit">
-            <div class="orbit-line orbit-a"></div>
-            <div class="orbit-line orbit-b"></div>
-            <div class="orbit-core"><span>H</span><small>matrix</small></div>
-            <span class="orbit-node node-portfolio">portfolio</span>
-            <span class="orbit-node node-condo">condologpro</span>
-            <span class="orbit-node node-personal">personalops</span>
-            <span class="orbit-node node-paused">lavapro pausado</span>
+        <div class="ew-map reveal reveal-delay" aria-label="Mapa do ecossistema">
+          <div class="ew-map-head"><span>ecosystem map</span><span>v0.5 / 28.08.2026</span></div>
+          <div class="ew-map-body">
+            <div class="ew-node core"><span>infraestrutura operacional</span><strong>HenricoOPS</strong><span>contexto · memória · agentes · gates · governança</span></div>
+            <div class="ew-node motorista"><span>produto + serviço</span><strong>MotoristaOPS</strong><span>serviço · operação · inteligência</span></div>
+            <div class="ew-node condo"><span>produto</span><strong>CondoLogOPS</strong><span>marketing + operação condominial</span></div>
+            <div class="ew-node personal"><span>produto</span><strong>PersonalTrainerOPS</strong><span>rotina · foco · evolução</span></div>
+            <div class="ew-node portfolio"><span>prova profissional</span><strong>Portfolio</strong><span>cases · decisões · impacto</span></div>
           </div>
-          <div class="panel-bottomline"><span>Astro-first</span><span>GitHub → Hostinger</span></div>
+          <div class="ew-map-foot"><span>base pública: henrico.works</span><span>governança: HenricoOPS</span></div>
         </div>
       </div>
 
-      <div class="shell hero-strip" aria-label="Resumo do ecossistema">
-        <div><span>01</span><b>matriz</b></div>
-        <div><span>01</span><b>portfolio</b></div>
-        <div><span>02</span><b>produtos ativos</b></div>
-        <div><span>01</span><b>governança</b></div>
+      <div class="shell ew-summary" aria-label="Resumo do ecossistema">
+        <div><b>01</b><span>base pública</span></div><div><b>03</b><span>produtos</span></div><div><b>01</b><span>núcleo operacional</span></div><div><b>01</b><span>prova profissional</span></div>
       </div>
     </section>
 
-    <section class="manifesto section-shell" id="sistema" aria-labelledby="system-title">
-      <div class="shell section-header reveal">
-        <p class="section-index">/ 01 — sistema</p><span class="header-line"></span><p class="section-aside">menos texto · mais estrutura</p>
+    <section class="ew-section deep" id="base" aria-labelledby="base-title">
+      <div class="shell section-header reveal"><p class="section-index">/ 01 — base</p><span class="header-line"></span><p class="section-aside">estrutura antes da expansão</p></div>
+      <div class="shell ew-heading">
+        <div class="reveal"><p class="eyebrow">henrico.works + HenricoOPS</p><h2 id="base-title">Uma base visível.<br /><em>Um sistema por trás.</em></h2></div>
+        <p class="reveal reveal-delay">henrico.works é a casa pública do ecossistema. HenricoOPS é a infraestrutura que mantém os projetos coerentes: resolve autoridade entre fontes, carrega contexto entre ferramentas, registra decisões e fecha cada mudança com validação, versionamento e publicação.</p>
       </div>
-      <div class="shell manifesto-grid">
-        <h2 id="system-title" class="display-title reveal">Interfaces são consequência.<br /><em>Estrutura é o produto.</em></h2>
-        <div class="body-copy reveal reveal-delay">
-          <p>O henrico.works dá contexto ao trabalho: o que foi feito, o que está sendo construído e qual decisão sustenta cada frente.</p>
-          <p>A base visual permanece estável. O sinal muda por contexto. O ouro marca decisão. As cores dos produtos mostram função, não decoração.</p>
-          <blockquote>“A interface torna a estrutura operável.”</blockquote>
+      <div class="shell ew-core-grid reveal">
+        <article class="ew-core-copy"><p class="eyebrow">operational core</p><h3>HenricoOPS</h3><p>Não é produto comercial e não compete visualmente com os produtos. Ele funciona como sistema operacional do trabalho: memória ambiental, agentes especializados, referências, governança de projeto, Visual QA, escrita, branches, PRs, deploys e rastreabilidade.</p><div class="ew-pill-row"><span class="ew-pill">Ambient Memory L5</span><span class="ew-pill">Global Context</span><span class="ew-pill">Project Gates</span><span class="ew-pill">Visual QA</span><span class="ew-pill">Agent Kernel</span><span class="ew-pill">Writing DNA</span><span class="ew-pill">Reference Inbox</span><span class="ew-pill">Git Governance</span></div></article>
+        <div class="ew-core-stack">
+          <div class="ew-stack-item"><span>01 · lembrar</span><strong>Contexto não morre com a sessão.</strong><p>Decisões e estados importantes atravessam ferramentas e retomadas.</p></div>
+          <div class="ew-stack-item"><span>02 · organizar</span><strong>Uma fonte da verdade por assunto.</strong><p>Projeto, identidade, conteúdo e operação têm autoridade definida.</p></div>
+          <div class="ew-stack-item"><span>03 · validar</span><strong>Mudança precisa de prova.</strong><p>Build, Visual QA e verificações operacionais fazem parte da entrega.</p></div>
+          <div class="ew-stack-item"><span>04 · fechar</span><strong>Branch, PR, commit e publicação.</strong><p>Trabalho só termina quando a governança também termina.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="identity section-shell" aria-labelledby="identity-title">
-      <div class="shell section-header reveal">
-        <p class="section-index">/ 02 — identidade</p><span class="header-line"></span><p class="section-aside">henrico.works + portfolio</p>
-      </div>
-      <div class="shell identity-grid">
-        <div class="identity-lead reveal">
-          <p class="eyebrow">operational dark</p>
-          <h2 id="identity-title">Uma matriz visual.<br /><em>Três usos ativos.</em></h2>
-          <p>henrico.works organiza. Portfolio prova. CondoLogPro opera. PersonalOps estrutura intenção, rotina e progresso.</p>
-        </div>
-        <div class="token-board reveal reveal-delay" aria-label="Tokens centrais de identidade">
-          <div class="token token-base"><span>base</span><b>#151313</b></div>
-          <div class="token token-structure"><span>structure</span><b>#282321</b></div>
-          <div class="token token-silver"><span>reading silver</span><b>#E9E2D8</b></div>
-          <div class="token token-gold"><span>signature gold</span><b>#FFC83D</b></div>
-          <div class="token token-red"><span>portfolio red</span><b>#FF3B57</b></div>
-          <div class="ratio-card"><strong>60</strong><span>base</span></div>
-          <div class="ratio-card"><strong>30</strong><span>estrutura</span></div>
-          <div class="ratio-card signal"><strong>10</strong><span>sinal</span></div>
-        </div>
-      </div>
-    </section>
+    <section class="ew-section" id="produtos" aria-labelledby="products-title">
+      <div class="shell section-header reveal"><p class="section-index">/ 02 — produtos</p><span class="header-line"></span><p class="section-aside">família OPS</p></div>
+      <div class="shell ew-heading"><div class="reveal"><p class="eyebrow">linha oficial</p><h2 id="products-title">Três produtos.<br /><em>Três problemas reais.</em></h2></div><p class="reveal reveal-delay">A nomenclatura agora segue uma lógica única. Cada produto usa “OPS” porque não entrega apenas interface: organiza operação, rotina, decisão e evidência em torno de um domínio específico.</p></div>
 
-    <section class="ecosystem section-shell" id="projetos" aria-labelledby="ecosystem-title">
-      <div class="shell section-header reveal">
-        <p class="section-index">/ 03 — projetos</p><span class="header-line"></span><p class="section-aside">ativos · em reconstrução</p>
-      </div>
-      <div class="shell ecosystem-intro reveal">
-        <div>
-          <p class="eyebrow">mapa público</p>
-          <h2 id="ecosystem-title">Projetos diferentes.<br /><em>Mesma régua.</em></h2>
-        </div>
-        <p>Cada frente usa a mesma base de sistema, mas muda densidade, sinal e ritmo conforme o tipo de decisão que precisa apoiar.</p>
-      </div>
-
-      <div class="shell project-grid">
-        <article class="project-card project-portfolio reveal" data-project="portfolio">
-          <div class="project-card-top"><span class="project-number">01</span><span class="status-chip">publicado · v2 em teste</span></div>
-          <div class="project-visual visual-portfolio" aria-hidden="true">
-            <div class="case-surface"><span>credibility red</span><strong>Portfolio<br />V2</strong><i></i><small>cases · prova · narrativa</small></div>
-          </div>
-          <div class="project-card-content">
-            <p class="project-type">portfolio · prova pública</p>
-            <h3>Portfolio</h3>
-            <p>Cases, decisões e impacto. A V2 será testada em `/v2` sem quebrar a versão atual.</p>
-            <div class="project-footer"><span>credibility red</span><a href="https://portfolio.henrico.works/" target="_blank" rel="noopener noreferrer">abrir atual <b>↗</b></a></div>
-          </div>
+      <div class="shell ew-project-grid">
+        <article class="ew-project feature reveal" data-accent="motorista">
+          <div class="ew-project-top"><span>01 · produto + serviço</span><span class="ew-status">ativo</span></div><p class="type">MotoristaOPS por Henrico Amaral</p><h3>Serviço real. Operação mensurável.</h3><p>Estrutura o serviço de motorista particular de ponta a ponta: presença pública, aquisição, atendimento, orçamento, precificação, fechamento diário e inteligência para tomar decisões melhores sobre tempo, rota, demanda e rentabilidade.</p>
+          <div class="ew-motorista-arch"><div class="ew-surface"><span>superfície pública</span><strong>www.motoristaops.com.br</strong><p>Marca, serviços, confiança, metodologia, conversão e relacionamento.</p></div><div class="ew-surface"><span>superfície operacional</span><strong>dashboard.motoristaops.com.br</strong><p>Corridas, receita, custos, fechamento, previsão, trânsito, contexto, importações e inteligência operacional.</p></div></div>
+          <div class="ew-project-meta"><div><span>stack</span><strong>Astro + Supabase + dados versionados</strong></div><div><span>dados</span><strong>Google Sheets + pipeline + live-data</strong></div><div><span>identidade</span><strong>Brand Book V12 · champagne · grafite · marfim</strong></div><div><span>regra</span><strong>planilha e dashboard fecham juntos</strong></div></div>
+          <div class="ew-project-links"><a href="https://www.motoristaops.com.br/" target="_blank" rel="noopener noreferrer">abrir site ↗</a><a href="https://dashboard.motoristaops.com.br/" target="_blank" rel="noopener noreferrer">abrir dashboard ↗</a></div>
         </article>
 
-        <article class="project-card project-condo reveal reveal-delay" data-project="condologpro">
-          <div class="project-card-top"><span class="project-number">02</span><span class="status-chip">front-end rebuild</span></div>
-          <div class="project-visual visual-condo" aria-hidden="true">
-            <div class="mobile-frame"><span class="mobile-top"><i></i><b>portaria</b><i>•••</i></span><small>fluxo principal</small><strong>Receber. Identificar. Notificar. Baixar.</strong><div class="scan-frame"><span></span></div><div class="teal-button">registrar evidência <b>→</b></div></div>
-            <div class="visual-caption">subdomínio alvo · condologpro.henrico.works</div>
-          </div>
-          <div class="project-card-content">
-            <p class="project-type">produto · operação condominial</p>
-            <h3>CondoLogPro</h3>
-            <p>Telas operacionais para portaria, pacotes, moradores, SLA, retirada e evidência.</p>
-            <div class="project-footer"><span>operational teal</span><button class="card-link" type="button" data-open-project="condologpro">ver direção <b>↗</b></button></div>
-          </div>
+        <article class="ew-project half reveal" data-accent="condo">
+          <div class="ew-project-top"><span>02 · produto</span><span class="ew-status">ativo</span></div><p class="type">CondoLogOPS</p><h3>Condomínio com operação rastreável.</h3><p>Nova identidade unifica o antigo CondoLogPro e sua aplicação operacional. O produto passa a ser um só, com duas superfícies: uma para apresentar e vender a solução; outra para executar a rotina real de portaria e encomendas.</p>
+          <div class="ew-project-meta"><div><span>marketing</span><strong>Astro/static para presença e aquisição</strong></div><div><span>operação</span><strong>Next.js + TypeScript + Prisma + PostgreSQL/Supabase</strong></div><div><span>fluxo</span><strong>receber · identificar · associar · notificar · retirar</strong></div><div><span>princípio</span><strong>toda ação crítica deixa evidência</strong></div></div>
         </article>
 
-        <article class="project-card project-personal reveal" data-project="personalops">
-          <div class="project-card-top"><span class="project-number">03</span><span class="status-chip">front-end rebuild</span></div>
-          <div class="project-visual visual-personal" aria-hidden="true">
-            <div class="personal-panel"><span class="panel-heading">personalops <i>●</i></span><small>intent → action → reflection</small><div class="focus-time">45:00</div><div class="progress"><i></i></div><div class="panel-columns"><span><b>plan</b>90%</span><span><b>move</b>75%</span><span><b>reflect</b>80%</span></div></div>
-          </div>
-          <div class="project-card-content">
-            <p class="project-type">produto · sistema pessoal</p>
-            <h3>PersonalOps</h3>
-            <p>Agenda, foco, hábitos, energia, progresso e revisão com estética calma e não performática.</p>
-            <div class="project-footer"><span>reflective violet</span><button class="card-link" type="button" data-open-project="personalops">ver direção <b>↗</b></button></div>
-          </div>
-        </article>
-
-        <article class="project-card project-paused reveal reveal-delay" data-project="lavapro" aria-label="LavaPro pausado indefinidamente">
-          <div class="project-card-top"><span class="project-number">04</span><span class="status-chip">pausado</span></div>
-          <div class="project-visual visual-paused" aria-hidden="true"><div class="paused-surface"><span>paused record</span><strong>LavaPro</strong><p>fora do ciclo ativo</p></div></div>
-          <div class="project-card-content">
-            <p class="project-type">produto · histórico</p>
-            <h3>LavaPro</h3>
-            <p>Pausado indefinidamente. Permanece registrado, mas não entra no ciclo atual.</p>
-            <div class="project-footer"><span>reserved blue</span><button class="card-link" type="button" data-open-project="lavapro">ver bloqueio <b>↗</b></button></div>
-          </div>
+        <article class="ew-project half reveal reveal-delay" data-accent="personal">
+          <div class="ew-project-top"><span>03 · produto</span><span class="ew-status">ativo</span></div><p class="type">PersonalTrainerOPS</p><h3>Rotina que vira evolução.</h3><p>É a evolução nominal e estrutural do PersonalOps. Preserva a base já construída de planejamento, foco, hábitos, energia, progresso e revisão, agora sob uma arquitetura de marca coerente com a família OPS.</p>
+          <div class="ew-project-meta"><div><span>base atual</span><strong>agenda · foco · hábitos · energia · revisão</strong></div><div><span>direção</span><strong>sistema calmo, útil e não performático</strong></div><div><span>stack</span><strong>Astro</strong></div><div><span>evolução</span><strong>renomeação oficial + refinamento futuro de produto</strong></div></div>
         </article>
       </div>
     </section>
 
-    <section class="method section-shell" id="metodo" aria-labelledby="method-title">
-      <div class="shell section-header reveal">
-        <p class="section-index">/ 04 — método</p><span class="header-line"></span><p class="section-aside">decisão antes da tela</p>
-      </div>
-      <div class="shell method-grid">
-        <div class="reveal">
-          <p class="eyebrow">como o trabalho avança</p>
-          <h2 id="method-title">Menos promessa.<br /><em>Mais evidência.</em></h2>
-          <p class="method-copy">Cada projeto começa no fluxo que precisa funcionar. A interface entra para reduzir fricção, não para esconder o problema.</p>
-        </div>
-        <ol class="method-list reveal reveal-delay">
-          <li><span>01</span><div><h3>Ler o sistema</h3><p>Entender sinais, desvios e decisões que se repetem.</p></div></li>
-          <li><span>02</span><div><h3>Cortar ruído</h3><p>Reduzir texto, excesso visual e caminhos ambíguos.</p></div></li>
-          <li><span>03</span><div><h3>Desenhar fluxo</h3><p>Organizar ações, estados, evidências e próximos passos.</p></div></li>
-          <li><span>04</span><div><h3>Publicar com controle</h3><p>Versionar, validar remotamente e registrar evolução.</p></div></li>
-        </ol>
-      </div>
+    <section class="ew-section alt" id="prova" aria-labelledby="proof-title">
+      <div class="shell section-header reveal"><p class="section-index">/ 03 — prova</p><span class="header-line"></span><p class="section-aside">fora da família de produtos</p></div>
+      <div class="shell ew-heading"><div class="reveal"><p class="eyebrow">portfolio</p><h2 id="proof-title">Produto mostra sistema.<br /><em>Portfolio mostra repertório.</em></h2></div><p class="reveal reveal-delay">O Portfolio continua ativo, mas com papel próprio: apresentar carreira, cases, decisões e impacto profissional. Ele não é produto OPS e não entra na contagem da família de produtos.</p></div>
+      <div class="shell ew-core-grid reveal"><article class="ew-core-copy"><p class="eyebrow">prova profissional</p><h3>Portfolio</h3><p>Cases de Product Design, UX, sistemas críticos, service design e estratégia organizados para mostrar contexto, raciocínio, trade-offs e resultado.</p><div class="ew-project-links"><a href="https://portfolio.henrico.works/" target="_blank" rel="noopener noreferrer">abrir portfolio ↗</a></div></article><div class="ew-core-stack"><div class="ew-stack-item"><span>papel</span><strong>Provar capacidade profissional.</strong><p>Sem misturar produto próprio com posicionamento de carreira.</p></div><div class="ew-stack-item"><span>publicação</span><strong>Hostinger como produção.</strong><p>GitHub permanece como prova e governança do código.</p></div></div></div>
     </section>
 
-    <section class="governance section-shell" id="estado" aria-labelledby="state-title">
-      <div class="shell section-header reveal">
-        <p class="section-index">/ 05 — estado</p><span class="header-line"></span><p class="section-aside">GitHub · Astro · Hostinger</p>
-      </div>
-      <div class="shell state-grid">
-        <div class="reveal">
-          <p class="eyebrow">execução atual</p>
-          <h2 id="state-title">Publicado.<br /><em>Em reconstrução.</em></h2>
-          <p>O hub está ativo. Portfolio V2, CondoLogPro e PersonalOps entram em reconstrução front-end governada.</p>
-          <a class="button button-outline" href="https://portfolio.henrico.works/" target="_blank" rel="noopener noreferrer">ver portfolio <span>↗</span></a>
-        </div>
-        <div class="status-card reveal reveal-delay">
-          <div class="status-card-head"><span>ecosystem.status</span><strong><i></i> operacional</strong></div>
-          <dl>
-            <div><dt>framework</dt><dd>Astro-first</dd></div>
-            <div><dt>hub</dt><dd>henrico.works</dd></div>
-            <div><dt>portfolio v2</dt><dd>/v2 em branch</dd></div>
-            <div><dt>condologpro</dt><dd>front-end rebuild</dd></div>
-            <div><dt>personalops</dt><dd>front-end rebuild</dd></div>
-            <div><dt>lavapro</dt><dd>pausado</dd></div>
-          </dl>
-        </div>
-      </div>
+    <section class="ew-section deep" id="estado" aria-labelledby="state-title">
+      <div class="shell section-header reveal"><p class="section-index">/ 04 — estado</p><span class="header-line"></span><p class="section-aside">decisão oficial · 28 ago 2026</p></div>
+      <div class="shell ew-heading"><div class="reveal"><p class="eyebrow">arquitetura atual</p><h2 id="state-title">Menos nomes.<br /><em>Mais coerência.</em></h2></div><p class="reveal reveal-delay">LavaPro foi pausado indefinidamente e deixa de ser apresentado como produto do ecossistema. CondoLogPro passa a CondoLogOPS. PersonalOps passa a PersonalTrainerOPS. A família pública fica simples: base henrico.works e três produtos OPS.</p></div>
+      <div class="shell ew-state"><div class="reveal"><div class="ew-note"><strong>HenricoOPS</strong> continua operando nos bastidores. Ele não entra na família comercial de produtos; é a infraestrutura que mantém a família coerente.</div></div><div class="ew-state-list reveal reveal-delay"><div class="ew-state-row"><span>henrico.works</span><strong>base pública</strong><em>ativo</em></div><div class="ew-state-row"><span>MotoristaOPS</span><strong>produto + serviço</strong><em>ativo</em></div><div class="ew-state-row"><span>CondoLogOPS</span><strong>produto condominial</strong><em>ativo</em></div><div class="ew-state-row"><span>PersonalTrainerOPS</span><strong>produto pessoal</strong><em>ativo</em></div><div class="ew-state-row"><span>Portfolio</span><strong>prova profissional</strong><em>ativo</em></div><div class="ew-state-row"><span>LavaPro</span><strong>fora do catálogo de produtos</strong><em>pausado indefinidamente</em></div></div></div>
     </section>
 
-    <section class="about section-shell" id="sobre" aria-labelledby="about-title">
-      <div class="shell section-header reveal">
-        <p class="section-index">/ 06 — operador</p><span class="header-line"></span><p class="section-aside">Henrico Amaral</p>
-      </div>
-      <div class="shell about-grid">
-        <div class="about-mark reveal" aria-hidden="true"><span>H</span><i></i><b>design · produto · operação</b></div>
-        <div class="about-copy reveal reveal-delay">
-          <p class="eyebrow">quem está por trás</p>
-          <h2 id="about-title">Senior Product Designer<br /><em>e operador de sistemas.</em></h2>
-          <p>Trabalho com UX, produto, design systems, service design e IA aplicada para dar forma a problemas densos.</p>
-          <p>O foco não é produzir mais telas. É construir sistemas que tornam decisão, operação e evidência mais claras.</p>
-          <div class="about-tags"><span>Enterprise UX</span><span>Product Strategy</span><span>Sistemas críticos</span><span>IA aplicada</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact section-shell" id="contato" aria-labelledby="contact-title">
-      <div class="shell contact-grid">
-        <div class="reveal"><p class="eyebrow">conversa direta</p><h2 id="contact-title">Complexidade pede <em>estrutura.</em></h2></div>
-        <div class="contact-side reveal reveal-delay">
-          <p>Para trabalho real, produto, operação ou sistemas internos, escreva diretamente.</p>
-          <a class="contact-line" href="mailto:henrico@henrico.works"><span>henrico@henrico.works</span><b>↗</b></a>
-          <a class="contact-line" href="https://www.linkedin.com/in/henrico-amaral/" target="_blank" rel="noopener noreferrer"><span>linkedin.com/in/henrico-amaral</span><b>↗</b></a>
-        </div>
-      </div>
-    </section>
+    <section class="contact section-shell" id="contato" aria-labelledby="contact-title"><div class="shell contact-grid"><div class="reveal"><p class="eyebrow">conversa direta</p><h2 id="contact-title">Sistema, trabalho e <em>prova.</em></h2></div><div class="contact-side reveal reveal-delay"><p>Para produto, operação, sistemas internos ou trabalho de design sênior, escreva diretamente.</p><a class="contact-line" href="mailto:henrico@henrico.works"><span>henrico@henrico.works</span><b>↗</b></a><a class="contact-line" href="https://www.linkedin.com/in/henrico-amaral/" target="_blank" rel="noopener noreferrer"><span>linkedin.com/in/henrico-amaral</span><b>↗</b></a></div></div></section>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <div><a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">H</span><span>henrico</span><i>.</i><span>works</span></a><p>Design is how it works.<br />System is why it endures.</p></div>
-      <div class="footer-links"><a href="#sistema">sistema</a><a href="#projetos">projetos</a><a href="#metodo">método</a><a href="#contato">contato</a></div>
-      <div class="footer-bottom"><span>© 2026 Henrico Amaral</span><span>Astro · GitHub · Hostinger · v0.4.2</span></div>
-    </div>
-  </footer>
-
-  <dialog class="project-dialog" data-dialog>
-    <button class="dialog-close" type="button" aria-label="Fechar detalhes">×</button>
-    <div class="dialog-content">
-      <p class="eyebrow" data-dialog-type></p>
-      <h2 data-dialog-title></h2>
-      <p data-dialog-description></p>
-      <div class="dialog-columns">
-        <div><span>escopo</span><strong data-dialog-scope></strong></div>
-        <div><span>estado</span><strong data-dialog-status></strong></div>
-        <div><span>sinal</span><strong data-dialog-color></strong></div>
-      </div>
-      <div class="dialog-note" data-dialog-note></div>
-    </div>
-  </dialog>
+  <footer class="site-footer"><div class="shell footer-inner"><div><a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">H</span><span>henrico</span><i>.</i><span>works</span></a><p>Base. Produtos. Prova.</p></div><div class="footer-links"><a href="#base">base</a><a href="#produtos">produtos</a><a href="#prova">prova</a><a href="#estado">estado</a><a href="#contato">contato</a></div><div class="footer-bottom"><span>© 2026 Henrico Amaral</span><span>HenricoOPS · Astro · GitHub · v0.5.0</span></div></div></footer>
 
   <script is:inline>
     document.documentElement.classList.add('js-enabled');
-
-    const body = document.body;
-    const header = document.querySelector('[data-header]');
-    const progress = document.querySelector('.scroll-progress span');
-    const menuToggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.main-nav');
-    const dialog = document.querySelector('[data-dialog]');
-
-    const projects = {
-      condologpro: {
-        type: 'produto · operação condominial',
-        title: 'CondoLogPro',
-        description: 'Front-end operacional para portaria, administração, SLA, retirada e evidência.',
-        scope: 'receber · identificar · associar · notificar · retirar',
-        status: 'Front-end rebuild',
-        color: 'Teal #00D8C1 + Amber #FF9F1C',
-        note: 'O produto precisa ser rápido, claro e seguro sob pressão. Toda ação relevante deve deixar rastro.'
-      },
-      personalops: {
-        type: 'produto · sistema pessoal',
-        title: 'PersonalOps',
-        description: 'Front-end calmo para agenda, foco, hábitos, energia, revisão e progresso.',
-        scope: 'planejar · focar · executar · revisar',
-        status: 'Front-end rebuild',
-        color: 'Electric Violet #A78BFA + Gold #FFC83D',
-        note: 'A direção é não performática: sistema, cadência e reflexão antes de gamificação.'
-      },
-      lavapro: {
-        type: 'produto · pausado',
-        title: 'LavaPro',
-        description: 'Projeto pausado indefinidamente. Permanece no mapa histórico, mas não entra no ciclo ativo.',
-        scope: 'sem sprint · sem refactor · sem deploy',
-        status: 'Pausado indefinidamente',
-        color: 'Blue reservado #2EA8FF',
-        note: 'Qualquer retomada exige nova decisão explícita.'
-      }
-    };
-
-    const setScrolled = () => header?.classList.toggle('is-scrolled', window.scrollY > 20);
-    const setProgress = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress) progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-    };
-
-    window.addEventListener('scroll', () => { setScrolled(); setProgress(); }, { passive: true });
-    setScrolled();
-    setProgress();
-
-    menuToggle?.addEventListener('click', () => {
-      const open = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', String(!open));
-      nav?.classList.toggle('is-open', !open);
-      body.classList.toggle('menu-open', !open);
-    });
-
-    nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-      menuToggle?.setAttribute('aria-expanded', 'false');
-      nav?.classList.remove('is-open');
-      body.classList.remove('menu-open');
-    }));
-
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    }), { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-
-    const fillDialog = (key) => {
-      const item = projects[key];
-      if (!item || !dialog) return;
-      dialog.dataset.project = key;
-      dialog.querySelector('[data-dialog-type]').textContent = item.type;
-      dialog.querySelector('[data-dialog-title]').textContent = item.title;
-      dialog.querySelector('[data-dialog-description]').textContent = item.description;
-      dialog.querySelector('[data-dialog-scope]').textContent = item.scope;
-      dialog.querySelector('[data-dialog-status]').textContent = item.status;
-      dialog.querySelector('[data-dialog-color]').textContent = item.color;
-      dialog.querySelector('[data-dialog-note]').textContent = item.note;
-      dialog.showModal();
-    };
-
-    document.querySelectorAll('[data-open-project]').forEach((button) => button.addEventListener('click', () => fillDialog(button.dataset.openProject)));
-    document.querySelector('.dialog-close')?.addEventListener('click', () => dialog?.close());
-    dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce-motion');
+    const body=document.body;const header=document.querySelector('[data-header]');const progress=document.querySelector('.scroll-progress span');const menuToggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.main-nav');
+    const setScrolled=()=>header?.classList.toggle('is-scrolled',window.scrollY>20);const setProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;if(progress)progress.style.transform=`scaleX(${max>0?window.scrollY/max:0})`;};
+    window.addEventListener('scroll',()=>{setScrolled();setProgress();},{passive:true});setScrolled();setProgress();
+    menuToggle?.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')==='true';menuToggle.setAttribute('aria-expanded',String(!open));nav?.classList.toggle('is-open',!open);body.classList.toggle('menu-open',!open);});
+    nav?.querySelectorAll('a').forEach((link)=>link.addEventListener('click',()=>{menuToggle?.setAttribute('aria-expanded','false');nav?.classList.remove('is-open');body.classList.remove('menu-open');}));
+    const observer=new IntersectionObserver((entries)=>entries.forEach((entry)=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.1});document.querySelectorAll('.reveal').forEach((el)=>observer.observe(el));if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce-motion');
   </script>
 </BaseLayout>
