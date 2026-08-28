@@ -1,0 +1,18 @@
+/* Homepage authority guard: neutralize legacy global accents after Pearl Shadow layer. */
+.brand-mark { background: transparent; box-shadow: none; }
+.nav-contact,
+.nav-contact:hover,
+.nav-contact:focus-visible {
+  background: transparent;
+  border-color: rgba(218, 213, 205, .28);
+  color: #F2EFE9;
+}
+.nav-contact:hover,
+.nav-contact:focus-visible { border-color: #C9B89F; }
+.sr-only:focus {
+  background: #C9B89F;
+  color: #17120E;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+}
