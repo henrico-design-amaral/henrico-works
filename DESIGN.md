@@ -6,9 +6,9 @@ Last review: 2026-08-28
 
 ## 1. Design thesis
 
-`henrico.works` is a technical-editorial public surface for Henrico Amaral's work, products and operating system.
+`henrico.works` is the public base of the ecosystem: a technical-editorial surface for Henrico Amaral's work, products and operating system.
 
-It must feel authored, sober, mature and structurally clear. It is not a startup template, agency portfolio, dashboard skin or AI-tool showcase.
+It must feel authored, sober, mature, stable and structurally clear. It is not a startup template, agency portfolio, dashboard skin, AI-tool showcase or a fourth product competing with the product family.
 
 Structural phrase:
 
@@ -24,7 +24,8 @@ Use Pearl Shadow as the primary visual world:
 - Pearl typography as the active reading layer;
 - Sand/Mocha as restrained signals, not decorative metallic accents;
 - thin rules and editorial alignment instead of card-heavy containment;
-- large but controlled typography, never oversized simply to create impact;
+- controlled typography, never oversized simply to create impact;
+- no microscopic metadata used to simulate sophistication;
 - strong rhythm created by content density and section tone, not gratuitous effects;
 - technical micro-labels as secondary structure;
 - no visible blue, green, cyan, purple, orange, amber, copper, honey or gold identity accents.
@@ -51,20 +52,29 @@ Borders use Pearl at 12–32% opacity. Shadows are generally avoided; hierarchy 
 
 ## 4. Typography
 
-The type system mirrors the professional portfolio:
+The typography must communicate foundation, structure and continuity before personality.
 
-- Display: **Syne** — headlines and major statements.
-- Body/UI: **Inter** — paragraphs, navigation, supporting content.
-- Technical labels: **JetBrains Mono** — metadata, indexes, status and system language.
+Canonical families:
+
+- Primary / display / body / UI: **IBM Plex Sans** — stable, rational and readable across hierarchy levels.
+- Technical labels / metadata / indexes: **IBM Plex Mono** — reserved for genuinely technical structure.
+
+Do not add a third display family without a documented visual reason. Expressiveness must come from hierarchy, composition, rhythm and content, not from a decorative typeface.
 
 Rules:
 
-- Hero display: 58–108px depending on viewport, line-height ~0.94.
-- Section headings: 48–88px maximum range, generally 9–13ch.
-- Body: 16–19px, line-height 1.6–1.75, readable measure 45–65ch.
-- Technical labels: 10–12px, uppercase, deliberate tracking.
-- Tight display tracking is allowed; body tracking stays neutral.
+- Hero: 56–72px on desktop; mobile 42–55px depending on viewport.
+- Section headings: 38–58px desktop; 34–45px mobile.
+- Product titles: 28–38px.
+- Supporting statements: 20–34px depending on role.
+- Body: 16–18px, line-height 1.58–1.72, readable measure 45–65ch.
+- Navigation and functional labels: 12–14px.
+- Technical metadata: 12px minimum when it carries information; decorative microcopy should be removed rather than shrunk.
+- Display weights should normally remain 500–600. Avoid inflated boldness as a substitute for hierarchy.
+- Headline tracking may tighten modestly; body tracking stays essentially neutral.
 - Never use `Eu ...` as a headline. Titles describe the problem, principle or outcome.
+
+The acceptance target is a visible middle range: no billboard-scale headings and no footnote-scale interface text.
 
 ## 5. Layout principles
 
@@ -78,6 +88,8 @@ Use asymmetry with purpose, not decoration. Preferred structures:
 - thin rules as grouping devices;
 - alternating warm tonal fields for section boundaries;
 - evidence close to the claim it supports.
+
+Because `henrico.works` is the base of the ecosystem, its composition should feel like a stable framework that connects products, proof and infrastructure. It should not mimic the visual personality of any single child product.
 
 Avoid:
 
@@ -164,12 +176,13 @@ Mobile is a designed state, not compressed desktop.
 - Architecture becomes stacked records with labels hidden when redundant.
 - Navigation becomes a clear overlay/list with touch-friendly rows.
 - Text measure remains readable and section spacing contracts without losing hierarchy.
+- Mobile typography must preserve the same middle-range hierarchy rather than collapsing into either oversized display or tiny labels.
 
 ## 11. Reference principles
 
 References inform principles, never literal copying.
 
-- **Henrico Portfolio**: source of typography, warm editorial atmosphere, evidence-led professional language and section rhythm.
+- **Henrico Portfolio**: source of warm editorial atmosphere, evidence-led professional language and section rhythm; typography is no longer inherited automatically.
 - **Sanity DESIGN.md analysis**: precise technical labels, disciplined typography and structured dark surfaces. Do not copy its cool/neon palette.
 - **Runway DESIGN.md analysis**: interface restraint, editorial pacing and no-shadow philosophy. Do not imitate cinematic imagery when no real asset supports it.
 - **Vercel DESIGN.md analysis**: explicit spacing/type tokens and precise interaction hierarchy. Do not inherit its black/white identity.
@@ -183,6 +196,9 @@ A public revision is blocked when it:
 - uses generic card choreography;
 - uses an `Eu ...` headline;
 - makes internal architecture the first thing a visitor must decode;
+- treats henrico.works as a fourth product instead of the public base;
+- uses hero/headline scale above the controlled range without documented exception;
+- uses functional or informative text below 12px;
 - has no real evidence;
 - lacks responsive treatment;
 - builds successfully but has not received visual QA.
