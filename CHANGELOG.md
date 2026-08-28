@@ -7,6 +7,32 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- `DESIGN.md` canônico para consumo de agentes, derivado da autoridade Pearl Shadow do projeto.
+- `docs/design/HOMEPAGE_DESIGN_CONTRACT_2026-08-28.md` com Reference Pack, arquitetura de informação, composição, responsividade e critérios de aceite V3.
+- Evidência operacional do diagnóstico e da correção visual em `ops/evidence/2026-08-28-pearl-shadow-redesign.md`.
+
+### Changed
+- Home reconstruída como dossier técnico-editorial, substituindo a composição genérica de dashboard/cards por ledger de produtos, índice factual, linhas editoriais e prova profissional real.
+- Hierarquia tipográfica realinhada ao Portfolio com Syne para display, Inter para leitura e JetBrains Mono para metadados.
+- MotoristaOPS, CondoLogOPS e PersonalTrainerOPS passam a ser apresentados pelo problema operacional, tese e estrutura de cada produto, sob uma única identidade henrico.works.
+- HenricoOPS retorna ao papel de infraestrutura de bastidores; Portfolio volta ao papel de prova profissional com acesso direto aos cases Petrobras, Ambev e Bayer.
+- Copy principal passa a obedecer à regra de marca sem títulos em primeira pessoa e recupera a frase estrutural `Interfaces são consequência. Estrutura é o produto.`.
+
+### Fixed
+- Removidos da camada pública ativa os acentos dourado/amarelo, cyan e roxo que contrariavam Pearl Shadow v2.
+- Neutralizados estados residuais herdados de `global.css` no header, navegação e skip-link por meio de `pearl-shadow-guard.css` carregado por último.
+- Reduzido o excesso de escala tipográfica e de contenção visual sem função.
+
+### Validation
+- PR #15: `Astro check and build` concluído com sucesso antes do merge.
+- PR #16: hardening dos estados residuais concluído com `Astro check and build` em sucesso.
+- `main` após os dois merges: `ebe4e56a3ecd51193a3fdb7bdd598c97a1ba1862`.
+
+### Deployment
+- A Hostinger continua configurada para acompanhar `main`, porém a verificação pública em 2026-08-28 ainda retornava a versão anterior `v0.5.0` (`Uma base. Três produtos.`).
+- O redesenho não é considerado publicado nem visualmente encerrado até a URL pública refletir o novo build e passar por QA renderizado desktop/mobile.
+
 ## [0.4.0] — 2026-07-21
 
 ### Added
