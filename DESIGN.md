@@ -1,35 +1,61 @@
 # DESIGN.md — henrico.works
 
 Status: ACTIVE
-Authority: `docs/brand.md` + approved Pearl Shadow ADRs
-Last review: 2026-08-28
+Authority: `docs/brand.md` + approved Pearl Shadow ADRs + canonical product authorities
+Last review: 2026-08-29
 
 ## 1. Design thesis
 
-`henrico.works` is a technical-editorial public surface for Henrico Amaral's work, products and operating system.
+`henrico.works` is the public base of the ecosystem: the parent surface that connects the three active products, HenricoOPS infrastructure and professional proof.
 
-It must feel authored, sober, mature and structurally clear. It is not a startup template, agency portfolio, dashboard skin or AI-tool showcase.
+It must feel authored, sober, mature, precise and visually stronger than any child surface. It is not a startup template, agency portfolio, dashboard skin, AI-tool showcase or a long editorial document disguised as a landing page.
 
 Structural phrase:
 
 > Interfaces são consequência. Estrutura é o produto.
 
-The page should communicate that design is the visible result of a deeper operating logic: context, rules, decisions, systems, execution and evidence.
+The homepage must make structure visible through composition, product evidence and real operating models — not through paragraphs explaining that structure exists.
 
-## 2. Visual atmosphere
+## 2. Source precedence and truth gate
+
+No product description may be invented, reconstructed from chat memory or inferred from its name.
+
+Before any homepage copy, diagram or visual representation of a product, use this precedence:
+
+1. current canonical product authority in the product repository;
+2. current HenricoOPS project registry and sources-of-truth mapping;
+3. current henrico.works ecosystem documentation reconciled against 1 and 2;
+4. historical documents only as non-authoritative reference.
+
+Known canonical source for PersonalTrainerOPS:
+
+- `henrico-design-amaral/personalops:PRODUCT.md`
+
+PersonalTrainerOPS is a SaaS for personal trainers/professors to manage students, prescribe and track training, operate their own workspace and provide an authenticated student portal.
+
+Explicitly false and blocked for PersonalTrainerOPS:
+
+- life manager;
+- personal productivity system;
+- habits manager;
+- energy/focus/review dashboard;
+- generic personal routine planner.
+
+When a stale statement conflicts with the canonical source, remove the stale statement instead of preserving it as an alternate interpretation.
+
+## 3. Visual atmosphere
 
 Use Pearl Shadow as the primary visual world:
 
 - warm dark fields instead of neutral black/gray;
 - Pearl typography as the active reading layer;
 - Sand/Mocha as restrained signals, not decorative metallic accents;
-- thin rules and editorial alignment instead of card-heavy containment;
-- large but controlled typography, never oversized simply to create impact;
-- strong rhythm created by content density and section tone, not gratuitous effects;
-- technical micro-labels as secondary structure;
+- strong composition and real visual evidence instead of card-heavy containment;
+- controlled typography, never billboard scale simply to create impact;
+- no microscopic metadata used to simulate sophistication;
 - no visible blue, green, cyan, purple, orange, amber, copper, honey or gold identity accents.
 
-## 3. Canonical palette
+## 4. Canonical palette
 
 ```text
 Root          #17120E
@@ -47,103 +73,130 @@ Sand          #C9B89F
 Mocha         #A88767
 ```
 
-Borders use Pearl at 12–32% opacity. Shadows are generally avoided; hierarchy comes from tone, rule, spacing and composition.
+Borders use Pearl at 12–32% opacity. Shadows are generally avoided; hierarchy comes from tone, rule, spacing, content and composition.
 
-## 4. Typography
+## 5. Typography
 
-The type system mirrors the professional portfolio:
+Typography must communicate foundation, structure and continuity before personality.
 
-- Display: **Syne** — headlines and major statements.
-- Body/UI: **Inter** — paragraphs, navigation, supporting content.
-- Technical labels: **JetBrains Mono** — metadata, indexes, status and system language.
+Canonical families for the current rebuild:
+
+- Primary / display / body / UI: **IBM Plex Sans**.
+- Technical labels / metadata / indexes: **IBM Plex Mono**.
 
 Rules:
 
-- Hero display: 58–108px depending on viewport, line-height ~0.94.
-- Section headings: 48–88px maximum range, generally 9–13ch.
-- Body: 16–19px, line-height 1.6–1.75, readable measure 45–65ch.
-- Technical labels: 10–12px, uppercase, deliberate tracking.
-- Tight display tracking is allowed; body tracking stays neutral.
-- Never use `Eu ...` as a headline. Titles describe the problem, principle or outcome.
+- Hero: 56–74px desktop; 42–55px mobile.
+- Section headings: 38–52px desktop; 32–44px mobile.
+- Product titles: 28–38px.
+- Supporting statements: 20–26px.
+- Body: 16–18px, line-height 1.58–1.72, readable measure 45–65ch.
+- Navigation and informative labels: 12–14px.
+- No functional or informative text below 12px.
+- Display weights normally 500–600.
+- Never use `Eu ...` as a headline.
 
-## 5. Layout principles
+The acceptance target is a visible middle range: no billboard-scale headings and no footnote-scale interface text.
 
-Desktop content width: max 1344px.
+## 6. Composition standard
 
-Use asymmetry with purpose, not decoration. Preferred structures:
+The homepage must not repeat one spatial formula across sections.
 
-- editorial split with one dominant text block and one factual index;
-- ledgers/tables for structured information;
-- horizontal project rows instead of repeated equal cards;
-- thin rules as grouping devices;
-- alternating warm tonal fields for section boundaries;
-- evidence close to the claim it supports.
+Every major section needs a distinct visual job and composition that follows that job.
 
-Avoid:
+Required composition roles:
 
-- repeated three-card SaaS grids;
-- dashboard-like panels used as decoration;
-- huge empty sections whose only purpose is scroll length;
-- random gradients or glowing effects;
-- every section using the same composition;
-- fake metrics, fake testimonials or invented proof;
-- explanatory taxonomies before the visitor understands why they matter.
+- **Hero:** proposition + compact ecosystem visualization. It must establish the parent/base relationship in the first viewport.
+- **Products:** each product gets a product-specific operating visualization derived from real functionality. Do not render three identical rows/cards.
+- **HenricoOPS:** show the control-plane relationship `intent/context -> orchestrator -> capabilities -> validation -> evidence` as a system, not as prose.
+- **Professional proof:** cases use an evidence-led treatment different from the product area. Portfolio remains proof, not a fourth product.
+- **Contact:** compact close, not another full editorial chapter.
 
-## 6. Interaction and motion
+Blocked compositions:
 
-Motion should clarify hierarchy only.
+- headline-left / paragraph-right repeated section after section;
+- equal repeated SaaS cards for the three products;
+- decorative dashboard panels with invented metrics;
+- diagrams that misrepresent product scope;
+- giant empty vertical bands whose primary effect is scroll length;
+- text-only product explanations when a truthful operating visualization can be shown;
+- every section using the same background, grid, alignment and density.
 
-- Reveal distance: approximately 8–16px.
-- Duration: 500–750ms with a soft ease.
-- Hover: type/border state changes and at most a subtle 1–2px translation.
+## 7. Product visualization contract
+
+A visual product block must represent real capabilities only.
+
+### MotoristaOPS
+
+May visualize:
+
+- public acquisition/service surface;
+- agenda and commitments;
+- route/context;
+- operational dashboard;
+- closing, revenue and costs.
+
+### CondoLogOPS
+
+May visualize:
+
+- receiving;
+- identification/association;
+- notification;
+- withdrawal;
+- evidence/history;
+- separation between marketing and operational product when useful.
+
+### PersonalTrainerOPS
+
+May visualize only the canonical personal-training operation, including:
+
+- professor workspace;
+- students;
+- exercise/training library;
+- training prescription;
+- assisted execution, series, repetitions, load, RPE and timer;
+- frequency, adherence, progress and history;
+- post-workout feedback;
+- student profile/evolution;
+- financial operation of the professor workspace;
+- authenticated student portal.
+
+Do not visualize habits, life planning, productivity, generic focus or energy tracking as PersonalTrainerOPS functionality.
+
+## 8. Interaction and motion
+
+Motion clarifies hierarchy only.
+
+- Reveal distance: 8–16px.
+- Duration: 500–750ms with soft ease.
+- Hover: type/border state changes and at most subtle 1–2px translation.
 - No parallax, perpetual animation, cursor gimmicks or stacked effects.
-- `prefers-reduced-motion` must remove non-essential motion.
+- `prefers-reduced-motion` removes non-essential motion.
 - Keyboard focus is visible using Sand.
 
-## 7. Information hierarchy
+## 9. Information hierarchy
 
 Homepage sequence:
 
-1. Position — what kind of work this is and the structural thesis.
-2. Evidence — professional history/products/core system.
-3. Products — three real products and the operation each organizes.
-4. System — HenricoOPS as invisible infrastructure, not a commercial product.
-5. Proof — real professional cases in Portfolio.
-6. Architecture — simple relationship between base, products, infrastructure and proof.
-7. Contact — direct professional path.
+1. Base — what henrico.works connects and why it exists.
+2. Products — three real operational products with truthful product-specific visualizations.
+3. HenricoOPS — operational infrastructure behind consistency and delivery.
+4. Proof — professional evidence in Portfolio/cases.
+5. Contact — direct professional path.
 
-The visitor should not need to understand internal HenricoOPS terminology before understanding Henrico Amaral's work.
+Architecture should be understood visually before it is explained textually. Avoid a separate architecture section when the same relationship is already clear from the hero and HenricoOPS block.
 
-## 8. Product presentation
-
-Official family:
-
-- MotoristaOPS
-- CondoLogOPS
-- PersonalTrainerOPS
-
-HenricoOPS is infrastructure. Portfolio is proof. LavaPro is outside the active product catalog.
-
-Product components should communicate:
-
-- the real problem;
-- the operating thesis;
-- current state;
-- concrete system layers;
-- real link when available.
-
-Do not give each product an unrelated visual accent. The parent `henrico.works` identity remains dominant.
-
-## 9. Copy rules
+## 10. Copy rules
 
 Copy is direct, technical-editorial and evidence-led.
 
 Do:
 
 - use short, concrete statements;
-- explain cost, trade-off, system or consequence;
+- explain real operation and consequence;
 - prefer nouns/verbs over adjectives;
-- use real project vocabulary;
+- use canonical project vocabulary;
 - place proof near claims.
 
 Do not:
@@ -151,40 +204,51 @@ Do not:
 - use generic AI/agency copy;
 - say “revolucionário”, “transformador”, “disruptivo” or equivalent filler;
 - over-explain obvious points;
-- repeat the same idea in heading, paragraph and card;
-- use decorative microcopy solely to fill space.
+- repeat the same idea in heading, paragraph and visual;
+- use decorative microcopy solely to fill space;
+- reconstruct product scope from memory when authority is available.
 
-## 10. Responsive composition
+## 11. Responsive composition
 
 Mobile is a designed state, not compressed desktop.
 
-- Hero becomes single-column; factual index follows the proposition.
-- Evidence becomes a vertical ledger.
-- Product rows become linear blocks; status moves to the top line.
-- Architecture becomes stacked records with labels hidden when redundant.
-- Navigation becomes a clear overlay/list with touch-friendly rows.
-- Text measure remains readable and section spacing contracts without losing hierarchy.
+- Hero becomes single-column; ecosystem visualization follows proposition.
+- Product visualizations recompose independently based on their information model.
+- HenricoOPS flow stacks while preserving sequence.
+- Case rows become readable records, not squeezed tables.
+- Navigation becomes touch-friendly.
+- No horizontal overflow.
+- The middle-range typography hierarchy remains intact.
 
-## 11. Reference principles
+## 12. Reference principles
 
 References inform principles, never literal copying.
 
-- **Henrico Portfolio**: source of typography, warm editorial atmosphere, evidence-led professional language and section rhythm.
-- **Sanity DESIGN.md analysis**: precise technical labels, disciplined typography and structured dark surfaces. Do not copy its cool/neon palette.
-- **Runway DESIGN.md analysis**: interface restraint, editorial pacing and no-shadow philosophy. Do not imitate cinematic imagery when no real asset supports it.
-- **Vercel DESIGN.md analysis**: explicit spacing/type tokens and precise interaction hierarchy. Do not inherit its black/white identity.
-- **Taste Skill redesign guidance**: anti-generic audit, targeted hierarchy fixes and rejection of repeated card templates. Do not treat it as a visual brand.
+- **getdesign.md / DESIGN.md collection:** explicit visual contracts and reusable design intelligence.
+- **Stripe:** product is demonstrated through interface/system evidence; strong density with calm hierarchy.
+- **Microsoft:** parent-platform clarity across multiple product families.
+- **Confluence / Atlassian:** scan-friendly information architecture and clear product communication.
+- **ThemeForest:** anti-template benchmark; learn commercial section variety but reject interchangeable marketplace styling.
+- **Henrico Portfolio:** warm editorial atmosphere and real proof, without duplicating the Portfolio itself.
+- **Sanity / Runway / Vercel / Taste:** secondary principles for restraint, typography, spacing and anti-generic review.
 
-## 12. Acceptance
+External references never override product truth or Pearl Shadow authority.
+
+## 13. Acceptance
 
 A public revision is blocked when it:
 
 - violates Pearl Shadow color authority;
+- contains product claims that are not supported by canonical product sources;
+- repeats the same composition through most major sections;
 - uses generic card choreography;
-- uses an `Eu ...` headline;
-- makes internal architecture the first thing a visitor must decode;
+- treats henrico.works as a fourth product instead of the parent/base;
+- treats HenricoOPS as a commercial product;
+- uses hero/headline scale above the controlled range without documented exception;
+- uses functional or informative text below 12px;
 - has no real evidence;
+- lacks product-specific visual proof;
 - lacks responsive treatment;
-- builds successfully but has not received visual QA.
+- builds successfully but has not received rendered desktop/mobile Visual QA.
 
-Code validity is necessary, not sufficient.
+Code validity is necessary, not sufficient. `GOOD_ENOUGH` is not an acceptance state for this surface.
