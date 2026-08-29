@@ -6,7 +6,9 @@ Visual class: V3 public surface
 
 ## Why this contract exists
 
-The previous homepage iterations passed technical validation but diverged from the project's own visual and writing authority. The main failures were oversized hierarchy, repeated card/panel choreography, promotional yellow/gold emphasis, unrelated product accent colors and headings written in first person despite the brand rule against `Eu ...` titles.
+`henrico.works` is the public base of the ecosystem. Its visual quality therefore cannot trail the products it introduces. MotoristaOPS, CondoLogOPS, PersonalTrainerOPS and the professional Portfolio may each have their own personality, but the parent surface must demonstrate the highest level of structural clarity, restraint, craft and finish in the ecosystem.
+
+The previous homepage iterations passed technical validation but diverged from the project's own visual and writing authority. The main failures were oversized hierarchy, microscopic metadata, repeated card/panel choreography, promotional accents, unrelated product colors and first-person headings.
 
 This redesign treats those failures as blocking defects, not polish items.
 
@@ -15,216 +17,159 @@ This redesign treats those failures as blocking defects, not polish items.
 1. `docs/brand.md`
 2. `docs/decisions/0002-pearl-shadow-visual-system.md`
 3. `DESIGN.md`
-4. Portfolio visual language and real case evidence
-5. HenricoOPS `LANDING_PAGE_EXCELLENCE_GATE` and `VISUAL_ARCHITECTURE_GATE`
+4. HenricoOPS Orchestrator + project routing profile
+5. HenricoOPS `LANDING_PAGE_EXCELLENCE_GATE` + `henrico-ui-anti-slop`
+6. Portfolio real evidence and ecosystem architecture
+7. External references as principle sources only
 
 External references never outrank project authority.
+
+## Foundation standard
+
+The homepage must read as a stable operating base, not as another child product, a second portfolio, a startup template or an AI showcase.
+
+Required qualities:
+- calm confidence instead of visual shouting;
+- medium-range type hierarchy with no billboard headlines or microscopic labels;
+- strong alignment, rhythm and spacing before decoration;
+- few visual devices, repeated consistently;
+- real information used as structure rather than ornamental cards;
+- subtle interaction craft with visible focus and reduced-motion support;
+- desktop, tablet and mobile treated as designed states;
+- visual quality must be at least as disciplined as any child product.
 
 ## Reference Pack
 
 ### R1 — Henrico Portfolio
+Principles: warm editorial atmosphere, real evidence close to claims, serious professional tone, deliberate section rhythm.
+Application: use proof and cases as evidence, not as decorative thumbnails.
+Do not copy: case-study compositions or portfolio-specific positioning.
 
-Source: `henrico-design-amaral/portfolio`
+### R2 — getdesign.md / DESIGN.md model
+Principles: design decisions should be explicit, reusable and machine-readable enough to prevent agents from drifting into generic layouts.
+Application: maintain this contract + root DESIGN.md as execution constraints.
+Do not copy: third-party visual identity.
 
-Principles extracted:
-- Syne + Inter + JetBrains Mono role separation;
-- warm Pearl / coffee tonal field;
-- strong editorial section headers;
-- concrete evidence and cases close to claims;
-- professional copy focused on complex systems rather than personal promotion.
+### R3 — Stripe
+Principles: high information density without visual confusion; clear hierarchy between proposition, product capabilities and proof; polished micro-interactions; strong compositional confidence.
+Application: make the first screen immediately legible, keep secondary information structured, and use interaction polish only where it improves orientation.
+Do not copy: Stripe gradients, illustration language, branded color system or product-specific motifs.
 
-Application:
-- same typographic family roles;
-- restrained warm palette;
-- case strip using Petrobras, Ambev and Bayer as real evidence.
+### R4 — Microsoft
+Principles: structural navigation, predictable information hierarchy, clear relationship between parent platform and multiple product families, strong consistency at large ecosystem scale.
+Application: henrico.works acts as the parent system and must organize products without visually competing with them.
+Do not copy: Fluent visual identity, Microsoft color system or component styling.
 
-Do not copy:
-- portfolio-specific case compositions;
-- motion details that only make sense inside case studies;
-- professional-repositioning content that would turn henrico.works into a duplicated portfolio.
+### R5 — Atlassian Confluence
+Principles: information architecture is visible, scanning is easy, product/system concepts are explained with disciplined content blocks and navigational continuity.
+Application: use ledgers, rows and factual indexes where structure matters.
+Do not copy: Atlassian illustration, blue identity or product UI chrome.
 
-### R2 — Sanity DESIGN.md analysis
+### R6 — ThemeForest benchmark scan
+Principles extracted by rejection: many templates rely on repeated hero/card/testimonial choreography and visual effects that create instant polish but weak authorship.
+Application: use the benchmark as an anti-template control. If a section could be replaced by a generic marketplace template without losing meaning, redesign it.
+Do not copy: marketplace template layouts, decorative SaaS grids, fake proof or stock-led direction.
 
-Source: VoltAgent `awesome-design-md/design-md/sanity/DESIGN.md`
-
-Principles extracted:
-- disciplined technical metadata;
-- tight display hierarchy paired with readable body text;
-- restrained dark surfaces and structural rules;
-- large sections separated by rhythm, not excessive decoration.
-
-Application:
-- factual right-column hero index;
-- monospace section markers/status;
-- thin-rule grouping and ledger structures.
-
-Do not copy:
-- neon colors;
-- Sanity brand typography;
-- developer-tool visual identity.
-
-### R3 — Runway DESIGN.md analysis
-
-Source: VoltAgent `awesome-design-md/design-md/runwayml/DESIGN.md`
-
-Principles extracted:
-- interface should recede behind content;
-- zero-shadow / low-decoration depth system;
-- editorial rhythm and asymmetry;
-- typography controlled by scale and spacing rather than component chrome.
-
-Application:
-- remove decorative dashboard cards;
-- no box shadows;
-- use tonal section changes, text and rules to create depth.
-
-Do not copy:
-- cinematic-media dependence;
-- film/AI-creative branding;
-- photographic treatment without authentic project assets.
-
-### R4 — Vercel DESIGN.md analysis
-
-Source: VoltAgent `awesome-design-md/design-md/vercel/DESIGN.md`
-
-Principles extracted:
-- explicit spacing scale;
-- concise type hierarchy;
-- disciplined small controls;
-- predictable responsive collapse.
-
-Application:
-- reduced number of type levels;
-- 44px minimum action height;
-- controlled section padding;
-- purposeful mobile recomposition.
-
-Do not copy:
-- monochrome Vercel identity;
-- gradient brand motifs;
-- pill-heavy controls.
-
-### R5 — Taste Skill redesign guidance
-
-Source: `leonxlnx/taste-skill`
-
-Principles extracted:
-- audit the existing design before styling;
-- attack generic layout and card repetition;
-- fix hierarchy/palette/layout before micro-polish;
-- prefer asymmetry and real content;
-- use motion only when it adds meaning.
-
-Application:
-- replaced product card mosaic with ledger rows;
-- replaced visual “ecosystem dashboard” with a factual index;
-- removed per-product rainbow accents.
-
-Do not copy:
-- any prescriptive aesthetic that conflicts with Pearl Shadow.
+### R7 — Sanity / Runway / Vercel / Taste Skill
+Principles: disciplined technical metadata, low-decoration surfaces, editorial pacing, explicit spacing/type scales, anti-generic audit and purposeful responsive collapse.
+Application: restrained tonal fields, thin rules, controlled type, no shadow-heavy component chrome.
+Do not copy: their brands, palettes or proprietary motifs.
 
 ## Information Architecture
 
-### Primary visitor question
+Primary visitor question: “What is this base, what is being built, how is it structured, and where is the evidence?”
 
-“What does Henrico build/do, how is the work structured, and where is the evidence?”
-
-### Section sequence
-
-1. **Position** — structural thesis + concise explanation + direct navigation.
-2. **Evidence summary** — 15+ years / 3 products / 1 operational core.
-3. **Positioning statement** — why design and operation are inseparable.
-4. **Products** — three operational problems, no generic cards.
-5. **System** — HenricoOPS as supporting infrastructure.
-6. **Professional proof** — Portfolio + real cases.
-7. **Architecture** — simple table to clarify roles only after value is understood.
-8. **Contact** — direct professional channel.
+Sequence:
+1. Position / base definition.
+2. Evidence summary.
+3. Structural point of view.
+4. Products.
+5. HenricoOPS as operational infrastructure.
+6. Professional proof.
+7. Ecosystem architecture.
+8. Contact.
 
 ## Page Design Contract
 
 ### Visual world
-
-Pearl Shadow only. One parent identity across all product sections.
+Pearl Shadow only. One parent identity across all sections.
 
 ### Typography
-
-- Syne: display/section/product statements.
-- Inter: body/navigation.
-- JetBrains Mono: metadata/status/indexes.
+- IBM Plex Sans: primary, display, body and UI.
+- IBM Plex Mono: metadata/index/status only.
+- No third decorative family.
+- Hero desktop: 56–72px.
+- Section headings desktop: 38–58px.
+- Product titles: 28–38px.
+- Body: 16–18px.
+- Functional labels and informative metadata: 12–14px.
+- Informative text below 12px is blocking.
 
 ### Composition
-
 - max content width: 1344px;
-- hero split: dominant thesis + factual index;
+- hero: dominant thesis + factual architecture index;
 - product presentation: ledger rows, not cards;
-- architecture presentation: table/records;
+- architecture: table/records;
 - proof: linked case strip;
 - no decorative dashboard panels;
-- no equal three-column card grid for primary content;
-- no shadows.
+- no equal three-column primary card grid;
+- no shadows as hierarchy substitute;
+- no empty sections used only to create dramatic scroll length.
 
 ### Color
-
-Only Pearl Shadow canonical warm neutrals and Sand/Mocha support.
-
-Explicitly blocked in visible active identity:
-- gold/yellow;
-- blue/cyan;
-- green;
-- purple;
-- orange/copper/amber.
+Only Pearl Shadow canonical warm neutrals and restrained Sand/Mocha support.
+Blocked as active identity: visible gold/yellow, blue/cyan, green, purple, orange/copper/amber.
 
 ### Copy
-
 - no `Eu ...` headings;
 - no invented metrics;
 - no AI filler;
-- evidence near claim;
-- products described through operations and consequences.
+- no repeated thesis across heading/body/card;
+- products described through operations and consequences;
+- base role should be explicit before internal architecture terminology.
 
-### Motion
-
-- short reveal only (14px default);
-- subtle hover feedback;
+### Motion and interaction
+- short reveal only;
+- hover/focus/active states intentional;
+- no `transition: all`;
 - reduced-motion supported;
-- no continuous motion or parallax.
+- no continuous motion, parallax or cursor gimmicks.
 
 ## Responsive Composition Spec
 
 ### Desktop ≥ 981px
-
-- split hero;
-- evidence in 3-column row;
-- product ledger in number/body/metadata columns;
-- split system/proof/architecture/contact layouts.
+- split hero with balanced text/index proportions;
+- evidence in 3-column ledger;
+- product rows in number/body/metadata columns;
+- system/proof/architecture/contact use purposeful split layouts.
 
 ### Tablet 761–980px
-
-- major split layouts collapse to one column;
-- positioning preserves marker + content two-column rhythm;
-- product row keeps number + body with metadata under body;
-- cases stack.
+- primary split layouts collapse to one column;
+- product metadata moves below product body;
+- content measure remains controlled;
+- no tiny desktop labels preserved solely for density.
 
 ### Mobile ≤ 760px
-
 - one-column hero and content;
 - evidence becomes vertical records;
-- product status becomes horizontal top-line metadata;
-- architecture table becomes individual labeled records;
-- navigation becomes a full-width list below the header;
-- headline scale caps below desktop display range;
+- product status becomes horizontal metadata;
+- architecture becomes stacked records;
+- navigation becomes a clear touch-friendly list;
+- headline stays in the 42–55px target range where viewport allows;
 - no horizontal overflow.
 
 ## Acceptance checklist
 
-- [ ] Astro check passes.
-- [ ] Astro build passes.
-- [ ] No prohibited active colors in the homepage visual layer.
+- [x] Astro check passes for initial typography branch revision.
+- [x] Astro build passes for initial typography branch revision.
+- [ ] Updated reference-driven refinement CI passes.
+- [ ] No prohibited active colors in homepage visual layer.
+- [ ] No informative text below 12px.
 - [ ] No `Eu ...` headings.
-- [ ] Desktop visual QA completed.
-- [ ] Mobile visual QA completed.
+- [ ] Desktop rendered visual QA completed.
+- [ ] Mobile rendered visual QA completed.
 - [ ] Anti-generic review completed.
 - [ ] Public URL verified after merge/deploy.
 - [ ] Remaining limitations documented.
 
-The page is not accepted on build success alone.
+The page is not accepted on build success alone. `GOOD_ENOUGH` is not an acceptance state for this surface.
