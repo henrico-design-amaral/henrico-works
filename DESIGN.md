@@ -1,120 +1,108 @@
 # DESIGN.md — henrico.works
 
 Status: ACTIVE
-Authority: `docs/brand.md` + approved Pearl Shadow ADRs
-Last review: 2026-08-28
+Authority: `docs/brand.md` + approved ADRs
+Last review: 2026-08-30
 
 ## 1. Design thesis
 
 `henrico.works` is a technical-editorial public surface for Henrico Amaral's work, products and operating system.
 
-It must feel authored, sober, mature and structurally clear. It is not a startup template, agency portfolio, dashboard skin or AI-tool showcase.
+It must feel authored, mature, factual and structurally clear. It is not a startup template, agency portfolio, dashboard skin or AI-tool showcase.
 
-Structural phrase:
+Current public thesis:
+
+> Trabalho real. Produtos próprios. Sistema por trás.
+
+Structural principle:
 
 > Interfaces são consequência. Estrutura é o produto.
 
-The page should communicate that design is the visible result of a deeper operating logic: context, rules, decisions, systems, execution and evidence.
+## 2. Operational System V4
 
-## 2. Visual atmosphere
+The 2026-08-30 approved homepage direction supersedes the V3 homepage color restriction that blocked all yellow/gold signals.
 
-Use Pearl Shadow as the primary visual world:
+The page uses a near-black operational field, Pearl reading colors and one controlled vivid signal:
 
-- warm dark fields instead of neutral black/gray;
-- Pearl typography as the active reading layer;
-- Sand/Mocha as restrained signals, not decorative metallic accents;
-- thin rules and editorial alignment instead of card-heavy containment;
-- large but controlled typography, never oversized simply to create impact;
-- strong rhythm created by content density and section tone, not gratuitous effects;
-- technical micro-labels as secondary structure;
-- no visible blue, green, cyan, purple, orange, amber, copper, honey or gold identity accents.
+- Root `#0C0D0D`
+- Surface `#121313`
+- Surface 2 `#171818`
+- Pearl `#F2EADC`
+- Pearl secondary `#C9C2B7`
+- Muted `#96938D`
+- Signal Yellow `#FFC83D`
 
-## 3. Canonical palette
+Signal Yellow is restricted to wordmark emphasis, primary CTA, focus, small status/evidence accents and restrained borders. It must remain a minority of visible area.
 
-```text
-Root          #17120E
-Deep          #120F0C
-Section       #211A14
-Band          #2B2118
-Warm          #34271C
-Pearl 50      #F2EFE9
-Pearl 100     #EDE7DE
-Pearl Base    #DAD5CD
-Pearl Muted   #BFAF98
-Pearl Soft    #A89178
-Pearl Faint   #7D6F62
-Sand          #C9B89F
-Mocha         #A88767
-```
+## 3. Typography
 
-Borders use Pearl at 12–32% opacity. Shadows are generally avoided; hierarchy comes from tone, rule, spacing and composition.
+- Display: **Syne**
+- Body/UI: **Inter**
+- Technical labels: **JetBrains Mono**
 
-## 4. Typography
+Guidelines:
 
-The type system mirrors the professional portfolio:
+- hero: 54–96px desktop range, compact line-height;
+- section title: 38–68px;
+- body: 14–22px according to role;
+- technical metadata: 9–12px uppercase/controlled tracking;
+- no `Eu ...` headline.
 
-- Display: **Syne** — headlines and major statements.
-- Body/UI: **Inter** — paragraphs, navigation, supporting content.
-- Technical labels: **JetBrains Mono** — metadata, indexes, status and system language.
+## 4. Layout
 
-Rules:
+Desktop max width: 1344px.
 
-- Hero display: 58–108px depending on viewport, line-height ~0.94.
-- Section headings: 48–88px maximum range, generally 9–13ch.
-- Body: 16–19px, line-height 1.6–1.75, readable measure 45–65ch.
-- Technical labels: 10–12px, uppercase, deliberate tracking.
-- Tight display tracking is allowed; body tracking stays neutral.
-- Never use `Eu ...` as a headline. Titles describe the problem, principle or outcome.
+Preferred structures:
 
-## 5. Layout principles
+- hero split between thesis and real evidence;
+- factual summary ledger;
+- selected work grid with actual case visuals;
+- product grid with evidence inside each product boundary;
+- HenricoOPS two-screen system proof;
+- direct closing proposition.
 
-Desktop content width: max 1344px.
+Hard rules:
 
-Use asymmetry with purpose, not decoration. Preferred structures:
+- never overlap text and media;
+- never use free-floating screenshot collage;
+- no image can invade another content column;
+- no image is included merely to fill space;
+- no generic fake dashboard;
+- no unrelated product accent palettes;
+- no fabricated user, adoption, revenue or ROI metrics.
 
-- editorial split with one dominant text block and one factual index;
-- ledgers/tables for structured information;
-- horizontal project rows instead of repeated equal cards;
-- thin rules as grouping devices;
-- alternating warm tonal fields for section boundaries;
-- evidence close to the claim it supports.
+## 5. Evidence policy
 
-Avoid:
+Priority order:
 
-- repeated three-card SaaS grids;
-- dashboard-like panels used as decoration;
-- huge empty sections whose only purpose is scroll length;
-- random gradients or glowing effects;
-- every section using the same composition;
-- fake metrics, fake testimonials or invented proof;
-- explanatory taxonomies before the visitor understands why they matter.
+1. real production/public screenshot;
+2. existing project screen;
+3. real portfolio case visual;
+4. factual HTML representation when a screenshot is not approved;
+5. neutral structure.
 
-## 6. Interaction and motion
+For the current homepage:
 
-Motion should clarify hierarchy only.
+- MotoristaOPS: public landing evidence;
+- PersonalTrainerOPS: real training-execution screen;
+- CondoLogOPS: factual package workflow in HTML until a production screenshot is approved;
+- HenricoOPS: Control Center + project-state screens;
+- Portfolio: Petrobras, Bayer and Ambev case visuals.
 
-- Reveal distance: approximately 8–16px.
-- Duration: 500–750ms with a soft ease.
-- Hover: type/border state changes and at most a subtle 1–2px translation.
-- No parallax, perpetual animation, cursor gimmicks or stacked effects.
-- `prefers-reduced-motion` must remove non-essential motion.
-- Keyboard focus is visible using Sand.
-
-## 7. Information hierarchy
+## 6. Information hierarchy
 
 Homepage sequence:
 
-1. Position — what kind of work this is and the structural thesis.
-2. Evidence — professional history/products/core system.
-3. Products — three real products and the operation each organizes.
-4. System — HenricoOPS as invisible infrastructure, not a commercial product.
-5. Proof — real professional cases in Portfolio.
-6. Architecture — simple relationship between base, products, infrastructure and proof.
-7. Contact — direct professional path.
+1. Position — what kind of work this is.
+2. Professional proof — selected enterprise work.
+3. Products — three products built from real operations.
+4. System — HenricoOPS as infrastructure.
+5. Closing proposition — experience, execution, system.
+6. Contact — direct email path.
 
-The visitor should not need to understand internal HenricoOPS terminology before understanding Henrico Amaral's work.
+The visitor must understand the work before decoding internal HenricoOPS terminology.
 
-## 8. Product presentation
+## 7. Product presentation
 
 Official family:
 
@@ -122,69 +110,93 @@ Official family:
 - CondoLogOPS
 - PersonalTrainerOPS
 
-HenricoOPS is infrastructure. Portfolio is proof. LavaPro is outside the active product catalog.
+HenricoOPS is infrastructure. Portfolio is proof. LavaPro is outside the active catalog.
 
-Product components should communicate:
+Every product description must state:
 
-- the real problem;
-- the operating thesis;
+- real problem/operation;
 - current state;
-- concrete system layers;
-- real link when available.
+- factual scope;
+- real evidence when available.
 
-Do not give each product an unrelated visual accent. The parent `henrico.works` identity remains dominant.
+## 8. Interaction
 
-## 9. Copy rules
+Motion clarifies hierarchy only.
 
-Copy is direct, technical-editorial and evidence-led.
+- subtle hover translation: 1–2px maximum;
+- no parallax;
+- no continuous ambient animation;
+- no cursor gimmicks;
+- no interaction required to reveal essential content;
+- `prefers-reduced-motion` removes non-essential motion.
 
-Do:
+## 9. Accessibility
 
-- use short, concrete statements;
-- explain cost, trade-off, system or consequence;
-- prefer nouns/verbs over adjectives;
-- use real project vocabulary;
-- place proof near claims.
+Target: WCAG 2.2 AA.
 
-Do not:
+Required:
 
-- use generic AI/agency copy;
-- say “revolucionário”, “transformador”, “disruptivo” or equivalent filler;
-- over-explain obvious points;
-- repeat the same idea in heading, paragraph and card;
-- use decorative microcopy solely to fill space.
+- skip link;
+- semantic landmarks/headings;
+- keyboard-operable controls;
+- visible focus using Signal Yellow;
+- meaningful alt text;
+- color not used as sole carrier of meaning;
+- 320px+ layouts with no horizontal overflow;
+- touch-friendly actions;
+- reduced-motion support.
 
 ## 10. Responsive composition
 
-Mobile is a designed state, not compressed desktop.
+### Desktop ≥ 1041px
 
-- Hero becomes single-column; factual index follows the proposition.
-- Evidence becomes a vertical ledger.
-- Product rows become linear blocks; status moves to the top line.
-- Architecture becomes stacked records with labels hidden when redundant.
-- Navigation becomes a clear overlay/list with touch-friendly rows.
-- Text measure remains readable and section spacing contracts without losing hierarchy.
+- 2-column hero;
+- facts in 4 records;
+- work/products in 3 columns;
+- HenricoOPS evidence in 2 media columns.
 
-## 11. Reference principles
+### Tablet 761–1040px
 
-References inform principles, never literal copying.
+- hero stacks;
+- facts become 2×2;
+- work/products become 2 columns with deliberate full-span third item;
+- system metrics become 2×2.
 
-- **Henrico Portfolio**: source of typography, warm editorial atmosphere, evidence-led professional language and section rhythm.
-- **Sanity DESIGN.md analysis**: precise technical labels, disciplined typography and structured dark surfaces. Do not copy its cool/neon palette.
-- **Runway DESIGN.md analysis**: interface restraint, editorial pacing and no-shadow philosophy. Do not imitate cinematic imagery when no real asset supports it.
-- **Vercel DESIGN.md analysis**: explicit spacing/type tokens and precise interaction hierarchy. Do not inherit its black/white identity.
-- **Taste Skill redesign guidance**: anti-generic audit, targeted hierarchy fixes and rejection of repeated card templates. Do not treat it as a visual brand.
+### Mobile ≤ 760px
+
+- navigation becomes a full-width list;
+- all primary sections become one column;
+- facts become vertical records;
+- CTAs become full width;
+- media uses constrained height/aspect ratio;
+- no desktop overlap survives into mobile.
+
+## 11. Copy rules
+
+Do:
+
+- short, concrete statements;
+- real vocabulary from projects;
+- visible trade-offs and current state;
+- proof close to claim.
+
+Do not:
+
+- generic agency/AI copy;
+- call early-stage products mature platforms;
+- repeat the same proposition across heading/body/card;
+- expose private financial or operational details without explicit approval.
 
 ## 12. Acceptance
 
 A public revision is blocked when it:
 
-- violates Pearl Shadow color authority;
-- uses generic card choreography;
-- uses an `Eu ...` headline;
-- makes internal architecture the first thing a visitor must decode;
-- has no real evidence;
+- invents evidence;
+- creates text/media overlap;
+- uses ungoverned colors;
 - lacks responsive treatment;
-- builds successfully but has not received visual QA.
+- has invisible keyboard focus;
+- ignores reduced motion;
+- builds but has no visual QA after deployment/preview.
 
 Code validity is necessary, not sufficient.
