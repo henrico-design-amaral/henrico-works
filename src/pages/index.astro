@@ -1,253 +1,261 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/operational-system-v5.css';
 
-const products = [
+const work = [
   {
-    id: 'motorista',
-    number: '01',
-    name: 'MotoristaOPS',
-    label: 'Serviço + operação',
-    status: 'Em operação',
-    thesis: 'Mobilidade particular organizada como serviço.',
-    text: 'Da aquisição ao fechamento diário: orçamento, agenda, atendimento, rota, receita, custos e inteligência operacional em uma estrutura única.',
-    details: ['site público e aquisição', 'dashboard operacional', 'fechamento diário', 'dados e contexto de rota'],
-    href: 'https://www.motoristaops.com.br/',
-    dashboard: 'https://dashboard.motoristaops.com.br/',
+    company: 'Petrobras',
+    title: 'Gestão de ocorrências',
+    eyebrow: 'energia · operação crítica',
+    image: '/media/petrobras.webp',
+    href: 'https://portfolio.henrico.works/cases/petrobras.html',
+    alt: 'Tela do case Petrobras no portfolio de Henrico Amaral.',
   },
   {
-    id: 'condo',
-    number: '02',
-    name: 'CondoLogOPS',
-    label: 'Produto condominial',
-    status: 'Em evolução',
-    thesis: 'Portaria com rastreabilidade do recebimento à retirada.',
-    text: 'Uma frente pública para apresentar a solução e uma aplicação operacional para reduzir ruído, registrar eventos críticos e deixar evidência do que aconteceu.',
-    details: ['marketing em Astro', 'app Next.js + TypeScript', 'Prisma + PostgreSQL/Supabase', 'evidência por ação crítica'],
+    company: 'Bayer',
+    title: 'Interpretação de dados agrícolas',
+    eyebrow: 'agricultura · processos regulados',
+    image: '/media/bayer.webp',
+    href: 'https://portfolio.henrico.works/cases/bayer.html',
+    alt: 'Tela do case Bayer no portfolio de Henrico Amaral.',
   },
   {
-    id: 'personal',
-    number: '03',
-    name: 'PersonalTrainerOPS',
-    label: 'SaaS para personal trainers',
-    status: 'Em evolução',
-    thesis: 'Gestão de alunos e treinos para o trabalho real do personal trainer.',
-    text: 'Uma plataforma para o professor administrar alunos, prescrever e acompanhar treinos, frequência, progresso, feedbacks e a operação do próprio workspace, com acesso autenticado do aluno à sua experiência de treino.',
-    details: ['gestão de alunos', 'prescrição e execução de treinos', 'progresso, frequência e feedback', 'portal autenticado do aluno'],
+    company: 'Ambev',
+    title: 'Monitoramento operacional',
+    eyebrow: 'logística · operações',
+    image: '/media/ambev.webp',
+    href: 'https://portfolio.henrico.works/cases/ambev.html',
+    alt: 'Tela do case Ambev no portfolio de Henrico Amaral.',
   },
+];
+
+const systemEvidence = [
+  ['10/10', 'gates obrigatórios'],
+  ['189', 'token leaves'],
+  ['23', 'referências resolvidas'],
+  ['PASS', 'HVS + WCAG 2.2'],
 ];
 ---
 
-<BaseLayout
-  title="henrico.works — sistemas, produtos e trabalho real"
-  description="Henrico Amaral organiza produto, operação e design em sistemas que precisam funcionar no mundo real. Conheça MotoristaOPS, CondoLogOPS, PersonalTrainerOPS e o portfolio profissional."
->
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="henrico.works reúne trabalho profissional, produtos próprios e o sistema operacional que sustenta a execução de Henrico Amaral." />
+    <meta name="author" content="Henrico Amaral" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0C0D0D" />
+    <link rel="canonical" href="https://henrico.works/" />
 
-  <header class="site-header" data-header>
-    <div class="shell header-inner">
-      <a class="wordmark" href="#top" aria-label="henrico.works — início">
-        <span class="brand-mark" aria-hidden="true">H</span><span>henrico</span><i>.</i><span>works</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
-        <span>menu</span><b aria-hidden="true"><i></i><i></i></b>
-      </button>
-      <nav id="main-navigation" class="main-nav" aria-label="Navegação principal">
-        <a href="#produtos">Produtos</a>
-        <a href="#sistema">Sistema</a>
-        <a href="#prova">Prova</a>
-        <a href="#contato">Contato</a>
-        <a class="nav-contact" href="https://portfolio.henrico.works/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-      </nav>
-    </div>
-  </header>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="henrico.works — trabalho, produtos e sistema" />
+    <meta property="og:description" content="Trabalho real. Produtos próprios. Sistema por trás." />
+    <meta property="og:url" content="https://henrico.works/" />
+    <meta property="og:image" content="https://henrico.works/media/henricoops-overview.webp" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-  <main id="main-content">
-    <section class="dossier-hero" id="top" aria-labelledby="hero-title">
-      <div class="shell dossier-hero-grid">
-        <div class="hero-primary" data-reveal>
-          <p class="micro-label">henrico.works / sistema pessoal de trabalho</p>
-          <h1 id="hero-title">Interfaces são consequência.<br /><em>Estrutura é o produto.</em></h1>
-          <p class="hero-copy">Produtos próprios, operação real e trabalho de design reunidos na mesma lógica: entender o problema, organizar o sistema, construir e provar que funciona.</p>
-          <div class="hero-actions">
-            <a class="button-solid" href="#produtos">Ver produtos <span>↓</span></a>
-            <a class="button-link" href="https://portfolio.henrico.works/" target="_blank" rel="noopener noreferrer">Ver trabalho profissional ↗</a>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>henrico.works — trabalho, produtos e sistema</title>
+  </head>
+  <body class="v5-body">
+    <a class="v5-skip" href="#conteudo">Ir para o conteúdo principal</a>
+
+    <header class="v5-header" data-header>
+      <div class="v5-shell v5-header__inner">
+        <a class="v5-wordmark" href="#top" aria-label="henrico.works — início">henrico.works</a>
+
+        <button class="v5-menu" type="button" aria-expanded="false" aria-controls="v5-navigation">
+          <span>menu</span>
+          <i aria-hidden="true"></i>
+        </button>
+
+        <nav class="v5-nav" id="v5-navigation" aria-label="Navegação principal">
+          <a href="#trabalho">trabalho</a>
+          <a href="#produtos">produtos</a>
+          <a href="#sistema">sistema</a>
+          <a href="#contato">contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="v5-hero" id="top" aria-labelledby="hero-title">
+        <div class="v5-shell v5-hero__grid">
+          <div class="v5-hero__copy">
+            <p class="v5-kicker">henrico.works / prática de produto e sistemas</p>
+            <h1 id="hero-title">Trabalho real.<br />Produtos próprios.<br /><em>Sistema por trás.</em></h1>
+            <p class="v5-lead">Produtos digitais, sistemas e operações construídos a partir de problemas reais.</p>
+            <div class="v5-actions">
+              <a class="v5-button v5-button--solid" href="#trabalho">ver trabalho <span aria-hidden="true">↘</span></a>
+              <a class="v5-button v5-button--ghost" href="mailto:henrico@henrico.works">iniciar conversa</a>
+            </div>
+          </div>
+
+          <figure class="v5-hero__media">
+            <div class="v5-browser" aria-hidden="true"><span></span><span></span><span></span><b>HenricoOPS Control Center</b></div>
+            <img src="/media/henricoops-overview.webp" alt="HenricoOPS Control Center mostrando estado operacional e evidências dos projetos." width="1200" height="833" decoding="async" fetchpriority="high" />
+          </figure>
+        </div>
+
+        <div class="v5-shell v5-facts" aria-label="Resumo do trabalho">
+          <div><strong>20+ anos</strong><span>experiência profissional</span></div>
+          <div><strong>Petrobras · Bayer · Ambev</strong><span>trabalho selecionado</span></div>
+          <div><strong>3 produtos próprios</strong><span>problemas reais</span></div>
+          <div><strong>HenricoOPS</strong><span>infraestrutura do ecossistema</span></div>
+        </div>
+      </section>
+
+      <section class="v5-section v5-section--work" id="trabalho" aria-labelledby="work-title">
+        <div class="v5-shell">
+          <header class="v5-section__head">
+            <div>
+              <p class="v5-kicker">01 / prova profissional</p>
+              <h2 id="work-title">Trabalho selecionado</h2>
+            </div>
+            <p>Projetos em ambientes complexos. Problema, contexto e solução antes de qualquer promessa de impacto.</p>
+          </header>
+
+          <div class="v5-work-grid">
+            {work.map((item) => (
+              <a class="v5-case" href={item.href} target="_blank" rel="noopener noreferrer">
+                <div class="v5-case__media"><img src={item.image} alt={item.alt} loading="lazy" decoding="async" /></div>
+                <div class="v5-case__meta"><span>{item.eyebrow}</span><b aria-hidden="true">↗</b></div>
+                <h3>{item.company}</h3>
+                <p>{item.title}</p>
+              </a>
+            ))}
           </div>
         </div>
+      </section>
 
-        <aside class="hero-index" data-reveal aria-label="Resumo do ecossistema">
-          <div class="index-head"><span>ESTADO ATUAL</span><span>28.08.2026</span></div>
-          <dl>
-            <div><dt>Autor</dt><dd>Henrico Amaral</dd></div>
-            <div><dt>Território</dt><dd>Product Design · sistemas · IA aplicada · operações</dd></div>
-            <div><dt>Produtos</dt><dd>MotoristaOPS · CondoLogOPS · PersonalTrainerOPS</dd></div>
-            <div><dt>Infraestrutura</dt><dd>HenricoOPS</dd></div>
-            <div><dt>Prova</dt><dd>Portfolio + cases reais</dd></div>
-          </dl>
-          <div class="index-foot"><span>contexto → decisão → execução → evidência</span></div>
-        </aside>
-      </div>
-
-      <div class="shell evidence-row" data-reveal>
-        <div><strong>15+</strong><span>anos trabalhando com produto e sistemas complexos</span></div>
-        <div><strong>03</strong><span>produtos próprios em uma família operacional</span></div>
-        <div><strong>01</strong><span>núcleo de governança para manter contexto e qualidade</span></div>
-      </div>
-    </section>
-
-    <section class="statement-band" aria-labelledby="statement-title">
-      <div class="shell statement-grid">
-        <p class="section-marker" data-reveal>/ 01 — POSIÇÃO</p>
-        <h2 id="statement-title" data-reveal>Design não resolve nada sozinho.</h2>
-        <div class="statement-copy" data-reveal>
-          <p>Uma interface pode parecer pronta e continuar carregando um processo ruim por baixo.</p>
-          <p>O trabalho começa antes: contexto, regras, fluxo, responsabilidade, dado e decisão. A interface entra quando existe algo coerente para tornar visível.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="products-section" id="produtos" aria-labelledby="products-title">
-      <div class="shell section-intro" data-reveal>
-        <div><p class="section-marker">/ 02 — PRODUTOS</p><h2 id="products-title">Problemas reais.<br /><em>Sistemas operáveis.</em></h2></div>
-        <p>Não são exercícios de portfólio. Cada produto existe porque há uma operação concreta para organizar e uma rotina que precisa continuar funcionando depois da primeira tela.</p>
-      </div>
-
-      <div class="shell product-ledger">
-        {products.map((product) => (
-          <article class="product-row" data-product={product.id} data-reveal>
-            <div class="product-number"><span>{product.number}</span><small>{product.status}</small></div>
-            <div class="product-body">
-              <div class="product-name"><span>{product.label}</span><h3>{product.name}</h3></div>
-              <p class="product-thesis">{product.thesis}</p>
-              <p class="product-text">{product.text}</p>
-              {product.href && (
-                <div class="product-links">
-                  <a href={product.href} target="_blank" rel="noopener noreferrer">Abrir site ↗</a>
-                  <a href={product.dashboard} target="_blank" rel="noopener noreferrer">Abrir dashboard ↗</a>
-                </div>
-              )}
+      <section class="v5-section v5-section--products" id="produtos" aria-labelledby="products-title">
+        <div class="v5-shell">
+          <header class="v5-section__head">
+            <div>
+              <p class="v5-kicker">02 / produtos próprios</p>
+              <h2 id="products-title">Soluções autorais para problemas reais.</h2>
             </div>
-            <div class="product-meta">
-              <span>ESTRUTURA</span>
-              <ul>{product.details.map((detail) => <li>{detail}</li>)}</ul>
+            <p>Três frentes com escopos objetivos. Cada uma nasce de uma operação concreta, não de um exercício de portfólio.</p>
+          </header>
+
+          <div class="v5-products-grid">
+            <article class="v5-product v5-product--motorista">
+              <a class="v5-product__media" href="https://www.motoristaops.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Abrir MotoristaOPS">
+                <img src="/media/motoristaops.webp" alt="Landing pública do MotoristaOPS." loading="lazy" decoding="async" />
+              </a>
+              <div class="v5-product__head"><span>em operação</span><b>01</b></div>
+              <h3>MotoristaOPS</h3>
+              <p class="v5-product__thesis">mobilidade + operação</p>
+              <p>Serviço particular de transporte em São Paulo e região apoiado por uma camada operacional própria.</p>
+            </article>
+
+            <article class="v5-product v5-product--personal">
+              <div class="v5-product__media">
+                <img src="/media/personaltrainerops.webp" alt="Tela de execução de treino do PersonalTrainerOPS." loading="lazy" decoding="async" />
+              </div>
+              <div class="v5-product__head"><span>em desenvolvimento</span><b>02</b></div>
+              <h3>PersonalTrainerOPS</h3>
+              <p class="v5-product__thesis">treinos, evolução e acompanhamento</p>
+              <p>Sistema em desenvolvimento para organizar cadastro, prescrição, rotina de treino, sessão e feedback do aluno.</p>
+            </article>
+
+            <article class="v5-product v5-product--condo">
+              <div class="v5-product__flow" aria-label="Fluxo do CondoLogOPS">
+                <div><span>1</span><p>receber pacote</p></div>
+                <i aria-hidden="true">↓</i>
+                <div><span>2</span><p>associar morador / unidade</p></div>
+                <i aria-hidden="true">↓</i>
+                <div><span>3</span><p>avisar por WhatsApp</p></div>
+                <i aria-hidden="true">↓</i>
+                <div><span>4</span><p>registrar retirada</p></div>
+              </div>
+              <div class="v5-product__head"><span>em evolução</span><b>03</b></div>
+              <h3>CondoLogOPS</h3>
+              <p class="v5-product__thesis">controle de encomendas em condomínios</p>
+              <p>MVP local-first para registrar entrada, localizar morador, avisar e manter rastreabilidade até a retirada.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="v5-section v5-section--system" id="sistema" aria-labelledby="system-title">
+        <div class="v5-shell">
+          <header class="v5-system__head">
+            <div>
+              <p class="v5-kicker">03 / infraestrutura</p>
+              <h2 id="system-title">HenricoOPS</h2>
+              <p>Memória, governança, automação e prova.</p>
             </div>
-          </article>
-        ))}
+            <p class="v5-system__note">Não é um quarto produto. É a infraestrutura que sustenta contexto, execução e qualidade entre os projetos.</p>
+          </header>
+
+          <div class="v5-system-media">
+            <figure>
+              <img src="/media/henricoops-overview.webp" alt="Visão geral do HenricoOPS Control Center." loading="lazy" decoding="async" />
+              <figcaption>controle operacional</figcaption>
+            </figure>
+            <figure>
+              <img src="/media/henricoops-projects.webp" alt="Tela do HenricoOPS com o estado consolidado dos projetos." loading="lazy" decoding="async" />
+              <figcaption>estado dos projetos</figcaption>
+            </figure>
+          </div>
+
+          <div class="v5-system-evidence" aria-label="Evidências internas do sistema">
+            {systemEvidence.map(([value, label]) => (
+              <div><strong>{value}</strong><span>{label}</span></div>
+            ))}
+          </div>
+          <p class="v5-evidence-caption">Evidência interna de governança e validação do ecossistema · agosto de 2026.</p>
+        </div>
+      </section>
+
+      <section class="v5-closing" id="contato" aria-labelledby="closing-title">
+        <div class="v5-shell v5-closing__grid">
+          <h2 id="closing-title">Experiência.<br />Execução.<br /><em>Sistema.</em></h2>
+          <div>
+            <p>Portfolio prova experiência.<br />Produtos próprios provam execução.<br />HenricoOPS prova o sistema por trás do trabalho.</p>
+            <a class="v5-button v5-button--solid" href="mailto:henrico@henrico.works">vamos conversar <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="v5-footer">
+      <div class="v5-shell v5-footer__inner">
+        <a class="v5-wordmark v5-wordmark--small" href="#top">henrico.works</a>
+        <nav aria-label="Navegação do rodapé">
+          <a href="#trabalho">trabalho</a>
+          <a href="#produtos">produtos</a>
+          <a href="#sistema">sistema</a>
+          <a href="#contato">contato</a>
+        </nav>
+        <span>São Paulo, Brasil</span>
       </div>
-    </section>
+    </footer>
 
-    <section class="system-section" id="sistema" aria-labelledby="system-title">
-      <div class="shell system-grid">
-        <div class="system-copy" data-reveal>
-          <p class="section-marker">/ 03 — SISTEMA DE TRABALHO</p>
-          <h2 id="system-title">HenricoOPS fica nos bastidores.<br /><em>É onde a consistência é protegida.</em></h2>
-          <p>Memória, referências, agentes, gates, Visual QA, escrita, branches, PRs e publicação não são decoração de processo. São o mecanismo que impede retrabalho, perda de contexto e decisões contraditórias.</p>
-        </div>
-        <div class="process-list" data-reveal>
-          <article><span>01</span><div><strong>Recuperar contexto</strong><p>O que já foi decidido não deve morrer entre ferramentas, sessões ou projetos.</p></div></article>
-          <article><span>02</span><div><strong>Definir autoridade</strong><p>Cada assunto precisa de uma fonte da verdade antes de qualquer nova criação.</p></div></article>
-          <article><span>03</span><div><strong>Executar com critérios</strong><p>Design, código e conteúdo passam por contratos de qualidade, não por gosto momentâneo.</p></div></article>
-          <article><span>04</span><div><strong>Fechar com evidência</strong><p>Build, QA, commit, PR, push e publicação fazem parte da mesma entrega.</p></div></article>
-        </div>
-      </div>
-    </section>
+    <script>
+      const header = document.querySelector('[data-header]');
+      const menu = document.querySelector('.v5-menu');
+      const nav = document.querySelector('#v5-navigation');
 
-    <section class="proof-section" id="prova" aria-labelledby="proof-title">
-      <div class="shell proof-grid">
-        <div data-reveal>
-          <p class="section-marker">/ 04 — PROVA PROFISSIONAL</p>
-          <h2 id="proof-title">Produto mostra o que estou construindo.<br /><em>Cases mostram como eu decido.</em></h2>
-        </div>
-        <div class="proof-copy" data-reveal>
-          <p>O portfolio permanece separado porque tem outra função: demonstrar experiência real em Product Design, UX/UI, Service Design, sistemas internos e operações críticas.</p>
-          <a class="button-solid light" href="https://portfolio.henrico.works/" target="_blank" rel="noopener noreferrer">Abrir portfolio ↗</a>
-        </div>
-      </div>
-      <div class="shell cases-strip" data-reveal>
-        <a href="https://portfolio.henrico.works/cases/petrobras.html" target="_blank" rel="noopener noreferrer"><span>Petrobras</span><small>Sistema crítico · monitoramento ambiental</small><b>↗</b></a>
-        <a href="https://portfolio.henrico.works/cases/ambev.html" target="_blank" rel="noopener noreferrer"><span>Ambev</span><small>Operação logística · escala nacional</small><b>↗</b></a>
-        <a href="https://portfolio.henrico.works/cases/bayer.html" target="_blank" rel="noopener noreferrer"><span>Bayer</span><small>Processo interno · licenciamento de tecnologia</small><b>↗</b></a>
-      </div>
-    </section>
+      const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 12);
+      syncHeader();
+      window.addEventListener('scroll', syncHeader, { passive: true });
 
-    <section class="architecture-section" aria-labelledby="architecture-title">
-      <div class="shell architecture-grid">
-        <div data-reveal>
-          <p class="section-marker">/ 05 — ARQUITETURA</p>
-          <h2 id="architecture-title">Uma base pública.<br /><em>Sem confundir produto com infraestrutura.</em></h2>
-        </div>
-        <div class="architecture-table" data-reveal>
-          <div class="architecture-row head"><span>CAMADA</span><span>PAPEL</span><span>ESTADO</span></div>
-          <div class="architecture-row"><strong>henrico.works</strong><span>base pública do ecossistema</span><em>ativo</em></div>
-          <div class="architecture-row"><strong>MotoristaOPS</strong><span>produto + serviço</span><em>operação</em></div>
-          <div class="architecture-row"><strong>CondoLogOPS</strong><span>produto condominial</span><em>evolução</em></div>
-          <div class="architecture-row"><strong>PersonalTrainerOPS</strong><span>SaaS para personal trainers e alunos</span><em>evolução</em></div>
-          <div class="architecture-row"><strong>HenricoOPS</strong><span>infraestrutura operacional</span><em>bastidores</em></div>
-          <div class="architecture-row"><strong>Portfolio</strong><span>prova profissional</span><em>ativo</em></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contato" aria-labelledby="contact-title">
-      <div class="shell contact-grid">
-        <div data-reveal>
-          <p class="section-marker">/ 06 — CONTATO</p>
-          <h2 id="contact-title">Problema complexo?<br /><em>Comece pela estrutura.</em></h2>
-        </div>
-        <div class="contact-side" data-reveal>
-          <p>Para produto, sistemas internos, operações ou trabalho de design sênior.</p>
-          <a href="mailto:henrico@henrico.works"><span>henrico@henrico.works</span><b>↗</b></a>
-          <a href="https://www.linkedin.com/in/henrico-amaral/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><b>↗</b></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-grid">
-      <div><a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">H</span><span>henrico</span><i>.</i><span>works</span></a><p>Pense simples. Faça melhor. Torne-se inevitável.</p></div>
-      <div><a href="#produtos">Produtos</a><a href="#sistema">Sistema</a><a href="#prova">Portfolio</a><a href="#contato">Contato</a></div>
-      <small>© 2026 Henrico Amaral</small>
-    </div>
-  </footer>
-
-  <script>
-    const header = document.querySelector('[data-header]');
-    const progress = document.querySelector('.scroll-progress span');
-    const menuButton = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('#main-navigation');
-    const revealItems = document.querySelectorAll('[data-reveal]');
-
-    const updateScroll = () => {
-      const y = window.scrollY;
-      header?.classList.toggle('is-scrolled', y > 24);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    };
-
-    menuButton?.addEventListener('click', () => {
-      const open = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute('aria-expanded', String(!open));
-      document.body.classList.toggle('menu-open', !open);
-      nav?.classList.toggle('is-open', !open);
-    });
-
-    nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-      menuButton?.setAttribute('aria-expanded', 'false');
-      document.body.classList.remove('menu-open');
-      nav?.classList.remove('is-open');
-    }));
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
+      menu?.addEventListener('click', () => {
+        const open = menu.getAttribute('aria-expanded') === 'true';
+        menu.setAttribute('aria-expanded', String(!open));
+        nav?.classList.toggle('is-open', !open);
       });
-    }, { threshold: 0.12 });
 
-    revealItems.forEach((item) => observer.observe(item));
-    updateScroll();
-    window.addEventListener('scroll', updateScroll, { passive: true });
-  </script>
-</BaseLayout>
+      nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        menu?.setAttribute('aria-expanded', 'false');
+        nav?.classList.remove('is-open');
+      }));
+    </script>
+  </body>
+</html>
