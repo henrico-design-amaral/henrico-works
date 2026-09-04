@@ -1,25 +1,43 @@
 # henrico.works — Durable Decisions
 
 Status: ACTIVE
-Version: 1.7
+Version: 1.8
 Date: 2026-09-04
 
 ## Current decisions
 
-### 2026-09-04 — System narrative expansion + restored Hero freeze
+### 2026-09-04 — Solid chapter palette v2 + shared alignment + manifesto
 Status: ACTIVE
+Supersedes: the Hero background exception, the temporary Hero background freeze clause, and section-specific heading grids that produced inconsistent alignment.
+
+Decision:
+- every visual chapter on `/temp`, including the Hero, owns exactly one **solid background color**; section backgrounds do not use gradients, tonal interpolation or background-image fields;
+- canonical sequence is `Header #F8F4EE → Hero #F2EFE9 → Atuação #E7DDD2 → Sistema #D8CABB → Ecossistema #C9B89F → Método #806C5B → Referências #5E493D → Manifesto #3B2D26 → Footer #211A14`;
+- the Hero identity cards, their scale, first-fold geometry, responsive composition and restrained pointer/scroll motion remain preserved; only the Hero chapter background is flattened to solid Pearl;
+- all narrated chapters use one shared header contract: label + title on the left, supporting paragraph on the right, with the same baseline, column logic, type scale and mobile stacking behavior;
+- Atuação now receives a proper narrated heading so it participates in the same hierarchy instead of appearing as a detached grid;
+- the closing Principle evolves into a short public **henrico.works Manifesto**, preserving the line `Nada começa do zero. Tudo evolui com memória.` and explaining the purpose through problem-first work, operational memory and execution quality;
+- downstream section work must not incidentally change Hero card geometry or scale.
+
+Why:
+Rendered review showed two remaining inconsistencies: sections still read as if a page-wide gradient were running through them, and titles/supporting copy did not share one compositional baseline. The user explicitly requested one solid color per section, consistent alignment and a concise manifesto about purpose.
+
+Affected surfaces:
+`src/pages/temp/index.astro`, `src/styles/temp-page.css`, `DECISIONS.md`.
+
+### 2026-09-04 — System narrative expansion + restored Hero freeze
+Status: ACTIVE for narrative architecture; Hero background freeze superseded by Solid chapter palette v2.
 Supersedes: the assumption that `/temp` should stop after Atuação → Ecossistema → Método → Footer.
 
 Decision:
-- the restored Hero is **frozen** for this pass: its first-fold geometry, background field, identity-card scale, responsive composition and pointer motion are not to be altered by downstream section work;
-- the page narrative becomes `Hero → Atuação → O que é a henrico.works → Ecossistema → Método → Referências/Governança → Princípio → Footer`;
+- Hero first-fold geometry, identity-card scale, responsive composition and pointer motion are frozen against incidental downstream changes; its background field is governed by Solid chapter palette v2;
+- the page narrative becomes `Hero → Atuação → O que é a henrico.works → Ecossistema → Método → Referências/Governança → Manifesto → Footer`;
 - the new public-system explanation states that henrico.works organizes projects, references, decisions and digital systems so they evolve with continuity rather than restarting from zero;
 - the ecosystem ledger remains open and ordered `HenricoOPS → Portfolio → MotoristaOPS → CondoLogOPS → PersonalTrainerOPS`;
 - the method is promoted from a small process row to a narrated chapter headed `Como uma ideia vira sistema.`;
 - method motion uses scroll progress to advance the line and current step instead of simply completing the line on section entry;
 - the references/governance chapter exposes four public concepts only: global references, project references, quality criteria and operational memory; it does not expose private governance internals;
 - the references hub is presented honestly as `base interna em evolução`, with no false public destination;
-- the closing principle is `Nada começa do zero. Tudo evolui com memória.`;
 - Header navigation is simplified to `sistema / projetos / método / referências`;
 - Footer public destinations remain e-mail, LinkedIn, Portfolio, MotoristaOPS and GitHub.
 
@@ -30,14 +48,11 @@ Affected surfaces:
 `src/pages/temp/index.astro`, `src/styles/temp-page.css`, `public/scripts/temp-motion.js`.
 
 ### 2026-09-04 — Solid chapter surfaces + CSS ownership cleanup
-Status: ACTIVE
+Status: SUPERSEDED by Solid chapter palette v2 for the final color model; CSS ownership rules remain ACTIVE.
 Supersedes: continuous page-wide tonal ramp and runtime-injected visual CSS on `/temp`.
 
 Decision:
-- `/temp` uses one **solid color per content chapter** instead of a continuous page gradient;
-- canonical content sequence progresses from light to dark: `Header #F8F4EE → Atuação #E7DDD2 → Sistema #D8CABB → Ecossistema #C9B89F → Método #806C5B → Referências #5E493D → Princípio #3B2D26 → Footer #211A14`;
-- section backgrounds do not interpolate into adjacent sections;
-- the Hero is the explicit exception: it keeps its restored editorial Pearl field, subtle tonal environment and readability overlay inside the first fold, without creating a page-wide gradient;
+- `/temp` uses one solid color per chapter instead of a continuous page gradient;
 - visual styling lives in CSS (`temp-preview.css` + `temp-page.css`), not in JavaScript-generated `<style>` blocks;
 - `temp-motion.js` owns behavior only: active navigation, progress, reveal observers, method progress and restrained Hero pointer/scroll motion;
 - no route-level inline `<style>` block is used by `/temp`;
@@ -60,7 +75,7 @@ Decision:
 - no part of the next `Atuação` section is visible in the initial fold;
 - the hero surface remains full-bleed while live content remains inside the 1440px canvas;
 - the 1440px desktop canvas keeps zero internal lateral gutter;
-- the Hero keeps the restored warm Pearl editorial background and independently positioned identity cards;
+- Hero uses the solid Pearl chapter surface defined by Solid chapter palette v2 and independently positioned identity cards;
 - motion behavior is aligned with the root page: header receives a more defined scrolled state after ~12px, nav/link hover stays restrained, hero response is subtle and content reveals remain purposeful;
 - mobile navigation closes after destination selection;
 - `prefers-reduced-motion` continues to expose all content immediately and disable non-essential motion.
