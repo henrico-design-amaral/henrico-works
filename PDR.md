@@ -1,17 +1,18 @@
 # henrico.works — Project Definition Report
 
 Status: ACTIVE
-Version: 1.0
-Date: 2026-09-01
-Authority: `PRODUCT.md` + `DESIGN.md` + `docs/brand.md`
+Version: 1.1
+Date: 2026-09-04
+Authority: `PRODUCT.md` + `docs/brand.md` + `DECISIONS.md` + `DESIGN.md`
 
 ## Identity
 - Canonical project: `henrico.works`.
 - Repository: `henrico-design-amaral/henrico-works`.
-- Role: public base of the ecosystem.
+- Role: public parent/base of the ecosystem.
+- Reduced signature: `h.`.
 
 ## Why it exists
-Present professional proof, the three active products and HenricoOPS infrastructure in one public surface without collapsing Portfolio, products and operations into the same thing.
+Present who Henrico is, what he can do, professional proof and products built from real problems in one coherent public system.
 
 ## Active product family
 - MotoristaOPS
@@ -21,25 +22,42 @@ Present professional proof, the three active products and HenricoOPS infrastruct
 HenricoOPS is infrastructure, not a commercial product. Portfolio is proof. LavaPro is outside the active catalog.
 
 ## Primary audience/job
-A visitor should quickly understand what kind of work this is, see real evidence, identify the active products, understand the system behind them and reach a direct contact path.
+A visitor should quickly understand the field of work, see a clear public structure, identify what already exists, distinguish proof from products and reach a direct contact path.
 
-## Scope
-- public homepage/site;
-- selected professional proof;
-- product presentation based on canonical product truth;
-- explanation of HenricoOPS as infrastructure;
-- direct contact.
+## Public homepage architecture
+1. Hero / position
+2. Atuação
+3. Camadas henrico.works
+4. Como trabalhamos
+5. Contato
+6. Footer
+
+Portfolio is a layer inside the public system, not a privileged standalone homepage chapter.
+
+## Visual direction
+Current authority is Brand & Experience System v1.0, approved 2026-09-04:
+- light-first Pearl Shadow field;
+- `h.` mark + `henrico.works` wordmark;
+- Inter + restrained mono metadata;
+- Sand signal;
+- approved identity image as hero background;
+- wide editorial desktop composition;
+- restrained Lucide-style iconography;
+- dark closing contact/footer band.
 
 ## Non-goals
 - duplicate the complete Portfolio;
 - invent product functionality/evidence;
 - present HenricoOPS as a fourth product;
-- use a generic agency/startup/AI-tool visual template.
+- return to the superseded dark/yellow/Syne homepage authority;
+- use a generic agency/startup/AI-tool template.
 
 ## Success signals
-- hierarchy is understandable before internal terminology;
-- product proof is factual;
-- current visual authority is preserved;
+- hierarchy is immediately legible;
+- hero image renders with correct fidelity;
+- desktop does not feel like a narrow centered microsite on large displays;
+- type and icons match the approved system;
+- product/proof claims are factual;
 - desktop/tablet/mobile pass rendered QA;
 - another executor can continue from repository contracts without chat history.
 
@@ -49,8 +67,5 @@ A visitor should quickly understand what kind of work this is, see real evidence
 - Agent visual resolver: `DESIGN.md`.
 - A11Y: `A11Y.md`.
 
-## Current risk
-The site has historical visual directions and labs. `DESIGN.md` reviewed 2026-08-30 is the current visual resolver and supersedes older composition experiments unless a later accepted decision says otherwise.
-
 ## Canonical map
-`README.md -> PDR.md -> AGENTS.md -> PRODUCT.md -> STYLE_GUIDE.md -> DESIGN_SYSTEM.md -> DESIGN.md -> A11Y.md -> DECISIONS.md -> HANDOFF.md -> TASKS.md -> REFERENCES.md -> specs/`
+`README.md -> PDR.md -> AGENTS.md -> PRODUCT.md -> docs/brand.md -> DECISIONS.md -> STYLE_GUIDE.md -> DESIGN_SYSTEM.md -> DESIGN.md -> A11Y.md -> HANDOFF.md -> TASKS.md -> REFERENCES.md -> specs/`
