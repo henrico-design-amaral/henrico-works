@@ -435,35 +435,6 @@ a{color:inherit}
   transition:transform var(--motion-base) var(--ease);
 }
 
-/* CONTACT */
-.temp-contact{
-  background:var(--ink);
-  color:var(--pearl-soft);
-  padding:82px 0;
-}
-.temp-contact-grid{
-  display:grid;
-  grid-template-columns:1.08fr .92fr .7fr;
-  gap:70px;
-  align-items:center;
-}
-.temp-contact h2{
-  margin:14px 0 0;
-  font-size:clamp(46px,4vw,58px);
-  line-height:1;
-  letter-spacing:-.05em;
-  font-weight:500;
-  max-width:11ch;
-}
-.temp-contact p{
-  margin:0;
-  color:#D3CBC1;
-  font-size:17px;
-  line-height:1.62;
-  max-width:42ch;
-}
-.temp-contact .temp-link{justify-self:end;color:#E2CDAA}
-
 .temp-footer{
   background:var(--ink);
   color:#CFC7BC;
@@ -499,7 +470,6 @@ a{color:inherit}
 .motion-ready .temp-layers-head>* ,
 .motion-ready .temp-project,
 .motion-ready .temp-method-flow li,
-.motion-ready .temp-contact-grid>* ,
 .motion-ready .temp-footer-grid>*{
   opacity:0;
   transform:translateY(22px);
@@ -509,7 +479,6 @@ a{color:inherit}
 .motion-ready .is-visible .temp-layers-head>* ,
 .motion-ready .is-visible .temp-project,
 .motion-ready .is-visible .temp-method-flow li,
-.motion-ready .is-visible.temp-contact .temp-contact-grid>* ,
 .motion-ready .is-visible.temp-footer .temp-footer-grid>*{
   opacity:1;
   transform:none;
@@ -572,8 +541,6 @@ a{color:inherit}
   .temp-method-flow li{border-bottom:1px solid var(--line)}
   .temp-method-arrow{display:none}
 
-  .temp-contact-grid{grid-template-columns:1fr;gap:34px;align-items:start}
-  .temp-contact .temp-link{justify-self:start}
   .temp-footer-grid{grid-template-columns:1fr;padding-top:30px;padding-bottom:30px}
 }
 
@@ -648,9 +615,6 @@ a{color:inherit}
   .temp-method-flow strong{font-size:22px}
   .temp-method-flow p{font-size:15px;max-width:34ch}
 
-  .temp-contact{padding:64px 0}
-  .temp-contact h2{font-size:44px;max-width:10ch}
-  .temp-contact p{font-size:16px}
   .temp-footer-grid{gap:14px;min-height:auto}
 }
 
@@ -674,6 +638,5 @@ a{color:inherit}
   .motion-ready .temp-layers-head>* ,
   .motion-ready .temp-project,
   .motion-ready .temp-method-flow li,
-  .motion-ready .temp-contact-grid>* ,
   .motion-ready .temp-footer-grid>*{opacity:1!important;transform:none!important}
 }
