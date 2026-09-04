@@ -1,17 +1,37 @@
 # henrico.works — Durable Decisions
 
 Status: ACTIVE
-Version: 1.0
-Date: 2026-09-01
+Version: 1.1
+Date: 2026-09-04
 
 ## Current decisions
 
-### 2026-08-30 — Current public visual authority
+### 2026-09-04 — Brand & Experience System v1.0
 Status: ACTIVE
+Supersedes: 2026-08-30 Operational System V4 as the current public visual authority.
 
-`DESIGN.md` reviewed 2026-08-30 is the current executable visual resolver. Earlier Pearl Shadow/composition-reset branches remain historical evidence and do not override it.
+Decision:
+- `henrico.works` remains the parent/public brand;
+- `h.` is the approved reduced signature;
+- Pearl Shadow becomes light-first public expression;
+- core public type is Inter, with mono reserved for technical metadata;
+- Sand `#C9B89F` is the restrained signal;
+- public wide-layout shell may expand to 1760px while reading text remains constrained;
+- the approved identity image is the hero background asset and must not be reconstructed or aggressively recompressed;
+- Portfolio is one public layer beside the product layers, not a privileged standalone showcase;
+- MotoristaOPS is the operating product/service; CondoLogOPS and PersonalTrainerOPS remain in development;
+- HenricoOPS remains infrastructure/control plane and is not promoted as a fourth public product.
 
-Why: later accepted authority changed palette, typography, IA and evidence rules.
+Why:
+The accepted light editorial proof and subsequent human review superseded the older dark/yellow/Syne direction. The previous authority was causing implementation drift: underscaled desktop composition, wrong visual hierarchy and inconsistent identity decisions.
+
+Affected surfaces:
+`docs/brand.md`, `DESIGN.md`, `STYLE_GUIDE.md`, scoped homepage specs and `/temp` preview.
+
+### 2026-08-30 — Operational System V4
+Status: SUPERSEDED for current public expression
+
+Retained only as historical provenance. Its product/evidence integrity rules remain useful where they do not conflict with the 2026-09-04 authority.
 
 ### Product family
 Status: ACTIVE
@@ -27,9 +47,6 @@ Public product/case claims and visualizations must use real/canonical evidence. 
 Status: ACTIVE
 
 Build validity is necessary but insufficient. Public visual revisions require rendered responsive Visual QA and the current project/HenricoOPS gates.
-
-## Historical sources
-`CHANGELOG.md`, current ADRs, docs/design and prior PR discussions remain provenance. When they conflict with a later current authority, the later accepted authority wins.
 
 ## Recording rule
 Future material decisions record date/status, decision, why, trade-off when material, affected surfaces and supersession relationship.
