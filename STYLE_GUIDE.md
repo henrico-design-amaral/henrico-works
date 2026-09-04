@@ -1,7 +1,7 @@
 # henrico.works — Style Guide Resolver
 
 Status: ACTIVE
-Version: 1.1
+Version: 1.2
 Date: 2026-09-04
 Authority: `docs/brand.md` + current `DESIGN.md` + approved assets/ADRs
 
@@ -36,18 +36,28 @@ Sand is signal, not spectacle.
 - native monospace for small technical metadata only;
 - no Syne / serif in v1.0.
 
+Reference 1440 scale:
+- hero ~82–88px;
+- section headings ~34–44px;
+- project/column titles ~19–28px;
+- body 15–17px;
+- metadata 11–12px.
+
 ## Iconography
 
 Lucide-style outline only when informative:
-- 24px base;
-- approx. 1.75px stroke;
+- Atuação: 24px base / approx. 1.75px stroke / no tile;
+- Method: 24–26px glyph inside restrained 44–48px circular outline frame;
 - round caps/joins;
-- no icon tiles;
 - no mixed illustration/icon families.
 
 ## Composition personality
 
-- wide editorial shell;
+- canonical content container: max 1440px;
+- 48–64px standard desktop gutters;
+- editorial content can use an additional 40–48px inner alignment inset;
+- hero is full-bleed and may extend beyond the container;
+- desktop hero background keeps a fixed 1440-reference visual composition rather than growing indefinitely;
 - real approved hero image as continuous background;
 - large but controlled typographic contrast;
 - generous white space without starving the layout;
@@ -63,16 +73,28 @@ Lucide-style outline only when informative:
 - HenricoOPS = infrastructure/control plane, not a fourth commercial product;
 - LavaPro remains outside active catalog.
 
-## Motion
+## Interaction
 
-Motion clarifies hierarchy only. Keep it subtle and remove it under reduced-motion preferences.
+- desktop hover/focus states remain visible and restrained;
+- open disclosure uses a quiet active surface/rule;
+- mobile actions maintain comfortable touch targets;
+- motion exists only to clarify hierarchy/state.
+
+## Responsive personality
+
+- desktop reference: 1440px;
+- compact/tablet: deliberate crop and two-column reductions;
+- mobile: single-column narrative, deliberate hero crop, no desktop squeeze;
+- 320px remains the safety floor.
 
 ## Forbidden drift
 
 - stale Operational V4 dark/yellow palette;
 - stale Syne/JetBrains presentation as public primary type system;
 - over-compressed hero assets;
-- narrow centered desktop page on very wide screens;
+- content container wider than 1440px;
+- arbitrary hero scaling on ultra-wide screens;
+- narrow centered desktop page that starves the composition;
 - tiny functional copy;
 - repetitive eyebrow labels used as decoration;
 - generic icon pack mixing;
