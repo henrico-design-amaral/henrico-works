@@ -1,5 +1,5 @@
 /* /temp composition layer.
- * Each chapter owns one solid surface. No gradients are used between or inside chapters.
+ * Content chapters use solid surfaces. The approved Hero is a frozen visual exception.
  * temp-preview.css provides shared foundations; this file owns /temp chapter composition.
  */
 
@@ -21,9 +21,8 @@
   scroll-margin-top:calc(var(--header-h) + 16px);
 }
 
-/* SOLID CHAPTER SURFACES */
+/* CHAPTER SURFACES */
 .temp-header{background:var(--section-header)}
-.temp-hero{background:var(--section-hero);background-image:none}
 .temp-practice-section{background:var(--section-practice)}
 .temp-system-section{background:var(--section-system);color:var(--ink)}
 .temp-layers{background:var(--section-layers)}
@@ -32,8 +31,28 @@
 .temp-manifesto-section{background:var(--section-manifesto);color:var(--pearl-soft)}
 .temp-footer{background:var(--section-footer);color:var(--pearl-soft);border-top:0}
 
-/* The Hero keeps its approved cards and composition, but the chapter surface itself is flat. */
-.temp-hero::before{display:none!important;background:none!important}
+/* HERO — approved visual is frozen. Do not flatten or redesign in downstream section work. */
+.temp-hero{
+  background-color:var(--section-hero);
+  background-image:url('/media/henrico-works-hero-v2.svg');
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center center;
+}
+.temp-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  display:block;
+  background:linear-gradient(90deg,
+    rgba(248,244,238,.62) 0%,
+    rgba(248,244,238,.47) 22%,
+    rgba(248,244,238,.24) 42%,
+    rgba(248,244,238,.08) 58%,
+    rgba(248,244,238,0) 74%);
+}
 
 /* SHARED CHAPTER HEADER */
 .temp-chapter-head{
@@ -264,6 +283,8 @@
 .temp-footer-meta{font-size:12px;line-height:1.4}
 
 /* NAVIGATION / PAGE PROGRESS */
+.temp-nav{gap:28px}
+.temp-nav a{font-size:13px}
 .temp-header::after{
   content:"";
   position:absolute;
@@ -323,7 +344,7 @@
 .temp-project:focus-within::before{transform:scaleY(1)}
 .temp-project:focus-within .temp-project-title{transform:translateX(4px)}
 
-/* HERO IDENTITY STAGE — sizing/composition preserved */
+/* HERO IDENTITY STAGE — frozen approved geometry */
 .temp-hero-grid{position:relative}
 .temp-hero-copy{position:relative;z-index:3}
 .temp-hero-visual{
@@ -516,6 +537,15 @@
   }
   .temp-manifesto-body p:first-child{border-top:0}
 
+  .temp-hero{background-position:62% center}
+  .temp-hero::before{
+    background:linear-gradient(90deg,
+      rgba(248,244,238,.88) 0%,
+      rgba(248,244,238,.72) 38%,
+      rgba(248,244,238,.18) 72%,
+      rgba(248,244,238,0) 100%);
+  }
+
   .temp-footer-main{grid-template-columns:1fr;gap:24px;align-items:start}
   .temp-footer-system{text-align:left}
   .temp-footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -539,6 +569,15 @@
   .temp-reference-card:first-child{border-top:0}
   .temp-reference-state{align-items:flex-start;flex-direction:column;gap:8px}
 
+  .temp-hero{background-position:66% center}
+  .temp-hero::before{
+    background:linear-gradient(180deg,
+      rgba(248,244,238,.97) 0%,
+      rgba(248,244,238,.94) 31%,
+      rgba(248,244,238,.75) 48%,
+      rgba(248,244,238,.16) 70%,
+      rgba(248,244,238,0) 100%);
+  }
   .temp-hero-visual{left:20px;right:20px;top:auto;bottom:clamp(16px,3.5svh,28px);height:40%;transform:none}
   .temp-identity-card--back{width:74%;left:7%;top:3%;transform:rotate(-6deg)}
   .temp-identity-card--front{width:64%;right:2%;bottom:1%;padding:22px;transform:rotate(-4deg)}
@@ -554,6 +593,7 @@
 }
 
 @media(max-width:390px){
+  .temp-hero{background-position:68% center}
   .temp-hero-visual{left:16px;right:16px;height:38%;bottom:14px}
   .temp-identity-card--front{padding:19px}
   .temp-identity-url{left:19px;bottom:16px}
