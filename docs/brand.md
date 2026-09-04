@@ -1,9 +1,9 @@
 # Brand — henrico.works
 
 Status: ACTIVE
-Version: 1.1
+Version: 1.2
 Last update: 2026-09-04
-Supersedes: Operational System V4 visual direction from 2026-08-30
+Supersedes: Operational System V4 visual direction from 2026-08-30 and prior `/temp` hero geometry
 
 ## Identity
 
@@ -78,6 +78,7 @@ Direction:
 - Surface: `#211A14`
 - Surface Raised: `#2A211A`
 - Pearl: `#F2EFE9`
+- Pearl Soft: `#F8F4EE`
 - Pearl Muted: `#CFC7BC`
 - Sand: `#C9B89F`
 - Border: `#D8D0C5` on light / `#3A3028` on dark
@@ -98,43 +99,59 @@ Technical metadata: native monospace stack / SFMono / Consolas.
 
 No Syne or serif in public v1.0.
 
-Use large contrast between display and body. Body text should normally remain 15–18px with comfortable line height; metadata stays at 10–12px and is never used for essential long-form reading.
+The current public scale is intentionally visible: large display typography, strong section hierarchy and body text generally between 15–18px. Metadata stays around 11–12px and is never used for essential long-form reading.
 
 ## Iconography
 
 Use iconography sparingly and only when it improves scanning.
 
 Approved public family: **Lucide-style outline**
-- 24px base
-- ~1.75px stroke
-- round caps/joins
-- monochrome by default
-- no filled tiles or decorative icon containers in Atuação
-- Method may use a restrained circular outline as the sequence frame shown in the approved proof
+- ~24–28px working size;
+- ~1.65–1.75px stroke;
+- round caps/joins;
+- monochrome by default;
+- no filled tiles or decorative icon containers in Atuação;
+- Method may use a restrained circular outline as the sequence frame.
 
 The `h.` mark must remain more memorable than any interface icon.
 
 ## Composition
 
-- canonical content container: `max-width: 1440px`;
-- standard desktop gutters: 48–64px;
-- editorial sections may add an inner 40–48px alignment inset to reproduce the approved proof rhythm;
-- reading width remains around 65ch;
-- thin rules create hierarchy;
-- little/no shadow;
-- restrained radii;
-- structure before decoration;
-- real approved assets outrank generated substitutes.
+Canonical content canvas:
 
-### Hero exception
+**`max-width: 1440px`**
 
-The hero surface is full-bleed and may extend beyond the 1440px content container on larger displays.
+Desktop behavior:
+- the 1440 canvas itself has no internal lateral padding;
+- at a 1440 viewport the structural content may run edge-to-edge inside that canvas;
+- on wider monitors the 1440 canvas remains centered;
+- the lateral area beyond it belongs to the environmental/background composition, not to an enlarged content grid;
+- reading text still uses controlled measure even though the structural canvas is wide.
 
-The approved 2048×618 identity image is used as a real background field. For the reference desktop composition it is rendered at a fixed visual size equivalent to a 1440px-wide crop (~435px high), centered in the hero. It is not reconstructed with floating HTML cards and is not aggressively recompressed.
+Responsive safe areas are deliberate exceptions: tablet and mobile receive their own padding so content never touches the physical screen edge.
 
-The left copy field and the image field are joined by a long, low-contrast Pearl linear blend. A visible vertical color seam is not part of the brand expression.
+Thin rules create hierarchy. Shadow is minimal. Radius stays restrained. Structure precedes decoration.
 
-On mobile the background remains the same asset but receives a deliberate crop and vertical contrast transition; mobile is a designed state, not a desktop shrink.
+### Continuous hero
+
+The hero is a complete 16:9 visual composition across the monitor, not a short banner image.
+
+Canonical `/temp` asset:
+
+`public/media/henrico-works-hero-v2.svg`
+
+It is a 1920×1080 vector field designed with:
+- a continuous warm Pearl paper environment;
+- a quiet left region for live copy;
+- identity cards toward the right;
+- tonal/shadow extension into the outer field;
+- no abrupt color seam.
+
+At the 1440 reference viewport the hero resolves to approximately 1440×810. The hero surface may bleed beyond the 1440 content canvas on larger monitors while live content remains locked to 1440.
+
+The core headline/support remain live HTML. The identity cards remain part of the background artwork. Do not reconstruct them as independent HTML cards.
+
+On mobile the same field receives deliberate crop and contrast treatment; mobile is a designed state, not a desktop shrink.
 
 ## Public architecture
 
@@ -160,16 +177,20 @@ Every ecosystem row explains, without requiring interaction:
 
 Portfolio and MotoristaOPS are the only rows with outbound public links. LavaPro remains outside the active catalog.
 
-## Interaction
+## Motion
 
-Motion clarifies state only:
-- 180–240ms typical duration;
-- 1–2px hover movement maximum;
-- project information is never hidden behind an accordion;
-- no parallax, cursor gimmick or ambient loop;
-- desktop hover/focus states are visible but restrained and reserved for real links/controls;
-- mobile actions preserve ~44px touch targets;
-- respect `prefers-reduced-motion`.
+Motion is part of the experience system and supports hierarchy.
+
+Current `/temp` behavior:
+- ~180–240ms for interaction states;
+- ~720ms for calm load/scroll reveals;
+- header/hero reveal on load;
+- one-time section reveal with restrained stagger;
+- small hover/focus translations in Atuação, ecosystem and Method;
+- a tiny pointer-responsive hero background shift on fine-pointer desktop only;
+- no scroll hijack, no strong parallax, no ambient loop and no cursor gimmick;
+- essential information is visible without interaction;
+- `prefers-reduced-motion` disables non-essential motion and shows content immediately.
 
 ## Authority
 
