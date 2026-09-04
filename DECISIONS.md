@@ -1,7 +1,7 @@
 # henrico.works — Durable Decisions
 
 Status: ACTIVE
-Version: 1.2
+Version: 1.3
 Date: 2026-09-04
 
 ## Current decisions
@@ -19,13 +19,17 @@ Decision:
 - canonical public content container is capped at **1440px**;
 - the hero is the exception: its surface can bleed beyond the content container, while the approved 2048×618 background keeps a fixed 1440-reference composition on desktop;
 - the approved identity image is the hero background asset and must not be reconstructed or aggressively recompressed;
-- Portfolio is one public layer beside the product layers, not a privileged standalone showcase;
+- the hero uses a long, restrained Pearl linear blend to eliminate any abrupt visual seam between the quiet copy field and the photographic field;
+- the public ecosystem ledger is always open and ordered `HenricoOPS → Portfolio → MotoristaOPS → CondoLogOPS → PersonalTrainerOPS`;
+- HenricoOPS is shown first because it is the structural ecosystem/base that sustains the other layers, while remaining explicitly non-commercial infrastructure;
+- every ecosystem/project row explains `O que é`, `Por que existe`, `Para quem` and `Estado atual` without requiring expansion;
+- Portfolio is proof, not a privileged standalone showcase;
 - MotoristaOPS is the operating product/service; CondoLogOPS and PersonalTrainerOPS remain in development;
-- HenricoOPS remains infrastructure/control plane and is not promoted as a fourth public product;
+- only Portfolio and MotoristaOPS have public outbound destinations;
 - mobile/tablet are deliberately recomposed states, not desktop compression.
 
 Why:
-The accepted light editorial proof and subsequent human review superseded the older dark/yellow/Syne direction. The previous authority was causing implementation drift: incorrect scale, wrong hero behavior, weak hierarchy and inconsistent identity decisions.
+The accepted light editorial proof and subsequent human review superseded the older dark/yellow/Syne direction. The latest review also established that the ecosystem should explain itself immediately rather than hide meaning behind accordions, and that the hero needs an optical blend rather than a visible image/color boundary.
 
 Affected surfaces:
 `docs/brand.md`, `DESIGN.md`, `STYLE_GUIDE.md`, scoped homepage specs and `/temp` preview.
@@ -38,7 +42,7 @@ Retained only as historical provenance. Its product/evidence integrity rules rem
 ### Product family
 Status: ACTIVE
 
-The active product family is MotoristaOPS, CondoLogOPS and PersonalTrainerOPS. HenricoOPS is infrastructure/control plane. Portfolio is proof. LavaPro is outside the active catalog.
+The active product family is MotoristaOPS, CondoLogOPS and PersonalTrainerOPS. HenricoOPS is infrastructure/control plane and appears first in the public ecosystem explanation because it is the structural base. Portfolio is proof. LavaPro is outside the active catalog.
 
 ### Evidence policy
 Status: ACTIVE
