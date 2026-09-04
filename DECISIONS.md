@@ -1,10 +1,31 @@
 # henrico.works — Durable Decisions
 
 Status: ACTIVE
-Version: 1.5
+Version: 1.6
 Date: 2026-09-04
 
 ## Current decisions
+
+### 2026-09-04 — Solid chapter surfaces + CSS ownership cleanup
+Status: ACTIVE
+Supersedes: continuous page-wide tonal ramp and runtime-injected visual CSS on `/temp`.
+
+Decision:
+- `/temp` uses one **solid color per chapter** instead of a continuous page gradient;
+- canonical sequence is `Header #F8F4EE → Hero #F2EFE9 → Atuação #E7DDD2 → Ecossistema #C9B89F → Como trabalhamos #806C5B → Footer #211A14`;
+- section backgrounds do not interpolate into adjacent sections;
+- Hero background is a solid Pearl field; identity cards remain independent visual objects;
+- the retired Hero SVG is kept as a compatibility/reference asset but its own field is flattened to Pearl with only very subtle paper noise;
+- visual styling lives in CSS (`temp-preview.css` + `temp-page.css`), not in JavaScript-generated `<style>` blocks;
+- `temp-motion.js` owns behavior only: active navigation, progress, reveal observers and restrained Hero pointer/scroll motion;
+- no route-level inline `<style>` block is used by `/temp`;
+- hover/focus states may use restrained translucent overlays, but they do not change the chapter surface model.
+
+Why:
+The previous implementation mixed CSS, route-level inline styles and runtime-injected CSS, which created visual interference and made the tonal model difficult to reason about. The user explicitly replaced the continuous gradient with discrete solid sections and requested code cleanup to remove those competing sources of truth.
+
+Affected surfaces:
+`src/styles/temp-preview.css`, `src/styles/temp-page.css`, `public/scripts/temp-motion.js`, `public/media/henrico-works-hero-v2.svg`, `src/pages/temp/index.astro`.
 
 ### 2026-09-04 — First-fold hero + root-motion parity
 Status: ACTIVE
@@ -15,9 +36,9 @@ Decision:
 - desktop/tablet Hero height is `100svh - 76px` (with `100vh` fallback);
 - mobile Hero height is `100svh - 66px` (with `100vh` fallback);
 - no part of the next `Atuação` section is visible in the initial fold;
-- the continuous hero field remains full-bleed while live content remains inside the 1440px canvas;
+- the hero surface remains full-bleed while live content remains inside the 1440px canvas;
 - the 1440px desktop canvas keeps zero internal lateral gutter;
-- the hero keeps the continuous Pearl-to-identity composition and may crop responsively to satisfy the first-fold rule;
+- the Hero is now a solid Pearl chapter with independently positioned identity cards;
 - motion behavior is aligned with the root page: header receives a more defined scrolled state after ~12px, nav/link hover stays restrained, hero response is subtle and content reveals remain purposeful;
 - mobile navigation closes after destination selection;
 - `prefers-reduced-motion` continues to expose all content immediately and disable non-essential motion.
@@ -26,30 +47,29 @@ Why:
 The hero is the opening experience, not merely a large image. The user explicitly established that Header + Hero must form the first fold without exception and asked that the temporary page inherit the interaction character already present on the root experience.
 
 Affected surfaces:
-`src/styles/temp-preview.css`, `public/scripts/temp-motion.js`, scoped `/temp` spec.
+`src/styles/temp-preview.css`, `src/styles/temp-page.css`, `public/scripts/temp-motion.js`, scoped `/temp` spec.
 
-### 2026-09-04 — Continuous hero + 1440 content canvas
+### 2026-09-04 — 1440 content canvas + full-bleed hero surface
 Status: ACTIVE
 Supersedes: previous `/temp` fixed ~1440×435 hero-strip geometry and desktop inset/gutter rules.
 
 Decision:
 - the public content canvas remains capped at **1440px**;
 - the canonical desktop 1440 canvas has **no internal lateral padding/gutter**;
-- on monitors wider than 1440px the content canvas remains centered and only environmental/background composition occupies the extra lateral area;
-- the hero is a complete continuous full-bleed field, not a short strip;
-- canonical `/temp` hero asset is `public/media/henrico-works-hero-v2.svg`, a 1920×1080 vector composition;
+- on monitors wider than 1440px the content canvas remains centered and only the chapter surface occupies the extra lateral area;
+- Hero is a complete first-fold surface, not a short strip;
 - live headline/support stay in HTML and remain locked to the 1440 canvas;
-- hero background may bleed beyond 1440, maintaining the same visual environment without a hard color seam;
-- tablet/mobile receive deliberate safe-area padding and their own hero crop/contrast state;
+- identity cards are independent DOM/runtime objects instead of being baked into the background asset;
+- tablet/mobile receive deliberate safe-area padding and their own composition state;
 - public typography is scaled up for stronger visibility;
 - the standard motion runtime is active: load reveal, one-time scroll reveal, restrained hover/focus motion and tiny fine-pointer hero response;
 - `prefers-reduced-motion` disables non-essential motion and exposes content immediately.
 
 Why:
-The short hero strip and desktop inner gutters made the page read as a compressed microsite and broke the intended continuous monitor-wide composition. The user explicitly approved a full hero environment while keeping visible content bounded to 1440px.
+The short hero strip and desktop inner gutters made the page read as a compressed microsite and broke the intended monitor-wide composition. The user explicitly approved a full hero environment while keeping visible content bounded to 1440px.
 
 Affected surfaces:
-`public/media/henrico-works-hero-v2.svg`, `src/styles/temp-preview.css`, `public/scripts/temp-motion.js`, `src/pages/temp/index.astro`, `docs/brand.md`, `DESIGN.md`, scoped `/temp` spec.
+`src/styles/temp-preview.css`, `src/styles/temp-page.css`, `public/scripts/temp-motion.js`, `src/pages/temp/index.astro`, `docs/brand.md`, `DESIGN.md`, scoped `/temp` spec.
 
 ### 2026-09-04 — Brand & Experience System v1.0
 Status: ACTIVE
