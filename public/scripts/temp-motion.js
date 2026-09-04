@@ -8,6 +8,9 @@
   const footer = document.querySelector('.temp-footer');
   const hero = document.querySelector('.temp-hero');
   const heroGrid = document.querySelector('.temp-hero-grid');
+  const method = document.querySelector('.temp-method-section');
+  const methodFlow = method?.querySelector('.temp-method-flow');
+  const methodSteps = methodFlow ? [...methodFlow.querySelectorAll('li')] : [];
 
   if (!body) return;
 
@@ -45,6 +48,34 @@
     });
   };
 
+  const updateMethodProgress = () => {
+    if (!method || !methodFlow || !methodSteps.length) return;
+
+    if (reduce) {
+      methodFlow.style.setProperty('--method-progress', '1');
+      methodSteps.forEach((step) => step.classList.add('is-passed'));
+      return;
+    }
+
+    const rect = method.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const travel = rect.height + vh * 0.5;
+    const raw = (vh * 0.75 - rect.top) / Math.max(1, travel);
+    const progress = Math.min(1, Math.max(0, raw));
+
+    methodFlow.style.setProperty('--method-progress', String(progress));
+
+    const activeIndex = Math.min(
+      methodSteps.length - 1,
+      Math.max(0, Math.floor(progress * methodSteps.length))
+    );
+
+    methodSteps.forEach((step, index) => {
+      step.classList.toggle('is-passed', progress > 0 && index < activeIndex);
+      step.classList.toggle('is-current', progress > 0 && index === activeIndex);
+    });
+  };
+
   let scrollRaf = 0;
   const syncViewport = () => {
     if (scrollRaf) return;
@@ -56,6 +87,8 @@
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       header?.classList.toggle('is-scrolled', y > 12);
       root.style.setProperty('--page-progress', String(Math.min(1, Math.max(0, y / max))));
+
+      updateMethodProgress();
 
       if (!reduce && heroVisual && window.innerWidth >= 768) {
         const heroHeight = hero?.offsetHeight || window.innerHeight;
@@ -73,7 +106,7 @@
     link.addEventListener('click', () => mobileNav.removeAttribute('open'));
   });
 
-  const trackedSections = ['atuacao','camadas','metodo','contato']
+  const trackedSections = ['sistema','camadas','metodo','referencias','contato']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -92,7 +125,10 @@
     trackedSections.forEach((section) => locationObserver.observe(section));
   }
 
-  if (reduce) return;
+  if (reduce) {
+    updateMethodProgress();
+    return;
+  }
 
   body.classList.add('motion-ready');
   requestAnimationFrame(() => {
@@ -100,7 +136,7 @@
   });
 
   const revealTargets = [
-    ...document.querySelectorAll('.temp-section'),
+    ...document.querySelectorAll('.temp-section, .temp-manifesto-section'),
     footer
   ].filter(Boolean);
 
