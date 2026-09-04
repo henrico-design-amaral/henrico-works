@@ -10,7 +10,7 @@
   --line:#D8D0C5;
   --line-dark:#3A3028;
 
-  /* Solid chapter surfaces — one tone per section. */
+  /* One solid surface per chapter. No cross-page gradient. */
   --section-header:#F8F4EE;
   --section-hero:#F2EFE9;
   --section-practice:#E7DDD2;
@@ -62,7 +62,7 @@ a{color:inherit}
 .temp-skip:focus{top:16px}
 :focus-visible{outline:2px solid var(--sand-deep);outline-offset:4px}
 
-/* HEADER */
+/* HEADER — solid */
 .temp-header{
   position:sticky;
   top:0;
@@ -162,7 +162,7 @@ a{color:inherit}
   font-weight:600;
 }
 
-/* HERO — header + hero = exactly the first fold */
+/* HERO — solid surface; identity objects are independent layers. */
 .temp-hero{
   position:relative;
   width:100%;
@@ -171,25 +171,8 @@ a{color:inherit}
   min-height:calc(100vh - var(--header-h));
   min-height:calc(100svh - var(--header-h));
   overflow:hidden;
-  background-color:var(--section-hero);
-  background-image:url('/media/henrico-works-hero-v2.svg');
-  background-repeat:no-repeat;
-  background-size:cover;
-  background-position:center center;
+  background:var(--section-hero);
   isolation:isolate;
-}
-.temp-hero::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background:linear-gradient(90deg,
-    rgba(248,244,238,.62) 0%,
-    rgba(248,244,238,.47) 22%,
-    rgba(248,244,238,.24) 42%,
-    rgba(248,244,238,.08) 58%,
-    rgba(248,244,238,0) 74%);
 }
 .temp-hero-grid{
   position:relative;
@@ -447,23 +430,6 @@ a{color:inherit}
   transition:transform var(--motion-base) var(--ease);
 }
 
-/* FOOTER — solid Surface */
-.temp-footer{
-  background:var(--section-footer);
-  color:#CFC7BC;
-  border-top:0;
-}
-.temp-footer-grid{
-  min-height:112px;
-  display:grid;
-  grid-template-columns:1.2fr 1fr 1fr;
-  gap:32px;
-  align-items:center;
-}
-.temp-footer-grid p{margin:0;font-size:13px}
-.temp-footer .temp-brand-mark{font-size:33px}
-.temp-footer .temp-brand-word{font-size:14px}
-
 /* MOTION FRAMEWORK */
 .motion-ready .temp-header-inner>* ,
 .motion-ready .temp-hero-copy>*{
@@ -531,10 +497,6 @@ a{color:inherit}
     height:calc(100svh - var(--header-h));
     min-height:calc(100vh - var(--header-h));
     min-height:calc(100svh - var(--header-h));
-    background-position:62% center;
-  }
-  .temp-hero::before{
-    background:linear-gradient(90deg,rgba(248,244,238,.88) 0%,rgba(248,244,238,.72) 38%,rgba(248,244,238,.18) 72%,rgba(248,244,238,0) 100%);
   }
   .temp-hero-copy{width:min(560px,64vw);transform:translateY(-1vh)}
   .temp-hero h1{font-size:clamp(68px,9vw,92px)}
@@ -553,8 +515,6 @@ a{color:inherit}
   .temp-method-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .temp-method-flow li{border-bottom:1px solid rgba(248,244,238,.22)}
   .temp-method-arrow{display:none}
-
-  .temp-footer-grid{grid-template-columns:1fr;padding-top:30px;padding-bottom:30px}
 }
 
 /* MOBILE — separately composed */
@@ -569,15 +529,6 @@ a{color:inherit}
     height:calc(100svh - var(--header-h-mobile));
     min-height:calc(100vh - var(--header-h-mobile));
     min-height:calc(100svh - var(--header-h-mobile));
-    background-position:66% center;
-  }
-  .temp-hero::before{
-    background:linear-gradient(180deg,
-      rgba(248,244,238,.97) 0%,
-      rgba(248,244,238,.94) 31%,
-      rgba(248,244,238,.75) 48%,
-      rgba(248,244,238,.16) 70%,
-      rgba(248,244,238,0) 100%);
   }
   .temp-hero-grid{align-items:flex-start}
   .temp-hero-copy{width:100%;padding-top:clamp(48px,9svh,78px);transform:none}
@@ -627,14 +578,11 @@ a{color:inherit}
   .temp-method-icon{width:50px;height:50px;margin:14px 0 18px;padding:12px}
   .temp-method-flow strong{font-size:22px}
   .temp-method-flow p{font-size:15px;max-width:34ch}
-
-  .temp-footer-grid{gap:14px;min-height:auto}
 }
 
 @media(max-width:390px){
   .temp-shell{padding-inline:16px}
   .temp-brand-word{font-size:14px}
-  .temp-hero{background-position:68% center}
   .temp-hero-copy{padding-top:clamp(44px,8svh,64px)}
   .temp-hero h1{font-size:58px}
   .temp-layers-head h2{font-size:38px}
