@@ -5,9 +5,7 @@
   if (!body || reduce) return;
 
   body.classList.add('motion-ready');
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => body.classList.add('motion-loaded'));
-  });
+  requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('motion-loaded')));
 
   const targets = [
     ...document.querySelectorAll('.temp-section'),
@@ -22,7 +20,6 @@
       observer.unobserve(entry.target);
     });
   }, {
-    root: null,
     threshold: 0.12,
     rootMargin: '0px 0px -8% 0px'
   });
@@ -30,22 +27,24 @@
   targets.forEach((target) => observer.observe(target));
 
   const hero = document.querySelector('.temp-hero');
-  if (hero && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  if (hero && finePointer && window.innerWidth >= 1024) {
     let raf = 0;
     const onMove = (event) => {
       if (raf) cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const rect = hero.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        hero.style.setProperty('--hero-x', `${x * 4}px`);
-        hero.style.setProperty('--hero-y', `${y * 3}px`);
+        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
+        const y = ((event.clientY - rect.top) / rect.height - 0.5) * 6;
+        hero.style.backgroundPosition = `calc(50% + ${x}px) calc(50% + ${y}px)`;
       });
     };
+
     const onLeave = () => {
-      hero.style.setProperty('--hero-x', '0px');
-      hero.style.setProperty('--hero-y', '0px');
+      hero.style.backgroundPosition = 'center center';
     };
+
     hero.addEventListener('pointermove', onMove, { passive: true });
     hero.addEventListener('pointerleave', onLeave, { passive: true });
   }
