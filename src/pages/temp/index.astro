@@ -132,6 +132,113 @@ const layers = [
         font-size:18px;
       }
     }
+
+    .temp-footer{
+      background:var(--surface);
+      color:var(--pearl-soft);
+      border-top:1px solid rgba(242,239,233,.10);
+    }
+    .temp-footer-main{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      gap:64px;
+      align-items:end;
+      padding:58px 0 34px;
+    }
+    .temp-footer-identity{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .temp-footer .temp-brand{
+      width:max-content;
+      color:var(--pearl-soft);
+    }
+    .temp-footer .temp-brand-mark{font-size:40px}
+    .temp-footer .temp-brand-word{font-size:17px}
+    .temp-footer-role{
+      margin:0;
+      max-width:46ch;
+      color:#BDB4AA;
+      font-size:14px;
+      line-height:1.55;
+    }
+    .temp-footer-system{
+      margin:0;
+      color:#E2CDAA;
+      font-size:15px;
+      line-height:1.4;
+      letter-spacing:.01em;
+      text-align:right;
+    }
+    .temp-footer-links{
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:10px;
+      padding:0 0 38px;
+    }
+    .temp-footer-link{
+      min-height:48px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:0 14px;
+      border:1px solid rgba(242,239,233,.14);
+      color:#D8D0C5;
+      text-decoration:none;
+      font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+      font-size:11px;
+      line-height:1;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      transition:background var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease),color var(--motion-fast) var(--ease),transform var(--motion-fast) var(--ease);
+    }
+    .temp-footer-link:first-child{
+      background:#D8BE94;
+      border-color:#D8BE94;
+      color:var(--ink);
+    }
+    .temp-footer-bottom{
+      min-height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      border-top:1px solid rgba(242,239,233,.10);
+      color:#9D9287;
+    }
+    .temp-footer-bottom p{margin:0}
+    .temp-footer-bottom .temp-label{color:#BFA579}
+    .temp-footer-meta{
+      font-size:12px;
+      line-height:1.4;
+    }
+    @media(hover:hover) and (pointer:fine){
+      .temp-footer-link:hover{
+        color:var(--pearl-soft);
+        border-color:rgba(226,205,170,.58);
+        background:rgba(226,205,170,.06);
+        transform:translateY(-2px);
+      }
+      .temp-footer-link:first-child:hover{
+        color:var(--ink);
+        background:#E2CDAA;
+        border-color:#E2CDAA;
+      }
+    }
+    @media(max-width:1023px){
+      .temp-footer-main{grid-template-columns:1fr;gap:24px;align-items:start}
+      .temp-footer-system{text-align:left}
+      .temp-footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .temp-footer-links .temp-footer-link:last-child{grid-column:1/-1}
+    }
+    @media(max-width:767px){
+      .temp-footer-main{padding:44px 0 28px}
+      .temp-footer-links{grid-template-columns:1fr;padding-bottom:30px}
+      .temp-footer-links .temp-footer-link:last-child{grid-column:auto}
+      .temp-footer-bottom{min-height:auto;padding:24px 0 28px;align-items:flex-start;flex-direction:column;gap:10px}
+    }
   </style>
 </head>
 <body>
@@ -246,11 +353,31 @@ const layers = [
   </section>
 </main>
 
-<footer class="temp-footer">
-  <div class="temp-shell temp-footer-grid">
-    <div class="temp-brand"><span class="temp-brand-mark">h.</span><span class="temp-brand-word">henrico.works</span></div>
-    <p>sistema · trabalho · prova</p>
-    <p class="temp-label">SÃO PAULO / 2026</p>
+<footer class="temp-footer" role="contentinfo">
+  <div class="temp-shell">
+    <div class="temp-footer-main temp-footer-grid">
+      <div class="temp-footer-identity">
+        <a class="temp-brand" href="#inicio" aria-label="henrico.works — voltar ao início">
+          <span class="temp-brand-mark" aria-hidden="true">h.</span>
+          <span class="temp-brand-word">henrico.works</span>
+        </a>
+        <p class="temp-footer-role">produto · design · sistemas digitais · IA aplicada</p>
+      </div>
+      <p class="temp-footer-system">sistema · trabalho · prova</p>
+    </div>
+
+    <nav class="temp-footer-links" aria-label="Destinos públicos">
+      <a class="temp-footer-link" href="mailto:henrico@henrico.works"><span>e-mail</span><span aria-hidden="true">↗</span></a>
+      <a class="temp-footer-link" href="https://www.linkedin.com/in/henrico-amaral/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
+      <a class="temp-footer-link" href="https://portfolio.henrico.works/" target="_blank" rel="noopener noreferrer"><span>Portfolio</span><span aria-hidden="true">↗</span></a>
+      <a class="temp-footer-link" href="https://www.motoristaops.com.br/" target="_blank" rel="noopener noreferrer"><span>MotoristaOPS</span><span aria-hidden="true">↗</span></a>
+      <a class="temp-footer-link" href="https://github.com/henrico-design-amaral" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <div class="temp-footer-bottom">
+      <p class="temp-footer-meta">© 2026 henrico.works · por Henrico Amaral</p>
+      <p class="temp-label">SÃO PAULO / BRASIL</p>
+    </div>
   </div>
 </footer>
 </body>
