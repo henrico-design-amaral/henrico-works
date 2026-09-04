@@ -1,27 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
   <title id="title">Composição hero henrico.works</title>
-  <desc id="desc">Campo contínuo em papel quente com dois cartões da identidade henrico.works à direita.</desc>
+  <desc id="desc">Campo contínuo em papel quente texturizado com dois cartões da identidade henrico.works centralizados verticalmente à direita.</desc>
   <defs>
     <linearGradient id="paper" x1="0" x2="1" y1="0" y2="1">
       <stop offset="0" stop-color="#F8F4EE"/>
-      <stop offset="0.52" stop-color="#F3EEE6"/>
+      <stop offset="0.50" stop-color="#F4EFE8"/>
       <stop offset="1" stop-color="#E9DFD2"/>
     </linearGradient>
-    <radialGradient id="warm" cx="78%" cy="54%" r="58%">
-      <stop offset="0" stop-color="#D7C6B2" stop-opacity=".34"/>
+
+    <radialGradient id="warm" cx="78%" cy="52%" r="60%">
+      <stop offset="0" stop-color="#D7C6B2" stop-opacity=".32"/>
+      <stop offset=".62" stop-color="#D7C6B2" stop-opacity=".10"/>
       <stop offset="1" stop-color="#D7C6B2" stop-opacity="0"/>
     </radialGradient>
+
+    <radialGradient id="quietField" cx="22%" cy="48%" r="68%">
+      <stop offset="0" stop-color="#FBF7F1" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#FBF7F1" stop-opacity="0"/>
+    </radialGradient>
+
     <filter id="paperNoise" x="-10%" y="-10%" width="120%" height="120%">
       <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="18" result="noise"/>
       <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
       <feComponentTransfer in="mono" result="softNoise">
-        <feFuncA type="table" tableValues="0 .026"/>
+        <feFuncA type="table" tableValues="0 .032"/>
       </feComponentTransfer>
       <feBlend in="SourceGraphic" in2="softNoise" mode="multiply"/>
     </filter>
+
+    <filter id="paperFiber" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.44" numOctaves="2" seed="31" result="fiberNoise"/>
+      <feColorMatrix in="fiberNoise" type="matrix" values="
+        0 0 0 0 0.27
+        0 0 0 0 0.23
+        0 0 0 0 0.19
+        0 0 0 .075 0" result="fiberTint"/>
+      <feBlend in="SourceGraphic" in2="fiberTint" mode="multiply"/>
+    </filter>
+
     <filter id="shadow" x="-30%" y="-30%" width="180%" height="180%">
       <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#17120E" flood-opacity=".20"/>
     </filter>
+
     <filter id="softShadow" x="-40%" y="-40%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="28"/>
     </filter>
@@ -29,20 +49,26 @@
 
   <rect width="1920" height="1080" fill="url(#paper)"/>
   <rect width="1920" height="1080" fill="url(#warm)"/>
-  <rect width="1920" height="1080" fill="#F8F4EE" opacity=".38" filter="url(#paperNoise)"/>
+  <rect width="1920" height="1080" fill="url(#quietField)"/>
 
-  <g opacity=".17" filter="url(#softShadow)">
+  <!-- Warm paper texture: subtle enough to remain editorial, visible enough to avoid a flat digital field. -->
+  <rect x="-20" y="-20" width="1960" height="1120" fill="#F3EEE6" opacity=".26" filter="url(#paperFiber)"/>
+  <rect width="1920" height="1080" fill="#F8F4EE" opacity=".28" filter="url(#paperNoise)"/>
+
+  <!-- Soft environmental shadows keep the right side spatial without introducing a hard image edge. -->
+  <g opacity=".15" filter="url(#softShadow)">
     <path d="M1540 -80 C1700 130 1700 290 1550 430 C1450 520 1460 650 1630 760 C1780 860 1890 900 1990 950" fill="none" stroke="#53483E" stroke-width="90" stroke-linecap="round"/>
     <path d="M1710 40 C1810 230 1810 360 1710 500 C1640 600 1650 740 1810 880" fill="none" stroke="#7B6A59" stroke-width="44" stroke-linecap="round"/>
   </g>
 
-  <g transform="translate(1030 330) rotate(-7 300 180)" filter="url(#shadow)">
+  <!-- Identity composition centered vertically as a single two-card group. -->
+  <g transform="translate(1030 250) rotate(-7 300 180)" filter="url(#shadow)">
     <rect x="0" y="0" width="620" height="390" rx="6" fill="#1B1A18"/>
     <rect x="0" y="0" width="620" height="390" rx="6" fill="#201F1C" opacity=".36" filter="url(#paperNoise)"/>
     <text x="310" y="230" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="138" font-weight="500" fill="#C9B89F">h.</text>
   </g>
 
-  <g transform="translate(1325 595) rotate(-5 260 150)" filter="url(#shadow)">
+  <g transform="translate(1325 515) rotate(-5 260 150)" filter="url(#shadow)">
     <rect x="0" y="0" width="520" height="300" rx="6" fill="#F6F0E8"/>
     <rect x="0" y="0" width="520" height="300" rx="6" fill="#F6F0E8" opacity=".45" filter="url(#paperNoise)"/>
     <text x="54" y="96" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="600" fill="#17120E">henrico.works</text>
