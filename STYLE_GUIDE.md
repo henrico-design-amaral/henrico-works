@@ -1,58 +1,94 @@
-# henrico.works — Style Guide Resolver
+# henrico.works — Style Guide
 
 Status: ACTIVE
-Version: 1.0
-Date: 2026-09-01
-Authority: `docs/brand.md` + current `DESIGN.md` + approved assets/ADRs
+Version: 2.0
+Date: 2026-09-04
+Authority: `docs/brand.md` + `DESIGN.md` + approved ADRs
 
-## Purpose
-Make current expression rules portable without creating a second brand authority.
+## Identity
+- reduced mark: `h.`
+- wordmark: `henrico.works`
+- institutional lockup: `h.` + `henrico.works`
+- identity is flat, simple and non-decorative.
 
-## Current expression
-`henrico.works` is authored, mature, factual and structurally clear. It should not read as a generic agency, startup template, dashboard skin or AI-tool showcase.
+## Design principle
+**Clareza sem excesso.**
 
-## Current visual world
-The current `DESIGN.md` (reviewed 2026-08-30) is the executable authority for palette, typography, composition, evidence, interaction and responsive behavior. Older Pearl Shadow/composition experiments are historical unless explicitly re-approved.
+Use visual hierarchy, space, thin dividers and real evidence before decoration.
 
-Current design thesis includes:
-- near-black operational field;
-- Pearl reading colors;
-- controlled Signal Yellow as a minority accent;
-- Syne display;
-- Inter body/UI;
-- JetBrains Mono technical labels;
-- strong visual evidence and structure rather than decorative card repetition.
+## Color tokens
+```css
+--hw-paper: #F6F6F4;
+--hw-ink: #0D0D0D;
+--hw-graphite: #1C1F22;
+--hw-silver: #C8CDD2;
+--hw-gold: #B88A2D;
+--hw-border: #D9D8D3;
+--hw-muted: #666A70;
+--hw-white: #FFFFFF;
+```
 
-Exact current values/roles must be resolved from `DESIGN.md`; do not copy stale values from older branches.
+Project accent is local and optional. Never inherit another product's accent.
 
-## Brand architecture
-- `henrico.works` = parent/public base.
-- MotoristaOPS, CondoLogOPS, PersonalTrainerOPS = active products.
-- HenricoOPS = infrastructure/control plane.
-- Portfolio = professional proof.
-- LavaPro = outside active catalog.
+## Typography
+- Display/brand: Manrope
+- Body/UI: Inter
+- weights: 400, 500, 600, 700
 
-## Photography / evidence
-Prefer real public/product screenshots and real case evidence. Factual HTML representations may be used when a real screenshot is not approved. Never fabricate metrics, users, ROI or product screens.
+Desktop reference scale:
+- display: 64/72
+- H1: 48/56
+- H2: 32/40
+- H3: 24/32
+- lead: 20/30
+- body: 16/26
+- small: 14/20
+- label: 12/16
 
-## Composition personality
-- visible hierarchy and evidence;
-- distinct section jobs;
-- no uncontrolled text/media overlap;
-- no free-floating screenshot collage;
-- no repetitive generic card choreography;
-- visual structure must explain relationships before prose over-explains them.
+Use responsive `clamp()` where useful; preserve hierarchy on mobile rather than mechanically shrinking desktop values.
+
+## Layout
+- max-width: 1280px
+- desktop: 12 columns
+- gutter: 24px
+- tablet: 20px
+- mobile: 16px
+- spacing: 8 / 16 / 24 / 32 / 48 / 64 / 96 / 128
+
+## Radius
+- controls: 8px
+- regular surfaces: 12px
+- large surfaces: 16px
+- pills reserved for status/compact metadata.
+
+## Borders and shadow
+- default structural border: 1px
+- separation order: space -> contrast -> line -> surface -> shadow
+- shadows are exceptional, soft and never the main hierarchy device.
+
+## Buttons
+- primary: graphite fill / light text
+- secondary: transparent / 1px border
+- text action: text + directional arrow
+- minimum interactive target: 44px where practicable
+- gold is focus/signal, not default button fill.
+
+## Iconography
+- outline
+- 24px grid
+- 2px stroke
+- consistent geometry and rounded joins
+- no duotone/decorative icon wall.
+
+## Evidence
+Prefer real screenshots and real artifacts. Images need a job: proof, explanation or context. No filler.
 
 ## Motion
-Motion clarifies hierarchy only. No parallax, ambient gimmicks or essential content hidden behind interaction. Respect reduced motion.
+- fast 120ms
+- standard 200ms
+- slow 320ms
+- no parallax or continuous ambient motion
+- remove non-essential motion under `prefers-reduced-motion`.
 
-## Copy relationship
-Direct, technical-editorial and evidence-led. Product descriptions must come from canonical product sources, not memory.
-
-## Forbidden drift
-- stale palette/type rules from superseded designs;
-- invented product scope;
-- HenricoOPS presented as a commercial product;
-- Portfolio presented as a product;
-- generic agency/AI marketing language;
-- ungoverned decorative colors/effects.
+## Content actions
+Do not display product `saiba mais`/`ver produto` unless a real destination exists. Current public product/proof destinations: MotoristaOPS and Portfolio.

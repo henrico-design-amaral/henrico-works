@@ -1,202 +1,135 @@
 # DESIGN.md — henrico.works
 
 Status: ACTIVE
-Authority: `docs/brand.md` + approved ADRs
-Last review: 2026-08-30
+Version: 3.0
+Authority: `docs/brand.md` + PDR v3
+Last review: 2026-09-04
 
 ## 1. Design thesis
+`henrico.works` is a compact technical-editorial public system for Henrico Amaral's identity, capabilities, work evidence and products.
 
-`henrico.works` is a technical-editorial public surface for Henrico Amaral's work, products and operating system.
+Narrative principle:
+> sistema, trabalho e prova
 
-It must feel authored, mature, factual and structurally clear. It is not a startup template, agency portfolio, dashboard skin or AI-tool showcase.
+Visual direction:
+> editorial · técnico · quente · preciso · silencioso · humano
 
-Current public thesis:
+## 2. Identity
+- semantic brand: `henrico.works`;
+- reduced signature: `h.` / H-dot;
+- no decorative redraw;
+- no gradients, glow, 3D, bevel, shadow or container motif.
 
-> Trabalho real. Produtos próprios. Sistema por trás.
+## 3. Pearl Shadow palette
+- Root `#17120E`
+- Surface `#211A14`
+- Surface Raised `#2A211A`
+- Pearl `#F2EFE9`
+- Pearl Muted `#CFC7BC`
+- Sand `#C9B89F`
+- Sand Hover `#D7C8B3`
+- Border `#3A3028`
+- Mocha `#806C5B`
 
-Structural principle:
+## 4. Typography
+- Inter: display, headings, body and UI.
+- technical mono stack: metadata only.
+- no serif in V1.
 
-> Interfaces são consequência. Estrutura é o produto.
+Reference scale:
+- display: clamp(64px, 8vw, 88px);
+- H1: 48–64px;
+- H2: 32–40px;
+- H3: 22–28px;
+- body lead: 18px;
+- body secondary: 16px;
+- metadata: 12–13px.
 
-## 2. Operational System V4
+## 5. Layout
+- max width: 1344px;
+- reading width: ~65ch;
+- 8px base spacing;
+- desktop margins: 64–80px;
+- tablet: ~40px;
+- mobile: 20–24px;
+- radii: 4 / 8 / 12px;
+- borders: 1px;
+- little/no shadow;
+- no text/media overlap;
+- no generic card wall.
 
-The 2026-08-30 approved homepage direction supersedes the V3 homepage color restriction that blocked all yellow/gold signals.
+## 6. Homepage hierarchy
+Six content blocks only:
+1. Hero
+2. Atuação
+3. Trabalho / evidência
+4. Produtos / Progressive Project Layer
+5. Como trabalhamos / sistema público
+6. Contato
 
-The page uses a near-black operational field, Pearl reading colors and one controlled vivid signal:
+Header/footer are shell.
 
-- Root `#0C0D0D`
-- Surface `#121313`
-- Surface 2 `#171818`
-- Pearl `#F2EADC`
-- Pearl secondary `#C9C2B7`
-- Muted `#96938D`
-- Signal Yellow `#FFC83D`
+HenricoOPS is intentionally absent as a public homepage section. Its internal capability may inform the public description of process, but internal governance vocabulary does not become public taxonomy.
 
-Signal Yellow is restricted to wordmark emphasis, primary CTA, focus, small status/evidence accents and restrained borders. It must remain a minority of visible area.
+## 7. Atuação
+Use four areas, not a long service catalog:
+- Product Design
+- UX / Service Design
+- Design Systems
+- IA aplicada a produto e operação
 
-## 3. Typography
+Do not use decorative icon cards.
 
-- Display: **Syne**
-- Body/UI: **Inter**
-- Technical labels: **JetBrains Mono**
+## 8. Work / evidence
+Show professional seniority through context, problem, role, decision and result. Use selected real case evidence. The full Portfolio remains the dedicated destination.
 
-Guidelines:
+## 9. Progressive Project Layer
+Native accessible disclosure.
 
-- hero: 54–96px desktop range, compact line-height;
-- section title: 38–68px;
-- body: 14–22px according to role;
-- technical metadata: 9–12px uppercase/controlled tracking;
-- no `Eu ...` headline.
+Closed state communicates:
+- product name;
+- short category;
+- real state;
+- external arrow only when a real public destination exists.
 
-## 4. Layout
-
-Desktop max width: 1344px.
-
-Preferred structures:
-
-- hero split between thesis and real evidence;
-- factual summary ledger;
-- selected work grid with actual case visuals;
-- product grid with evidence inside each product boundary;
-- HenricoOPS two-screen system proof;
-- direct closing proposition.
-
-Hard rules:
-
-- never overlap text and media;
-- never use free-floating screenshot collage;
-- no image can invade another content column;
-- no image is included merely to fill space;
-- no generic fake dashboard;
-- no unrelated product accent palettes;
-- no fabricated user, adoption, revenue or ROI metrics.
-
-## 5. Evidence policy
-
-Priority order:
-
-1. real production/public screenshot;
-2. existing project screen;
-3. real portfolio case visual;
-4. factual HTML representation when a screenshot is not approved;
-5. neutral structure.
-
-For the current homepage:
-
-- MotoristaOPS: public landing evidence;
-- PersonalTrainerOPS: real training-execution screen;
-- CondoLogOPS: factual package workflow in HTML until a production screenshot is approved;
-- HenricoOPS: Control Center + project-state screens;
-- Portfolio: Petrobras, Bayer and Ambev case visuals.
-
-## 6. Information hierarchy
-
-Homepage sequence:
-
-1. Position — what kind of work this is.
-2. Professional proof — selected enterprise work.
-3. Products — three products built from real operations.
-4. System — HenricoOPS as infrastructure.
-5. Closing proposition — experience, execution, system.
-6. Contact — direct email path.
-
-The visitor must understand the work before decoding internal HenricoOPS terminology.
-
-## 7. Product presentation
-
-Official family:
-
-- MotoristaOPS
-- CondoLogOPS
-- PersonalTrainerOPS
-
-HenricoOPS is infrastructure. Portfolio is proof. LavaPro is outside the active catalog.
-
-Every product description must state:
-
-- real problem/operation;
+Expanded state communicates:
+- what it is;
+- problem/context;
+- who it exists for;
+- what is being built;
 - current state;
-- factual scope;
-- real evidence when available.
+- real asset only when approved.
 
-## 8. Interaction
+No dead-end CTA.
 
-Motion clarifies hierarchy only.
+## 10. Public product taxonomy
+- MotoristaOPS — operating; external destination.
+- CondoLogOPS — in development; disclosure only.
+- PersonalTrainerOPS — in development; disclosure only.
+- Portfolio — proof, not OPS.
+- HenricoOPS — internal infrastructure, not public product.
+- LavaPro — inactive/outside architecture.
 
-- subtle hover translation: 1–2px maximum;
+## 11. Motion
+- 180–240ms typical;
+- ease-out;
+- fade, small translate and disclosure only;
 - no parallax;
-- no continuous ambient animation;
-- no cursor gimmicks;
-- no interaction required to reveal essential content;
-- `prefers-reduced-motion` removes non-essential motion.
+- no scroll hijacking;
+- no ambient continuous motion;
+- no glow;
+- no gratuitous 3D;
+- reduced motion mandatory.
 
-## 9. Accessibility
+## 12. Accessibility
+Target WCAG 2.2 AA. Maintain visible focus, semantic landmarks, keyboard operation, meaningful alt text, no information by color alone, 44px interaction targets where practicable and no horizontal overflow from 320px.
 
-Target: WCAG 2.2 AA.
-
-Required:
-
-- skip link;
-- semantic landmarks/headings;
-- keyboard-operable controls;
-- visible focus using Signal Yellow;
-- meaningful alt text;
-- color not used as sole carrier of meaning;
-- 320px+ layouts with no horizontal overflow;
-- touch-friendly actions;
-- reduced-motion support.
-
-## 10. Responsive composition
-
-### Desktop ≥ 1041px
-
-- 2-column hero;
-- facts in 4 records;
-- work/products in 3 columns;
-- HenricoOPS evidence in 2 media columns.
-
-### Tablet 761–1040px
-
-- hero stacks;
-- facts become 2×2;
-- work/products become 2 columns with deliberate full-span third item;
-- system metrics become 2×2.
-
-### Mobile ≤ 760px
-
-- navigation becomes a full-width list;
-- all primary sections become one column;
-- facts become vertical records;
-- CTAs become full width;
-- media uses constrained height/aspect ratio;
-- no desktop overlap survives into mobile.
-
-## 11. Copy rules
-
-Do:
-
-- short, concrete statements;
-- real vocabulary from projects;
-- visible trade-offs and current state;
-- proof close to claim.
-
-Do not:
-
-- generic agency/AI copy;
-- call early-stage products mature platforms;
-- repeat the same proposition across heading/body/card;
-- expose private financial or operational details without explicit approval.
-
-## 12. Acceptance
-
-A public revision is blocked when it:
-
+## 13. Acceptance
+Blocked when a revision:
 - invents evidence;
-- creates text/media overlap;
-- uses ungoverned colors;
-- lacks responsive treatment;
-- has invisible keyboard focus;
-- ignores reduced motion;
-- builds but has no visual QA after deployment/preview.
-
-Code validity is necessary, not sufficient.
+- creates dead-end actions;
+- promotes HenricoOPS as a public product;
+- reintroduces obsolete product naming;
+- breaks Pearl Shadow/Inter authority;
+- introduces generic AI/SaaS visual language;
+- lacks desktop/tablet/mobile rendered QA.

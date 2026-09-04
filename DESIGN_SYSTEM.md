@@ -1,46 +1,93 @@
-# henrico.works — Design System Resolver
+# henrico.works — Design System
 
 Status: ACTIVE
-Version: 1.0
-Date: 2026-09-01
-Authority: `STYLE_GUIDE.md` + `DESIGN.md` + Henrico Visual System quality contracts
+Version: 2.0
+Date: 2026-09-04
+Authority: `STYLE_GUIDE.md` + `DESIGN.md` + `A11Y.md`
 
 ## Purpose
-Define how the current henrico.works visual language becomes repeatable and implementable without turning HVS into a global aesthetic.
+Turn the approved `h.` editorial brand system into repeatable implementation rules without flattening the page into generic cards.
 
-## Sources
-- expression/identity: `STYLE_GUIDE.md` and `docs/brand.md`;
-- executable page rules: current `DESIGN.md`;
-- shared quality mechanics: Henrico Visual System;
-- accepted shipped implementation as evidence when it reflects current authority.
+## Foundations
+- tokens: color, type, spacing, radius, border, motion;
+- container/grid: 1280px / 12-column desktop system;
+- responsive transformations at desktop/tablet/mobile;
+- WCAG 2.2 AA baseline;
+- factual evidence policy.
 
-## System responsibilities
-- semantic color/token roles;
-- typography roles and scale;
-- spacing/rhythm;
-- max-width/grid/container behavior;
-- responsive breakpoints/recomposition;
-- content/evidence modules;
-- navigation/action states;
-- motion primitives;
-- media behavior;
-- accessibility mapping;
-- implementation/version mapping.
+## Component inventory
+### Brand
+- `BrandMark` — `h.`
+- `Wordmark` — `henrico.works`
+- `BrandLockup` — mark + wordmark
 
-## Current implementation constraints
-Use exact current values and breakpoint rules from `DESIGN.md`. Do not resurrect older palette/type contracts from superseded homepage branches.
+### Navigation
+- `SiteHeader`
+- `AnchorNav`
+- `MobileMenu`
+- `SiteFooter`
 
-## Component policy
-Components exist to make repeated structure reliable. Different page chapters may deliberately use different composition grammars; do not flatten the homepage into equal reusable cards for system neatness.
+### Editorial primitives
+- `SectionEyebrow`
+- `SectionHeader`
+- `Rule`
+- `Status`
+- `TextAction`
+- `PrimaryAction`
+- `SecondaryAction`
 
-## Evidence components
-Product/case/system visualizations must remain factual and tied to canonical sources. A component abstraction cannot justify invented data or UI.
+### Homepage modules
+- `Hero`
+- `BrandDefinition`
+- `EcosystemExplorer`
+- `ProductDetail`
+- `MotoristaSpotlight`
+- `PortfolioProof`
+- `InfrastructureLayer`
+- `CapabilitiesGrid`
+- `MethodFlow`
+- `CurrentState`
+- `ContactBand`
+
+## Ecosystem Explorer contract
+The explorer explains products in place instead of generating dead-end pages.
+
+Each product detail must contain:
+- what it is;
+- who/what operation it serves;
+- problem it organizes;
+- current state;
+- real public action only when a destination exists.
+
+In v1:
+- MotoristaOPS may link out;
+- CondoLogOPS has no product CTA;
+- PersonalTrainerOPS has no product CTA.
+
+## Child-brand handling
+- MotoristaOPS may use a restrained local accent sample inside its own module.
+- Unapproved child accents remain neutral.
+- Parent tokens control layout, typography and shell.
+
+## State handling
+Interactive components define normal, hover, active, focus-visible and disabled states explicitly. No implicit inherited accent state.
 
 ## Responsive policy
-Mobile/tablet are designed transformations. No text-media overlap, uncontrolled horizontal overflow or simple desktop compression.
+- desktop: multi-column editorial composition;
+- tablet: 2-column recomposition where useful;
+- mobile: one column, full-width actions, no text/media overlap;
+- 320px+ without horizontal overflow;
+- 200% zoom must remain operable.
 
-## A11Y
-Inherit `A11Y.md` / HenricoOPS WCAG 2.2 AA baseline. Focus, keyboard, reduced motion and semantic structure are system requirements.
+## Accessibility
+- semantic landmarks;
+- heading order;
+- skip link;
+- keyboard-operable disclosure/navigation;
+- visible focus using controlled gold signal;
+- meaningful alt text;
+- no information only by color;
+- reduced motion.
 
 ## Change control
-Material token/component/composition changes require a scoped decision/spec and rendered QA. Current `DESIGN.md` remains the agent-facing resolver.
+Material token/component/composition changes require a scoped spec/decision and rendered QA. Child-product brand changes are governed by each child product's local contracts.
