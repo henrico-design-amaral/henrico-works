@@ -6,8 +6,18 @@
   --muted:#625A53;
   --sand:#C9B89F;
   --sand-deep:#8A6740;
+  --mocha:#806C5B;
   --line:#D8D0C5;
   --line-dark:#3A3028;
+
+  /* Solid chapter surfaces — one tone per section. */
+  --section-header:#F8F4EE;
+  --section-hero:#F2EFE9;
+  --section-practice:#E7DDD2;
+  --section-layers:#C9B89F;
+  --section-method:#806C5B;
+  --section-footer:#211A14;
+
   --max:1440px;
   --header-h:76px;
   --header-h-mobile:66px;
@@ -21,7 +31,7 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:var(--pearl);
+  background:var(--section-footer);
   color:var(--ink);
   font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   line-height:1.55;
@@ -57,14 +67,13 @@ a{color:inherit}
   position:sticky;
   top:0;
   z-index:40;
-  background:rgba(248,244,238,.90);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(23,18,14,.10);
-  transition:background var(--motion-fast) ease,border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease;
+  background:var(--section-header);
+  border-bottom:1px solid rgba(23,18,14,.08);
+  transition:border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease;
 }
 .temp-header.is-scrolled{
-  background:rgba(248,244,238,.97);
-  border-bottom-color:rgba(23,18,14,.16);
+  background:var(--section-header);
+  border-bottom-color:rgba(23,18,14,.14);
   box-shadow:0 8px 28px rgba(23,18,14,.045);
 }
 .temp-header-inner{
@@ -129,7 +138,7 @@ a{color:inherit}
   right:0;
   top:52px;
   min-width:230px;
-  background:var(--pearl-soft);
+  background:var(--section-header);
   border:1px solid var(--line);
   padding:8px 14px;
   box-shadow:0 18px 44px rgba(23,18,14,.10);
@@ -162,13 +171,12 @@ a{color:inherit}
   min-height:calc(100vh - var(--header-h));
   min-height:calc(100svh - var(--header-h));
   overflow:hidden;
-  background-color:var(--pearl-soft);
+  background-color:var(--section-hero);
   background-image:url('/media/henrico-works-hero-v2.svg');
   background-repeat:no-repeat;
   background-size:cover;
   background-position:center center;
   isolation:isolate;
-  transition:background-position var(--motion-fast) ease-out;
 }
 .temp-hero::before{
   content:"";
@@ -215,13 +223,12 @@ a{color:inherit}
 }
 
 /* GENERAL SECTIONS */
-.temp-section{
-  padding:94px 0;
-}
+.temp-section{padding:94px 0}
 .temp-mini-head{margin:0 0 36px}
 .temp-mini-head h2{margin:0}
 
-/* ATUAÇÃO */
+/* ATUAÇÃO — solid warm pearl */
+.temp-practice-section{background:var(--section-practice)}
 .temp-practice{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -229,7 +236,7 @@ a{color:inherit}
 .temp-practice article{
   min-height:270px;
   padding:34px 38px 32px 0;
-  border-right:1px solid var(--line);
+  border-right:1px solid rgba(23,18,14,.14);
   transition:transform var(--motion-base) var(--ease),background var(--motion-base) var(--ease);
 }
 .temp-practice article+article{padding-left:38px}
@@ -262,14 +269,14 @@ a{color:inherit}
 }
 .temp-practice p{
   margin:0;
-  color:var(--muted);
+  color:#554C45;
   font-size:16px;
   line-height:1.62;
   max-width:30ch;
 }
 
-/* ECOSSISTEMA */
-.temp-layers{background:rgba(255,255,255,.12)}
+/* ECOSSISTEMA — solid Sand */
+.temp-layers{background:var(--section-layers)}
 .temp-layers-head{
   display:grid;
   grid-template-columns:minmax(360px,.82fr) minmax(0,1.18fr);
@@ -287,15 +294,16 @@ a{color:inherit}
 }
 .temp-layers-head>p{
   margin:0;
-  color:var(--muted);
+  color:#3F342B;
   font-size:18px;
   line-height:1.62;
   max-width:48ch;
 }
-.temp-projects{border-top:1px solid rgba(23,18,14,.78)}
+.temp-layers .temp-label,.temp-layers .temp-state{color:#5B3F28}
+.temp-projects{border-top:1px solid rgba(54,42,32,.42)}
 .temp-project{
   position:relative;
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid rgba(54,42,32,.24);
   transition:background var(--motion-base) var(--ease),transform var(--motion-base) var(--ease),box-shadow var(--motion-base) var(--ease);
 }
 .temp-project::before{
@@ -305,7 +313,7 @@ a{color:inherit}
   top:0;
   bottom:0;
   width:2px;
-  background:var(--sand-deep);
+  background:#65472F;
   transform:scaleY(0);
   transform-origin:top;
   transition:transform var(--motion-base) var(--ease);
@@ -327,7 +335,7 @@ a{color:inherit}
 }
 .temp-project-title p{
   margin:9px 0 0;
-  color:var(--muted);
+  color:#4A3D33;
   font-size:14px;
 }
 .temp-state{
@@ -335,7 +343,7 @@ a{color:inherit}
   font-size:11px;
   letter-spacing:.08em;
   text-transform:uppercase;
-  color:var(--sand-deep);
+  color:#5B3F28;
   white-space:nowrap;
 }
 .temp-project-out{
@@ -355,7 +363,7 @@ a{color:inherit}
 }
 .temp-project-detail p{
   margin:8px 0 0;
-  color:var(--muted);
+  color:#3F342B;
   font-size:15px;
   line-height:1.62;
   max-width:29ch;
@@ -383,14 +391,19 @@ a{color:inherit}
   transition:transform var(--motion-base) var(--ease);
 }
 
-/* METHOD */
+/* METHOD — solid Mocha */
+.temp-method-section{
+  background:var(--section-method);
+  color:var(--pearl-soft);
+}
+.temp-method-section .temp-label,.temp-method-arrow{color:#E5CDAA}
 .temp-method-flow{
   list-style:none;
   margin:0;
   padding:0;
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
-  border-top:1px solid var(--line);
+  border-top:1px solid rgba(248,244,238,.28);
 }
 .temp-method-flow li{
   position:relative;
@@ -405,8 +418,8 @@ a{color:inherit}
   height:54px;
   margin:16px 0 20px;
   padding:13px;
-  color:#47413C;
-  border:1px solid #B9ADA0;
+  color:#F0E7DE;
+  border:1px solid rgba(248,244,238,.42);
   border-radius:50%;
   transition:transform var(--motion-base) var(--ease),border-color var(--motion-base) var(--ease),background var(--motion-base) var(--ease);
 }
@@ -421,7 +434,7 @@ a{color:inherit}
 }
 .temp-method-flow p{
   margin:0;
-  color:var(--muted);
+  color:#E8DED3;
   font-size:15px;
   line-height:1.6;
   max-width:26ch;
@@ -430,15 +443,15 @@ a{color:inherit}
   position:absolute;
   right:4px;
   top:83px;
-  color:var(--sand-deep);
   font-size:22px;
   transition:transform var(--motion-base) var(--ease);
 }
 
+/* FOOTER — solid Surface */
 .temp-footer{
-  background:var(--ink);
+  background:var(--section-footer);
   color:#CFC7BC;
-  border-top:1px solid var(--line-dark);
+  border-top:0;
 }
 .temp-footer-grid{
   min-height:112px;
@@ -497,13 +510,13 @@ a{color:inherit}
 .motion-ready .is-visible .temp-method-flow li:nth-child(5){transition-delay:240ms}
 
 @media(hover:hover) and (pointer:fine){
-  .temp-practice article:hover{transform:translateY(-4px);background:rgba(255,255,255,.18)}
+  .temp-practice article:hover{transform:translateY(-4px);background:rgba(255,255,255,.14)}
   .temp-practice article:hover .temp-icon{transform:translateY(-2px) rotate(-3deg);color:var(--sand-deep)}
-  .temp-project:hover{background:rgba(201,184,159,.075);transform:translateY(-1px)}
+  .temp-project:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
   .temp-project:hover::before{transform:scaleY(1)}
-  .temp-project-out:hover{transform:translate(2px,-2px);color:var(--sand-deep)}
+  .temp-project-out:hover{transform:translate(2px,-2px);color:#65472F}
   .temp-link:hover::after{transform:scaleX(.55)}
-  .temp-method-flow li:hover .temp-method-icon{transform:translateY(-3px) rotate(4deg);border-color:var(--sand-deep);background:rgba(201,184,159,.09)}
+  .temp-method-flow li:hover .temp-method-icon{transform:translateY(-3px) rotate(4deg);border-color:#E5CDAA;background:rgba(248,244,238,.08)}
   .temp-method-flow li:hover .temp-method-arrow{transform:translateX(4px)}
 }
 
@@ -529,8 +542,8 @@ a{color:inherit}
 
   .temp-practice{grid-template-columns:repeat(2,minmax(0,1fr))}
   .temp-practice article:nth-child(2){border-right:0;padding-right:0}
-  .temp-practice article:nth-child(3){padding-left:0;border-top:1px solid var(--line)}
-  .temp-practice article:nth-child(4){border-top:1px solid var(--line);border-right:0;padding-right:0}
+  .temp-practice article:nth-child(3){padding-left:0;border-top:1px solid rgba(23,18,14,.14)}
+  .temp-practice article:nth-child(4){border-top:1px solid rgba(23,18,14,.14);border-right:0;padding-right:0}
 
   .temp-layers-head{grid-template-columns:1fr;gap:22px;align-items:start}
   .temp-layers-head h2{max-width:14ch}
@@ -538,7 +551,7 @@ a{color:inherit}
   .temp-project-action{padding-left:70px}
 
   .temp-method-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .temp-method-flow li{border-bottom:1px solid var(--line)}
+  .temp-method-flow li{border-bottom:1px solid rgba(248,244,238,.22)}
   .temp-method-arrow{display:none}
 
   .temp-footer-grid{grid-template-columns:1fr;padding-top:30px;padding-bottom:30px}
@@ -583,7 +596,7 @@ a{color:inherit}
     min-height:auto;
     padding:28px 0 30px;
     border-right:0;
-    border-top:1px solid var(--line);
+    border-top:1px solid rgba(23,18,14,.14);
   }
   .temp-practice article:first-child{border-top:0}
   .temp-practice h3{font-size:24px}
@@ -609,7 +622,7 @@ a{color:inherit}
   .temp-method-flow li,.temp-method-flow li+li{
     min-height:auto;
     padding:28px 0 30px;
-    border-bottom:1px solid var(--line);
+    border-bottom:1px solid rgba(248,244,238,.22);
   }
   .temp-method-icon{width:50px;height:50px;margin:14px 0 18px;padding:12px}
   .temp-method-flow strong{font-size:22px}
