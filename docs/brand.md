@@ -1,135 +1,132 @@
 # Brand — henrico.works
 
 Status: ACTIVE
-Version: 1.0
+Version: 1.1
 Last update: 2026-09-04
-Supersedes: Operational System V4 visual identity for the public homepage
+Authority: human-approved Brand & Experience System v1.0
 
 ## 1. Identity
 **Official name:** `henrico.works`
 
-Always lowercase.
+**Reduced signature:** `h.` / H-dot.
 
-**Reduced mark:** `h.`
+The mark identifies; it does not explain. The semantic brand name remains `henrico.works` in metadata, accessibility, SEO and formal presentation.
 
-The reduced mark is intentionally simple. Its strength comes from repetition, proportion and context, not illustration.
+### Rules
+- no gradients;
+- no bevels;
+- no glow;
+- no drop shadows;
+- no outline treatment;
+- no container shape around the mark;
+- no decorative reinterpretation of the dot;
+- use dark-on-light or light-on-dark only.
 
-**Author:** Henrico Amaral
+## 2. Role
+`henrico.works` is the parent professional system for Henrico Amaral: who he is, how he works, evidence of work completed and products being built.
 
-### Lockups
-- reduced: `h.`
-- wordmark: `henrico.works`
-- institutional: `h.` + `henrico.works`
+It is not:
+- a generic agency;
+- a link catalog;
+- a duplicated portfolio;
+- a SaaS template;
+- an AI showcase.
 
-### Mark rules
-Do not add gradients, bevels, glow, drop shadow, outline, container shapes or decorative redraws. Do not turn the dot into a separate motif. The mark may be dark on light or light on dark.
-
-## 2. Positioning
-`henrico.works` is the public home of products, professional proof, capabilities and the operating infrastructure built by Henrico Amaral.
-
-Public expression:
-> Ideias em operação.
-
-Supporting principle:
-> Clareza sem excesso.
-
-The site should show what exists, what is being built and how the ecosystem works without overstating maturity.
+Narrative principle:
+> sistema, trabalho e prova
 
 ## 3. Voice
-Direct, technical-editorial, factual and human.
+Direct, technical-editorial, factual, mature and human.
 
 Use:
 - short concrete sentences;
 - active verbs;
-- real current state;
-- proof close to claim;
-- clear distinctions between product, proof and infrastructure.
+- real state;
+- proof close to claims;
+- precise distinctions between work, proof and products.
 
 Avoid:
-- generic agency language;
+- agency filler;
 - startup hype;
-- AI-showcase copy;
+- AI-aesthetic language;
 - invented performance claims;
 - vague `saiba mais` actions;
-- duplicate propositions across headings and cards.
+- ornamental copy.
 
 ## 4. Visual thesis
-The identity combines editorial precision, software-documentation clarity, systems thinking and real project evidence.
+**editorial · técnico · quente · preciso · silencioso · humano**
 
-It should feel:
-- minimal;
-- direct;
-- strategic;
-- versatile;
-- constructive;
-- human.
+The visual system should feel mature rather than futuristic.
 
-## 5. Core palette
-- Graphite: `#1C1F22` — dark structural surfaces and strong text.
-- Paper: `#F6F6F4` — dominant public surface.
-- Ink: `#0D0D0D` — primary text on light surfaces.
-- Silver: `#C8CDD2` — dividers, support surfaces and secondary structure.
-- Gold Signal: `#B88A2D` — ecosystem signature, focus, section signal and rare emphasis.
-- Project Accent: variable only when a child product has an approved local brand contract.
+## 5. Pearl Shadow palette
+- Root `#17120E` — principal dark field.
+- Surface `#211A14` — sections/components.
+- Surface Raised `#2A211A` — discreet elevation.
+- Pearl `#F2EFE9` — primary text/light field.
+- Pearl Muted `#CFC7BC` — secondary text.
+- Sand `#C9B89F` — official accent.
+- Sand Hover `#D7C8B3` — active state.
+- Border `#3A3028` — rules/dividers.
+- Mocha `#806C5B` — secondary decorative support.
 
-### Gold governance
-Gold signals; it does not decorate. Use for small lines, section markers, selected icons, focus and high-value emphasis. Do not use it as a large background, body text color, glow or broad gradient.
+Sand must read as warm mineral beige, not luxury gold/champagne.
 
-## 6. Child-brand rule
-The parent provides structure; the child product provides personality.
+Blocked visual language:
+- neon;
+- electric blue/green/purple tech accents;
+- gradient mesh;
+- glassmorphism;
+- cyberpunk;
+- chrome 3D;
+- large ornamental accent fields.
 
-MotoristaOPS keeps its own approved local identity. CondoLogOPS and PersonalTrainerOPS remain visually neutral in the parent site until their own brand contracts are approved. Never invent or inherit another product's accent.
-
-## 7. Typography
-### Manrope
-Public display, H1/H2, wordmark fallback, major labels and strong navigation.
-
+## 6. Typography
 ### Inter
-Body copy, metadata, UI, status, lists and dense information.
+Primary public voice for display, headings, body and UI.
 
-Recommended weights: 400 / 500 / 600 / 700.
+Recommended weights: 400 / 500 / 600. Bold is exceptional.
 
-## 8. Composition
-- Paper dominant;
-- 12-column desktop grid;
-- max public content width: 1280px;
-- spacing scale: 8 / 16 / 24 / 32 / 48 / 64 / 96 / 128;
-- borders before shadows;
+### Technical mono
+`ui-monospace, SFMono-Regular, Consolas, monospace`
+
+Use only for years, statuses, versions, categories and compact technical metadata.
+
+No serif in V1.
+
+## 7. Composition
+- max public width: 1344px;
+- reading width around 65ch;
+- 8px base grid;
+- margins: mobile 20–24px, tablet 40px, desktop 64–80px;
+- radii: 4 / 8 / 12px;
+- 1px functional borders;
+- little or no shadow;
 - large negative space;
-- evidence in reserved media regions;
-- no text/media overlap;
-- no floating screenshot collage;
-- no generic repeated feature-card wall.
+- thin architectural rules;
+- real screenshots and evidence outrank decorative imagery.
 
-## 9. Iconography
-Outline, 24px reference grid, consistent 2px stroke, geometric, immediate reading. Icons support information; they do not decorate empty space.
+## 8. Iconography
+Minimal. Prefer arrows, chevrons, `+ / −` and necessary control symbols. Do not introduce illustrative icon families to fill sections.
 
-## 10. Motion
-Motion clarifies hierarchy only.
-- fast: ~120ms;
-- standard: ~200ms;
-- slow: ~320ms;
-- no parallax;
-- no ambient continuous motion;
-- no cursor gimmicks;
-- respect reduced motion.
+## 9. Motion
+180–240ms, ease-out, purposeful only. Fade, small translation and native disclosure expansion are sufficient. No parallax, scroll hijacking, infinite motion or gratuitous 3D. Respect reduced motion.
 
-## 11. Photography/evidence
-Use what was actually built: real screenshots, dashboards, project artifacts, approved product imagery, diagrams and portfolio proof. Do not use generic office stock imagery as filler.
-
-## 12. Brand architecture
-- henrico.works = parent/public base;
-- MotoristaOPS, CondoLogOPS, PersonalTrainerOPS = products;
+## 10. Public architecture
+- henrico.works = parent brand / public professional system;
 - Portfolio = proof;
-- HenricoOPS = infrastructure/control plane;
-- LavaPro = outside active catalog.
+- MotoristaOPS = operating product;
+- CondoLogOPS = product in development;
+- PersonalTrainerOPS = product in development;
+- HenricoOPS = internal infrastructure/governance;
+- LavaPro = outside active architecture.
 
-## 13. Authority
+## 11. Child-brand rule
+Products are not color-swapped copies of the parent. The parent provides structural quality, accessibility and interaction principles; child products retain or develop their own approved identities.
+
+## 12. Authority
 1. explicit human-approved decisions;
 2. this brand document;
-3. ADR `0005-h-dot-editorial-brand-system.md`;
-4. `DESIGN.md`;
-5. active homepage spec;
-6. assimilated reference principles.
-
-External references advise; they never override project authority.
+3. current PRODUCT/PDR;
+4. current DESIGN.md;
+5. active spec;
+6. assimilated references.

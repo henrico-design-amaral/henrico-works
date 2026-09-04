@@ -1,134 +1,133 @@
 # henrico.works — Project Definition Report
 
 Status: ACTIVE
-Version: 2.0
+Version: 3.0
 Date: 2026-09-04
 Authority: explicit human-approved decisions -> `PRODUCT.md` -> `docs/brand.md` -> `DESIGN.md` -> active spec
 
 ## 1. Identity
 - Canonical project: `henrico.works`.
 - Repository: `henrico-design-amaral/henrico-works`.
-- Role: public parent surface of the Henrico ecosystem.
-- Official reduced mark: `h.`.
-- Official wordmark: `henrico.works`.
+- Role: public professional system and parent brand.
+- Reduced signature: `h.` / H-dot.
+- Semantic/public name: `henrico.works`.
 - Author/operator: Henrico Amaral.
 
 ## 2. Product definition
-`henrico.works` is the ecosystem's public brochure: a simple, factual, living page that shows what is already operating, what is being built, the professional proof behind the work and the operating infrastructure that keeps the ecosystem coherent.
+`henrico.works` is Henrico Amaral's public professional system. It connects identity, capabilities, work evidence and products without becoming a generic agency site, link directory or duplicated portfolio.
 
-It is intentionally not a generic agency site, duplicated portfolio, startup template, AI showcase or catalog of invented future products.
+Narrative model:
+- **system** — how work is structured and executed;
+- **work** — professional practice and selected evidence;
+- **proof** — real public products and cases.
 
-## 3. Brand architecture
+## 3. Public architecture
 ```text
 henrico.works
-├── PRODUCTS
-│   ├── MotoristaOPS — operating, public link allowed
-│   ├── CondoLogOPS — in development, no public product CTA yet
-│   └── PersonalTrainerOPS — in development, no public product CTA yet
-├── PROOF
-│   └── Portfolio — separate public surface, link allowed
-├── CAPABILITIES
-│   ├── Product Design
-│   ├── Service Design
-│   ├── UX/UI
-│   ├── Branding
-│   ├── Web / Landing Pages
-│   ├── AI / Automation
-│   └── Operational Structure
-└── INFRASTRUCTURE
-    └── HenricoOPS — control plane/infrastructure, not a commercial product
+├── HENRICO AMARAL
+│   ├── identity
+│   ├── capabilities
+│   └── way of working
+├── WORK / PROOF
+│   └── Portfolio — public destination
+└── PRODUCTS
+    ├── MotoristaOPS — operating, public destination
+    ├── CondoLogOPS — in development, in-page disclosure only
+    └── PersonalTrainerOPS — in development, in-page disclosure only
 ```
 
-LavaPro remains outside the active catalog.
+HenricoOPS remains internal infrastructure/governance. It is not promoted as a homepage product or public section.
 
-## 4. Primary audience and job
-A visitor should understand, without decoding internal vocabulary:
-1. what henrico.works is;
-2. what is already real and operating;
-3. which products are being built;
-4. what professional proof exists;
-5. what capabilities are applied across the ecosystem;
-6. what HenricoOPS does behind the scenes;
-7. how to contact Henrico directly.
+LavaPro remains outside the active architecture.
 
-## 5. Public information architecture
-The homepage remains one page until a destination has enough real content to justify its own route.
+## 4. Homepage information architecture
+The homepage is intentionally compact: six content blocks plus header/footer shell.
 
-Sequence:
-1. Header
-2. Hero / position
-3. What henrico.works is
-4. Products / Ecosystem Explorer
-5. MotoristaOPS in operation
-6. Portfolio / proof
-7. HenricoOPS / infrastructure
-8. Capabilities
-9. How we work
-10. Now / current state
-11. Contact
-12. Footer
+1. Hero
+2. Atuação
+3. Trabalho / evidência
+4. Produtos / Progressive Project Layer
+5. Como trabalhamos / sistema público
+6. Contato
 
-## 6. Link policy
-A visible product action must lead to a real destination.
+## 5. Link policy
+Only real destinations receive navigation actions.
 
 Allowed current external destinations:
 - MotoristaOPS -> `https://www.motoristaops.com.br/`
 - Portfolio -> `https://portfolio.henrico.works/`
 
-CondoLogOPS, PersonalTrainerOPS and HenricoOPS must not display `saiba mais`, `ver produto` or equivalent dead-end actions while no approved public destination exists.
+CondoLogOPS and PersonalTrainerOPS expand in place. No dead-end `saiba mais`, `ver mais`, `conheça` or equivalent.
+
+## 6. Brand & Experience System v1.0
+Direction: **editorial · técnico · quente · preciso · silencioso · humano**.
+
+### Palette — Pearl Shadow
+- Root `#17120E`
+- Surface `#211A14`
+- Surface Raised `#2A211A`
+- Pearl `#F2EFE9`
+- Pearl Muted `#CFC7BC`
+- Sand `#C9B89F`
+- Sand Hover `#D7C8B3`
+- Border `#3A3028`
+- Mocha `#806C5B`
+
+Sand is a mineral/warm accent, not luxury gold.
+
+### Typography
+- Inter: primary public voice.
+- UI/system mono stack: technical metadata only.
+- No serif in V1.
+
+### Layout
+- max width: 1344px;
+- reading width: ~65ch;
+- spacing: 8px base;
+- margins: mobile 20–24px, tablet ~40px, desktop 64–80px;
+- radius: 4 / 8 / 12px;
+- border: 1px;
+- shadows: exceptional, never structural.
+
+### Motion
+- 180–240ms typical;
+- ease-out;
+- fade / small translate / disclosure expansion only;
+- no parallax, scroll hijacking, glow, infinite ambient motion or gratuitous 3D;
+- `prefers-reduced-motion` required.
 
 ## 7. Evidence policy
+Use only real, approved material.
 Priority:
 1. real public/production screenshot;
 2. approved project screen;
 3. real portfolio case visual;
 4. factual HTML representation;
-5. neutral text/structure.
+5. neutral text structure.
 
-Never invent metrics, users, ROI, testimonials, maturity, product scope or screenshots.
+Never invent metrics, testimonials, users, ROI, maturity, product scope or screenshots.
 
-## 8. Brand system v1
-Visual principle: **clareza sem excesso**.
-
-Identity:
-- `h.` as reduced mark;
-- `henrico.works` as wordmark;
-- no decorative reinterpretations.
-
-Core palette:
-- Graphite `#1C1F22`
-- Paper `#F6F6F4`
-- Ink `#0D0D0D`
-- Silver `#C8CDD2`
-- Gold Signal `#B88A2D`
-- Project Accent: only when a child product has an approved local brand contract.
-
-Typography:
-- Manrope: public display/brand hierarchy;
-- Inter: body, UI, metadata and dense information.
-
-## 9. Technical scope
-- Astro 5 static public site;
+## 8. Technical scope
+- Astro static site;
 - preserve `/squadboard` and operational endpoints;
 - semantic HTML first;
 - minimal client-side JavaScript;
+- native disclosure for project layers;
 - responsive from 320px upward;
 - WCAG 2.2 AA target;
 - no deployment implied by implementation work.
 
-## 10. Success criteria
-- ecosystem hierarchy understandable before scrolling deeply;
-- no dead-end product CTA;
-- MotoristaOPS and Portfolio are the only product/proof external destinations in v1;
-- HenricoOPS is clearly infrastructure, not a fourth product;
-- product states are factual;
-- visual language is restrained, editorial and coherent with the approved `h.` system;
-- check/build/CI pass;
-- rendered responsive Visual QA is completed before release approval;
+## 9. Success criteria
+- the visitor understands Henrico, capabilities, proof and products without decoding internal terminology;
+- homepage stays compact and editorial;
+- no dead-end CTA;
+- Portfolio and MotoristaOPS are the only current external proof/product destinations;
+- HenricoOPS remains internal infrastructure;
+- no outdated product naming is promoted;
+- Pearl Shadow and Inter are consistently executed;
+- enforceable check/build/CI pass;
+- rendered desktop/tablet/mobile Visual QA passes before release;
 - another executor can continue from repository contracts without chat history.
 
-## 11. Release boundary
-Implementation may proceed on a feature branch and PR. Merge/deploy require explicit acceptance after QA; this document alone does not authorize publication.
-
-## 12. Canonical map
-`README.md -> PDR.md -> AGENTS.md -> PRODUCT.md -> docs/brand.md -> STYLE_GUIDE.md -> DESIGN_SYSTEM.md -> DESIGN.md -> A11Y.md -> DECISIONS.md -> HANDOFF.md -> TASKS.md -> REFERENCES.md -> specs/`
+## 10. Release boundary
+Implementation may proceed autonomously on the feature branch. Merge/deploy require explicit human acceptance after QA.
