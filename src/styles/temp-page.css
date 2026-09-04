@@ -1,0 +1,195 @@
+/* Page-specific composition for /temp.
+ * Global tokens, surfaces and responsive foundations live in temp-preview.css.
+ */
+
+@media (min-width:1024px){
+  #camadas.temp-section{padding-top:70px}
+
+  #camadas .temp-layers-head{
+    grid-template-columns:minmax(0,1fr) minmax(420px,500px);
+    gap:80px;
+    align-items:center;
+    min-height:134px;
+    margin-bottom:0;
+    padding-bottom:52px;
+    border-bottom:1px solid rgba(54,42,32,.42);
+  }
+
+  #camadas .temp-layers-head>div{
+    min-width:0;
+    align-self:center;
+  }
+
+  #camadas .temp-layers-head .temp-label{
+    display:block;
+    margin:0 0 18px;
+  }
+
+  #camadas .temp-layers-head h2{
+    margin:0;
+    max-width:none;
+    font-size:clamp(52px,4vw,60px);
+    line-height:.98;
+    letter-spacing:-.052em;
+    white-space:nowrap;
+  }
+
+  #camadas .temp-layers-head>p{
+    justify-self:end;
+    align-self:center;
+    width:100%;
+    max-width:500px;
+    margin:0;
+    color:#3F342B;
+    font-size:20px;
+    line-height:1.48;
+    letter-spacing:-.018em;
+    text-align:right;
+  }
+
+  #camadas .temp-projects{border-top:0}
+}
+
+@media (min-width:1024px) and (max-width:1199px){
+  #camadas .temp-layers-head{
+    grid-template-columns:minmax(0,1fr) minmax(360px,440px);
+    gap:56px;
+  }
+
+  #camadas .temp-layers-head h2{font-size:50px}
+  #camadas .temp-layers-head>p{font-size:18px}
+}
+
+.temp-footer{
+  background:var(--section-footer);
+  color:var(--pearl-soft);
+  border-top:0;
+}
+
+.temp-footer-main{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:64px;
+  align-items:end;
+  padding:58px 0 34px;
+}
+
+.temp-footer-identity{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.temp-footer .temp-brand{
+  width:max-content;
+  color:var(--pearl-soft);
+}
+
+.temp-footer .temp-brand-mark{font-size:40px}
+.temp-footer .temp-brand-word{font-size:17px}
+
+.temp-footer-role{
+  margin:0;
+  max-width:46ch;
+  color:#BDB4AA;
+  font-size:14px;
+  line-height:1.55;
+}
+
+.temp-footer-system{
+  margin:0;
+  color:#E2CDAA;
+  font-size:15px;
+  line-height:1.4;
+  letter-spacing:.01em;
+  text-align:right;
+}
+
+.temp-footer-links{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  padding:0 0 38px;
+}
+
+.temp-footer-link{
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:0 14px;
+  border:1px solid rgba(242,239,233,.14);
+  color:#D8D0C5;
+  text-decoration:none;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:11px;
+  line-height:1;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  transition:background var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease),color var(--motion-fast) var(--ease),transform var(--motion-fast) var(--ease);
+}
+
+.temp-footer-link:first-child{
+  background:#D8BE94;
+  border-color:#D8BE94;
+  color:var(--ink);
+}
+
+.temp-footer-bottom{
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  border-top:1px solid rgba(242,239,233,.10);
+  color:#9D9287;
+}
+
+.temp-footer-bottom p{margin:0}
+.temp-footer-bottom .temp-label{color:#BFA579}
+
+.temp-footer-meta{
+  font-size:12px;
+  line-height:1.4;
+}
+
+@media(hover:hover) and (pointer:fine){
+  .temp-footer-link:hover{
+    color:var(--pearl-soft);
+    border-color:rgba(226,205,170,.58);
+    background:rgba(226,205,170,.06);
+    transform:translateY(-2px);
+  }
+
+  .temp-footer-link:first-child:hover{
+    color:var(--ink);
+    background:#E2CDAA;
+    border-color:#E2CDAA;
+  }
+}
+
+@media(max-width:1023px){
+  .temp-footer-main{
+    grid-template-columns:1fr;
+    gap:24px;
+    align-items:start;
+  }
+
+  .temp-footer-system{text-align:left}
+  .temp-footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .temp-footer-links .temp-footer-link:last-child{grid-column:1/-1}
+}
+
+@media(max-width:767px){
+  .temp-footer-main{padding:44px 0 28px}
+  .temp-footer-links{grid-template-columns:1fr;padding-bottom:30px}
+  .temp-footer-links .temp-footer-link:last-child{grid-column:auto}
+  .temp-footer-bottom{
+    min-height:auto;
+    padding:24px 0 28px;
+    align-items:flex-start;
+    flex-direction:column;
+    gap:10px;
+  }
+}
