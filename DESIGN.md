@@ -1,14 +1,14 @@
 # DESIGN.md — henrico.works
 
 Status: ACTIVE
-Version: 1.1
+Version: 1.2
 Authority: `docs/brand.md` + `DECISIONS.md` + approved scoped specs
 Last review: 2026-09-04
 Supersedes: 2026-08-30 Operational System V4 visual resolver
 
 ## 1. Design thesis
 
-`henrico.works` is a technical-editorial public surface for Henrico Amaral's work, proof and products.
+`henrico.works` is a technical-editorial public surface for Henrico Amaral's work, proof, ecosystem and products.
 
 It must feel authored, mature, factual, warm and structurally clear. It is not a startup template, agency portfolio, dashboard skin or AI-tool showcase.
 
@@ -63,7 +63,7 @@ Reference scale at a 1440px desktop viewport:
 - column title: 19–23px;
 - lead: 22–26px;
 - body: 15–17px / ~1.5–1.65;
-- metadata: 11–12px.
+- metadata: 10–12px.
 
 Use `clamp()` only to protect adjacent viewport states, not to continuously inflate the wide desktop beyond the approved proof proportions.
 
@@ -97,12 +97,13 @@ Desktop reference behavior:
 - on screens wider than 1440px the hero surface may bleed; do not stretch the copy container wider than 1440px;
 - preserve the asset's original proportions and quality;
 - do not reconstruct the cards in HTML;
-- do not use a heavy wash that destroys the image;
-- keep copy aligned to the naturally quiet left side with an editorial inset relative to the header.
+- keep copy aligned to the naturally quiet left side with an editorial inset relative to the header;
+- use a long, low-contrast Pearl linear blend from the left toward the photographic field so there is no abrupt color seam;
+- the blend must become fully transparent gradually around the middle/right portion of the hero and must not wash out the identity cards.
 
 Mobile is a separate designed state:
 - same asset, deliberate crop;
-- preserve text contrast with a restrained Pearl overlay only where needed;
+- the blend may rotate to a vertical Pearl transition to protect text readability;
 - hero title remains readable without covering the identity card composition;
 - no horizontal overflow.
 
@@ -125,23 +126,34 @@ Desktop composition should match the approved proof rhythm:
 - short two-to-three-line description;
 - thin vertical dividers between columns.
 
-On mobile the four fields become one column with horizontal rules and 44px-safe interactive spacing where controls exist.
+On mobile the four fields become one column with horizontal rules.
 
-## 7. Camadas henrico.works
+## 7. Ecossistema henrico.works
 
-One shared editorial layer for:
-- Portfolio
-- MotoristaOPS
-- CondoLogOPS
-- PersonalTrainerOPS
+This section is an always-visible editorial ledger. It is not an accordion and does not hide explanatory content behind interaction.
+
+Canonical order:
+1. HenricoOPS — ecosystem / structural base;
+2. Portfolio — proof;
+3. MotoristaOPS — product/service in operation;
+4. CondoLogOPS — product in development;
+5. PersonalTrainerOPS — product in development.
+
+HenricoOPS appears first because it is the infrastructure that preserves context, governance, memory, orchestration, automation, references and QA across the ecosystem. It must be clearly identified as structural infrastructure, not as a commercial product.
+
+Each row exposes four factual fields by default:
+- `O que é`;
+- `Por que existe`;
+- `Para quem`;
+- `Estado atual`.
 
 Portfolio does not receive a privileged standalone section.
 
-Only Portfolio and MotoristaOPS have real external destinations. Future products expand in place and never expose dead-end `saiba mais` links.
+Only Portfolio and MotoristaOPS have real external destinations. CondoLogOPS and PersonalTrainerOPS expose no dead-end CTA.
 
-The disclosure must show factual scope/current state without fake screenshots or metrics.
+The ledger must use factual scope/current-state language without fake screenshots, metrics or invented maturity.
 
-Desktop open state should have a visible but quiet active surface/border treatment. Hover and focus must communicate interactivity without turning the rows into SaaS cards.
+HenricoOPS may receive a quiet Sand base signal to indicate structural precedence. Other rows may use restrained hover treatment only where a real link exists; informational rows must not imply collapsibility.
 
 ## 8. Como trabalhamos
 
@@ -172,8 +184,8 @@ Footer stays quiet: `h.`, `henrico.works`, `sistema · trabalho · prova`, locat
 
 - 180–240ms, ease-out;
 - small hover translation 1–2px max;
-- desktop hover and active states remain visible on disclosures/links;
-- disclosure transitions only when they improve state understanding;
+- project information is visible without interaction;
+- hover/focus is reserved for real links and controls;
 - no parallax;
 - no ambient animation;
 - no cursor gimmicks;
@@ -188,21 +200,25 @@ Required:
 - skip link;
 - semantic heading order;
 - visible keyboard focus;
-- keyboard-operable disclosures;
 - minimum 44px interactive hit areas when practical;
 - no color-only meaning;
 - no page-level horizontal overflow from 320px;
-- reduced-motion support.
+- reduced-motion support;
+- external destinations have clear accessible names;
+- no essential ecosystem content hidden behind a precision interaction.
 
 ## 12. Acceptance
 
 A revision is blocked when it:
 - drifts back to stale Syne/Signal-Yellow authority;
 - uses a low-quality/recompressed hero;
+- leaves a visible hard color seam in the hero;
 - violates the 1440px content-container ceiling;
 - lets the hero background scale arbitrarily and change the approved desktop composition;
 - narrows the composition enough to read as a small page floating in whitespace;
 - removes meaningful iconography from the approved Atuação/Method composition or substitutes a generic mixed icon pack;
+- hides ecosystem/project explanations behind accordions;
+- omits HenricoOPS as the first structural layer;
 - invents evidence;
 - creates dead-end navigation;
 - lacks a deliberate mobile state;
