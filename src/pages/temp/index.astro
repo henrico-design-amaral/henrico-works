@@ -3,44 +3,59 @@ import '../../styles/temp-preview.css';
 
 const layers = [
   {
+    name:'HenricoOPS',
+    descriptor:'ecossistema · base estrutural',
+    state:'base ativa',
+    what:'A infraestrutura operacional que sustenta a henrico.works e conecta os projetos do ecossistema.',
+    why:'Para preservar contexto, decisões e qualidade entre projetos sem recomeçar do zero a cada nova frente.',
+    audience:'A própria operação da henrico.works e os produtos que nascem dentro dela.',
+    current:'Governança, memória, orquestração, automação, referências e QA em evolução contínua. Não é um produto comercial.',
+    href:null,
+    tone:'base'
+  },
+  {
     name:'Portfolio',
     descriptor:'prova profissional · público',
     state:'público',
-    what:'A camada de evidência profissional da henrico.works.',
-    problem:'Tornar repertório, contexto, decisões e resultados legíveis sem transformar experiência em uma vitrine genérica.',
+    what:'A camada de evidência profissional da henrico.works, reunindo trabalhos e decisões reais.',
+    why:'Para tornar repertório, contexto e impacto legíveis sem transformar experiência em uma vitrine genérica.',
     audience:'Pessoas e empresas que precisam entender senioridade, método e capacidade aplicada.',
-    building:'Cases selecionados e documentação do trabalho realizado ao longo da carreira.',
-    href:'https://portfolio.henrico.works/'
+    current:'Cases selecionados e documentação do trabalho realizado ao longo da carreira.',
+    href:'https://portfolio.henrico.works/',
+    tone:'proof'
   },
   {
     name:'MotoristaOPS',
     descriptor:'motorista particular · em operação',
     state:'em operação',
     what:'Serviço particular de mobilidade construído e operado no mundo real.',
-    problem:'Organizar deslocamentos agendados com previsibilidade, atendimento direto e experiência consistente.',
+    why:'Para organizar deslocamentos agendados com previsibilidade, atendimento direto e uma experiência consistente.',
     audience:'Pessoas que precisam de aeroportos, reuniões, consultas, eventos e compromissos com hora marcada.',
-    building:'Marca, operação, atendimento, aquisição, precificação, experiência e infraestrutura digital evoluindo juntos.',
-    href:'https://www.motoristaops.com.br/'
+    current:'Marca, operação, atendimento, aquisição, precificação, experiência e infraestrutura digital evoluindo juntos.',
+    href:'https://www.motoristaops.com.br/',
+    tone:'live'
   },
   {
     name:'CondoLogOPS',
     descriptor:'produto · em desenvolvimento',
     state:'em desenvolvimento',
     what:'Produto para organizar recebimento, associação, aviso e retirada de encomendas em condomínios.',
-    problem:'Reduzir dependência manual, retrabalho e perda de rastreabilidade na operação condominial.',
+    why:'Para reduzir dependência manual, retrabalho e perda de rastreabilidade na operação condominial.',
     audience:'Operações condominiais que precisam de um fluxo simples, observável e confiável.',
-    building:'Base funcional, estados operacionais e fluxo principal.',
-    href:null
+    current:'Base funcional, estados operacionais e fluxo principal em desenvolvimento.',
+    href:null,
+    tone:'build'
   },
   {
     name:'PersonalTrainerOPS',
     descriptor:'produto · em desenvolvimento',
     state:'em desenvolvimento',
     what:'Produto para estruturar prescrição, rotina, execução e acompanhamento de treinos.',
-    problem:'Transformar acompanhamento recorrente em um processo consistente para profissional e aluno.',
+    why:'Para transformar acompanhamento recorrente em um processo consistente para profissional e aluno.',
     audience:'Profissionais que precisam organizar evolução, sessões, feedback e continuidade.',
-    building:'Base de produto, jornada e fluxos de execução.',
-    href:null
+    current:'Base de produto, jornada e fluxos de execução em desenvolvimento.',
+    href:null,
+    tone:'build'
   }
 ];
 ---
@@ -69,7 +84,7 @@ const layers = [
     </a>
     <nav class="temp-nav" aria-label="Navegação principal">
       <a href="#atuacao">atuação</a>
-      <a href="#camadas">camadas</a>
+      <a href="#camadas">ecossistema</a>
       <a href="#metodo">como trabalhamos</a>
       <a href="#contato">contato</a>
     </nav>
@@ -77,7 +92,7 @@ const layers = [
       <summary>menu <span aria-hidden="true">+</span></summary>
       <nav aria-label="Navegação móvel">
         <a href="#atuacao">atuação</a>
-        <a href="#camadas">camadas</a>
+        <a href="#camadas">ecossistema</a>
         <a href="#metodo">como trabalhamos</a>
         <a href="#contato">contato</a>
       </nav>
@@ -98,7 +113,7 @@ const layers = [
   <section class="temp-section temp-practice-section" id="atuacao" aria-labelledby="atuacao-title">
     <div class="temp-shell">
       <header class="temp-mini-head">
-        <h2 id="atuacao-title" class="temp-label">ATUAÇÃO</h2>
+        <h2 id="atuacao-title" class="temp-label">01 / ATUAÇÃO</h2>
       </header>
       <div class="temp-practice">
         <article>
@@ -124,26 +139,32 @@ const layers = [
   <section class="temp-section temp-layers" id="camadas" aria-labelledby="camadas-title">
     <div class="temp-shell">
       <header class="temp-layers-head">
-        <div><p class="temp-label">02 / CAMADAS HENRICO.WORKS</p><h2 id="camadas-title">Trabalho, prova e produtos.</h2></div>
-        <p>O portfólio comprova repertório. Os produtos mostram o que já está em operação e o que está sendo construído.</p>
+        <div><p class="temp-label">02 / ECOSSISTEMA HENRICO.WORKS</p><h2 id="camadas-title">A base vem primeiro.</h2></div>
+        <p>HenricoOPS sustenta o sistema. O Portfólio comprova repertório. Os produtos mostram o que já está em operação e o que está sendo construído.</p>
       </header>
-      <div class="temp-projects">
+
+      <div class="temp-projects" aria-label="Camadas e projetos da henrico.works">
         {layers.map((p,i) => (
-          <details class="temp-project" open={i === 1}>
-            <summary>
-              <span class="temp-label">0{i+1}</span>
-              <span class="temp-project-title"><strong>{p.name}</strong><small>{p.descriptor}</small></span>
+          <article class={`temp-project temp-project--${p.tone}`}>
+            <header class="temp-project-head">
+              <span class="temp-label">{String(i+1).padStart(2,'0')}</span>
+              <div class="temp-project-title">
+                <h3>{p.name}</h3>
+                <p>{p.descriptor}</p>
+              </div>
               <span class="temp-state">{p.state}</span>
-              <span class="temp-toggle" aria-hidden="true">+</span>
-            </summary>
+              {p.href && <a class="temp-project-out" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Acessar ${p.name}`}>↗</a>}
+            </header>
+
             <div class="temp-project-detail">
               <div><span class="temp-label">O QUE É</span><p>{p.what}</p></div>
-              <div><span class="temp-label">PROBLEMA / CONTEXTO</span><p>{p.problem}</p></div>
+              <div><span class="temp-label">POR QUE EXISTE</span><p>{p.why}</p></div>
               <div><span class="temp-label">PARA QUEM</span><p>{p.audience}</p></div>
-              <div><span class="temp-label">ESTADO ATUAL</span><p>{p.building}</p></div>
-              {p.href && <a class="temp-link" href={p.href} target="_blank" rel="noopener noreferrer">acessar {p.name} ↗</a>}
+              <div><span class="temp-label">ESTADO ATUAL</span><p>{p.current}</p></div>
             </div>
-          </details>
+
+            {p.href && <div class="temp-project-action"><a class="temp-link" href={p.href} target="_blank" rel="noopener noreferrer">acessar {p.name} ↗</a></div>}
+          </article>
         ))}
       </div>
     </div>
