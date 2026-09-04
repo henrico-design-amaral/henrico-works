@@ -7,7 +7,9 @@ Active work session: `specs/2026-09-04-homepage-v1-spec.md`
 ## NOW
 - [x] create scoped branch `feat/henrico-works-v1-brand-homepage`.
 - [x] converge brand/product/IA authority around approved `h.` Brand System v1.
-- [ ] implement Homepage v1 according to active spec/plan/tasks.
+- [x] implement Homepage v1 according to active spec/plan/tasks.
+- [x] implement `h.` favicon/brand treatment.
+- [x] preserve squadboard/API surfaces by limiting implementation scope to public homepage + new CSS + favicon.
 - [ ] run CI and link/accessibility checks.
 - [ ] complete rendered responsive Visual QA before acceptance.
 
