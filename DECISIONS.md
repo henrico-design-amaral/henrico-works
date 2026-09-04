@@ -1,7 +1,7 @@
 # henrico.works — Durable Decisions
 
 Status: ACTIVE
-Version: 1.1
+Version: 1.2
 Date: 2026-09-04
 
 ## Current decisions
@@ -16,14 +16,16 @@ Decision:
 - Pearl Shadow becomes light-first public expression;
 - core public type is Inter, with mono reserved for technical metadata;
 - Sand `#C9B89F` is the restrained signal;
-- public wide-layout shell may expand to 1760px while reading text remains constrained;
+- canonical public content container is capped at **1440px**;
+- the hero is the exception: its surface can bleed beyond the content container, while the approved 2048×618 background keeps a fixed 1440-reference composition on desktop;
 - the approved identity image is the hero background asset and must not be reconstructed or aggressively recompressed;
 - Portfolio is one public layer beside the product layers, not a privileged standalone showcase;
 - MotoristaOPS is the operating product/service; CondoLogOPS and PersonalTrainerOPS remain in development;
-- HenricoOPS remains infrastructure/control plane and is not promoted as a fourth public product.
+- HenricoOPS remains infrastructure/control plane and is not promoted as a fourth public product;
+- mobile/tablet are deliberately recomposed states, not desktop compression.
 
 Why:
-The accepted light editorial proof and subsequent human review superseded the older dark/yellow/Syne direction. The previous authority was causing implementation drift: underscaled desktop composition, wrong visual hierarchy and inconsistent identity decisions.
+The accepted light editorial proof and subsequent human review superseded the older dark/yellow/Syne direction. The previous authority was causing implementation drift: incorrect scale, wrong hero behavior, weak hierarchy and inconsistent identity decisions.
 
 Affected surfaces:
 `docs/brand.md`, `DESIGN.md`, `STYLE_GUIDE.md`, scoped homepage specs and `/temp` preview.
