@@ -1,0 +1,200 @@
+/* Surgical refinements for /temp.
+ * Scope is intentionally limited to Sobre Henrico Amaral and Manifesto.
+ * Hero and previously approved chapters are untouched here.
+ */
+
+.temp-about-section,
+.temp-manifesto-section{
+  padding-block:76px;
+}
+
+/* ABOUT */
+.temp-about-head{
+  margin:0 0 34px;
+  padding-bottom:26px;
+  border-bottom:1px solid rgba(248,244,238,.18);
+}
+.temp-about-head .temp-label{display:block;margin:0 0 14px;color:#E5CDAA}
+.temp-about-head h2{
+  margin:0;
+  max-width:16ch;
+  color:var(--pearl-soft);
+  font-size:clamp(34px,3vw,44px);
+  line-height:1.02;
+  letter-spacing:-.04em;
+  font-weight:600;
+}
+
+.temp-about-grid{
+  display:grid;
+  grid-template-columns:220px minmax(0,1.15fr) minmax(280px,.85fr);
+  gap:42px;
+  align-items:start;
+  min-height:0;
+}
+
+.temp-about-photo{
+  margin:0;
+  padding:0;
+}
+.temp-about-photo img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  border-radius:8px;
+  filter:saturate(.88) contrast(.98);
+}
+
+.temp-about-copy{
+  padding:0;
+  border:0;
+}
+.temp-about-copy>p{
+  margin:0 0 16px;
+  max-width:50ch;
+  color:#E4D9CF;
+  font-size:16px;
+  line-height:1.62;
+  letter-spacing:-.01em;
+}
+.temp-about-copy .temp-about-lead{
+  color:var(--pearl-soft);
+  font-size:19px;
+  line-height:1.5;
+  font-weight:500;
+}
+.temp-about-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:22px;
+  margin-top:22px;
+}
+.temp-about-links .temp-link{color:#E5CDAA}
+
+.temp-about-principles{
+  display:grid;
+  grid-template-columns:1fr;
+  padding:0;
+  border-left:1px solid rgba(248,244,238,.14);
+}
+.temp-about-principles>div,
+.temp-about-principles>div:nth-child(even),
+.temp-about-principles>div:nth-child(n+3){
+  min-height:0;
+  padding:0 0 18px 26px;
+  margin:0 0 18px;
+  border:0;
+  border-bottom:1px solid rgba(248,244,238,.12);
+}
+.temp-about-principles>div:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.temp-about-principles strong{
+  display:block;
+  margin:7px 0 4px;
+  color:var(--pearl-soft);
+  font-size:17px;
+  line-height:1.25;
+  font-weight:500;
+  letter-spacing:-.02em;
+}
+.temp-about-principles p{
+  margin:0;
+  color:#D5C8BC;
+  font-size:13px;
+  line-height:1.5;
+}
+
+/* MANIFESTO + TESE — one composition */
+.temp-manifesto-body{
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:72px;
+  align-items:start;
+}
+.temp-manifesto-statement{
+  min-height:0;
+  padding:0 52px 0 0;
+  border-right:1px solid rgba(248,244,238,.16);
+}
+.temp-manifesto-statement .temp-label{display:block;margin:0 0 16px;color:#E5CDAA}
+.temp-manifesto-statement h2{
+  margin:0;
+  max-width:12ch;
+  color:var(--pearl-soft);
+  font-size:clamp(38px,3.5vw,50px);
+  line-height:1.02;
+  letter-spacing:-.045em;
+  font-weight:500;
+}
+.temp-manifesto-copy{
+  display:block;
+  padding:0;
+}
+.temp-manifesto-copy p{
+  margin:0;
+  padding:0;
+  max-width:54ch;
+  color:#D8CCC1;
+  font-size:16px;
+  line-height:1.66;
+  letter-spacing:-.01em;
+}
+.temp-manifesto-copy p+p{
+  margin-top:20px;
+  padding-top:20px;
+  border-top:1px solid rgba(248,244,238,.13);
+}
+.temp-manifesto-copy .temp-manifesto-thesis{
+  max-width:28ch;
+  color:var(--pearl-soft);
+  font-size:clamp(25px,2.2vw,32px);
+  line-height:1.15;
+  letter-spacing:-.035em;
+  font-weight:500;
+}
+
+@media(max-width:1023px){
+  .temp-about-section,
+  .temp-manifesto-section{padding-block:68px}
+
+  .temp-about-grid{
+    grid-template-columns:180px minmax(0,1fr);
+    gap:34px;
+  }
+  .temp-about-principles{
+    grid-column:1/-1;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    border-left:0;
+    border-top:1px solid rgba(248,244,238,.14);
+    padding-top:24px;
+  }
+  .temp-about-principles>div,
+  .temp-about-principles>div:nth-child(even),
+  .temp-about-principles>div:nth-child(n+3){padding-left:0;padding-right:24px;margin-bottom:20px}
+  .temp-about-principles>div:nth-child(even){padding-left:24px;border-left:1px solid rgba(248,244,238,.12)}
+
+  .temp-manifesto-body{gap:42px}
+  .temp-manifesto-statement{padding-right:36px}
+}
+
+@media(max-width:767px){
+  .temp-about-section,
+  .temp-manifesto-section{padding-block:56px}
+
+  .temp-about-head{margin-bottom:26px;padding-bottom:22px}
+  .temp-about-head h2{font-size:32px}
+  .temp-about-grid{grid-template-columns:1fr;gap:26px}
+  .temp-about-photo{max-width:210px}
+  .temp-about-copy>p{font-size:15px}
+  .temp-about-copy .temp-about-lead{font-size:18px}
+  .temp-about-principles{grid-column:auto;grid-template-columns:1fr;padding-top:20px}
+  .temp-about-principles>div,
+  .temp-about-principles>div:nth-child(even),
+  .temp-about-principles>div:nth-child(n+3){padding:0 0 16px;margin:0 0 16px;border-left:0}
+
+  .temp-manifesto-body{grid-template-columns:1fr;gap:28px}
+  .temp-manifesto-statement{padding:0 0 28px;border-right:0;border-bottom:1px solid rgba(248,244,238,.16)}
+  .temp-manifesto-statement h2{font-size:36px}
+  .temp-manifesto-copy .temp-manifesto-thesis{font-size:24px}
+  .temp-manifesto-copy p{font-size:15px}
+}
