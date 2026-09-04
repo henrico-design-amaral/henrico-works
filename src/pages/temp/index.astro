@@ -1,13 +1,6 @@
 ---
 import '../../styles/temp-preview.css';
 
-const practice = [
-  ['01','Product Design','Estratégia, definição, fluxos e decisões que precisam sobreviver à implementação.'],
-  ['02','UX / Service Design','Jornadas, operação e experiência tratadas como um único problema de serviço.'],
-  ['03','Design Systems','Contratos visuais, tokens, componentes, acessibilidade e qualidade executável.'],
-  ['04','IA aplicada a produto e operação','Automação, agentes e IA incorporados ao trabalho com propósito e controle.'],
-];
-
 const layers = [
   {
     name:'Portfolio',
@@ -50,14 +43,6 @@ const layers = [
     href:null
   }
 ];
-
-const method = [
-  ['01','spec','definir problema, restrições e resultado esperado'],
-  ['02','plan','organizar estratégia, riscos e caminho de execução'],
-  ['03','tasks','transformar o plano em entregas claras e priorizadas'],
-  ['04','implement','construir com escopo controlado e validação contínua'],
-  ['05','converge','medir, ajustar, registrar e fechar a mudança'],
-];
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -75,6 +60,7 @@ const method = [
 </head>
 <body>
 <a class="temp-skip" href="#conteudo">Ir para o conteúdo</a>
+
 <header class="temp-header">
   <div class="temp-shell temp-header-inner">
     <a class="temp-brand" href="#inicio" aria-label="henrico.works — início">
@@ -84,7 +70,7 @@ const method = [
     <nav class="temp-nav" aria-label="Navegação principal">
       <a href="#atuacao">atuação</a>
       <a href="#camadas">camadas</a>
-      <a href="#metodo">método</a>
+      <a href="#metodo">como trabalhamos</a>
       <a href="#contato">contato</a>
     </nav>
     <details class="temp-mobile-nav">
@@ -92,7 +78,7 @@ const method = [
       <nav aria-label="Navegação móvel">
         <a href="#atuacao">atuação</a>
         <a href="#camadas">camadas</a>
-        <a href="#metodo">método</a>
+        <a href="#metodo">como trabalhamos</a>
         <a href="#contato">contato</a>
       </nav>
     </details>
@@ -103,50 +89,52 @@ const method = [
   <section class="temp-hero" id="inicio" aria-labelledby="hero-title">
     <div class="temp-shell temp-hero-grid">
       <div class="temp-hero-copy">
-        <p class="temp-kicker">HENRICO.WORKS / SÃO PAULO</p>
         <h1 id="hero-title">Ideias em operação<span class="temp-dot">.</span></h1>
-        <p class="temp-hero-lead">Produtos, serviços e sistemas construídos na prática.</p>
-        <p class="temp-hero-note">Sistema, trabalho e prova reunidos em uma base pública simples.</p>
+        <p class="temp-hero-lead">Produtos, prova e sistemas digitais construídos na prática.</p>
       </div>
     </div>
   </section>
 
-  <section class="temp-section" id="atuacao">
+  <section class="temp-section temp-practice-section" id="atuacao" aria-labelledby="atuacao-title">
     <div class="temp-shell">
-      <div class="temp-section-head">
-        <p class="temp-label">01 / ATUAÇÃO</p>
-        <h2>Capacidade aplicada a problemas reais.</h2>
-      </div>
+      <header class="temp-mini-head">
+        <h2 id="atuacao-title" class="temp-label">ATUAÇÃO</h2>
+      </header>
       <div class="temp-practice">
-        {practice.map(([n,title,copy]) => (
-          <article>
-            <span class="temp-label">{n}</span>
-            <h3>{title}</h3>
-            <p>{copy}</p>
-          </article>
-        ))}
+        <article>
+          <span class="temp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+          <span class="temp-label">01</span><h3>Product Design</h3><p>Estratégia, definição, fluxos e decisões que precisam sobreviver à implementação.</p>
+        </article>
+        <article>
+          <span class="temp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <span class="temp-label">02</span><h3>UX / Service Design</h3><p>Jornadas, operação e experiência tratadas como um único problema de serviço.</p>
+        </article>
+        <article>
+          <span class="temp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+          <span class="temp-label">03</span><h3>Design Systems</h3><p>Contratos visuais, tokens, componentes, acessibilidade e qualidade executável.</p>
+        </article>
+        <article>
+          <span class="temp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></svg></span>
+          <span class="temp-label">04</span><h3>IA aplicada a produto e operação</h3><p>Automação, agentes e IA incorporados ao trabalho com propósito e controle.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="temp-section temp-layers" id="camadas">
-    <div class="temp-shell temp-layers-grid">
-      <div class="temp-layers-intro">
-        <p class="temp-label">02 / CAMADAS HENRICO.WORKS</p>
-        <h2>Uma base para trabalho, prova e produtos em construção.</h2>
+  <section class="temp-section temp-layers" id="camadas" aria-labelledby="camadas-title">
+    <div class="temp-shell">
+      <header class="temp-layers-head">
+        <div><p class="temp-label">02 / CAMADAS HENRICO.WORKS</p><h2 id="camadas-title">Trabalho, prova e produtos.</h2></div>
         <p>O portfólio comprova repertório. Os produtos mostram o que já está em operação e o que está sendo construído.</p>
-      </div>
+      </header>
       <div class="temp-projects">
         {layers.map((p,i) => (
           <details class="temp-project" open={i === 1}>
             <summary>
               <span class="temp-label">0{i+1}</span>
-              <span class="temp-project-title">
-                <strong>{p.name}</strong>
-                <small>{p.descriptor}</small>
-              </span>
+              <span class="temp-project-title"><strong>{p.name}</strong><small>{p.descriptor}</small></span>
               <span class="temp-state">{p.state}</span>
-              <span class="temp-toggle" aria-hidden="true">{p.href ? '↗' : '+'}</span>
+              <span class="temp-toggle" aria-hidden="true">+</span>
             </summary>
             <div class="temp-project-detail">
               <div><span class="temp-label">O QUE É</span><p>{p.what}</p></div>
@@ -161,36 +149,24 @@ const method = [
     </div>
   </section>
 
-  <section class="temp-section" id="metodo">
+  <section class="temp-section temp-method-section" id="metodo" aria-labelledby="metodo-title">
     <div class="temp-shell">
-      <div class="temp-method-head">
-        <p class="temp-label">03 / COMO TRABALHAMOS</p>
-        <h2>Estrutura antes de interface.</h2>
-        <p>Primeiro o que precisa funcionar. Depois a forma, a execução e a prova.</p>
-      </div>
+      <header class="temp-mini-head"><h2 id="metodo-title" class="temp-label">03 / COMO TRABALHAMOS</h2></header>
       <ol class="temp-method-flow">
-        {method.map(([n,title,copy],i) => (
-          <li>
-            <span class="temp-label">{n}</span>
-            <strong>{title}</strong>
-            <p>{copy}</p>
-            {i < method.length - 1 && <span class="temp-method-arrow" aria-hidden="true">→</span>}
-          </li>
-        ))}
+        <li><span class="temp-label">01</span><span class="temp-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><strong>spec</strong><p>Definir problema, restrições e resultado esperado.</p><span class="temp-method-arrow" aria-hidden="true">→</span></li>
+        <li><span class="temp-label">02</span><span class="temp-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h5.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><strong>plan</strong><p>Organizar estratégia, riscos e caminho de execução.</p><span class="temp-method-arrow" aria-hidden="true">→</span></li>
+        <li><span class="temp-label">03</span><span class="temp-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span><strong>tasks</strong><p>Transformar o plano em entregas claras e priorizadas.</p><span class="temp-method-arrow" aria-hidden="true">→</span></li>
+        <li><span class="temp-label">04</span><span class="temp-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><strong>implement</strong><p>Construir com escopo controlado e validação contínua.</p><span class="temp-method-arrow" aria-hidden="true">→</span></li>
+        <li><span class="temp-label">05</span><span class="temp-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><strong>converge</strong><p>Medir, ajustar, registrar e fechar a mudança.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="temp-section temp-contact" id="contato">
+  <section class="temp-contact" id="contato" aria-labelledby="contato-title">
     <div class="temp-shell temp-contact-grid">
-      <div>
-        <p class="temp-label">04 / CONTATO</p>
-        <h2>Vamos transformar o próximo desafio em resultado.</h2>
-      </div>
-      <div>
-        <p>Se existe um problema importante para resolver e precisa de estrutura para sair do papel, começamos por ele.</p>
-        <a class="temp-link" href="mailto:henrico@henrico.works">henrico@henrico.works ↗</a>
-      </div>
+      <div><p class="temp-label">04 / CONTATO</p><h2 id="contato-title">Vamos transformar o próximo desafio em resultado.</h2></div>
+      <p>Se existe um problema importante para resolver e precisa de estrutura para sair do papel, começamos por ele.</p>
+      <a class="temp-link" href="mailto:henrico@henrico.works">henrico@henrico.works ↗</a>
     </div>
   </section>
 </main>
