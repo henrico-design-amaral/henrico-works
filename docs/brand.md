@@ -108,14 +108,16 @@ Approved public family: **Lucide-style outline**
 - ~1.75px stroke
 - round caps/joins
 - monochrome by default
-- no filled tiles or decorative icon containers
+- no filled tiles or decorative icon containers in Atuação
+- Method may use a restrained circular outline as the interaction/sequence frame shown in the approved proof
 
 The `h.` mark must remain more memorable than any interface icon.
 
 ## Composition
 
-- wide editorial shell on large desktop: up to 1760px;
-- normal desktop gutters: 48–64px;
+- canonical content container: `max-width: 1440px`;
+- standard desktop gutters: 48–64px;
+- editorial sections may add an inner 40–48px alignment inset to reproduce the approved proof rhythm;
 - reading width remains around 65ch;
 - thin rules create hierarchy;
 - little/no shadow;
@@ -123,7 +125,13 @@ The `h.` mark must remain more memorable than any interface icon.
 - structure before decoration;
 - real approved assets outrank generated substitutes.
 
-The approved hero identity image is used as a real background field, not reconstructed with floating HTML cards and not aggressively recompressed.
+### Hero exception
+
+The hero surface is full-bleed and may extend beyond the 1440px content container on larger displays.
+
+The approved 2048×618 identity image is used as a real background field. For the reference desktop composition it is rendered at a fixed visual size equivalent to a 1440px-wide crop (~435px high), centered in the hero. It is not reconstructed with floating HTML cards and is not aggressively recompressed.
+
+On mobile the background remains the same asset but receives a deliberate crop/contrast treatment; mobile is a designed state, not a desktop shrink.
 
 ## Public architecture
 
@@ -148,6 +156,8 @@ Motion clarifies state only:
 - small fade/translate/disclosure;
 - 1–2px hover movement maximum;
 - no parallax, cursor gimmick or ambient loop;
+- desktop hover/focus states are visible but restrained;
+- mobile actions preserve ~44px touch targets;
 - respect `prefers-reduced-motion`.
 
 ## Authority
