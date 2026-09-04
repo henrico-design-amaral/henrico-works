@@ -13,11 +13,12 @@
   --section-layers:#C9B89F;
   --section-method:#806C5B;
   --section-references:#5E493D;
+  --section-about:#4A382F;
   --section-manifesto:#3B2D26;
   --section-footer:#211A14;
 }
 
-#atuacao,#sistema,#camadas,#metodo,#referencias,#manifesto,#contato{
+#atuacao,#sistema,#camadas,#metodo,#referencias,#sobre,#manifesto,#contato{
   scroll-margin-top:calc(var(--header-h) + 16px);
 }
 
@@ -28,6 +29,7 @@
 .temp-layers{background:var(--section-layers)}
 .temp-method-section{background:var(--section-method);color:var(--pearl-soft)}
 .temp-references-section{background:var(--section-references);color:var(--pearl-soft)}
+.temp-about-section{background:var(--section-about);color:var(--pearl-soft)}
 .temp-manifesto-section{background:var(--section-manifesto);color:var(--pearl-soft)}
 .temp-footer{background:var(--section-footer);color:var(--pearl-soft);border-top:0}
 
@@ -90,14 +92,17 @@
 
 .temp-method-section .temp-chapter-head,
 .temp-references-section .temp-chapter-head,
+.temp-about-section .temp-chapter-head,
 .temp-manifesto-section .temp-chapter-head{
   border-bottom-color:rgba(248,244,238,.20);
 }
 .temp-method-section .temp-chapter-head>p{color:#E8DED3}
 .temp-references-section .temp-chapter-head>p{color:#E3D8CD}
+.temp-about-section .temp-chapter-head>p{color:#DDD1C6}
 .temp-manifesto-section .temp-chapter-head>p{color:#D8CCC1}
 .temp-method-section .temp-label,
 .temp-references-section .temp-label,
+.temp-about-section .temp-label,
 .temp-manifesto-section .temp-label{color:#E5CDAA}
 
 /* ATUAÇÃO */
@@ -200,23 +205,117 @@
   font-size:14px;
 }
 
+/* ABOUT HENRICO */
+.temp-about-grid{
+  display:grid;
+  grid-template-columns:.72fr 1.08fr 1.2fr;
+  min-height:360px;
+}
+.temp-about-signature,
+.temp-about-copy,
+.temp-about-principles{
+  padding-top:38px;
+}
+.temp-about-signature{
+  padding-right:42px;
+  border-right:1px solid rgba(248,244,238,.16);
+}
+.temp-about-signature span{
+  display:block;
+  color:#E5CDAA;
+  font-size:clamp(82px,8vw,118px);
+  line-height:.82;
+  font-weight:500;
+  letter-spacing:-.09em;
+}
+.temp-about-signature p{
+  margin:24px 0 0;
+  color:#D9CEC4;
+  font-size:16px;
+}
+.temp-about-copy{
+  padding-inline:42px;
+  border-right:1px solid rgba(248,244,238,.16);
+}
+.temp-about-copy>p{
+  margin:0 0 22px;
+  max-width:42ch;
+  color:#E4D9CF;
+  font-size:18px;
+  line-height:1.68;
+  letter-spacing:-.012em;
+}
+.temp-about-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px;
+  margin-top:28px;
+}
+.temp-about-links .temp-link{color:#E5CDAA}
+.temp-about-principles{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  padding-left:42px;
+}
+.temp-about-principles>div{
+  min-height:160px;
+  padding:0 26px 26px 0;
+  border-bottom:1px solid rgba(248,244,238,.14);
+}
+.temp-about-principles>div:nth-child(even){padding-left:26px;border-left:1px solid rgba(248,244,238,.14)}
+.temp-about-principles>div:nth-child(n+3){padding-top:26px;border-bottom:0}
+.temp-about-principles strong{
+  display:block;
+  margin:14px 0 8px;
+  font-size:20px;
+  font-weight:500;
+  letter-spacing:-.026em;
+}
+.temp-about-principles p{
+  margin:0;
+  color:#D5C8BC;
+  font-size:14px;
+  line-height:1.58;
+}
+
 /* MANIFESTO */
 .temp-manifesto-body{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
 }
-.temp-manifesto-body p{
-  min-height:210px;
-  margin:0;
-  padding:34px 42px 24px 0;
-  color:#D8CCC1;
-  font-size:18px;
-  line-height:1.7;
-  letter-spacing:-.012em;
+.temp-manifesto-statement{
+  min-height:330px;
+  padding:38px 48px 34px 0;
   border-right:1px solid rgba(248,244,238,.16);
 }
-.temp-manifesto-body p+p{padding-left:42px}
-.temp-manifesto-body p:last-child{border-right:0;padding-right:0}
+.temp-manifesto-statement>p{
+  margin:28px 0 0;
+  max-width:13ch;
+  color:var(--pearl-soft);
+  font-size:clamp(38px,4vw,58px);
+  line-height:1.02;
+  letter-spacing:-.05em;
+  font-weight:500;
+}
+.temp-manifesto-copy{
+  display:grid;
+  align-content:start;
+  gap:0;
+  padding:38px 0 34px 48px;
+}
+.temp-manifesto-copy p{
+  margin:0;
+  padding:0 0 24px;
+  max-width:52ch;
+  color:#D8CCC1;
+  font-size:17px;
+  line-height:1.7;
+  letter-spacing:-.012em;
+}
+.temp-manifesto-copy p+p{
+  padding-top:24px;
+  border-top:1px solid rgba(248,244,238,.14);
+}
 
 /* FOOTER */
 .temp-footer-main{
@@ -441,7 +540,10 @@
 .motion-ready .temp-system-grid>article,
 .motion-ready .temp-reference-card,
 .motion-ready .temp-reference-state,
-.motion-ready .temp-manifesto-body>p{
+.motion-ready .temp-about-grid>* ,
+.motion-ready .temp-about-principles>div,
+.motion-ready .temp-manifesto-statement,
+.motion-ready .temp-manifesto-copy>p{
   opacity:0;
   transform:translateY(18px);
 }
@@ -449,17 +551,22 @@
 .motion-ready .is-visible .temp-system-grid>article,
 .motion-ready .is-visible .temp-reference-card,
 .motion-ready .is-visible .temp-reference-state,
-.motion-ready .is-visible .temp-manifesto-body>p{
+.motion-ready .is-visible .temp-about-grid>* ,
+.motion-ready .is-visible .temp-about-principles>div,
+.motion-ready .is-visible .temp-manifesto-statement,
+.motion-ready .is-visible .temp-manifesto-copy>p{
   opacity:1;
   transform:none;
   transition:opacity 520ms var(--ease),transform 520ms var(--ease);
 }
 .motion-ready .is-visible .temp-system-grid>article:nth-child(2),
 .motion-ready .is-visible .temp-reference-card:nth-child(2),
-.motion-ready .is-visible .temp-manifesto-body>p:nth-child(2){transition-delay:80ms}
+.motion-ready .is-visible .temp-about-grid>*:nth-child(2),
+.motion-ready .is-visible .temp-manifesto-copy>p:nth-child(2){transition-delay:80ms}
 .motion-ready .is-visible .temp-system-grid>article:nth-child(3),
 .motion-ready .is-visible .temp-reference-card:nth-child(3),
-.motion-ready .is-visible .temp-manifesto-body>p:nth-child(3){transition-delay:160ms}
+.motion-ready .is-visible .temp-about-grid>*:nth-child(3),
+.motion-ready .is-visible .temp-manifesto-copy>p:nth-child(3){transition-delay:160ms}
 .motion-ready .is-visible .temp-reference-card:nth-child(4){transition-delay:240ms}
 .motion-ready .is-visible .temp-reference-state{transition-delay:280ms}
 
@@ -505,7 +612,7 @@
 }
 
 @media(max-width:1023px){
-  #atuacao,#sistema,#camadas,#metodo,#referencias,#manifesto,#contato{scroll-margin-top:calc(var(--header-h-mobile) + 12px)}
+  #atuacao,#sistema,#camadas,#metodo,#referencias,#sobre,#manifesto,#contato{scroll-margin-top:calc(var(--header-h-mobile) + 12px)}
 
   .temp-chapter-head{grid-template-columns:1fr;gap:22px;align-items:start;padding-bottom:38px}
   .temp-chapter-title h2{max-width:15ch;font-size:clamp(42px,7vw,56px)}
@@ -527,15 +634,16 @@
   .temp-reference-card:nth-child(3){padding-left:0;border-top:1px solid rgba(248,244,238,.18)}
   .temp-reference-card:nth-child(4){border-right:0;border-top:1px solid rgba(248,244,238,.18);padding-right:0}
 
+  .temp-about-grid{grid-template-columns:.62fr 1.38fr}
+  .temp-about-copy{border-right:0}
+  .temp-about-principles{grid-column:1/-1;padding:0;border-top:1px solid rgba(248,244,238,.16)}
+  .temp-about-principles>div{padding-top:28px}
+  .temp-about-principles>div:nth-child(n+3){padding-top:28px}
+
   .temp-manifesto-body{grid-template-columns:1fr}
-  .temp-manifesto-body p,
-  .temp-manifesto-body p+p{
-    min-height:auto;
-    padding:28px 0 30px;
-    border-right:0;
-    border-top:1px solid rgba(248,244,238,.16);
-  }
-  .temp-manifesto-body p:first-child{border-top:0}
+  .temp-manifesto-statement{min-height:auto;padding:32px 0 34px;border-right:0;border-bottom:1px solid rgba(248,244,238,.16)}
+  .temp-manifesto-statement>p{max-width:15ch}
+  .temp-manifesto-copy{padding:32px 0 0}
 
   .temp-hero{background-position:62% center}
   .temp-hero::before{
@@ -568,6 +676,27 @@
   }
   .temp-reference-card:first-child{border-top:0}
   .temp-reference-state{align-items:flex-start;flex-direction:column;gap:8px}
+
+  .temp-about-grid{grid-template-columns:1fr;min-height:auto}
+  .temp-about-signature,
+  .temp-about-copy,
+  .temp-about-principles{padding:28px 0 0;border-right:0}
+  .temp-about-signature{padding-bottom:30px;border-bottom:1px solid rgba(248,244,238,.16)}
+  .temp-about-copy{padding-bottom:30px;border-bottom:1px solid rgba(248,244,238,.16)}
+  .temp-about-copy>p{font-size:16px;max-width:38ch}
+  .temp-about-principles{grid-column:auto;grid-template-columns:1fr;border-top:0}
+  .temp-about-principles>div,
+  .temp-about-principles>div:nth-child(even),
+  .temp-about-principles>div:nth-child(n+3){
+    min-height:auto;
+    padding:24px 0 26px;
+    border-left:0;
+    border-bottom:1px solid rgba(248,244,238,.14);
+  }
+  .temp-about-principles>div:last-child{border-bottom:0}
+
+  .temp-manifesto-statement>p{font-size:38px}
+  .temp-manifesto-copy p{font-size:16px}
 
   .temp-hero{background-position:66% center}
   .temp-hero::before{
@@ -608,7 +737,10 @@
   .motion-ready .temp-system-grid>article,
   .motion-ready .temp-reference-card,
   .motion-ready .temp-reference-state,
-  .motion-ready .temp-manifesto-body>p,
+  .motion-ready .temp-about-grid>* ,
+  .motion-ready .temp-about-principles>div,
+  .motion-ready .temp-manifesto-statement,
+  .motion-ready .temp-manifesto-copy>p,
   .motion-ready .temp-footer-links .temp-footer-link,
   .motion-ready .temp-footer-bottom>*{opacity:1!important;transform:none!important}
 }
