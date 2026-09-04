@@ -1,202 +1,178 @@
 # DESIGN.md — henrico.works
 
 Status: ACTIVE
-Authority: `docs/brand.md` + approved ADRs
-Last review: 2026-08-30
+Version: 1.0
+Authority: `docs/brand.md` + `DECISIONS.md` + approved scoped specs
+Last review: 2026-09-04
+Supersedes: 2026-08-30 Operational System V4 visual resolver
 
 ## 1. Design thesis
 
-`henrico.works` is a technical-editorial public surface for Henrico Amaral's work, products and operating system.
+`henrico.works` is a technical-editorial public surface for Henrico Amaral's work, proof and products.
 
-It must feel authored, mature, factual and structurally clear. It is not a startup template, agency portfolio, dashboard skin or AI-tool showcase.
+It must feel authored, mature, factual, warm and structurally clear. It is not a startup template, agency portfolio, dashboard skin or AI-tool showcase.
 
-Current public thesis:
+Public organizing idea:
 
-> Trabalho real. Produtos próprios. Sistema por trás.
+> sistema · trabalho · prova
 
-Structural principle:
+Hero statement:
 
-> Interfaces são consequência. Estrutura é o produto.
+> Ideias em operação.
 
-## 2. Operational System V4
+## 2. Visual field
 
-The 2026-08-30 approved homepage direction supersedes the V3 homepage color restriction that blocked all yellow/gold signals.
+The public v1.0 surface is light-first Pearl Shadow, with a dark closing field.
 
-The page uses a near-black operational field, Pearl reading colors and one controlled vivid signal:
+- Ink `#17120E`
+- Surface `#211A14`
+- Raised `#2A211A`
+- Pearl `#F2EFE9`
+- Pearl Muted `#CFC7BC`
+- Sand `#C9B89F`
+- Light Rule `#D8D0C5`
+- Dark Rule `#3A3028`
+- Mocha `#806C5B` reserved
 
-- Root `#0C0D0D`
-- Surface `#121313`
-- Surface 2 `#171818`
-- Pearl `#F2EADC`
-- Pearl secondary `#C9C2B7`
-- Muted `#96938D`
-- Signal Yellow `#FFC83D`
+Sand is a small signal, not a background color and not a luxury-gold effect.
 
-Signal Yellow is restricted to wordmark emphasis, primary CTA, focus, small status/evidence accents and restrained borders. It must remain a minority of visible area.
+Blocked:
+- Signal Yellow `#FFC83D` as current public accent;
+- cobalt/electric accent palettes;
+- glow, neon and gradient-mesh aesthetics;
+- heavy shadows;
+- large decorative pills.
 
 ## 3. Typography
 
-- Display: **Syne**
-- Body/UI: **Inter**
-- Technical labels: **JetBrains Mono**
+Primary: **Inter**.
 
-Guidelines:
+Weights:
+- 400 body;
+- 500 titles/UI;
+- 600 display/strong hierarchy.
 
-- hero: 54–96px desktop range, compact line-height;
-- section title: 38–68px;
-- body: 14–22px according to role;
-- technical metadata: 9–12px uppercase/controlled tracking;
-- no `Eu ...` headline.
+Metadata: native monospace only for indexes, states, versions and small technical labels.
 
-## 4. Layout
+No Syne and no serif in v1.0.
 
-Desktop max width: 1344px.
+Scale target:
+- hero: 62–112px desktop, compact line-height 0.90–0.94;
+- major section heading: 36–60px;
+- card/column title: 19–26px;
+- lead: 20–30px;
+- body: 15–18px / ~1.5–1.65;
+- metadata: 11–12px.
 
-Preferred structures:
+Avoid essential text below 12px. Do not flatten hierarchy by keeping body, labels and headings too close in size.
 
-- hero split between thesis and real evidence;
-- factual summary ledger;
-- selected work grid with actual case visuals;
-- product grid with evidence inside each product boundary;
-- HenricoOPS two-screen system proof;
-- direct closing proposition.
+## 4. Layout and rhythm
 
-Hard rules:
+Wide desktop shell: `max-width: 1760px`.
 
-- never overlap text and media;
-- never use free-floating screenshot collage;
-- no image can invade another content column;
-- no image is included merely to fill space;
-- no generic fake dashboard;
-- no unrelated product accent palettes;
-- no fabricated user, adoption, revenue or ROI metrics.
+Gutters:
+- wide desktop: 56px minimum, increasing naturally when max width is reached;
+- desktop/tablet: 32–48px;
+- mobile: 16–20px.
 
-## 5. Evidence policy
+Reading text remains near 65ch even inside the wider shell.
 
-Priority order:
+Spacing base: 8px.
+Typical section padding: 64–72px desktop, 48–56px mobile.
 
-1. real production/public screenshot;
-2. existing project screen;
-3. real portfolio case visual;
-4. factual HTML representation when a screenshot is not approved;
-5. neutral structure.
+The page should feel closer to a single editorial composition than a centered narrow column floating inside a large screen.
 
-For the current homepage:
+## 5. Hero
 
-- MotoristaOPS: public landing evidence;
-- PersonalTrainerOPS: real training-execution screen;
-- CondoLogOPS: factual package workflow in HTML until a production screenshot is approved;
-- HenricoOPS: Control Center + project-state screens;
-- Portfolio: Petrobras, Bayer and Ambev case visuals.
+The approved hero asset is the actual brand image supplied by the user.
 
-## 6. Information hierarchy
+Rules:
+- use it as the background image of the hero;
+- preserve original image quality/aspect;
+- do not reconstruct the cards in HTML;
+- do not use a strong wash that destroys the image;
+- keep copy on the naturally quiet left side;
+- hero height tracks image proportion on desktop rather than forcing an arbitrary oversized panel;
+- mobile gets a deliberate crop/contrast treatment.
 
-Homepage sequence:
+Hero copy contains only the core statement and concise support. Avoid unnecessary eyebrow/kicker text above the H1.
 
-1. Position — what kind of work this is.
-2. Professional proof — selected enterprise work.
-3. Products — three products built from real operations.
-4. System — HenricoOPS as infrastructure.
-5. Closing proposition — experience, execution, system.
-6. Contact — direct email path.
+## 6. Atuação
 
-The visitor must understand the work before decoding internal HenricoOPS terminology.
+Four columns:
+- Product Design
+- UX / Service Design
+- Design Systems
+- IA aplicada a produto e operação
 
-## 7. Product presentation
+Use one meaningful Lucide-style outline icon per field, 24px / ~1.75px. No icon tile, circle container or decorative badge.
 
-Official family:
+The section title is quiet. The four fields are the content, not a giant secondary headline.
 
+## 7. Camadas henrico.works
+
+One shared editorial layer for:
+- Portfolio
 - MotoristaOPS
 - CondoLogOPS
 - PersonalTrainerOPS
 
-HenricoOPS is infrastructure. Portfolio is proof. LavaPro is outside the active catalog.
+Portfolio does not receive a privileged standalone section.
 
-Every product description must state:
+Only Portfolio and MotoristaOPS have real external destinations. Future products expand in place and never expose dead-end `saiba mais` links.
 
-- real problem/operation;
-- current state;
-- factual scope;
-- real evidence when available.
+The disclosure must show factual scope/current state without fake screenshots or metrics.
 
-## 8. Interaction
+## 8. Como trabalhamos
 
-Motion clarifies hierarchy only.
+Five-step sequence:
 
-- subtle hover translation: 1–2px maximum;
+`spec → plan → tasks → implement → converge`
+
+Each step may use a restrained outline icon plus number, title and one concise sentence. The flow must scan horizontally on desktop and become a clear vertical sequence on mobile.
+
+## 9. Contact/footer
+
+Dark Ink field closes the page.
+
+Contact uses moderate—not oversized—display typography and a direct email path.
+
+Footer stays quiet: `h.`, `henrico.works`, `sistema · trabalho · prova`, location/year when useful. No fake legal links.
+
+## 10. Interaction
+
+- 180–240ms, ease-out;
+- small hover translation 1–2px max;
+- disclosure transitions only when they improve state understanding;
 - no parallax;
-- no continuous ambient animation;
+- no ambient animation;
 - no cursor gimmicks;
-- no interaction required to reveal essential content;
-- `prefers-reduced-motion` removes non-essential motion.
+- essential content does not depend on motion;
+- `prefers-reduced-motion` disables non-essential motion.
 
-## 9. Accessibility
+## 11. Accessibility
 
-Target: WCAG 2.2 AA.
+Target WCAG 2.2 AA.
 
 Required:
-
 - skip link;
-- semantic landmarks/headings;
-- keyboard-operable controls;
-- visible focus using Signal Yellow;
-- meaningful alt text;
-- color not used as sole carrier of meaning;
-- 320px+ layouts with no horizontal overflow;
-- touch-friendly actions;
+- semantic heading order;
+- visible keyboard focus;
+- keyboard-operable disclosures;
+- minimum 44px interactive hit areas when practical;
+- no color-only meaning;
+- no page-level horizontal overflow from 320px;
 - reduced-motion support.
-
-## 10. Responsive composition
-
-### Desktop ≥ 1041px
-
-- 2-column hero;
-- facts in 4 records;
-- work/products in 3 columns;
-- HenricoOPS evidence in 2 media columns.
-
-### Tablet 761–1040px
-
-- hero stacks;
-- facts become 2×2;
-- work/products become 2 columns with deliberate full-span third item;
-- system metrics become 2×2.
-
-### Mobile ≤ 760px
-
-- navigation becomes a full-width list;
-- all primary sections become one column;
-- facts become vertical records;
-- CTAs become full width;
-- media uses constrained height/aspect ratio;
-- no desktop overlap survives into mobile.
-
-## 11. Copy rules
-
-Do:
-
-- short, concrete statements;
-- real vocabulary from projects;
-- visible trade-offs and current state;
-- proof close to claim.
-
-Do not:
-
-- generic agency/AI copy;
-- call early-stage products mature platforms;
-- repeat the same proposition across heading/body/card;
-- expose private financial or operational details without explicit approval.
 
 ## 12. Acceptance
 
-A public revision is blocked when it:
-
+A revision is blocked when it:
+- drifts back to stale Syne/Signal-Yellow authority;
+- uses a low-quality/recompressed hero;
+- narrows the desktop composition enough to read as a small page floating in whitespace;
+- removes meaningful iconography from the approved Atuação/Method composition or substitutes a generic mixed icon pack;
 - invents evidence;
-- creates text/media overlap;
-- uses ungoverned colors;
-- lacks responsive treatment;
-- has invisible keyboard focus;
-- ignores reduced motion;
-- builds but has no visual QA after deployment/preview.
+- creates dead-end navigation;
+- builds but has no responsive visual QA.
 
 Code validity is necessary, not sufficient.
