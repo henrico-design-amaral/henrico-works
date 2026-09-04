@@ -3,15 +3,14 @@
   const body = document.body;
   const header = document.querySelector('.temp-header');
   const mobileNav = document.querySelector('.temp-mobile-nav');
-  const contact = document.querySelector('.temp-contact');
   const footer = document.querySelector('.temp-footer');
 
   if (!body) return;
 
   /*
    * Tonal flow — henrico.works
-   * The page now progresses continuously from Pearl to the dark root tones.
-   * Section endpoints match exactly so there is no abrupt chromatic cut.
+   * The page progresses continuously from Pearl to the dark root tones.
+   * Section endpoints match so there is no abrupt chromatic cut.
    */
   const toneStyle = document.createElement('style');
   toneStyle.id = 'temp-tone-flow';
@@ -85,9 +84,7 @@
   `;
   document.head.appendChild(toneStyle);
 
-  /* The footer now owns contact; the standalone contact block is redundant. */
   if (footer) footer.id = 'contato';
-  contact?.remove();
 
   const syncHeader = () => {
     header?.classList.toggle('is-scrolled', window.scrollY > 12);
