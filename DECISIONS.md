@@ -1,31 +1,53 @@
 # henrico.works — Durable Decisions
 
 Status: ACTIVE
-Version: 1.6
+Version: 1.7
 Date: 2026-09-04
 
 ## Current decisions
+
+### 2026-09-04 — System narrative expansion + restored Hero freeze
+Status: ACTIVE
+Supersedes: the assumption that `/temp` should stop after Atuação → Ecossistema → Método → Footer.
+
+Decision:
+- the restored Hero is **frozen** for this pass: its first-fold geometry, background field, identity-card scale, responsive composition and pointer motion are not to be altered by downstream section work;
+- the page narrative becomes `Hero → Atuação → O que é a henrico.works → Ecossistema → Método → Referências/Governança → Princípio → Footer`;
+- the new public-system explanation states that henrico.works organizes projects, references, decisions and digital systems so they evolve with continuity rather than restarting from zero;
+- the ecosystem ledger remains open and ordered `HenricoOPS → Portfolio → MotoristaOPS → CondoLogOPS → PersonalTrainerOPS`;
+- the method is promoted from a small process row to a narrated chapter headed `Como uma ideia vira sistema.`;
+- method motion uses scroll progress to advance the line and current step instead of simply completing the line on section entry;
+- the references/governance chapter exposes four public concepts only: global references, project references, quality criteria and operational memory; it does not expose private governance internals;
+- the references hub is presented honestly as `base interna em evolução`, with no false public destination;
+- the closing principle is `Nada começa do zero. Tudo evolui com memória.`;
+- Header navigation is simplified to `sistema / projetos / método / referências`;
+- Footer public destinations remain e-mail, LinkedIn, Portfolio, MotoristaOPS and GitHub.
+
+Why:
+The page must communicate henrico.works as a living professional system, not only as a portfolio or a list of products. The approved research/curation brief explicitly calls for stronger system explanation, operational method, reference governance, memory and continuity while keeping motion restrained and useful.
+
+Affected surfaces:
+`src/pages/temp/index.astro`, `src/styles/temp-page.css`, `public/scripts/temp-motion.js`.
 
 ### 2026-09-04 — Solid chapter surfaces + CSS ownership cleanup
 Status: ACTIVE
 Supersedes: continuous page-wide tonal ramp and runtime-injected visual CSS on `/temp`.
 
 Decision:
-- `/temp` uses one **solid color per chapter** instead of a continuous page gradient;
-- canonical sequence is `Header #F8F4EE → Hero #F2EFE9 → Atuação #E7DDD2 → Ecossistema #C9B89F → Como trabalhamos #806C5B → Footer #211A14`;
+- `/temp` uses one **solid color per content chapter** instead of a continuous page gradient;
+- canonical content sequence progresses from light to dark: `Header #F8F4EE → Atuação #E7DDD2 → Sistema #D8CABB → Ecossistema #C9B89F → Método #806C5B → Referências #5E493D → Princípio #3B2D26 → Footer #211A14`;
 - section backgrounds do not interpolate into adjacent sections;
-- Hero background is a solid Pearl field; identity cards remain independent visual objects;
-- the retired Hero SVG is kept as a compatibility/reference asset but its own field is flattened to Pearl with only very subtle paper noise;
+- the Hero is the explicit exception: it keeps its restored editorial Pearl field, subtle tonal environment and readability overlay inside the first fold, without creating a page-wide gradient;
 - visual styling lives in CSS (`temp-preview.css` + `temp-page.css`), not in JavaScript-generated `<style>` blocks;
-- `temp-motion.js` owns behavior only: active navigation, progress, reveal observers and restrained Hero pointer/scroll motion;
+- `temp-motion.js` owns behavior only: active navigation, progress, reveal observers, method progress and restrained Hero pointer/scroll motion;
 - no route-level inline `<style>` block is used by `/temp`;
-- hover/focus states may use restrained translucent overlays, but they do not change the chapter surface model.
+- hover/focus states may use restrained translucent overlays, but they do not change the solid chapter surface model.
 
 Why:
-The previous implementation mixed CSS, route-level inline styles and runtime-injected CSS, which created visual interference and made the tonal model difficult to reason about. The user explicitly replaced the continuous gradient with discrete solid sections and requested code cleanup to remove those competing sources of truth.
+The previous implementation mixed CSS, route-level inline styles and runtime-injected CSS, which created visual interference and made the tonal model difficult to reason about. The user explicitly replaced the continuous page gradient with discrete solid sections and requested code cleanup to remove competing sources of truth.
 
 Affected surfaces:
-`src/styles/temp-preview.css`, `src/styles/temp-page.css`, `public/scripts/temp-motion.js`, `public/media/henrico-works-hero-v2.svg`, `src/pages/temp/index.astro`.
+`src/styles/temp-preview.css`, `src/styles/temp-page.css`, `public/scripts/temp-motion.js`, `src/pages/temp/index.astro`.
 
 ### 2026-09-04 — First-fold hero + root-motion parity
 Status: ACTIVE
@@ -38,7 +60,7 @@ Decision:
 - no part of the next `Atuação` section is visible in the initial fold;
 - the hero surface remains full-bleed while live content remains inside the 1440px canvas;
 - the 1440px desktop canvas keeps zero internal lateral gutter;
-- the Hero is now a solid Pearl chapter with independently positioned identity cards;
+- the Hero keeps the restored warm Pearl editorial background and independently positioned identity cards;
 - motion behavior is aligned with the root page: header receives a more defined scrolled state after ~12px, nav/link hover stays restrained, hero response is subtle and content reveals remain purposeful;
 - mobile navigation closes after destination selection;
 - `prefers-reduced-motion` continues to expose all content immediately and disable non-essential motion.
