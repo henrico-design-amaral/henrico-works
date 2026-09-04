@@ -1,7 +1,7 @@
 # Brand — henrico.works
 
 Status: ACTIVE
-Version: 1.0
+Version: 1.1
 Last update: 2026-09-04
 Supersedes: Operational System V4 visual direction from 2026-08-30
 
@@ -28,6 +28,7 @@ The mark stays flat and literal: no gradients, 3D, outlines, glow, decorative co
 
 It connects:
 - who Henrico is and what he does;
+- HenricoOPS as the structural ecosystem/base;
 - professional proof;
 - products built from real problems;
 - the method and infrastructure behind execution.
@@ -97,7 +98,7 @@ Technical metadata: native monospace stack / SFMono / Consolas.
 
 No Syne or serif in public v1.0.
 
-Use large contrast between display and body. Body text should normally remain 15–18px with comfortable line height; metadata stays at 11–12px and is never used for essential long-form reading.
+Use large contrast between display and body. Body text should normally remain 15–18px with comfortable line height; metadata stays at 10–12px and is never used for essential long-form reading.
 
 ## Iconography
 
@@ -109,7 +110,7 @@ Approved public family: **Lucide-style outline**
 - round caps/joins
 - monochrome by default
 - no filled tiles or decorative icon containers in Atuação
-- Method may use a restrained circular outline as the interaction/sequence frame shown in the approved proof
+- Method may use a restrained circular outline as the sequence frame shown in the approved proof
 
 The `h.` mark must remain more memorable than any interface icon.
 
@@ -131,32 +132,42 @@ The hero surface is full-bleed and may extend beyond the 1440px content containe
 
 The approved 2048×618 identity image is used as a real background field. For the reference desktop composition it is rendered at a fixed visual size equivalent to a 1440px-wide crop (~435px high), centered in the hero. It is not reconstructed with floating HTML cards and is not aggressively recompressed.
 
-On mobile the background remains the same asset but receives a deliberate crop/contrast treatment; mobile is a designed state, not a desktop shrink.
+The left copy field and the image field are joined by a long, low-contrast Pearl linear blend. A visible vertical color seam is not part of the brand expression.
+
+On mobile the background remains the same asset but receives a deliberate crop and vertical contrast transition; mobile is a designed state, not a desktop shrink.
 
 ## Public architecture
 
 `henrico.works`
 
 - Atuação
-- Camadas henrico.works
+- Ecossistema henrico.works — always visible, in this order:
+  - HenricoOPS — structural ecosystem/base; non-commercial
   - Portfolio — proof / real public destination
   - MotoristaOPS — product/service in operation / real public destination
-  - CondoLogOPS — product in development / in-page disclosure
-  - PersonalTrainerOPS — product in development / in-page disclosure
+  - CondoLogOPS — product in development
+  - PersonalTrainerOPS — product in development
 - Como trabalhamos
 - Contato
 
-HenricoOPS remains infrastructure/control plane and is not promoted as a fourth commercial product on this homepage.
-LavaPro remains outside the active catalog.
+HenricoOPS is intentionally shown first because it sustains the ecosystem. It is not presented as a fourth commercial product.
+
+Every ecosystem row explains, without requiring interaction:
+- what it is;
+- why it exists;
+- who it is for;
+- current state.
+
+Portfolio and MotoristaOPS are the only rows with outbound public links. LavaPro remains outside the active catalog.
 
 ## Interaction
 
 Motion clarifies state only:
 - 180–240ms typical duration;
-- small fade/translate/disclosure;
 - 1–2px hover movement maximum;
+- project information is never hidden behind an accordion;
 - no parallax, cursor gimmick or ambient loop;
-- desktop hover/focus states are visible but restrained;
+- desktop hover/focus states are visible but restrained and reserved for real links/controls;
 - mobile actions preserve ~44px touch targets;
 - respect `prefers-reduced-motion`.
 
