@@ -2,6 +2,106 @@
  * Global tokens, surfaces and responsive foundations live in temp-preview.css.
  */
 
+/* HERO IDENTITY STACK — proportioned to the copy and first fold.
+ * The runtime creates the cards; this page layer owns their final visual scale.
+ */
+@media (min-width:1200px){
+  .temp-hero .temp-hero-visual{
+    left:54%;
+    right:2%;
+    height:min(520px,60%);
+  }
+
+  .temp-hero .temp-identity-card--back{
+    width:min(480px,76%);
+    left:8%;
+    top:11%;
+  }
+
+  .temp-hero .temp-identity-card--front{
+    width:min(390px,62%);
+    right:4%;
+    bottom:10%;
+    padding:clamp(28px,2.35vw,40px);
+  }
+
+  .temp-hero .temp-identity-mark{
+    font-size:clamp(78px,6vw,108px);
+  }
+
+  .temp-hero .temp-identity-word{
+    font-size:clamp(24px,1.85vw,32px);
+  }
+
+  .temp-hero .temp-identity-tagline{
+    margin-top:14px;
+    font-size:clamp(14px,1vw,18px);
+  }
+
+  .temp-hero .temp-identity-url{
+    left:clamp(28px,2.35vw,40px);
+    bottom:clamp(26px,2.1vw,36px);
+    font-size:clamp(12px,.9vw,15px);
+  }
+}
+
+@media (min-width:768px) and (max-width:1199px){
+  .temp-hero .temp-hero-visual{
+    left:50%;
+    right:1%;
+    height:min(500px,58%);
+  }
+
+  .temp-hero .temp-identity-card--back{
+    width:min(450px,78%);
+    left:6%;
+    top:10%;
+  }
+
+  .temp-hero .temp-identity-card--front{
+    width:min(370px,64%);
+    right:3%;
+    bottom:9%;
+    padding:30px;
+  }
+
+  .temp-hero .temp-identity-mark{font-size:clamp(72px,7.4vw,98px)}
+  .temp-hero .temp-identity-word{font-size:clamp(23px,2.5vw,30px)}
+  .temp-hero .temp-identity-tagline{margin-top:13px;font-size:15px}
+  .temp-hero .temp-identity-url{left:30px;bottom:26px;font-size:13px}
+}
+
+@media (max-width:767px){
+  .temp-hero .temp-hero-visual{
+    height:40%;
+    bottom:clamp(16px,3.5svh,28px);
+  }
+
+  .temp-hero .temp-identity-card--back{
+    width:74%;
+    left:7%;
+    top:3%;
+  }
+
+  .temp-hero .temp-identity-card--front{
+    width:64%;
+    right:2%;
+    bottom:1%;
+    padding:22px;
+  }
+
+  .temp-hero .temp-identity-mark{font-size:clamp(64px,18vw,88px)}
+  .temp-hero .temp-identity-word{font-size:clamp(20px,5.8vw,26px)}
+  .temp-hero .temp-identity-tagline{margin-top:9px;font-size:clamp(12px,3.4vw,15px)}
+  .temp-hero .temp-identity-url{left:22px;bottom:18px;font-size:clamp(11px,3vw,13px)}
+}
+
+@media (max-width:390px){
+  .temp-hero .temp-hero-visual{height:38%;bottom:14px}
+  .temp-hero .temp-identity-card--front{padding:19px}
+  .temp-hero .temp-identity-url{left:19px;bottom:16px}
+}
+
 @media (min-width:1024px){
   #camadas.temp-section{padding-top:70px}
 
