@@ -3,8 +3,7 @@
  * Hero and previously approved chapters are untouched here.
  */
 
-.temp-about-section,
-.temp-manifesto-section{
+.temp-about-section{
   padding-block:76px;
 }
 
@@ -104,58 +103,67 @@
   line-height:1.5;
 }
 
-/* MANIFESTO + TESE — one composition */
+/* MANIFESTO — follows the same chapter-header contract as the other sections. */
 .temp-manifesto-body{
   display:grid;
-  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  gap:72px;
-  align-items:start;
+  grid-template-columns:minmax(0,1fr) minmax(360px,500px);
+  gap:80px;
+  align-items:end;
 }
 .temp-manifesto-statement{
+  min-width:0;
   min-height:0;
-  padding:0 52px 0 0;
-  border-right:1px solid rgba(248,244,238,.16);
+  padding:0;
+  border:0;
 }
-.temp-manifesto-statement .temp-label{display:block;margin:0 0 16px;color:#E5CDAA}
+.temp-manifesto-statement .temp-label{
+  display:block;
+  margin:0 0 18px;
+  color:#E5CDAA;
+}
 .temp-manifesto-statement h2{
   margin:0;
-  max-width:12ch;
+  max-width:14ch;
   color:var(--pearl-soft);
-  font-size:clamp(38px,3.5vw,50px);
-  line-height:1.02;
-  letter-spacing:-.045em;
-  font-weight:500;
+  font-size:clamp(48px,4.45vw,66px);
+  line-height:.98;
+  letter-spacing:-.052em;
+  font-weight:600;
+  text-wrap:balance;
 }
 .temp-manifesto-copy{
   display:block;
+  justify-self:end;
+  align-self:end;
+  width:100%;
+  max-width:48ch;
   padding:0;
 }
 .temp-manifesto-copy p{
   margin:0;
   padding:0;
-  max-width:54ch;
+  max-width:48ch;
   color:#D8CCC1;
-  font-size:16px;
-  line-height:1.66;
-  letter-spacing:-.01em;
+  font-size:17px;
+  line-height:1.62;
+  letter-spacing:-.012em;
 }
 .temp-manifesto-copy p+p{
-  margin-top:20px;
-  padding-top:20px;
-  border-top:1px solid rgba(248,244,238,.13);
+  margin-top:18px;
+  padding-top:18px;
+  border-top:1px solid rgba(248,244,238,.14);
 }
 .temp-manifesto-copy .temp-manifesto-thesis{
-  max-width:28ch;
+  max-width:34ch;
   color:var(--pearl-soft);
-  font-size:clamp(25px,2.2vw,32px);
-  line-height:1.15;
-  letter-spacing:-.035em;
+  font-size:22px;
+  line-height:1.28;
+  letter-spacing:-.026em;
   font-weight:500;
 }
 
 @media(max-width:1023px){
-  .temp-about-section,
-  .temp-manifesto-section{padding-block:68px}
+  .temp-about-section{padding-block:68px}
 
   .temp-about-grid{
     grid-template-columns:180px minmax(0,1fr);
@@ -173,13 +181,23 @@
   .temp-about-principles>div:nth-child(n+3){padding-left:0;padding-right:24px;margin-bottom:20px}
   .temp-about-principles>div:nth-child(even){padding-left:24px;border-left:1px solid rgba(248,244,238,.12)}
 
-  .temp-manifesto-body{gap:42px}
-  .temp-manifesto-statement{padding-right:36px}
+  .temp-manifesto-body{
+    grid-template-columns:1fr;
+    gap:22px;
+    align-items:start;
+  }
+  .temp-manifesto-statement h2{
+    max-width:15ch;
+    font-size:clamp(42px,7vw,56px);
+  }
+  .temp-manifesto-copy{
+    justify-self:start;
+    max-width:52ch;
+  }
 }
 
 @media(max-width:767px){
-  .temp-about-section,
-  .temp-manifesto-section{padding-block:56px}
+  .temp-about-section{padding-block:56px}
 
   .temp-about-head{margin-bottom:26px;padding-bottom:22px}
   .temp-about-head h2{font-size:32px}
@@ -192,9 +210,7 @@
   .temp-about-principles>div:nth-child(even),
   .temp-about-principles>div:nth-child(n+3){padding:0 0 16px;margin:0 0 16px;border-left:0}
 
-  .temp-manifesto-body{grid-template-columns:1fr;gap:28px}
-  .temp-manifesto-statement{padding:0 0 28px;border-right:0;border-bottom:1px solid rgba(248,244,238,.16)}
-  .temp-manifesto-statement h2{font-size:36px}
-  .temp-manifesto-copy .temp-manifesto-thesis{font-size:24px}
-  .temp-manifesto-copy p{font-size:15px}
+  .temp-manifesto-statement h2{font-size:40px}
+  .temp-manifesto-copy .temp-manifesto-thesis{font-size:20px}
+  .temp-manifesto-copy p{font-size:16px}
 }
