@@ -11,88 +11,7 @@
 
   if (!body) return;
 
-  /*
-   * Tonal flow — henrico.works
-   * The page no longer uses a single continuous gradient.
-   * Each chapter owns one solid tone, moving progressively from Pearl to Root.
-   */
-  const toneStyle = document.createElement('style');
-  toneStyle.id = 'temp-tone-flow';
-  toneStyle.textContent = `
-    .temp-header{
-      background:#FBF8F3;
-      border-bottom-color:rgba(23,18,14,.08);
-    }
-
-    .temp-header.is-scrolled{
-      background:#F8F4EE;
-      border-bottom-color:rgba(23,18,14,.12);
-    }
-
-    .temp-hero{
-      background-color:#F5EFE8;
-    }
-
-    .temp-hero::after{content:none}
-
-    .temp-practice-section{
-      background:#EEE5DB;
-    }
-
-    .temp-layers{
-      background:#CDBAA7;
-    }
-
-    #camadas .temp-layers-head>p,
-    #camadas .temp-project-title p,
-    #camadas .temp-project-detail p{color:#332A23}
-
-    #camadas .temp-label,
-    #camadas .temp-state{color:#5C402A}
-
-    #camadas .temp-projects,
-    #camadas .temp-project,
-    #camadas .temp-layers-head{border-color:rgba(54,42,32,.34)}
-
-    .temp-method-section{
-      background:#725949;
-      color:#F4EEE7;
-    }
-
-    .temp-method-section .temp-label,
-    .temp-method-section .temp-method-arrow{color:#E5CDAA}
-
-    .temp-method-section .temp-method-flow p{color:#E8DED3}
-
-    .temp-method-section .temp-method-icon{
-      color:#F0E7DE;
-      border-color:rgba(244,238,231,.42);
-    }
-
-    .temp-method-section .temp-method-flow::before{
-      background:rgba(244,238,231,.28);
-    }
-
-    .temp-method-section .temp-method-flow::after{
-      background:rgba(229,205,170,.86);
-    }
-
-    body .temp-footer{
-      padding-top:88px;
-      border-top:0;
-      background:#2D211C;
-    }
-
-    @media(max-width:767px){
-      body .temp-footer{padding-top:68px}
-    }
-  `;
-  document.head.appendChild(toneStyle);
-
-  /*
-   * Interaction layer — purposeful motion only.
-   * Motion clarifies hierarchy, location, sequence and available actions.
-   */
+  /* Runtime owns behavior only. Color/surface decisions live in CSS. */
   const interactionStyle = document.createElement('style');
   interactionStyle.id = 'temp-interaction-system';
   interactionStyle.textContent = `
@@ -127,6 +46,7 @@
       align-items:center;
       gap:12px;
     }
+
     .temp-mini-head h2::after,
     #camadas .temp-layers-head .temp-label::after{
       content:"";
@@ -138,6 +58,7 @@
       opacity:.55;
       transition:transform 560ms var(--ease) 120ms;
     }
+
     .is-visible .temp-mini-head h2::after,
     #camadas.is-visible .temp-layers-head .temp-label::after{transform:scaleX(1)}
 
@@ -154,6 +75,7 @@
       transform-origin:left;
       transition:transform var(--motion-base) var(--ease),width var(--motion-base) var(--ease);
     }
+
     .temp-practice h3,
     .temp-practice p{transition:transform var(--motion-base) var(--ease),color var(--motion-base) var(--ease)}
 
@@ -161,7 +83,8 @@
     .temp-project-detail>div{
       transition:transform var(--motion-base) var(--ease),opacity var(--motion-base) var(--ease);
     }
-    .temp-project:focus-within{background:rgba(201,184,159,.085)}
+
+    .temp-project:focus-within{background:rgba(255,255,255,.09)}
     .temp-project:focus-within::before{transform:scaleY(1)}
     .temp-project:focus-within .temp-project-title{transform:translateX(4px)}
 
@@ -176,13 +99,15 @@
       height:1px;
       pointer-events:none;
     }
-    .temp-method-flow::before{background:rgba(47,36,29,.28)}
+
+    .temp-method-flow::before{background:rgba(248,244,238,.28)}
     .temp-method-flow::after{
-      background:rgba(84,58,37,.80);
+      background:rgba(229,205,170,.86);
       transform:scaleX(0);
       transform-origin:left;
       transition:transform 920ms var(--ease) 120ms;
     }
+
     #metodo.is-visible .temp-method-flow::after{transform:scaleX(1)}
 
     .motion-ready .temp-footer-links .temp-footer-link,
@@ -190,12 +115,14 @@
       opacity:0;
       transform:translateY(14px);
     }
+
     .motion-ready .temp-footer.is-visible .temp-footer-links .temp-footer-link,
     .motion-ready .temp-footer.is-visible .temp-footer-bottom>*{
       opacity:1;
       transform:none;
       transition:opacity var(--motion-slow) var(--ease),transform var(--motion-slow) var(--ease);
     }
+
     .motion-ready .temp-footer.is-visible .temp-footer-links .temp-footer-link:nth-child(1){transition-delay:70ms}
     .motion-ready .temp-footer.is-visible .temp-footer-links .temp-footer-link:nth-child(2){transition-delay:120ms}
     .motion-ready .temp-footer.is-visible .temp-footer-links .temp-footer-link:nth-child(3){transition-delay:170ms}
@@ -213,7 +140,6 @@
       .temp-project:hover .temp-project-detail>div:nth-child(2){transform:translateY(-2px);transition-delay:25ms}
       .temp-project:hover .temp-project-detail>div:nth-child(3){transform:translateY(-2px);transition-delay:50ms}
       .temp-project:hover .temp-project-detail>div:nth-child(4){transform:translateY(-2px);transition-delay:75ms}
-
       .temp-footer-link:focus-visible{transform:translateY(-2px)}
     }
 
@@ -233,15 +159,9 @@
   `;
   document.head.appendChild(interactionStyle);
 
-  /*
-   * Hero stage — background, copy and identity are independent layers.
-   * This removes the crop dependency that previously shifted the cards when
-   * the viewport aspect ratio changed.
-   */
   const heroStyle = document.createElement('style');
   heroStyle.id = 'temp-hero-stage-system';
   heroStyle.textContent = `
-    .temp-hero{background-position:center;background-size:cover}
     .temp-hero-grid{position:relative}
     .temp-hero-copy{position:relative;z-index:3}
 
@@ -302,7 +222,7 @@
       display:grid;
       place-items:center;
       color:var(--sand);
-      background:linear-gradient(135deg,#24231F 0%,#171714 100%);
+      background:#191915;
       transform:translate3d(var(--hero-back-x),var(--hero-back-y),0) rotate(-7deg);
       transition:transform 300ms var(--ease);
     }
@@ -323,7 +243,7 @@
       bottom:8%;
       padding:clamp(34px,3.2vw,54px);
       color:var(--ink);
-      background:linear-gradient(145deg,#FBF7F1 0%,#F0E7DC 100%);
+      background:#F7F1E9;
       transform:translate3d(var(--hero-front-x),var(--hero-front-y),0) rotate(-5deg);
       transition:transform 300ms var(--ease);
     }
@@ -432,8 +352,8 @@
   };
 
   syncViewport();
-  window.addEventListener('scroll', syncViewport, { passive: true });
-  window.addEventListener('resize', syncViewport, { passive: true });
+  window.addEventListener('scroll', syncViewport, { passive:true });
+  window.addEventListener('resize', syncViewport, { passive:true });
 
   mobileNav?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => mobileNav.removeAttribute('open'));
@@ -461,11 +381,7 @@
   body.classList.add('motion-ready');
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('motion-loaded')));
 
-  const targets = [
-    ...document.querySelectorAll('.temp-section'),
-    footer
-  ].filter(Boolean);
-
+  const revealTargets = [...document.querySelectorAll('.temp-section'),footer].filter(Boolean);
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -477,7 +393,7 @@
     rootMargin:'0px 0px -8% 0px'
   });
 
-  targets.forEach((target) => revealObserver.observe(target));
+  revealTargets.forEach((target) => revealObserver.observe(target));
 
   if (hero && heroVisual && finePointer && window.innerWidth >= 1024) {
     let heroRaf = 0;
@@ -501,9 +417,7 @@
       });
     };
 
-    const onLeave = () => setHeroMotion(0, 0);
-
     hero.addEventListener('pointermove', onMove, { passive:true });
-    hero.addEventListener('pointerleave', onLeave, { passive:true });
+    hero.addEventListener('pointerleave', () => setHeroMotion(0, 0), { passive:true });
   }
 })();
