@@ -1,10 +1,32 @@
 # henrico.works — Durable Decisions
 
 Status: ACTIVE
-Version: 1.4
+Version: 1.5
 Date: 2026-09-04
 
 ## Current decisions
+
+### 2026-09-04 — First-fold hero + root-motion parity
+Status: ACTIVE
+Supersedes: previous fixed 16:9-height assumption when it conflicts with the initial viewport fold.
+
+Decision:
+- Header + Hero own the complete first visible viewport;
+- desktop/tablet Hero height is `100svh - 76px` (with `100vh` fallback);
+- mobile Hero height is `100svh - 66px` (with `100vh` fallback);
+- no part of the next `Atuação` section is visible in the initial fold;
+- the continuous hero field remains full-bleed while live content remains inside the 1440px canvas;
+- the 1440px desktop canvas keeps zero internal lateral gutter;
+- the hero keeps the continuous Pearl-to-identity composition and may crop responsively to satisfy the first-fold rule;
+- motion behavior is aligned with the root page: header receives a more defined scrolled state after ~12px, nav/link hover stays restrained, hero response is subtle and content reveals remain purposeful;
+- mobile navigation closes after destination selection;
+- `prefers-reduced-motion` continues to expose all content immediately and disable non-essential motion.
+
+Why:
+The hero is the opening experience, not merely a large image. The user explicitly established that Header + Hero must form the first fold without exception and asked that the temporary page inherit the interaction character already present on the root experience.
+
+Affected surfaces:
+`src/styles/temp-preview.css`, `public/scripts/temp-motion.js`, scoped `/temp` spec.
 
 ### 2026-09-04 — Continuous hero + 1440 content canvas
 Status: ACTIVE
@@ -14,9 +36,8 @@ Decision:
 - the public content canvas remains capped at **1440px**;
 - the canonical desktop 1440 canvas has **no internal lateral padding/gutter**;
 - on monitors wider than 1440px the content canvas remains centered and only environmental/background composition occupies the extra lateral area;
-- the hero is a complete continuous **16:9 full-bleed field**, not a short strip;
+- the hero is a complete continuous full-bleed field, not a short strip;
 - canonical `/temp` hero asset is `public/media/henrico-works-hero-v2.svg`, a 1920×1080 vector composition;
-- at the 1440 reference viewport the hero resolves to approximately 1440×810;
 - live headline/support stay in HTML and remain locked to the 1440 canvas;
 - hero background may bleed beyond 1440, maintaining the same visual environment without a hard color seam;
 - tablet/mobile receive deliberate safe-area padding and their own hero crop/contrast state;
@@ -25,7 +46,7 @@ Decision:
 - `prefers-reduced-motion` disables non-essential motion and exposes content immediately.
 
 Why:
-The short hero strip and desktop inner gutters made the page read as a compressed microsite and broke the intended continuous monitor-wide composition. The user explicitly approved a full 16:9 hero environment while keeping visible content bounded to 1440px.
+The short hero strip and desktop inner gutters made the page read as a compressed microsite and broke the intended continuous monitor-wide composition. The user explicitly approved a full hero environment while keeping visible content bounded to 1440px.
 
 Affected surfaces:
 `public/media/henrico-works-hero-v2.svg`, `src/styles/temp-preview.css`, `public/scripts/temp-motion.js`, `src/pages/temp/index.astro`, `docs/brand.md`, `DESIGN.md`, scoped `/temp` spec.
