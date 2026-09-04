@@ -71,6 +71,7 @@ const layers = [
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script src="/scripts/temp-motion.js" defer></script>
   <title>henrico.works — preview /temp</title>
 </head>
 <body>
@@ -112,9 +113,7 @@ const layers = [
 
   <section class="temp-section temp-practice-section" id="atuacao" aria-labelledby="atuacao-title">
     <div class="temp-shell">
-      <header class="temp-mini-head">
-        <h2 id="atuacao-title" class="temp-label">01 / ATUAÇÃO</h2>
-      </header>
+      <header class="temp-mini-head"><h2 id="atuacao-title" class="temp-label">01 / ATUAÇÃO</h2></header>
       <div class="temp-practice">
         <article>
           <span class="temp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
@@ -148,21 +147,16 @@ const layers = [
           <article class={`temp-project temp-project--${p.tone}`}>
             <header class="temp-project-head">
               <span class="temp-label">{String(i+1).padStart(2,'0')}</span>
-              <div class="temp-project-title">
-                <h3>{p.name}</h3>
-                <p>{p.descriptor}</p>
-              </div>
+              <div class="temp-project-title"><h3>{p.name}</h3><p>{p.descriptor}</p></div>
               <span class="temp-state">{p.state}</span>
               {p.href && <a class="temp-project-out" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Acessar ${p.name}`}>↗</a>}
             </header>
-
             <div class="temp-project-detail">
               <div><span class="temp-label">O QUE É</span><p>{p.what}</p></div>
               <div><span class="temp-label">POR QUE EXISTE</span><p>{p.why}</p></div>
               <div><span class="temp-label">PARA QUEM</span><p>{p.audience}</p></div>
               <div><span class="temp-label">ESTADO ATUAL</span><p>{p.current}</p></div>
             </div>
-
             {p.href && <div class="temp-project-action"><a class="temp-link" href={p.href} target="_blank" rel="noopener noreferrer">acessar {p.name} ↗</a></div>}
           </article>
         ))}
