@@ -32,6 +32,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Astro check dependencies
+        run: npm install --no-save --package-lock=false @astrojs/check@0.9.4 typescript@5.7.2
+
       - name: Astro check
         run: npm run check
 
