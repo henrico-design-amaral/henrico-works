@@ -106,7 +106,7 @@
     link.addEventListener('click', () => mobileNav.removeAttribute('open'));
   });
 
-  const trackedSections = ['sistema','camadas','metodo','referencias','contato']
+  const trackedSections = ['atuacao','sistema','camadas','metodo','referencias','manifesto','contato']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
