@@ -1,10 +1,10 @@
 # DESIGN.md — henrico.works
 
 Status: ACTIVE
-Version: 1.2
+Version: 1.3
 Authority: `docs/brand.md` + `DECISIONS.md` + approved scoped specs
 Last review: 2026-09-04
-Supersedes: 2026-08-30 Operational System V4 visual resolver
+Supersedes: 2026-08-30 Operational System V4 visual resolver and all earlier `/temp` hero geometry
 
 ## 1. Design thesis
 
@@ -28,6 +28,7 @@ The public v1.0 surface is light-first Pearl Shadow, with a dark closing field.
 - Surface `#211A14`
 - Raised `#2A211A`
 - Pearl `#F2EFE9`
+- Pearl Soft `#F8F4EE`
 - Pearl Muted `#CFC7BC`
 - Sand `#C9B89F`
 - Light Rule `#D8D0C5`
@@ -57,57 +58,79 @@ Metadata: native monospace only for indexes, states, versions and small technica
 No Syne and no serif in v1.0.
 
 Reference scale at a 1440px desktop viewport:
-- hero: ~82–88px, line-height 0.91–0.94;
-- major section heading: 34–44px;
-- project title: 22–28px;
-- column title: 19–23px;
-- lead: 22–26px;
-- body: 15–17px / ~1.5–1.65;
-- metadata: 10–12px.
+- hero: ~96–112px, line-height ~0.90;
+- major section heading: 44–58px;
+- project title: 27–34px;
+- column title: 22–27px;
+- hero lead: 24–31px;
+- body: 15–18px / ~1.55–1.65;
+- metadata: 11–12px.
 
-Use `clamp()` only to protect adjacent viewport states, not to continuously inflate the wide desktop beyond the approved proof proportions.
+The current page intentionally uses a more visible typographic scale than prior `/temp` iterations. Essential text must not collapse into microcopy.
 
-Avoid essential text below 12px. Do not flatten hierarchy by keeping body, labels and headings too close in size.
+Use `clamp()` to protect adjacent viewport states, not to flatten hierarchy. Avoid essential text below 12px.
 
 ## 4. Layout and rhythm
 
-Canonical content container: `max-width: 1440px`.
+Canonical content canvas: `max-width: 1440px`.
 
-Desktop gutters:
-- wide desktop: 48–64px minimum around the container;
-- within the 1440 composition, editorial content may use an additional 40–48px internal alignment inset when it matches the approved proof;
-- tablet: 32–40px;
-- mobile: 16–20px.
+Desktop rule:
+- the 1440 canvas itself has **no internal lateral padding or decorative inset**;
+- when the viewport is exactly 1440px, structural content can run from the left edge to the right edge of that canvas;
+- when the viewport is wider than 1440px, the canvas remains centered and the outer area is only environmental/background bleed;
+- do not reintroduce 40–64px desktop shell padding inside the canonical canvas.
 
-Reading text remains near 65ch.
+Responsive safe-area exception:
+- tablet: 28px shell padding;
+- mobile: 20px shell padding;
+- small mobile around 390px: 16px shell padding.
+
+Reading text still remains near 65ch even when the structural canvas spans 1440px.
 
 Spacing base: 8px.
-Typical section padding: 64–76px desktop, 48–56px mobile.
+Typical section padding: ~94px desktop, ~64px mobile.
 
-The page should read as a single editorial composition with consistent left edges, not as a narrow microsite floating in empty space.
+The page must read as one 1440 editorial composition, not as a narrow page floating in whitespace.
 
 ## 5. Hero
 
-The approved hero asset is the actual 2048×618 brand image supplied by the user.
+The current canonical `/temp` hero is a **continuous 16:9 visual field**, not a short photographic strip.
+
+Canonical asset:
+
+`public/media/henrico-works-hero-v2.svg`
+
+The asset is a vector 1920×1080 composition with:
+- continuous warm Pearl paper field;
+- quiet left region for live text;
+- identity cards placed toward the right;
+- tonal/shadow continuation toward the viewport edges;
+- no abrupt left/right color seam.
 
 Desktop reference behavior:
-- hero is full-bleed while content remains inside the 1440 container;
-- hero visual height is ~435px at the canonical 1440 reference viewport;
-- background image is rendered at a fixed 1440px-wide visual size, centered horizontally;
-- on screens wider than 1440px the hero surface may bleed; do not stretch the copy container wider than 1440px;
-- preserve the asset's original proportions and quality;
-- do not reconstruct the cards in HTML;
-- keep copy aligned to the naturally quiet left side with an editorial inset relative to the header;
-- use a long, low-contrast Pearl linear blend from the left toward the photographic field so there is no abrupt color seam;
-- the blend must become fully transparent gradually around the middle/right portion of the hero and must not wash out the identity cards.
+- hero surface is full-bleed across the viewport;
+- content remains locked to the centered 1440 canvas;
+- at a 1440px reference viewport the hero resolves to the full 16:9 field (~810px high);
+- wider screens may show environmental bleed while the live copy never exceeds the 1440 content canvas;
+- use `background-size: cover` with centered composition because the asset itself contains the complete continuous field;
+- do not reconstruct the brand cards in HTML;
+- do not crop the hero down to the obsolete ~435px strip;
+- do not introduce a visible color seam or a heavy wash over the identity cards;
+- a restrained low-contrast Pearl veil on the left is allowed only to protect live-copy legibility.
 
-Mobile is a separate designed state:
-- same asset, deliberate crop;
-- the blend may rotate to a vertical Pearl transition to protect text readability;
-- hero title remains readable without covering the identity card composition;
-- no horizontal overflow.
+Hero copy:
+- H1 remains live HTML, not baked into the background;
+- support line remains live HTML;
+- copy sits on the quiet left side of the field;
+- no unnecessary eyebrow above the H1.
 
-Hero copy contains only the core statement and concise support. Avoid unnecessary eyebrow/kicker text above the H1.
+Mobile is a separately composed state:
+- same 16:9 asset;
+- deliberate crop/positioning around the card composition;
+- stronger vertical Pearl transition may protect text in the upper field;
+- ~690px hero target on reference mobile before smaller-device adjustment;
+- no horizontal overflow;
+- no attempt to shrink the desktop 16:9 composition mechanically.
 
 ## 6. Atuação
 
@@ -117,13 +140,16 @@ Four columns:
 - Design Systems
 - IA aplicada a produto e operação
 
-Use one meaningful Lucide-style outline icon per field, 24px / ~1.75px. No icon tile, circle container or decorative badge.
+Use one meaningful Lucide-style outline icon per field. Current implementation may render around 28px while preserving the same light ~1.65–1.75px stroke character.
 
-Desktop composition should match the approved proof rhythm:
+No icon tile, filled container or mixed icon family.
+
+Desktop composition:
 - quiet section label;
 - icon;
+- index;
 - title;
-- short two-to-three-line description;
+- short description;
 - thin vertical dividers between columns.
 
 On mobile the four fields become one column with horizontal rules.
@@ -151,9 +177,9 @@ Portfolio does not receive a privileged standalone section.
 
 Only Portfolio and MotoristaOPS have real external destinations. CondoLogOPS and PersonalTrainerOPS expose no dead-end CTA.
 
-The ledger must use factual scope/current-state language without fake screenshots, metrics or invented maturity.
+The ledger uses factual scope/current-state language without fake screenshots, metrics or invented maturity.
 
-HenricoOPS may receive a quiet Sand base signal to indicate structural precedence. Other rows may use restrained hover treatment only where a real link exists; informational rows must not imply collapsibility.
+Hover may add a quiet Sand structural cue, but informational rows must never imply collapsibility.
 
 ## 8. Como trabalhamos
 
@@ -165,32 +191,44 @@ Desktop:
 - horizontal five-column flow;
 - number + restrained circular outline icon + title + concise sentence;
 - subtle arrows between steps;
-- no oversized iconography.
+- icons around 50–54px frames with light stroke;
+- no oversized illustration.
 
 Mobile:
 - vertical sequence;
 - icon, number and text remain visually connected;
-- arrows may be removed when the vertical order is self-evident.
+- arrows disappear when vertical order is self-evident.
 
 ## 9. Contact/footer
 
 Dark Ink field closes the page.
 
-Contact uses moderate—not oversized—display typography and a direct email path. On desktop the heading, supporting copy and email form a three-part line; on mobile they stack.
+Contact uses visible but controlled display typography and a direct email path. On desktop the heading, supporting copy and email form a three-part line; on mobile they stack.
 
 Footer stays quiet: `h.`, `henrico.works`, `sistema · trabalho · prova`, location/year when useful. No fake legal links.
 
-## 10. Interaction
+## 10. Motion framework
 
-- 180–240ms, ease-out;
-- small hover translation 1–2px max;
-- project information is visible without interaction;
-- hover/focus is reserved for real links and controls;
-- no parallax;
-- no ambient animation;
-- no cursor gimmicks;
-- essential content does not depend on motion;
-- `prefers-reduced-motion` disables non-essential motion.
+Motion is active and structural. It must complement hierarchy without becoming spectacle.
+
+Runtime:
+
+`public/scripts/temp-motion.js`
+
+Current motion rules:
+- base interactions: ~180–240ms, custom ease-out;
+- section/load reveals: ~720ms with restrained stagger;
+- header and hero copy reveal on initial load;
+- section groups reveal once through `IntersectionObserver`;
+- Atuação cards may lift a few pixels and their icon may shift subtly on hover;
+- ecosystem rows may receive restrained background/left-signal motion;
+- Method icon frames may lift/rotate a few degrees and arrows may translate slightly;
+- hero may use a very small pointer-responsive background shift on fine-pointer desktop only;
+- no essential content depends on motion;
+- no scroll hijacking, cursor gimmick, ambient infinite loop or strong parallax;
+- `prefers-reduced-motion` disables all non-essential animation and reveals content immediately.
+
+Motion must remain stable on mobile: no pointer-dependent effects and no hidden state that could leave content invisible if JavaScript fails.
 
 ## 11. Accessibility
 
@@ -205,23 +243,25 @@ Required:
 - no page-level horizontal overflow from 320px;
 - reduced-motion support;
 - external destinations have clear accessible names;
-- no essential ecosystem content hidden behind a precision interaction.
+- no essential ecosystem content hidden behind precision interaction.
 
 ## 12. Acceptance
 
 A revision is blocked when it:
 - drifts back to stale Syne/Signal-Yellow authority;
-- uses a low-quality/recompressed hero;
+- replaces the current continuous hero with a low-resolution/recompressed strip;
+- crops the desktop hero back to the obsolete ~435px strip;
 - leaves a visible hard color seam in the hero;
 - violates the 1440px content-container ceiling;
-- lets the hero background scale arbitrarily and change the approved desktop composition;
+- adds desktop inner gutters/padding to the canonical 1440 content canvas;
 - narrows the composition enough to read as a small page floating in whitespace;
-- removes meaningful iconography from the approved Atuação/Method composition or substitutes a generic mixed icon pack;
+- removes meaningful iconography from Atuação/Method or substitutes a generic mixed icon pack;
 - hides ecosystem/project explanations behind accordions;
 - omits HenricoOPS as the first structural layer;
 - invents evidence;
 - creates dead-end navigation;
 - lacks a deliberate mobile state;
+- omits the standard motion/reduced-motion behavior;
 - builds but has no responsive visual QA.
 
 Code validity is necessary, not sufficient.
