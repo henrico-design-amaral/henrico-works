@@ -9,8 +9,10 @@
 
   /*
    * Tonal flow — henrico.works
-   * The page progresses continuously from Pearl to the dark root tones.
-   * Section endpoints match so there is no abrupt chromatic cut.
+   * One continuous warm ramp from Pearl to Root.
+   * Each section starts exactly where the previous one ends.
+   * The middle now carries more chromatic weight and the final darkening is
+   * distributed across a longer range, avoiding the previous cliff at footer.
    */
   const toneStyle = document.createElement('style');
   toneStyle.id = 'temp-tone-flow';
@@ -21,65 +23,88 @@
       left:0;
       right:0;
       bottom:0;
-      height:18%;
+      height:22%;
       z-index:0;
       pointer-events:none;
-      background:linear-gradient(180deg,rgba(248,244,238,0) 0%,rgba(248,244,238,.42) 58%,#F8F4EE 100%);
+      background:linear-gradient(180deg,
+        rgba(248,244,238,0) 0%,
+        rgba(247,242,235,.28) 42%,
+        rgba(246,241,234,.66) 72%,
+        #F7F2EB 100%);
     }
 
     .temp-practice-section{
-      background:linear-gradient(180deg,#F8F4EE 0%,#F5F0EA 46%,#F2EFE9 100%);
+      background:linear-gradient(180deg,
+        #F7F2EB 0%,
+        #F3ECE4 28%,
+        #EEE5DB 58%,
+        #E8DED2 100%);
     }
 
     .temp-layers{
-      background:linear-gradient(180deg,#F2EFE9 0%,#E8E0D6 30%,#DCCFC0 62%,#C9B89F 100%);
+      background:linear-gradient(180deg,
+        #E8DED2 0%,
+        #E1D3C5 18%,
+        #D8C7B6 38%,
+        #CEB9A5 58%,
+        #C3AA93 79%,
+        #B59A82 100%);
     }
 
     #camadas .temp-layers-head>p,
     #camadas .temp-project-title p,
     #camadas .temp-project-detail p{
-      color:#3A3028;
+      color:#332A23;
     }
 
     #camadas .temp-label,
     #camadas .temp-state{
-      color:#5A3E25;
+      color:#543A25;
     }
 
     .temp-method-section{
-      background:linear-gradient(180deg,#C9B89F 0%,#C3B096 38%,#BFA98E 68%,#B39B80 100%);
+      background:linear-gradient(180deg,
+        #B59A82 0%,
+        #AE927A 24%,
+        #A58870 48%,
+        #9B7E68 72%,
+        #927661 100%);
     }
 
     .temp-method-section .temp-label,
     .temp-method-section .temp-method-flow p,
     .temp-method-section .temp-method-icon{
-      color:#3A3028;
+      color:#2F241D;
     }
 
     .temp-method-section .temp-method-flow{
-      border-top-color:rgba(58,48,40,.34);
+      border-top-color:rgba(47,36,29,.36);
     }
 
     .temp-method-section .temp-method-icon{
-      border-color:rgba(58,48,40,.42);
+      border-color:rgba(47,36,29,.44);
     }
 
     body .temp-footer{
-      padding-top:96px;
+      padding-top:112px;
       border-top:0;
       background:linear-gradient(180deg,
-        #B39B80 0%,
-        #806C5B 12%,
-        #6B5545 24%,
-        #4C3B30 42%,
-        #2F241D 62%,
-        #211A14 80%,
-        #17120E 100%);
+        #927661 0%,
+        #8A6E5B 9%,
+        #816552 18%,
+        #775C4B 28%,
+        #6D5344 38%,
+        #624A3D 48%,
+        #574137 58%,
+        #4C382F 68%,
+        #413029 78%,
+        #372821 88%,
+        #2D211C 100%);
     }
 
     @media(max-width:767px){
-      body .temp-footer{padding-top:72px}
-      .temp-hero::after{height:14%}
+      body .temp-footer{padding-top:84px}
+      .temp-hero::after{height:18%}
     }
   `;
   document.head.appendChild(toneStyle);
