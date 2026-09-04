@@ -6,6 +6,8 @@
   const header = document.querySelector('.temp-header');
   const mobileNav = document.querySelector('.temp-mobile-nav');
   const footer = document.querySelector('.temp-footer');
+  const hero = document.querySelector('.temp-hero');
+  const heroGrid = document.querySelector('.temp-hero-grid');
 
   if (!body) return;
 
@@ -240,6 +242,173 @@
   `;
   document.head.appendChild(interactionStyle);
 
+  /*
+   * Hero stage — background, copy and identity are independent layers.
+   * This removes the crop dependency that previously shifted the cards when
+   * the viewport aspect ratio changed.
+   */
+  const heroStyle = document.createElement('style');
+  heroStyle.id = 'temp-hero-stage-system';
+  heroStyle.textContent = `
+    .temp-hero{background-position:center;background-size:cover}
+    .temp-hero-grid{position:relative}
+    .temp-hero-copy{position:relative;z-index:3}
+
+    .temp-hero-visual{
+      --hero-x:0px;
+      --hero-y:0px;
+      --hero-scroll-y:0px;
+      --hero-back-x:0px;
+      --hero-back-y:0px;
+      --hero-front-x:0px;
+      --hero-front-y:0px;
+      position:absolute;
+      z-index:2;
+      left:50%;
+      right:0;
+      top:50%;
+      height:min(640px,70%);
+      transform:translateY(calc(-50% + var(--hero-scroll-y)));
+      pointer-events:none;
+      perspective:1200px;
+    }
+
+    .temp-identity-stage{
+      position:absolute;
+      inset:0;
+      opacity:1;
+      transform:translate3d(var(--hero-x),var(--hero-y),0) scale(1);
+      transform-origin:center;
+      transition:transform 260ms var(--ease),opacity 620ms var(--ease);
+      will-change:transform;
+    }
+
+    .temp-identity-card{
+      position:absolute;
+      display:block;
+      border-radius:7px;
+      box-shadow:0 30px 58px rgba(23,18,14,.16),0 8px 18px rgba(23,18,14,.10);
+      overflow:hidden;
+      backface-visibility:hidden;
+      will-change:transform;
+    }
+
+    .temp-identity-card::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:.26;
+      mix-blend-mode:multiply;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' seed='17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");
+    }
+
+    .temp-identity-card--back{
+      width:min(620px,88%);
+      aspect-ratio:620/390;
+      left:4%;
+      top:8%;
+      display:grid;
+      place-items:center;
+      color:var(--sand);
+      background:linear-gradient(135deg,#24231F 0%,#171714 100%);
+      transform:translate3d(var(--hero-back-x),var(--hero-back-y),0) rotate(-7deg);
+      transition:transform 300ms var(--ease);
+    }
+
+    .temp-identity-mark{
+      position:relative;
+      z-index:1;
+      font-size:clamp(92px,8.2vw,142px);
+      line-height:.82;
+      font-weight:500;
+      letter-spacing:-.09em;
+    }
+
+    .temp-identity-card--front{
+      width:min(520px,74%);
+      aspect-ratio:520/300;
+      right:0;
+      bottom:8%;
+      padding:clamp(34px,3.2vw,54px);
+      color:var(--ink);
+      background:linear-gradient(145deg,#FBF7F1 0%,#F0E7DC 100%);
+      transform:translate3d(var(--hero-front-x),var(--hero-front-y),0) rotate(-5deg);
+      transition:transform 300ms var(--ease);
+    }
+
+    .temp-identity-word,
+    .temp-identity-tagline,
+    .temp-identity-url{position:relative;z-index:1;margin:0}
+    .temp-identity-word{font-size:clamp(28px,2.5vw,40px);font-weight:600;letter-spacing:-.045em}
+    .temp-identity-tagline{margin-top:18px;font-size:clamp(16px,1.35vw,21px);color:#5C544D}
+    .temp-identity-url{position:absolute;left:clamp(34px,3.2vw,54px);bottom:clamp(30px,2.7vw,46px);font-size:clamp(14px,1.15vw,18px);font-weight:500;color:#39332E}
+
+    .motion-ready .temp-identity-stage{opacity:0;transform:translate3d(0,14px,0) scale(.992)}
+    .motion-ready.motion-loaded .temp-identity-stage{
+      opacity:1;
+      transform:translate3d(var(--hero-x),var(--hero-y),0) scale(1);
+      transition:opacity 760ms var(--ease) 150ms,transform 820ms var(--ease) 150ms;
+    }
+
+    @media(max-width:1023px){
+      .temp-hero-visual{left:47%;height:min(560px,62%)}
+      .temp-identity-card--back{width:min(540px,91%);left:2%}
+      .temp-identity-card--front{width:min(450px,77%)}
+    }
+
+    @media(max-width:767px){
+      .temp-hero-visual{
+        left:20px;
+        right:20px;
+        top:auto;
+        bottom:clamp(18px,4svh,34px);
+        height:45%;
+        transform:none;
+      }
+      .temp-identity-card--back{width:82%;left:4%;top:1%;transform:rotate(-6deg)}
+      .temp-identity-card--front{width:72%;right:0;bottom:0;padding:26px;transform:rotate(-4deg)}
+      .temp-identity-mark{font-size:clamp(72px,22vw,108px)}
+      .temp-identity-word{font-size:clamp(22px,6.4vw,30px)}
+      .temp-identity-tagline{margin-top:11px;font-size:clamp(13px,3.8vw,17px)}
+      .temp-identity-url{left:26px;bottom:22px;font-size:clamp(12px,3.4vw,15px)}
+    }
+
+    @media(max-width:390px){
+      .temp-hero-visual{left:16px;right:16px;height:42%;bottom:16px}
+      .temp-identity-card--front{padding:22px}
+      .temp-identity-url{left:22px;bottom:18px}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      .temp-hero-visual,
+      .temp-identity-stage,
+      .temp-identity-card{transition:none!important;will-change:auto!important}
+      .motion-ready .temp-identity-stage{opacity:1!important;transform:none!important}
+    }
+  `;
+  document.head.appendChild(heroStyle);
+
+  let heroVisual = null;
+  if (heroGrid) {
+    heroVisual = document.createElement('div');
+    heroVisual.className = 'temp-hero-visual';
+    heroVisual.setAttribute('aria-hidden', 'true');
+    heroVisual.innerHTML = `
+      <div class="temp-identity-stage">
+        <div class="temp-identity-card temp-identity-card--back">
+          <span class="temp-identity-mark">h.</span>
+        </div>
+        <div class="temp-identity-card temp-identity-card--front">
+          <p class="temp-identity-word">henrico.works</p>
+          <p class="temp-identity-tagline">clareza em cada decisão.</p>
+          <p class="temp-identity-url">www.henrico.works</p>
+        </div>
+      </div>
+    `;
+    heroGrid.appendChild(heroVisual);
+  }
+
   if (footer) footer.id = 'contato';
 
   const navLinks = [...document.querySelectorAll('.temp-nav a[href^="#"], .temp-mobile-nav nav a[href^="#"]')];
@@ -262,6 +431,12 @@
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       header?.classList.toggle('is-scrolled', y > 12);
       root.style.setProperty('--page-progress', String(Math.min(1, Math.max(0, y / max))));
+
+      if (!reduce && heroVisual && window.innerWidth >= 768) {
+        const heroHeight = hero?.offsetHeight || window.innerHeight;
+        const progress = Math.min(1, Math.max(0, y / Math.max(1, heroHeight)));
+        heroVisual.style.setProperty('--hero-scroll-y', `${progress * 10}px`);
+      }
     });
   };
 
@@ -313,25 +488,29 @@
 
   targets.forEach((target) => revealObserver.observe(target));
 
-  /* Hero motion remains deliberately restrained until the identity cards are
-     separated from the background asset into their own stage. */
-  const hero = document.querySelector('.temp-hero');
-  if (hero && finePointer && window.innerWidth >= 1024) {
+  if (hero && heroVisual && finePointer && window.innerWidth >= 1024) {
     let heroRaf = 0;
+
+    const setHeroMotion = (x, y) => {
+      heroVisual.style.setProperty('--hero-x', `${x * 0.18}px`);
+      heroVisual.style.setProperty('--hero-y', `${y * 0.15}px`);
+      heroVisual.style.setProperty('--hero-back-x', `${x * 0.36}px`);
+      heroVisual.style.setProperty('--hero-back-y', `${y * 0.32}px`);
+      heroVisual.style.setProperty('--hero-front-x', `${x * 0.68}px`);
+      heroVisual.style.setProperty('--hero-front-y', `${y * 0.58}px`);
+    };
 
     const onMove = (event) => {
       if (heroRaf) cancelAnimationFrame(heroRaf);
       heroRaf = requestAnimationFrame(() => {
         const rect = hero.getBoundingClientRect();
-        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 4;
-        const y = ((event.clientY - rect.top) / rect.height - 0.5) * 3;
-        hero.style.backgroundPosition = `calc(50% + ${x}px) calc(50% + ${y}px)`;
+        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
+        const y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+        setHeroMotion(x, y);
       });
     };
 
-    const onLeave = () => {
-      hero.style.backgroundPosition = 'center center';
-    };
+    const onLeave = () => setHeroMotion(0, 0);
 
     hero.addEventListener('pointermove', onMove, { passive:true });
     hero.addEventListener('pointerleave', onLeave, { passive:true });
