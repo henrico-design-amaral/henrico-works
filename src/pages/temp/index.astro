@@ -59,6 +59,29 @@ const layers = [
     tone:'build'
   }
 ];
+
+const references = [
+  {
+    number:'01',
+    title:'Referências globais',
+    description:'Base comum para os projetos: UI, UX, design systems, acessibilidade, iconografia, motion, IA e conteúdo.'
+  },
+  {
+    number:'02',
+    title:'Referências por projeto',
+    description:'Cada produto recebe apenas o repertório que faz sentido para seu contexto, sem perder a origem comum.'
+  },
+  {
+    number:'03',
+    title:'Critérios de qualidade',
+    description:'Checklist, acessibilidade, contratos visuais, consistência de componentes e validação antes de publicar.'
+  },
+  {
+    number:'04',
+    title:'Memória operacional',
+    description:'Decisões, versões e aprendizados ficam registrados para reduzir ruído, retrabalho e recomeços.'
+  }
+];
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -85,18 +108,18 @@ const layers = [
       <span class="temp-brand-word">henrico.works</span>
     </a>
     <nav class="temp-nav" aria-label="Navegação principal">
-      <a href="#atuacao">atuação</a>
-      <a href="#camadas">ecossistema</a>
-      <a href="#metodo">como trabalhamos</a>
-      <a href="#contato">contato</a>
+      <a href="#sistema">sistema</a>
+      <a href="#camadas">projetos</a>
+      <a href="#metodo">método</a>
+      <a href="#referencias">referências</a>
     </nav>
     <details class="temp-mobile-nav">
       <summary>menu <span aria-hidden="true">+</span></summary>
       <nav aria-label="Navegação móvel">
-        <a href="#atuacao">atuação</a>
-        <a href="#camadas">ecossistema</a>
-        <a href="#metodo">como trabalhamos</a>
-        <a href="#contato">contato</a>
+        <a href="#sistema">sistema</a>
+        <a href="#camadas">projetos</a>
+        <a href="#metodo">método</a>
+        <a href="#referencias">referências</a>
       </nav>
     </details>
   </div>
@@ -136,10 +159,33 @@ const layers = [
     </div>
   </section>
 
+  <section class="temp-section temp-system-section" id="sistema" aria-labelledby="sistema-title">
+    <div class="temp-shell">
+      <header class="temp-system-head">
+        <p class="temp-label">02 / O QUE É A HENRICO.WORKS</p>
+        <h2 id="sistema-title">Um sistema para não recomeçar do zero.</h2>
+      </header>
+      <div class="temp-system-grid">
+        <article>
+          <span class="temp-label">O QUE É</span>
+          <p>A henrico.works é a base operacional onde projetos, referências, decisões e sistemas digitais são organizados para evoluir com continuidade.</p>
+        </article>
+        <article>
+          <span class="temp-label">POR QUE EXISTE</span>
+          <p>Para preservar contexto, qualidade e direção entre projetos. Cada decisão registrada reduz ruído, evita retrabalho e torna a execução mais clara.</p>
+        </article>
+        <article>
+          <span class="temp-label">COMO FUNCIONA</span>
+          <p>Produto, design, IA, documentação, automação e execução trabalham no mesmo fluxo, compartilhando método, memória e critérios de qualidade.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="temp-section temp-layers" id="camadas" aria-labelledby="camadas-title">
     <div class="temp-shell">
       <header class="temp-layers-head">
-        <div><p class="temp-label">02 / ECOSSISTEMA HENRICO.WORKS</p><h2 id="camadas-title">A base vem primeiro.</h2></div>
+        <div><p class="temp-label">03 / ECOSSISTEMA HENRICO.WORKS</p><h2 id="camadas-title">A base vem primeiro.</h2></div>
         <p>HenricoOPS sustenta o sistema. O Portfólio comprova repertório. Os produtos mostram o que já está em operação e o que está sendo construído.</p>
       </header>
 
@@ -167,14 +213,50 @@ const layers = [
 
   <section class="temp-section temp-method-section" id="metodo" aria-labelledby="metodo-title">
     <div class="temp-shell">
-      <header class="temp-mini-head"><h2 id="metodo-title" class="temp-label">03 / COMO TRABALHAMOS</h2></header>
-      <ol class="temp-method-flow">
+      <header class="temp-method-head">
+        <div>
+          <p class="temp-label">04 / MÉTODO</p>
+          <h2 id="metodo-title">Como uma ideia vira sistema.</h2>
+        </div>
+        <p>Cada mudança passa por um fluxo simples: definir, planejar, quebrar em tarefas, implementar e convergir. Isso reduz ruído e preserva qualidade entre projetos.</p>
+      </header>
+      <ol class="temp-method-flow" data-flow>
         <li><span class="temp-label">01</span><span class="temp-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><strong>spec</strong><p>Definir problema, restrições e resultado esperado.</p><span class="temp-method-arrow" aria-hidden="true">→</span></li>
         <li><span class="temp-label">02</span><span class="temp-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h5.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><strong>plan</strong><p>Organizar estratégia, riscos e caminho de execução.</p><span class="temp-method-arrow" aria-hidden="true">→</span></li>
         <li><span class="temp-label">03</span><span class="temp-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span><strong>tasks</strong><p>Transformar o plano em entregas claras e priorizadas.</p><span class="temp-method-arrow" aria-hidden="true">→</span></li>
         <li><span class="temp-label">04</span><span class="temp-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><strong>implement</strong><p>Construir com escopo controlado e validação contínua.</p><span class="temp-method-arrow" aria-hidden="true">→</span></li>
         <li><span class="temp-label">05</span><span class="temp-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><strong>converge</strong><p>Medir, ajustar, registrar e fechar a mudança.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="temp-section temp-references-section" id="referencias" aria-labelledby="referencias-title">
+    <div class="temp-shell">
+      <header class="temp-references-head">
+        <div>
+          <p class="temp-label">05 / REFERÊNCIAS E GOVERNANÇA</p>
+          <h2 id="referencias-title">Referências, decisões e critérios.</h2>
+        </div>
+        <p>O repertório não fica espalhado. Ele é organizado para consulta, aplicação e evolução contínua em todo o ecossistema.</p>
+      </header>
+      <div class="temp-reference-grid">
+        {references.map((item) => (
+          <article class="temp-reference-card">
+            <span class="temp-label">{item.number}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+      <p class="temp-reference-state"><span class="temp-label">STATUS</span> base interna em evolução</p>
+    </div>
+  </section>
+
+  <section class="temp-manifesto-section" aria-labelledby="manifesto-title">
+    <div class="temp-shell temp-manifesto-grid">
+      <p class="temp-label">06 / PRINCÍPIO</p>
+      <h2 id="manifesto-title">Nada começa do zero.<br />Tudo evolui com memória.</h2>
+      <p>Contexto preservado transforma tentativa em sistema, referência em repertório e decisão em continuidade.</p>
     </div>
   </section>
 </main>
