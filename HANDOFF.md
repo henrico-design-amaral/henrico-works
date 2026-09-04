@@ -1,23 +1,41 @@
 # henrico.works — Handoff
 
 Status: ACTIVE
-Updated: 2026-09-01
+Updated: 2026-09-04
 
-## Current state
-- `main` is canonical.
-- Current product truth is in `PRODUCT.md`.
-- Current visual resolver is `DESIGN.md` reviewed 2026-08-30.
-- Project Base Pack migration is being completed without changing the public homepage or publishing a new visual direction.
-- PR #17 closeout documentation was merged; older composition PRs #21/#22 were closed as superseded.
+## Current objective
+Implement the approved `h.` Brand System v1 homepage as the simple public brochure of the ecosystem.
 
-## Protected
-- current product-family semantics;
-- current `DESIGN.md` V4 authority;
-- no fabricated evidence;
-- no production/publication claim without actual validation.
+## Active branch
+`feat/henrico-works-v1-brand-homepage`
 
-## Next safe work
-After Base Pack migration, new public work should start from PDR/Product/Style/Design System/DESIGN + task-specific references, then follow the applicable protocol and browser QA.
+## Active authority
+1. explicit human-approved decision from 2026-09-04;
+2. `PDR.md`;
+3. `PRODUCT.md`;
+4. `docs/brand.md`;
+5. `STYLE_GUIDE.md`;
+6. `DESIGN_SYSTEM.md`;
+7. `DESIGN.md`;
+8. `A11Y.md`;
+9. `specs/2026-09-04-homepage-v1-spec.md`.
 
-## Blockers
-No Base Pack blocker after this migration. Any future public redesign remains subject to current visual authority and rendered QA.
+## Key decisions
+- reduced mark = `h.`;
+- Paper/Graphite/Silver/Gold mother-brand system;
+- Manrope + Inter;
+- products = MotoristaOPS, CondoLogOPS, PersonalTrainerOPS;
+- Portfolio = proof;
+- HenricoOPS = infrastructure;
+- only MotoristaOPS and Portfolio have current external destination actions;
+- unfinished products are explained in-page, not through empty pages;
+- no merge/deploy before QA and explicit acceptance.
+
+## Preserve
+- `/squadboard` route;
+- telemetry/API files;
+- historical ADRs/design evidence;
+- existing real media assets unless superseded by better approved evidence.
+
+## Next executor
+Continue `spec -> plan -> tasks -> implement -> converge`. Do not re-open settled visual direction unless a later human decision explicitly changes it.

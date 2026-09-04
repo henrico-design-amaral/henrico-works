@@ -1,22 +1,43 @@
 # PRODUCT.md — henrico.works
 
-`henrico.works` é a casa pública do ecossistema de trabalho de Henrico Amaral.
+Status: ACTIVE
+Updated: 2026-09-04
 
-Tem três funções:
+`henrico.works` is the public home and living brochure of Henrico Amaral's ecosystem.
 
-1. apresentar prova profissional sem duplicar o portfólio completo;
-2. apresentar os três produtos construídos a partir de problemas operacionais reais;
-3. explicar HenricoOPS como a infraestrutura que mantém contexto, execução e qualidade coerentes.
+## Jobs
+1. explain the ecosystem simply;
+2. show real work and real operating products;
+3. make current product state visible without pretending unfinished work is finished;
+4. show the capabilities used to build the ecosystem;
+5. explain HenricoOPS as infrastructure;
+6. provide a direct contact path.
 
-## Produtos ativos
+## Architecture
+### Parent
+- henrico.works — brand-mother/public surface.
 
-- MotoristaOPS
-- CondoLogOPS
-- PersonalTrainerOPS
+### Products
+- MotoristaOPS — operating; public link exists.
+- CondoLogOPS — in development; no public product destination yet.
+- PersonalTrainerOPS — in development; no public product destination yet.
 
-## Camadas de suporte
+### Proof
+- Portfolio — separate proof surface with public link.
 
-- HenricoOPS — infraestrutura, não produto comercial;
-- Portfolio — prova profissional em superfície separada.
+### Infrastructure
+- HenricoOPS — governance, memory, orchestration, automation, QA and operating context. It is not a commercial product.
 
-LavaPro não faz parte do catálogo ativo.
+### Capabilities
+- Product Design
+- Service Design
+- UX/UI
+- Branding
+- Web / Landing Pages
+- AI / Automation
+- Operational Structure
+
+LavaPro is not in the active catalog.
+
+## Product-action rule
+Do not render a `saiba mais`/`ver produto` action unless a real approved destination exists. In v1 only MotoristaOPS and Portfolio receive external destination actions.

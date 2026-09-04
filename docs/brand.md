@@ -1,148 +1,135 @@
 # Brand — henrico.works
 
 Status: ACTIVE
-Last update: 2026-08-30
+Version: 1.0
+Last update: 2026-09-04
+Supersedes: Operational System V4 visual identity for the public homepage
 
-## Identity
-
+## 1. Identity
 **Official name:** `henrico.works`
 
-Always lowercase. The name itself is the identity: no separate public logo symbol or monogram is required for the homepage.
+Always lowercase.
+
+**Reduced mark:** `h.`
+
+The reduced mark is intentionally simple. Its strength comes from repetition, proportion and context, not illustration.
 
 **Author:** Henrico Amaral
 
-## Positioning
+### Lockups
+- reduced: `h.`
+- wordmark: `henrico.works`
+- institutional: `h.` + `henrico.works`
 
-`henrico.works` is the public home of professional work, products built from real problems and the operating infrastructure that keeps those projects coherent.
+### Mark rules
+Do not add gradients, bevels, glow, drop shadow, outline, container shapes or decorative redraws. Do not turn the dot into a separate motif. The mark may be dark on light or light on dark.
 
-Current public thesis:
+## 2. Positioning
+`henrico.works` is the public home of products, professional proof, capabilities and the operating infrastructure built by Henrico Amaral.
 
-> Trabalho real. Produtos próprios. Sistema por trás.
+Public expression:
+> Ideias em operação.
 
-Structural principle:
+Supporting principle:
+> Clareza sem excesso.
 
-> Interfaces são consequência. Estrutura é o produto.
+The site should show what exists, what is being built and how the ecosystem works without overstating maturity.
 
-## Territory
+## 3. Voice
+Direct, technical-editorial, factual and human.
 
-- Product Design
-- digital systems
-- applied AI and operational tooling
-- complex operations
-- service and product architecture
+Use:
+- short concrete sentences;
+- active verbs;
+- real current state;
+- proof close to claim;
+- clear distinctions between product, proof and infrastructure.
 
-## Voice
-
-The voice is direct, technical-editorial and evidence-led.
-
-It is:
-
-- sober;
-- concrete;
-- human;
-- precise without corporate polish;
-- confident without exaggeration.
-
-It is not:
-
-- agency filler;
+Avoid:
+- generic agency language;
 - startup hype;
-- AI showcase language;
-- motivational/guru copy;
-- invented performance claims.
+- AI-showcase copy;
+- invented performance claims;
+- vague `saiba mais` actions;
+- duplicate propositions across headings and cards.
 
-## Writing rules
+## 4. Visual thesis
+The identity combines editorial precision, software-documentation clarity, systems thinking and real project evidence.
 
-1. Prefer short, concrete sentences.
-2. Use active verbs.
-3. Do not use `Eu ...` as a headline.
-4. Keep proof close to claims.
-5. Never invent metrics, testimonials, users, ROI or product maturity.
-6. Explain products through the operation they organize.
+It should feel:
+- minimal;
+- direct;
+- strategic;
+- versatile;
+- constructive;
+- human.
 
-## Visual system — Operational System V4
+## 5. Core palette
+- Graphite: `#1C1F22` — dark structural surfaces and strong text.
+- Paper: `#F6F6F4` — dominant public surface.
+- Ink: `#0D0D0D` — primary text on light surfaces.
+- Silver: `#C8CDD2` — dividers, support surfaces and secondary structure.
+- Gold Signal: `#B88A2D` — ecosystem signature, focus, section signal and rare emphasis.
+- Project Accent: variable only when a child product has an approved local brand contract.
 
-Approved 2026-08-30.
+### Gold governance
+Gold signals; it does not decorate. Use for small lines, section markers, selected icons, focus and high-value emphasis. Do not use it as a large background, body text color, glow or broad gradient.
 
-The homepage keeps the mature dark editorial character of Pearl Shadow, but the public surface now has a stronger operational signature and one controlled vivid signal.
+## 6. Child-brand rule
+The parent provides structure; the child product provides personality.
 
-### Core colors
+MotoristaOPS keeps its own approved local identity. CondoLogOPS and PersonalTrainerOPS remain visually neutral in the parent site until their own brand contracts are approved. Never invent or inherit another product's accent.
 
-- `Root`: `#0C0D0D`
-- `Surface`: `#121313`
-- `Surface 2`: `#171818`
-- `Pearl text`: `#F2EADC`
-- `Pearl secondary`: `#C9C2B7`
-- `Muted`: `#96938D`
-- `Signal Yellow`: `#FFC83D`
+## 7. Typography
+### Manrope
+Public display, H1/H2, wordmark fallback, major labels and strong navigation.
 
-### Signal Yellow governance
+### Inter
+Body copy, metadata, UI, status, lists and dense information.
 
-`#FFC83D` is a deliberate active signal, not a decorative color system.
+Recommended weights: 400 / 500 / 600 / 700.
 
-Allowed:
+## 8. Composition
+- Paper dominant;
+- 12-column desktop grid;
+- max public content width: 1280px;
+- spacing scale: 8 / 16 / 24 / 32 / 48 / 64 / 96 / 128;
+- borders before shadows;
+- large negative space;
+- evidence in reserved media regions;
+- no text/media overlap;
+- no floating screenshot collage;
+- no generic repeated feature-card wall.
 
-- `henrico.works` wordmark emphasis;
-- primary actions;
-- keyboard focus;
-- small status/evidence labels;
-- restrained borders for system evidence.
+## 9. Iconography
+Outline, 24px reference grid, consistent 2px stroke, geometric, immediate reading. Icons support information; they do not decorate empty space.
 
-Blocked:
+## 10. Motion
+Motion clarifies hierarchy only.
+- fast: ~120ms;
+- standard: ~200ms;
+- slow: ~320ms;
+- no parallax;
+- no ambient continuous motion;
+- no cursor gimmicks;
+- respect reduced motion.
 
-- large yellow sections;
-- gradients/glows;
-- multiple product accent colors;
-- yellow as body text;
-- promotional KPI decoration.
+## 11. Photography/evidence
+Use what was actually built: real screenshots, dashboards, project artifacts, approved product imagery, diagrams and portfolio proof. Do not use generic office stock imagery as filler.
 
-The visual field must read dark/neutral first and signal second.
+## 12. Brand architecture
+- henrico.works = parent/public base;
+- MotoristaOPS, CondoLogOPS, PersonalTrainerOPS = products;
+- Portfolio = proof;
+- HenricoOPS = infrastructure/control plane;
+- LavaPro = outside active catalog.
 
-## Typography
-
-- Display: **Syne**
-- Body/UI: **Inter**
-- Technical metadata: **JetBrains Mono**
-
-## Composition principles
-
-- max public content width: 1344px;
-- evidence images stay inside reserved media regions;
-- no text/image overlap;
-- thin rules create hierarchy;
-- little or no shadow;
-- restrained radii;
-- desktop and mobile are designed states, not the same composition compressed;
-- real project material always outranks illustrative UI.
-
-## Active product family
-
-- MotoristaOPS
-- CondoLogOPS
-- PersonalTrainerOPS
-
-HenricoOPS is infrastructure, not a fourth commercial product.
-Portfolio is professional proof.
-LavaPro is outside the active catalog.
-
-## What henrico.works is not
-
-- a generic digital agency;
-- a duplicated portfolio;
-- a SaaS landing template;
-- a dashboard theme;
-- a gallery of AI tools;
-- a place for fabricated proof.
-
-## Authority
-
-For the homepage, the active order is:
-
+## 13. Authority
 1. explicit human-approved decisions;
-2. this Brand document;
-3. ADR `0004-operational-system-signal-and-proof.md`;
+2. this brand document;
+3. ADR `0005-h-dot-editorial-brand-system.md`;
 4. `DESIGN.md`;
-5. active homepage design contract;
-6. external references.
+5. active homepage spec;
+6. assimilated reference principles.
 
 External references advise; they never override project authority.

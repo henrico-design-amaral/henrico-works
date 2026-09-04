@@ -1,202 +1,188 @@
 # DESIGN.md — henrico.works
 
 Status: ACTIVE
-Authority: `docs/brand.md` + approved ADRs
-Last review: 2026-08-30
+Version: 2.0
+Authority: `docs/brand.md` + ADR `0005-h-dot-editorial-brand-system.md`
+Last review: 2026-09-04
+Supersedes: homepage Operational System V4 visual direction
 
 ## 1. Design thesis
+`henrico.works` is a simple technical-editorial brochure for products, professional proof, capabilities and operating infrastructure.
 
-`henrico.works` is a technical-editorial public surface for Henrico Amaral's work, products and operating system.
+Public expression:
+> Ideias em operação.
 
-It must feel authored, mature, factual and structurally clear. It is not a startup template, agency portfolio, dashboard skin or AI-tool showcase.
+Design principle:
+> Clareza sem excesso.
 
-Current public thesis:
+The page must feel authored, mature, factual, calm and structurally obvious. It is not a generic agency template, SaaS landing page, dashboard skin or AI-tool showcase.
 
-> Trabalho real. Produtos próprios. Sistema por trás.
+## 2. Identity
+- reduced mark: `h.`
+- wordmark: `henrico.works`
+- use dark-on-light or light-on-dark only;
+- no gradients, bevels, glow, shadow, outline, 3D or decorative redraw.
 
-Structural principle:
+## 3. Palette
+- Paper `#F6F6F4` — dominant public field.
+- Ink `#0D0D0D` — primary text.
+- Graphite `#1C1F22` — dark sections, strong actions, footer.
+- Silver `#C8CDD2` — dividers/support.
+- Gold Signal `#B88A2D` — small ecosystem signature, focus and section signal.
+- Border `#D9D8D3`.
+- Muted `#666A70`.
 
-> Interfaces são consequência. Estrutura é o produto.
+Gold is a minority signal. Project colors only appear when approved locally; the parent never invents or borrows child accents.
 
-## 2. Operational System V4
+## 4. Typography
+- Display/brand: Manrope.
+- Body/UI: Inter.
+- Weights: 400 / 500 / 600 / 700.
 
-The 2026-08-30 approved homepage direction supersedes the V3 homepage color restriction that blocked all yellow/gold signals.
+Reference hierarchy:
+- display: 64/72;
+- H1: 48/56;
+- H2: 32/40;
+- H3: 24/32;
+- lead: 20/30;
+- body: 16/26;
+- small: 14/20;
+- label: 12/16.
 
-The page uses a near-black operational field, Pearl reading colors and one controlled vivid signal:
+## 5. Layout
+- max width: 1280px;
+- 12-column desktop grid;
+- spacing scale: 8 / 16 / 24 / 32 / 48 / 64 / 96 / 128;
+- visual hierarchy comes from scale, negative space and rules before shadow;
+- no text/media overlap;
+- no floating screenshot collage;
+- no image is used to fill empty space.
 
-- Root `#0C0D0D`
-- Surface `#121313`
-- Surface 2 `#171818`
-- Pearl `#F2EADC`
-- Pearl secondary `#C9C2B7`
-- Muted `#96938D`
-- Signal Yellow `#FFC83D`
+## 6. Public information hierarchy
+Homepage sequence:
+1. Header
+2. Hero
+3. What henrico.works is
+4. Products / Ecosystem Explorer
+5. MotoristaOPS in operation
+6. Portfolio / proof
+7. HenricoOPS / infrastructure
+8. Capabilities
+9. How we work
+10. Now
+11. Contact
+12. Footer
 
-Signal Yellow is restricted to wordmark emphasis, primary CTA, focus, small status/evidence accents and restrained borders. It must remain a minority of visible area.
+The visitor must understand the ecosystem before internal infrastructure details.
 
-## 3. Typography
+## 7. Product presentation and links
+Official product family:
+- MotoristaOPS — operating;
+- CondoLogOPS — in development;
+- PersonalTrainerOPS — in development.
 
-- Display: **Syne**
-- Body/UI: **Inter**
-- Technical labels: **JetBrains Mono**
+HenricoOPS is infrastructure. Portfolio is proof. LavaPro is outside active catalog.
 
-Guidelines:
+No dead-end `saiba mais` actions. Current external destination actions:
+- MotoristaOPS -> `https://www.motoristaops.com.br/`
+- Portfolio -> `https://portfolio.henrico.works/`
 
-- hero: 54–96px desktop range, compact line-height;
-- section title: 38–68px;
-- body: 14–22px according to role;
-- technical metadata: 9–12px uppercase/controlled tracking;
-- no `Eu ...` headline.
+Upcoming products use clear current-state copy and in-page detail only.
 
-## 4. Layout
+## 8. Ecosystem Explorer
+Use native, accessible progressive disclosure. Essential product definition remains HTML. On desktop it may read as an editorial list/detail layer; on mobile it becomes natural stacked disclosure.
 
-Desktop max width: 1344px.
+For every product show:
+- what it is;
+- operation/problem;
+- current state;
+- destination only when real.
 
-Preferred structures:
-
-- hero split between thesis and real evidence;
-- factual summary ledger;
-- selected work grid with actual case visuals;
-- product grid with evidence inside each product boundary;
-- HenricoOPS two-screen system proof;
-- direct closing proposition.
-
-Hard rules:
-
-- never overlap text and media;
-- never use free-floating screenshot collage;
-- no image can invade another content column;
-- no image is included merely to fill space;
-- no generic fake dashboard;
-- no unrelated product accent palettes;
-- no fabricated user, adoption, revenue or ROI metrics.
-
-## 5. Evidence policy
-
-Priority order:
-
-1. real production/public screenshot;
-2. existing project screen;
+## 9. Evidence policy
+Priority:
+1. real public/production screenshot;
+2. approved project screen;
 3. real portfolio case visual;
-4. factual HTML representation when a screenshot is not approved;
+4. factual HTML representation;
 5. neutral structure.
 
-For the current homepage:
+Never invent metrics, testimonials, users, ROI, product maturity or interfaces.
 
-- MotoristaOPS: public landing evidence;
-- PersonalTrainerOPS: real training-execution screen;
-- CondoLogOPS: factual package workflow in HTML until a production screenshot is approved;
-- HenricoOPS: Control Center + project-state screens;
-- Portfolio: Petrobras, Bayer and Ambev case visuals.
+## 10. Key compositions
+### Hero
+Light editorial field. Large `h.` and concise thesis. No fake product dashboard in the hero.
 
-## 6. Information hierarchy
+### Products
+Relationship first, cards second. Use restrained borders and disclosure instead of equal promotional feature cards.
 
-Homepage sequence:
+### MotoristaOPS
+May use real project imagery and a restrained sample of its approved local palette.
 
-1. Position — what kind of work this is.
-2. Professional proof — selected enterprise work.
-3. Products — three products built from real operations.
-4. System — HenricoOPS as infrastructure.
-5. Closing proposition — experience, execution, system.
-6. Contact — direct email path.
+### Portfolio
+Use real case evidence and one clear route to the full portfolio.
 
-The visitor must understand the work before decoding internal HenricoOPS terminology.
+### HenricoOPS
+Explain governance, memory, orchestration, automation and QA as infrastructure. No product CTA.
 
-## 7. Product presentation
+### Current state
+Use text states (`em operação`, `em desenvolvimento`, `estrutura`) rather than invented percentage progress.
 
-Official family:
+## 11. Components
+- controls: 8px radius;
+- regular surfaces: 12px;
+- large surfaces: 16px;
+- structural borders: 1px;
+- pills only for status/compact metadata;
+- primary button: graphite fill;
+- secondary button: outline;
+- text action: text + arrow;
+- interactive target: 44px minimum where practicable.
 
-- MotoristaOPS
-- CondoLogOPS
-- PersonalTrainerOPS
+## 12. Iconography
+Outline, 24px grid, 2px stroke, consistent rounded joins. Use only when it speeds comprehension.
 
-HenricoOPS is infrastructure. Portfolio is proof. LavaPro is outside the active catalog.
-
-Every product description must state:
-
-- real problem/operation;
-- current state;
-- factual scope;
-- real evidence when available.
-
-## 8. Interaction
-
-Motion clarifies hierarchy only.
-
-- subtle hover translation: 1–2px maximum;
+## 13. Motion
+- 120ms fast;
+- 200ms standard;
+- 320ms slow;
+- subtle hover translation 1-2px max;
 - no parallax;
 - no continuous ambient animation;
 - no cursor gimmicks;
-- no interaction required to reveal essential content;
-- `prefers-reduced-motion` removes non-essential motion.
+- no essential content hidden behind JavaScript-only interaction;
+- reduced motion removes non-essential motion.
 
-## 9. Accessibility
+## 14. Responsive
+### Desktop >= 1041px
+- editorial multi-column layout;
+- hero and evidence use deliberate asymmetry;
+- explorer uses horizontal space without hiding core definitions.
 
-Target: WCAG 2.2 AA.
+### Tablet 761-1040px
+- 2-column modules when they remain readable;
+- large modules may span full width.
 
-Required:
+### Mobile <= 760px
+- one column;
+- full-width primary actions;
+- disclosure remains keyboard/touch friendly;
+- no desktop overlap survives;
+- media ratios are constrained;
+- no horizontal overflow from 320px.
 
-- skip link;
-- semantic landmarks/headings;
-- keyboard-operable controls;
-- visible focus using Signal Yellow;
-- meaningful alt text;
-- color not used as sole carrier of meaning;
-- 320px+ layouts with no horizontal overflow;
-- touch-friendly actions;
-- reduced-motion support.
+## 15. Accessibility
+Target WCAG 2.2 AA. Follow `A11Y.md`.
 
-## 10. Responsive composition
-
-### Desktop ≥ 1041px
-
-- 2-column hero;
-- facts in 4 records;
-- work/products in 3 columns;
-- HenricoOPS evidence in 2 media columns.
-
-### Tablet 761–1040px
-
-- hero stacks;
-- facts become 2×2;
-- work/products become 2 columns with deliberate full-span third item;
-- system metrics become 2×2.
-
-### Mobile ≤ 760px
-
-- navigation becomes a full-width list;
-- all primary sections become one column;
-- facts become vertical records;
-- CTAs become full width;
-- media uses constrained height/aspect ratio;
-- no desktop overlap survives into mobile.
-
-## 11. Copy rules
-
-Do:
-
-- short, concrete statements;
-- real vocabulary from projects;
-- visible trade-offs and current state;
-- proof close to claim.
-
-Do not:
-
-- generic agency/AI copy;
-- call early-stage products mature platforms;
-- repeat the same proposition across heading/body/card;
-- expose private financial or operational details without explicit approval.
-
-## 12. Acceptance
-
+## 16. Acceptance
 A public revision is blocked when it:
-
 - invents evidence;
+- creates dead-end product actions;
+- presents HenricoOPS as a commercial product;
+- invents child-brand colors;
 - creates text/media overlap;
-- uses ungoverned colors;
 - lacks responsive treatment;
 - has invisible keyboard focus;
 - ignores reduced motion;
-- builds but has no visual QA after deployment/preview.
+- builds but has no rendered QA before acceptance.
 
 Code validity is necessary, not sufficient.
