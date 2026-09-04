@@ -2,10 +2,10 @@
 import '../../styles/temp-preview.css';
 
 const practice = [
-  ['01','Product Design','Estratégia, definição de produto, fluxos e decisões que precisam sobreviver à implementação.'],
-  ['02','UX / Service Design','Jornadas, operação, frontstage e backstage tratados como um único problema de experiência.'],
+  ['01','Product Design','Estratégia, definição, fluxos e decisões que precisam sobreviver à implementação.'],
+  ['02','UX / Service Design','Jornadas, operação e experiência tratadas como um único problema de serviço.'],
   ['03','Design Systems','Contratos visuais, tokens, componentes, acessibilidade e qualidade executável.'],
-  ['04','IA aplicada a produto e operação','Automação, agentes e IA incorporados ao trabalho sem virar espetáculo.'],
+  ['04','IA aplicada a produto e operação','Automação, agentes e IA incorporados ao trabalho com propósito e controle.'],
 ];
 
 const layers = [
@@ -21,7 +21,7 @@ const layers = [
   },
   {
     name:'MotoristaOPS',
-    descriptor:'motorista particular · produto em operação',
+    descriptor:'motorista particular · em operação',
     state:'em operação',
     what:'Serviço particular de mobilidade construído e operado no mundo real.',
     problem:'Organizar deslocamentos agendados com previsibilidade, atendimento direto e experiência consistente.',
@@ -100,21 +100,13 @@ const method = [
 </header>
 
 <main id="conteudo">
-  <section class="temp-hero" id="inicio">
+  <section class="temp-hero" id="inicio" aria-labelledby="hero-title">
     <div class="temp-shell temp-hero-grid">
       <div class="temp-hero-copy">
         <p class="temp-kicker">HENRICO.WORKS / SÃO PAULO</p>
-        <h1>Ideias em operação<span class="temp-dot">.</span></h1>
-        <p class="temp-hero-lead">Sistema, trabalho e prova em uma base pública simples.</p>
-        <p class="temp-hero-note">Produto, design, sistemas digitais e IA aplicada — construídos para funcionar fora da apresentação.</p>
-      </div>
-      <div class="temp-identity-scene" aria-label="Composição editorial da identidade henrico.works">
-        <div class="temp-signature-card temp-signature-dark"><span>h.</span></div>
-        <div class="temp-signature-card temp-signature-light">
-          <strong>henrico.works</strong>
-          <small>clareza em cada decisão.</small>
-          <em>www.henrico.works</em>
-        </div>
+        <h1 id="hero-title">Ideias em operação<span class="temp-dot">.</span></h1>
+        <p class="temp-hero-lead">Produtos, serviços e sistemas construídos na prática.</p>
+        <p class="temp-hero-note">Sistema, trabalho e prova reunidos em uma base pública simples.</p>
       </div>
     </div>
   </section>
@@ -138,10 +130,11 @@ const method = [
   </section>
 
   <section class="temp-section temp-layers" id="camadas">
-    <div class="temp-shell">
-      <div class="temp-section-head">
+    <div class="temp-shell temp-layers-grid">
+      <div class="temp-layers-intro">
         <p class="temp-label">02 / CAMADAS HENRICO.WORKS</p>
-        <h2>Trabalho, prova e produtos dentro da mesma estrutura.</h2>
+        <h2>Uma base para trabalho, prova e produtos em construção.</h2>
+        <p>O portfólio comprova repertório. Os produtos mostram o que já está em operação e o que está sendo construído.</p>
       </div>
       <div class="temp-projects">
         {layers.map((p,i) => (
@@ -153,7 +146,7 @@ const method = [
                 <small>{p.descriptor}</small>
               </span>
               <span class="temp-state">{p.state}</span>
-              <span class="temp-toggle" aria-hidden="true">+</span>
+              <span class="temp-toggle" aria-hidden="true">{p.href ? '↗' : '+'}</span>
             </summary>
             <div class="temp-project-detail">
               <div><span class="temp-label">O QUE É</span><p>{p.what}</p></div>
@@ -169,15 +162,20 @@ const method = [
   </section>
 
   <section class="temp-section" id="metodo">
-    <div class="temp-shell temp-method">
-      <div>
-        <p class="temp-label">03 / MÉTODO</p>
+    <div class="temp-shell">
+      <div class="temp-method-head">
+        <p class="temp-label">03 / COMO TRABALHAMOS</p>
         <h2>Estrutura antes de interface.</h2>
-        <p class="temp-method-intro">Primeiro o que precisa funcionar. Depois a forma, a execução e a prova.</p>
+        <p>Primeiro o que precisa funcionar. Depois a forma, a execução e a prova.</p>
       </div>
-      <ol>
-        {method.map(([n,title,copy]) => (
-          <li><span class="temp-label">{n}</span><strong>{title}</strong><p>{copy}</p></li>
+      <ol class="temp-method-flow">
+        {method.map(([n,title,copy],i) => (
+          <li>
+            <span class="temp-label">{n}</span>
+            <strong>{title}</strong>
+            <p>{copy}</p>
+            {i < method.length - 1 && <span class="temp-method-arrow" aria-hidden="true">→</span>}
+          </li>
         ))}
       </ol>
     </div>
@@ -187,10 +185,10 @@ const method = [
     <div class="temp-shell temp-contact-grid">
       <div>
         <p class="temp-label">04 / CONTATO</p>
-        <h2>Começamos pelo problema que precisa funcionar.</h2>
+        <h2>Vamos transformar o próximo desafio em resultado.</h2>
       </div>
       <div>
-        <p>Produto, serviço, experiência, sistema ou operação. O ponto de partida é sempre o contexto real.</p>
+        <p>Se existe um problema importante para resolver e precisa de estrutura para sair do papel, começamos por ele.</p>
         <a class="temp-link" href="mailto:henrico@henrico.works">henrico@henrico.works ↗</a>
       </div>
     </div>
