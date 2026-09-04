@@ -1,8 +1,23 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const body = document.body;
+  const header = document.querySelector('.temp-header');
+  const mobileNav = document.querySelector('.temp-mobile-nav');
 
-  if (!body || reduce) return;
+  if (!body) return;
+
+  const syncHeader = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+
+  mobileNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => mobileNav.removeAttribute('open'));
+  });
+
+  if (reduce) return;
 
   body.classList.add('motion-ready');
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('motion-loaded')));
@@ -31,6 +46,7 @@
 
   if (hero && finePointer && window.innerWidth >= 1024) {
     let raf = 0;
+
     const onMove = (event) => {
       if (raf) cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
