@@ -1,0 +1,79 @@
+---
+import '../../styles/temp-preview.css';
+
+const practice = [
+  ['01','Product Design','Do problema à solução. Produtos digitais úteis, viáveis e desejáveis.'],
+  ['02','UX / Service Design','Experiências e jornadas que conectam pessoas, serviços e tecnologia.'],
+  ['03','Design Systems','Sistemas que escalam produtos, marcas e times com consistência.'],
+  ['04','IA aplicada a produto e operação','IA com propósito: eficiência, decisão e qualidade em escala.'],
+];
+
+const products = [
+  {
+    name:'MotoristaOPS', descriptor:'motorista particular · produto em operação', state:'em operação',
+    what:'Serviço particular de mobilidade construído e operado no mundo real.',
+    problem:'Organizar deslocamentos agendados com previsibilidade, atendimento direto e experiência consistente.',
+    audience:'Pessoas que precisam de aeroportos, reuniões, consultas, eventos e compromissos com hora marcada.',
+    building:'Marca, operação, atendimento, aquisição, precificação, experiência e infraestrutura digital evoluindo juntos.',
+    href:'https://www.motoristaops.com.br/'
+  },
+  {
+    name:'CondoLogOPS', descriptor:'produto · em desenvolvimento', state:'em desenvolvimento',
+    what:'Produto para organizar recebimento, associação, aviso e retirada de encomendas em condomínios.',
+    problem:'Reduzir dependência manual, retrabalho e perda de rastreabilidade na operação condominial.',
+    audience:'Operações condominiais que precisam de um fluxo simples, observável e confiável.',
+    building:'Base funcional, estados operacionais e fluxo principal.', href:null
+  },
+  {
+    name:'PersonalTrainerOPS', descriptor:'produto · em desenvolvimento', state:'em desenvolvimento',
+    what:'Produto para estruturar prescrição, rotina, execução e acompanhamento de treinos.',
+    problem:'Transformar acompanhamento recorrente em um processo consistente para profissional e aluno.',
+    audience:'Profissionais que precisam organizar evolução, sessões, feedback e continuidade.',
+    building:'Base de produto, jornada e fluxos de execução.', href:null
+  }
+];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#F5F0E8" />
+  <meta name="description" content="Prévia temporária da nova experiência henrico.works." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>henrico.works — preview /temp</title>
+</head>
+<body>
+<a class="temp-skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="temp-header">
+  <div class="temp-shell temp-header-inner">
+    <a class="temp-brand" href="#inicio" aria-label="henrico.works — início"><span class="temp-brand-mark" aria-hidden="true">h.</span><span class="temp-brand-word">henrico.works</span></a>
+    <nav class="temp-nav" aria-label="Navegação principal"><a href="#atuacao">atuação</a><a href="#trabalho">trabalho</a><a href="#produtos">produtos</a><a href="#metodo">como trabalhamos</a><a href="#contato">contato</a></nav>
+    <details class="temp-mobile-nav"><summary>menu <span aria-hidden="true">+</span></summary><nav aria-label="Navegação móvel"><a href="#atuacao">atuação</a><a href="#trabalho">trabalho</a><a href="#produtos">produtos</a><a href="#metodo">como trabalhamos</a><a href="#contato">contato</a></nav></details>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="temp-hero" id="inicio">
+    <div class="temp-shell temp-hero-grid">
+      <div class="temp-hero-copy"><p class="temp-kicker">henrico.works / preview</p><h1>Ideias em operação<span class="temp-dot">.</span></h1><p class="temp-hero-lead">Produtos, prova e sistemas digitais construídos na prática.</p></div>
+      <div class="temp-hero-art" aria-label="Composição editorial da identidade henrico.works"><div class="temp-card dark"><span>h.</span></div><div class="temp-card light"><div><strong>henrico.works</strong><small>clareza em cada decisão.</small><em>www.henrico.works</em></div></div></div>
+    </div>
+  </section>
+
+  <section class="temp-section" id="atuacao"><div class="temp-shell"><div class="temp-section-head"><p class="temp-label">01 / ATUAÇÃO</p><h2>Capacidade aplicada a problemas reais.</h2></div><div class="temp-practice">{practice.map(([n,title,copy])=><article><span class="temp-label">{n}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
+
+  <section class="temp-section" id="trabalho"><div class="temp-shell temp-work-grid"><div class="temp-work-copy"><p class="temp-label">02 / TRABALHO + EVIDÊNCIA</p><h2>Portfólio não é vitrine. É prova.</h2><p>Projetos reais, em contextos reais. Problemas complexos, decisões difíceis e resultados documentados.</p><a class="temp-link" href="https://portfolio.henrico.works/" target="_blank" rel="noopener noreferrer">ver portfólio ↗</a></div><div class="temp-evidence"><figure><img src="/media/petrobras.webp" alt="Case Petrobras no portfólio de Henrico Amaral" loading="lazy"/><figcaption>Petrobras<span>produto e operação</span></figcaption></figure><figure><img src="/media/bayer.webp" alt="Case Bayer no portfólio de Henrico Amaral" loading="lazy"/><figcaption>Bayer<span>dados e processos</span></figcaption></figure><figure><img src="/media/ambev.webp" alt="Case Ambev no portfólio de Henrico Amaral" loading="lazy"/><figcaption>Ambev<span>monitoramento operacional</span></figcaption></figure></div></div></section>
+
+  <section class="temp-section" id="produtos"><div class="temp-shell"><div class="temp-section-head"><p class="temp-label">03 / PRODUTOS</p><h2>O que existe e o que está sendo construído.</h2></div><div class="temp-projects">{products.map((p,i)=><details class="temp-project" open={i===0}><summary><span class="temp-label">0{i+1}</span><span class="temp-project-title"><strong>{p.name}</strong><small>{p.descriptor}</small></span><span class="temp-state">{p.state}</span><span class="temp-toggle" aria-hidden="true">+</span></summary><div class="temp-project-detail"><div><span class="temp-label">O QUE É</span><p>{p.what}</p></div><div><span class="temp-label">PROBLEMA / CONTEXTO</span><p>{p.problem}</p></div><div><span class="temp-label">PARA QUEM</span><p>{p.audience}</p></div><div><span class="temp-label">EM CONSTRUÇÃO</span><p>{p.building}</p></div>{p.href&&<a class="temp-link" href={p.href} target="_blank" rel="noopener noreferrer">acessar MotoristaOPS ↗</a>}</div></details>)}</div></div></section>
+
+  <section class="temp-section" id="metodo"><div class="temp-shell temp-method"><div><p class="temp-label">04 / COMO TRABALHAMOS</p><h2>Clareza antes de interface.</h2></div><ol><li><span class="temp-label">01</span><strong>spec</strong><p>entender contexto, restrições e resultado esperado</p></li><li><span class="temp-label">02</span><strong>plan</strong><p>organizar estratégia, jornadas, requisitos e riscos</p></li><li><span class="temp-label">03</span><strong>tasks</strong><p>transformar o problema em entregas claras e priorizadas</p></li><li><span class="temp-label">04</span><strong>implement</strong><p>construir e testar com método e qualidade</p></li><li><span class="temp-label">05</span><strong>converge</strong><p>validar, aprender, otimizar e registrar</p></li></ol></div></section>
+
+  <section class="temp-section temp-contact" id="contato"><div class="temp-shell temp-contact-grid"><div><p class="temp-label">05 / CONTATO</p><h2>Vamos transformar o próximo desafio em resultado.</h2></div><div><p>Se existe um problema importante para resolver, começamos pelo que precisa funcionar.</p><a class="temp-link" href="mailto:henrico@henrico.works">henrico@henrico.works ↗</a></div></div></section>
+</main>
+<footer class="temp-footer"><div class="temp-shell temp-footer-grid"><div class="temp-brand"><span class="temp-brand-mark">h.</span><span class="temp-brand-word">henrico.works</span></div><p>sistema · trabalho · prova</p><p>São Paulo · 2026</p></div></footer>
+</body>
+</html>
