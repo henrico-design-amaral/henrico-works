@@ -73,6 +73,66 @@ const layers = [
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script src="/scripts/temp-motion.js" defer></script>
   <title>henrico.works — preview /temp</title>
+  <style is:global>
+    @media (min-width:1024px){
+      #camadas.temp-section{
+        padding-top:70px;
+      }
+      #camadas .temp-layers-head{
+        grid-template-columns:minmax(0,1fr) minmax(420px,500px);
+        gap:80px;
+        align-items:center;
+        min-height:134px;
+        margin-bottom:0;
+        padding-bottom:52px;
+        border-bottom:1px solid rgba(23,18,14,.78);
+      }
+      #camadas .temp-layers-head>div{
+        min-width:0;
+        align-self:center;
+      }
+      #camadas .temp-layers-head .temp-label{
+        display:block;
+        margin:0 0 18px;
+      }
+      #camadas .temp-layers-head h2{
+        margin:0;
+        max-width:none;
+        font-size:clamp(52px,4vw,60px);
+        line-height:.98;
+        letter-spacing:-.052em;
+        white-space:nowrap;
+      }
+      #camadas .temp-layers-head>p{
+        justify-self:end;
+        align-self:center;
+        width:100%;
+        max-width:500px;
+        margin:0;
+        color:#4f4842;
+        font-size:20px;
+        line-height:1.48;
+        letter-spacing:-.018em;
+        text-align:right;
+      }
+      #camadas .temp-projects{
+        border-top:0;
+      }
+    }
+
+    @media (min-width:1024px) and (max-width:1199px){
+      #camadas .temp-layers-head{
+        grid-template-columns:minmax(0,1fr) minmax(360px,440px);
+        gap:56px;
+      }
+      #camadas .temp-layers-head h2{
+        font-size:50px;
+      }
+      #camadas .temp-layers-head>p{
+        font-size:18px;
+      }
+    }
+  </style>
 </head>
 <body>
 <a class="temp-skip" href="#conteudo">Ir para o conteúdo</a>
