@@ -1,63 +1,66 @@
-# Spec — `/temp` refinement v3
+# Spec — `/temp` refinement v4
 
 Date: 2026-09-04
 Status: active
 Scope: temporary review route only
+Visual target: latest human-approved light editorial proof, corrected by Brand & Experience System v1.0.
 
-## Human-approved corrections
-1. Hero/banner reads as one continuous editorial field. Copy and identity composition share the same surface; no visible half-text/half-image split.
-2. Portfolio is not a privileged standalone showcase. It becomes one layer of `henrico.works`, beside the products, with the same structural treatment.
-3. Copy must be factual and aligned to the approved ecosystem. No invented logistics platform language, fake metrics or generic agency claims.
-4. Typography follows the approved public system: Inter as the only expressive UI/display family; monospace only for metadata, indexes and states.
-5. Iconography is reduced aggressively. No generic decorative icon pack. Use only directional/system glyphs when interaction requires them.
-6. Spacing, line length and rules drive hierarchy before cards, shadows or decoration.
-7. Keep real external links only where a real destination exists: Portfolio and MotoristaOPS.
-8. CondoLogOPS and PersonalTrainerOPS remain in-page disclosures without dead-end CTA.
-9. Preserve `/temp`, `noindex,nofollow`; root homepage remains unchanged.
+## Rejected preview findings
+The published preview is not accepted as visual convergence because it diverges materially from the approved proof:
+- desktop shell is too narrow on large screens;
+- hero asset is visibly over-compressed/pixelated;
+- hero hierarchy is weaker than the approved composition;
+- Atuação lost the meaningful outline iconography from the approved proof;
+- body/functional copy is too small in several areas;
+- section rhythm is too sparse and the page reads like a small centered microsite;
+- current root brand/design contracts were stale and conflicted with the latest human-approved direction.
 
-## Target information architecture
-Header → continuous Hero → Atuação → Camadas henrico.works → Como trabalhamos → Contato → Footer.
+## Human-approved requirements
+1. Use the actual approved hero image as the hero background at high fidelity.
+2. Do not reconstruct hero cards in HTML and do not wash the image with a heavy gradient.
+3. Keep copy on the quiet left side of the image.
+4. `h.` + `henrico.works` remain the header identity.
+5. Inter is the public family; mono is metadata only.
+6. Restore controlled, consistent outline iconography where it improves scanning: four Atuação icons and five Method icons.
+7. Use a wider editorial shell on large displays (up to 1760px), while keeping reading widths constrained.
+8. Portfolio remains one layer of henrico.works, not a standalone showcase.
+9. Only Portfolio and MotoristaOPS have real external destinations.
+10. CondoLogOPS and PersonalTrainerOPS remain in-page disclosures.
+11. Preserve `/temp`, `noindex,nofollow`; root homepage remains unchanged.
 
-### Atuação
-Four fields only:
-- Product Design
-- UX / Service Design
-- Design Systems
-- IA aplicada a produto e operação
+## Target IA
+Header → Hero → Atuação → Camadas henrico.works → Como trabalhamos → Contato → Footer.
 
-No decorative icons.
+## Typography target
+- hero: 62–112px desktop;
+- column title: 19–26px;
+- lead: 20–30px;
+- body: 15–18px;
+- metadata: 11–12px;
+- line-height body ~1.5–1.65.
 
-### Camadas henrico.works
-- Portfolio — prova pública / destino real.
-- MotoristaOPS — produto em operação / destino real.
-- CondoLogOPS — produto em desenvolvimento / disclosure local.
-- PersonalTrainerOPS — produto em desenvolvimento / disclosure local.
-
-Portfolio and products use the same editorial disclosure pattern. Portfolio has no client-logo wall and no dedicated hero headline.
+## Icon target
+Lucide-style outline:
+- 24px / ~1.75px for Atuação;
+- 28–32px / ~1.5px for Method;
+- monochrome, round caps/joins;
+- no tile/container.
 
 ## Visual system
-- Pearl `#F2EFE9` dominant field;
-- Root `#17120E` ink/dark field;
-- Sand `#C9B89F` small signal only;
-- Inter 400/500/600;
-- mono metadata only;
-- max content width 1344px;
-- 65ch max reading width;
-- 8px spacing base;
-- thin 1px warm rules;
+- Pearl `#F2EFE9`;
+- Ink `#17120E`;
+- Sand `#C9B89F` signal;
+- warm thin rules;
+- no large decorative gradients;
 - little/no shadow;
-- no rounded SaaS card wall;
-- no gradients used as spectacle; any tonal blend is only to unify a continuous surface;
-- motion 180–240ms, ease-out, small fade/translate/disclosure only;
-- reduced motion mandatory.
+- motion 180–240ms, purposeful only.
 
 ## Acceptance
 - root `/` unchanged;
-- `/temp` reflects these corrections;
+- `/temp` matches approved proportions more closely on wide desktop;
+- hero source is high-fidelity and not visibly blocky;
 - Astro check/build pass;
 - no horizontal overflow from 320px;
 - keyboard operation and visible focus;
 - no dead-end navigation;
-- no generic iconography;
-- Portfolio has equal layer status, not a highlighted standalone section;
-- desktop/tablet/mobile visual review required before promotion.
+- responsive rendered Visual QA required before promotion.
