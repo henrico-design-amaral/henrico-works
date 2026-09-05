@@ -1,9 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://henrico.works/</loc>
     <lastmod>2026-09-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+
+    <image:image>
+      <image:loc>https://henrico.works/og/henrico-works.png</image:loc>
+      <image:title>henrico.works — ideias em operação</image:title>
+      <image:caption>Identidade editorial da henrico.works para compartilhamento social.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://henrico.works/media/petrobras.webp</image:loc>
+      <image:title>Case Petrobras — Henrico Amaral</image:title>
+      <image:caption>Projeto de gestão de ocorrências em contexto de operação crítica.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://henrico.works/media/bayer.webp</image:loc>
+      <image:title>Case Bayer — Henrico Amaral</image:title>
+      <image:caption>Projeto de interpretação de dados agrícolas e processos regulados.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://henrico.works/media/ambev.webp</image:loc>
+      <image:title>Case Ambev — Henrico Amaral</image:title>
+      <image:caption>Projeto de monitoramento operacional aplicado a logística e operações.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://henrico.works/media/motoristaops.webp</image:loc>
+      <image:title>MotoristaOPS — produto em operação</image:title>
+      <image:caption>Serviço particular de mobilidade construído e operado pela henrico.works.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://henrico.works/media/personaltrainerops.webp</image:loc>
+      <image:title>PersonalTrainerOPS — produto em desenvolvimento</image:title>
+      <image:caption>Sistema para prescrição, rotina, execução e acompanhamento de treinos.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://henrico.works/media/henricoops-overview.webp</image:loc>
+      <image:title>HenricoOPS — visão operacional</image:title>
+      <image:caption>Infraestrutura operacional da henrico.works para memória, governança, automação e prova.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://henrico.works/media/henricoops-projects.webp</image:loc>
+      <image:title>HenricoOPS — estado dos projetos</image:title>
+      <image:caption>Visão consolidada do estado operacional dos projetos do ecossistema henrico.works.</image:caption>
+    </image:image>
   </url>
 </urlset>
