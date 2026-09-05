@@ -10,10 +10,12 @@ A regra é simples: conteúdo primeiro, semântica depois, metadados por último
 
 - `src/config/seo.ts` — identidade canônica do site, URLs, perfis, serviços e diretivas de indexação.
 - `src/components/SeoHead.astro` — renderer único de SEO, Open Graph, Twitter/X, favicons e JSON-LD.
-- `src/lib/brand-image.ts` — renderer determinístico da identidade visual usada em favicon, app icons e imagem social.
-- `src/pages/og/henrico-works.png.ts` — imagem Open Graph 1200 × 630.
+- `src/pages/og/henrico-works.jpg.ts` — imagem Open Graph oficial 1200 × 630 aprovada para compartilhamento.
+- `src/lib/brand-image.ts` — renderer determinístico dos ícones PNG da marca.
+- `public/favicon.svg` — favicon vetorial canônico usando o logo `h.` da henrico.works.
+- `public/safari-pinned-tab.svg` — versão monocromática do logo para Safari.
 - `public/robots.txt` — regras de crawling.
-- `public/sitemap.xml` — apenas URLs públicas e canônicas.
+- `public/sitemap.xml` — apenas URLs públicas e canônicas, incluindo metadados de imagens.
 - `public/site.webmanifest` — identidade instalável do site.
 
 ## Indexação
@@ -44,31 +46,41 @@ Ela permanece fora do sitemap e bloqueada no `robots.txt`, evitando qualquer com
 
 **Title**
 
-`Henrico Amaral — Product Design, UX, sistemas e IA aplicada | henrico.works`
+`Henrico Amaral — Product Designer | henrico.works`
 
 **Description**
 
-`Henrico Amaral conecta Product Design, UX, Service Design, Design Systems, IA aplicada e operação para transformar problemas reais em sistemas digitais claros e executáveis.`
+`Senior Product Designer em São Paulo. Product Design, UX, Service Design, Design Systems e IA aplicada para transformar problemas reais em sistemas claros e executáveis.`
 
 Toda nova página indexável deve ter título, descrição e canonical próprios.
 
 ## Open Graph
 
-Imagem canônica:
+**Título social**
 
-`https://henrico.works/og/henrico-works.png`
+`henrico.works — design, produto e estratégia`
+
+**Descrição social**
+
+`Produto, design, sistemas e IA aplicada por Henrico Amaral. Ideias transformadas em estrutura, decisão e execução.`
+
+**Imagem canônica**
+
+`https://henrico.works/og/henrico-works.jpg`
 
 Contrato:
 
-- 1200 × 630 px
-- PNG
-- URL HTTPS absoluta
-- `og:image:width` e `og:image:height` declarados
-- `og:image:alt` obrigatório
-- `twitter:card=summary_large_image`
-- mesma imagem em Open Graph e Twitter/X, salvo quando existir motivo editorial real para uma imagem específica por página
+- 1200 × 630 px;
+- JPEG;
+- arte aprovada da henrico.works;
+- URL HTTPS absoluta;
+- `og:image:type=image/jpeg`;
+- `og:image:width=1200` e `og:image:height=630`;
+- `og:image:alt` obrigatório;
+- `twitter:card=summary_large_image`;
+- mesma imagem em Open Graph e Twitter/X, salvo quando existir motivo editorial real para uma imagem específica por página.
 
-A imagem é gerada no build e segue uma composição editorial simples da própria identidade henrico.works. Não usa retrato sintético, evitando divergência de identidade pessoal.
+A imagem social é tratada separadamente da fotografia usada para descrever a entidade `Person` no Schema.org. Isso evita usar a peça publicitária como se fosse o retrato canônico do autor.
 
 ## SEO de imagem
 
@@ -81,7 +93,7 @@ Toda imagem de conteúdo deve ter:
 - `fetchpriority="high"` apenas quando a imagem for realmente prioritária;
 - nome e contexto coerentes com o conteúdo, sem keyword stuffing.
 
-A imagem Open Graph possui `ImageObject` no JSON-LD e `og:image:alt`/`twitter:image:alt` no head.
+A imagem Open Graph possui `ImageObject` próprio no JSON-LD e `og:image:alt`/`twitter:image:alt` no head. O retrato de Henrico Amaral possui outro `ImageObject`, independente da imagem social.
 
 ## Structured Data
 
@@ -91,17 +103,20 @@ A imagem Open Graph possui `ImageObject` no JSON-LD e `og:image:alt`/`twitter:im
 - `Organization` — henrico.works;
 - `WebSite` — o domínio canônico;
 - `WebPage` — a página atual;
-- `ImageObject` — a imagem social principal;
+- `ImageObject` — retrato do autor e imagem social em entidades independentes;
 - `ItemList` + `Service` — Product Design, UX/Service Design, Design Systems e IA aplicada.
 
 As entidades usam `@id` estáveis para evitar duplicação e deixar claro quem é autor, organização, site, página e provedor dos serviços.
 
 ## Favicons e manifest
 
-- `/favicon.svg` — ícone vetorial canônico `h.`;
-- `/icon-192.png` — ícone gerado no build;
-- `/icon-512.png` — ícone gerado no build e maskable;
-- `/apple-touch-icon.png` — ícone Apple gerado no build;
+O favicon não usa brasão. Usa o logo reduzido `h.` da henrico.works, adequado à escala de aba e atalhos.
+
+- `/favicon.svg` — logo `h.` em grafite sobre marfim;
+- `/icon-192.png` — mesma identidade gerada no build;
+- `/icon-512.png` — mesma identidade gerada no build e maskable;
+- `/apple-touch-icon.png` — mesma identidade para Apple;
+- `/safari-pinned-tab.svg` — versão monocromática para Safari;
 - `/site.webmanifest` — nome, idioma, cores, categorias e ícones.
 
 ## Crawling
@@ -125,4 +140,5 @@ As entidades usam `@id` estáveis para evitar duplicação e deixar claro quem �
 11. JSON-LD válido e sem entidades duplicadas.
 12. URL no sitemap apenas quando indexável.
 13. Preview/staging fora do índice.
-14. Build e HTML renderizado verificados depois do deploy.
+14. Favicon e ícones validados em navegador, iOS e Safari pinned tab.
+15. Build e HTML renderizado verificados depois do deploy.
