@@ -1,20 +1,42 @@
-# henrico.works — SEO & Social Sharing Contract
+# henrico.works — SEO & Open Graph Contract
 
-## Source of truth
+## Objetivo
 
-- `src/components/SeoHead.astro` is the single source of truth for title, description, canonical URL, robots directives, Open Graph, Twitter/X cards, icons, manifest and JSON-LD.
-- Production home (`/`) is indexable.
-- Temporary preview (`/temp/`) is intentionally `noindex,nofollow,noarchive` while still exposing Open Graph metadata for high-quality sharing.
+A camada de SEO deve tornar a henrico.works legível para pessoas, buscadores, crawlers sociais e agentes sem depender de conteúdo duplicado ou metadados dispersos.
 
-## Canonical identity
+A regra é simples: conteúdo primeiro, semântica depois, metadados por último. Nenhuma palavra-chave deve existir apenas para manipular busca.
 
-- Site: `https://henrico.works/`
-- Brand: `henrico.works`
-- Author: `Henrico Amaral`
-- Locale: `pt_BR`
-- Primary language: `pt-BR`
+## Fonte de verdade
 
-## Default metadata
+- `src/config/seo.ts` — identidade canônica do site, URLs, perfis, serviços e diretivas de indexação.
+- `src/components/SeoHead.astro` — renderer único de SEO, Open Graph, Twitter/X, favicons e JSON-LD.
+- `src/lib/brand-image.ts` — renderer determinístico da identidade visual usada em favicon, app icons e imagem social.
+- `src/pages/og/henrico-works.png.ts` — imagem Open Graph 1200 × 630.
+- `public/robots.txt` — regras de crawling.
+- `public/sitemap.xml` — apenas URLs públicas e canônicas.
+- `public/site.webmanifest` — identidade instalável do site.
+
+## Indexação
+
+### Produção
+
+`https://henrico.works/`
+
+Diretiva:
+
+`index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1`
+
+### Preview
+
+`https://henrico.works/temp/`
+
+Diretiva:
+
+`noindex,nofollow,noarchive,max-image-preview:large`
+
+A rota de preview pode ter Open Graph para compartilhamento interno, mas nunca deve entrar no sitemap nem competir com a URL canônica.
+
+## Metadata base
 
 **Title**
 
@@ -22,65 +44,81 @@
 
 **Description**
 
-`henrico.works é a base profissional de Henrico Amaral: Product Design, UX/Service Design, Design Systems, IA aplicada, portfólio e produtos em operação.`
+`henrico.works conecta Product Design, UX, Service Design, Design Systems, IA aplicada e operação para transformar problemas reais em sistemas digitais claros e executáveis.`
+
+Toda nova página indexável deve ter título, descrição e canonical próprios.
 
 ## Open Graph
 
-Canonical social image:
+Imagem canônica:
 
 `https://henrico.works/og/henrico-works.png`
 
-Contract:
+Contrato:
 
 - 1200 × 630 px
 - PNG
-- `summary_large_image` for Twitter/X
-- image alt required
-- absolute HTTPS URL only
-- same image is used by Open Graph and Twitter/X unless a page has a specific reason to override it
+- URL HTTPS absoluta
+- `og:image:width` e `og:image:height` declarados
+- `og:image:alt` obrigatório
+- `twitter:card=summary_large_image`
+- mesma imagem em Open Graph e Twitter/X, salvo quando existir motivo editorial real para uma imagem específica por página
 
-The image is generated deterministically at build time by:
+A imagem é gerada no build e segue uma composição editorial simples da própria identidade henrico.works. Não usa retrato sintético, evitando divergência de identidade pessoal.
 
-- `src/lib/brand-image.ts`
-- `src/pages/og/henrico-works.png.ts`
+## SEO de imagem
 
-This avoids manual drift between brand updates and the social preview asset.
+Toda imagem de conteúdo deve ter:
 
-## Favicons and app icons
+- `alt` descritivo quando comunica informação;
+- `alt=""` quando for estritamente decorativa;
+- largura e altura conhecidas quando possível para reduzir layout shift;
+- `loading="lazy"` abaixo da dobra;
+- `fetchpriority="high"` apenas quando a imagem for realmente prioritária;
+- nome e contexto coerentes com o conteúdo, sem keyword stuffing.
 
-- `/favicon.svg` — canonical scalable `h.` favicon
-- `/icon-192.png` — generated PNG app icon
-- `/icon-512.png` — generated PNG app/maskable icon
-- `/apple-touch-icon.png` — generated 180 px Apple icon
-- `/site.webmanifest` — web app identity and icon declarations
+A imagem Open Graph possui `ImageObject` no JSON-LD e `og:image:alt`/`twitter:image:alt` no head.
 
-## Crawling and indexing
+## Structured Data
 
-- `public/robots.txt` allows the public site and blocks `/temp/`.
-- `public/sitemap.xml` lists only canonical indexable URLs.
-- Do not add staging, preview or duplicate URLs to the sitemap.
-- Every public indexable page must have one canonical URL.
+`SeoHead.astro` publica um único `@graph` Schema.org com relações explícitas entre:
 
-## Structured data
+- `Person` — Henrico Amaral;
+- `Organization` — henrico.works;
+- `WebSite` — o domínio canônico;
+- `WebPage` — a página atual;
+- `ImageObject` — a imagem social principal;
+- `ItemList` + `Service` — Product Design, UX/Service Design, Design Systems e IA aplicada.
 
-`SeoHead.astro` emits JSON-LD for:
+As entidades usam `@id` estáveis para evitar duplicação e deixar claro quem é autor, organização, site, página e provedor dos serviços.
 
-- `Person` — Henrico Amaral
-- `WebSite` — henrico.works
+## Favicons e manifest
 
-Any future case, article or product page should add its own page-level schema without duplicating the global Person/WebSite identity.
+- `/favicon.svg` — ícone vetorial canônico `h.`;
+- `/icon-192.png` — ícone gerado no build;
+- `/icon-512.png` — ícone gerado no build e maskable;
+- `/apple-touch-icon.png` — ícone Apple gerado no build;
+- `/site.webmanifest` — nome, idioma, cores, categorias e ícones.
 
-## Publishing checklist
+## Crawling
 
-Before promoting a new page to production:
+`robots.txt` permite o site público e bloqueia `/temp/`.
 
-1. Unique, human-readable `<title>`.
-2. Unique meta description.
-3. Correct canonical URL.
-4. Correct robots directive.
-5. Open Graph title, description, URL and 1200×630 image.
-6. Twitter/X large-image card.
-7. Image alt text.
-8. Page included in sitemap only if indexable.
-9. No staging URL indexed.
-10. Validate the rendered HTML after deployment and verify the social preview URL returns HTTP 200 with `image/png`.
+`sitemap.xml` contém somente URLs públicas, canônicas e indexáveis. Não incluir previews, rotas temporárias, duplicadas ou administrativas.
+
+## Checklist de publicação
+
+1. Um único `<h1>` coerente com a intenção principal da página.
+2. Hierarquia `h2`/`h3` sem saltos arbitrários.
+3. `<title>` único e humano.
+4. Meta description específica e legível.
+5. Canonical absoluto e correto.
+6. Robots coerente com o ambiente.
+7. Open Graph completo.
+8. Twitter/X card completo.
+9. Imagem 1200 × 630 acessível por HTTP 200.
+10. Alt text coerente para imagem social e imagens de conteúdo.
+11. JSON-LD válido e sem entidades duplicadas.
+12. URL no sitemap apenas quando indexável.
+13. Preview/staging fora do índice.
+14. Build e HTML renderizado verificados depois do deploy.
