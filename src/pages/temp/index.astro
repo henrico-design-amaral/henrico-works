@@ -2,6 +2,7 @@
 import '../../styles/temp-preview.css';
 import '../../styles/temp-page.css';
 import '../../styles/temp-refine.css';
+import SeoHead from '../../components/SeoHead.astro';
 
 const layers = [
   {
@@ -89,15 +90,14 @@ const references = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="robots" content="noindex,nofollow" />
-  <meta name="theme-color" content="#F2EFE9" />
-  <meta name="description" content="Prévia temporária da nova experiência henrico.works." />
+  <SeoHead
+    canonical="https://henrico.works/temp/"
+    robots="noindex,nofollow,noarchive,max-image-preview:large"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script src="/scripts/temp-motion.js" defer></script>
-  <title>henrico.works — preview /temp</title>
 </head>
 <body>
 <a class="temp-skip" href="#conteudo">Ir para o conteúdo</a>
