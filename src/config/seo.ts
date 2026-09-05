@@ -8,12 +8,20 @@ export const SITE = {
   city: 'São Paulo',
   region: 'SP',
   country: 'BR',
-  title: 'henrico.works — produto, design, sistemas e IA aplicada',
+  title: 'Henrico Amaral — Product Design, UX, Sistemas e IA | henrico.works',
   description:
-    'henrico.works conecta Product Design, UX, Service Design, Design Systems, IA aplicada e operação para transformar problemas reais em sistemas digitais claros e executáveis.',
+    'Henrico Amaral conecta Product Design, UX, Service Design, Design Systems e IA aplicada para transformar problemas reais em sistemas digitais claros e executáveis.',
+  socialTitle: 'henrico.works — ideias em operação.',
+  socialDescription: 'Produto, design, sistemas digitais e IA aplicada por Henrico Amaral.',
   image: 'https://henrico.works/og/henrico-works.png',
+  imageType: 'image/png',
+  imageWidth: 1200,
+  imageHeight: 630,
   imageAlt:
-    'henrico.works — Ideias em operação. Produto, design, sistemas digitais e IA aplicada por Henrico Amaral.',
+    'henrico.works — Ideias em operação. Composição editorial abstrata em marfim, grafite e champagne.',
+  authorImage: 'https://portfolio.henrico.works/assets/img/foto.png',
+  logo: 'https://henrico.works/icon-512.png',
+  slogan: 'Pense simples. Faça melhor. Torne-se inevitável.',
   profiles: {
     linkedin: 'https://www.linkedin.com/in/henrico-amaral/',
     github: 'https://github.com/henrico-design-amaral',
