@@ -159,7 +159,7 @@
   .temp-about-photo{max-width:210px}
   .temp-about-copy>p{font-size:15px}
   .temp-about-copy .temp-about-lead{font-size:18px}
-  .temp-about-principles{grid-column:auto;grid-template-columns:1fr;padding-top:20px}
+  .temp-about-principles{grid-template-columns:1fr;padding-top:20px}
   .temp-about-principles>div,
   .temp-about-principles>div:nth-child(even),
   .temp-about-principles>div:nth-child(n+3){padding:0 0 16px;margin:0 0 16px;border-left:0}
@@ -200,4 +200,9 @@
 }
 .temp-about-section.is-visible .temp-about-head > p.temp-label::after{
   transform:scaleX(1);
+}
+
+/* Shared chapter descriptions follow the approved right-aligned pattern. */
+.temp-chapter-head>p{
+  text-align:right;
 }
