@@ -214,3 +214,9 @@
   .temp-manifesto-copy .temp-manifesto-thesis{font-size:20px}
   .temp-manifesto-copy p{font-size:16px}
 }
+
+/* Shared chapter title scale — fixed by design decision. */
+.temp-chapter-title h2,
+.temp-manifesto-statement h2{
+  font-size:clamp(48px,4.45vw,48px);
+}
