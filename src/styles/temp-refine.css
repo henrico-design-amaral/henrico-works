@@ -21,6 +21,12 @@
   gap:12px;
   margin:0 0 18px;
   color:#E5CDAA;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:12px;
+  line-height:1.35;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
 }
 .temp-about-head .temp-label::after,
 .temp-manifesto-statement .temp-label::after{
@@ -126,12 +132,14 @@
   line-height:1.5;
 }
 
-/* MANIFESTO — follows the same chapter-header contract as the other sections. */
+/* MANIFESTO — exact same chapter-header contract as sections 01–05. */
 .temp-manifesto-body{
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(360px,500px);
   gap:80px;
   align-items:end;
+  padding-bottom:52px;
+  border-bottom:1px solid rgba(248,244,238,.20);
 }
 .temp-manifesto-statement{
   min-width:0;
@@ -143,7 +151,7 @@
   margin:0;
   max-width:14ch;
   color:var(--pearl-soft);
-  font-size:clamp(48px,4.45vw,66px);
+  font-size:clamp(48px,4.45vw,48px);
   line-height:.98;
   letter-spacing:-.052em;
   font-weight:600;
@@ -165,19 +173,20 @@
   font-size:17px;
   line-height:1.62;
   letter-spacing:-.012em;
+  font-weight:400;
 }
 .temp-manifesto-copy p+p{
   margin-top:18px;
-  padding-top:18px;
-  border-top:1px solid rgba(248,244,238,.14);
+  padding-top:0;
+  border-top:0;
 }
 .temp-manifesto-copy .temp-manifesto-thesis{
-  max-width:34ch;
-  color:var(--pearl-soft);
-  font-size:22px;
-  line-height:1.28;
-  letter-spacing:-.026em;
-  font-weight:500;
+  max-width:48ch;
+  color:#D8CCC1;
+  font-size:17px;
+  line-height:1.62;
+  letter-spacing:-.012em;
+  font-weight:400;
 }
 
 @media(max-width:1023px){
@@ -203,10 +212,11 @@
     grid-template-columns:1fr;
     gap:22px;
     align-items:start;
+    padding-bottom:38px;
   }
   .temp-manifesto-statement h2{
     max-width:15ch;
-    font-size:clamp(42px,7vw,56px);
+    font-size:48px;
   }
   .temp-manifesto-copy{
     justify-self:start;
@@ -229,8 +239,8 @@
   .temp-about-principles>div:nth-child(n+3){padding:0 0 16px;margin:0 0 16px;border-left:0}
 
   .temp-manifesto-statement h2{font-size:40px}
-  .temp-manifesto-copy .temp-manifesto-thesis{font-size:20px}
-  .temp-manifesto-copy p{font-size:16px}
+  .temp-manifesto-copy p,
+  .temp-manifesto-copy .temp-manifesto-thesis{font-size:16px}
 }
 
 /* Shared chapter title scale — fixed by design decision. */
