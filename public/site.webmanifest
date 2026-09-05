@@ -1,17 +1,23 @@
 {
+  "id": "/",
   "name": "henrico.works",
   "short_name": "henrico.works",
   "description": "Produto, design, sistemas digitais e IA aplicada por Henrico Amaral.",
+  "lang": "pt-BR",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#F2EFE9",
   "theme_color": "#F2EFE9",
+  "categories": ["business", "productivity", "design"],
   "icons": [
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/icon-512.png",
@@ -22,7 +28,8 @@
     {
       "src": "/favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
