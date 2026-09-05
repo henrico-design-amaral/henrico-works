@@ -1,5 +1,6 @@
 ---
 import '../styles/operational-system-v5.css';
+import SeoHead from '../components/SeoHead.astro';
 
 const work = [
   {
@@ -41,25 +42,11 @@ const systemEvidence = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="henrico.works reúne trabalho profissional, produtos próprios e o sistema operacional que sustenta a execução de Henrico Amaral." />
-    <meta name="author" content="Henrico Amaral" />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0C0D0D" />
-    <link rel="canonical" href="https://henrico.works/" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="henrico.works — trabalho, produtos e sistema" />
-    <meta property="og:description" content="Trabalho real. Produtos próprios. Sistema por trás." />
-    <meta property="og:url" content="https://henrico.works/" />
-    <meta property="og:image" content="https://henrico.works/media/henricoops-overview.webp" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <SeoHead />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>henrico.works — trabalho, produtos e sistema</title>
   </head>
   <body class="v5-body">
     <a class="v5-skip" href="#conteudo">Ir para o conteúdo principal</a>
