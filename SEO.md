@@ -22,29 +22,33 @@ A regra é simples: conteúdo primeiro, semântica depois, metadados por último
 
 `https://henrico.works/`
 
+Esta é a experiência aprovada e canônica da henrico.works. A antiga página de preview em `/temp/` foi promovida para a raiz do domínio.
+
 Diretiva:
 
 `index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1`
 
-### Preview
+### Rota legada de preview
 
 `https://henrico.works/temp/`
 
+A rota existe apenas como compatibilidade temporária e redireciona visitantes para `https://henrico.works/`.
+
 Diretiva:
 
-`noindex,nofollow,noarchive,max-image-preview:large`
+`noindex,nofollow,noarchive`
 
-A rota de preview pode ter Open Graph para compartilhamento interno, mas nunca deve entrar no sitemap nem competir com a URL canônica.
+Ela permanece fora do sitemap e bloqueada no `robots.txt`, evitando qualquer competição com a URL canônica.
 
 ## Metadata base
 
 **Title**
 
-`henrico.works — produto, design, sistemas e IA aplicada`
+`Henrico Amaral — Product Design, UX, sistemas e IA aplicada | henrico.works`
 
 **Description**
 
-`henrico.works conecta Product Design, UX, Service Design, Design Systems, IA aplicada e operação para transformar problemas reais em sistemas digitais claros e executáveis.`
+`Henrico Amaral conecta Product Design, UX, Service Design, Design Systems, IA aplicada e operação para transformar problemas reais em sistemas digitais claros e executáveis.`
 
 Toda nova página indexável deve ter título, descrição e canonical próprios.
 
