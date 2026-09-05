@@ -1,5 +1,6 @@
 /* Surgical refinements for /temp.
- * Scope is intentionally limited to Sobre Henrico Amaral and Manifesto.
+ * Scope is intentionally limited to Sobre Henrico Amaral.
+ * Manifesto now inherits the same shared chapter structure as sections 01–05.
  * Hero and previously approved chapters are untouched here.
  */
 
@@ -13,8 +14,7 @@
   padding-bottom:26px;
   border-bottom:1px solid rgba(248,244,238,.18);
 }
-.temp-about-head .temp-label,
-.temp-manifesto-statement .temp-label{
+.temp-about-head .temp-label{
   position:relative;
   display:inline-flex;
   align-items:center;
@@ -28,8 +28,7 @@
   text-transform:uppercase;
   font-weight:600;
 }
-.temp-about-head .temp-label::after,
-.temp-manifesto-statement .temp-label::after{
+.temp-about-head .temp-label::after{
   content:"";
   width:42px;
   height:1px;
@@ -39,8 +38,7 @@
   opacity:.55;
   transition:transform 560ms var(--ease) 120ms;
 }
-.temp-about-section.is-visible .temp-about-head .temp-label::after,
-.temp-manifesto-section.is-visible .temp-manifesto-statement .temp-label::after{
+.temp-about-section.is-visible .temp-about-head .temp-label::after{
   transform:scaleX(1);
 }
 .temp-about-head h2{
@@ -132,63 +130,6 @@
   line-height:1.5;
 }
 
-/* MANIFESTO — exact same chapter-header contract as sections 01–05. */
-.temp-manifesto-body{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(360px,500px);
-  gap:80px;
-  align-items:end;
-  padding-bottom:52px;
-  border-bottom:1px solid rgba(248,244,238,.20);
-}
-.temp-manifesto-statement{
-  min-width:0;
-  min-height:0;
-  padding:0;
-  border:0;
-}
-.temp-manifesto-statement h2{
-  margin:0;
-  max-width:14ch;
-  color:var(--pearl-soft);
-  font-size:clamp(48px,4.45vw,48px);
-  line-height:.98;
-  letter-spacing:-.052em;
-  font-weight:600;
-  text-wrap:balance;
-}
-.temp-manifesto-copy{
-  display:block;
-  justify-self:end;
-  align-self:end;
-  width:100%;
-  max-width:48ch;
-  padding:0;
-}
-.temp-manifesto-copy p{
-  margin:0;
-  padding:0;
-  max-width:48ch;
-  color:#D8CCC1;
-  font-size:17px;
-  line-height:1.62;
-  letter-spacing:-.012em;
-  font-weight:400;
-}
-.temp-manifesto-copy p+p{
-  margin-top:18px;
-  padding-top:0;
-  border-top:0;
-}
-.temp-manifesto-copy .temp-manifesto-thesis{
-  max-width:48ch;
-  color:#D8CCC1;
-  font-size:17px;
-  line-height:1.62;
-  letter-spacing:-.012em;
-  font-weight:400;
-}
-
 @media(max-width:1023px){
   .temp-about-section{padding-block:68px}
 
@@ -207,21 +148,6 @@
   .temp-about-principles>div:nth-child(even),
   .temp-about-principles>div:nth-child(n+3){padding-left:0;padding-right:24px;margin-bottom:20px}
   .temp-about-principles>div:nth-child(even){padding-left:24px;border-left:1px solid rgba(248,244,238,.12)}
-
-  .temp-manifesto-body{
-    grid-template-columns:1fr;
-    gap:22px;
-    align-items:start;
-    padding-bottom:38px;
-  }
-  .temp-manifesto-statement h2{
-    max-width:15ch;
-    font-size:48px;
-  }
-  .temp-manifesto-copy{
-    justify-self:start;
-    max-width:52ch;
-  }
 }
 
 @media(max-width:767px){
@@ -237,21 +163,15 @@
   .temp-about-principles>div,
   .temp-about-principles>div:nth-child(even),
   .temp-about-principles>div:nth-child(n+3){padding:0 0 16px;margin:0 0 16px;border-left:0}
-
-  .temp-manifesto-statement h2{font-size:40px}
-  .temp-manifesto-copy p,
-  .temp-manifesto-copy .temp-manifesto-thesis{font-size:16px}
 }
 
 /* Shared chapter title scale — fixed by design decision. */
-.temp-chapter-title h2,
-.temp-manifesto-statement h2{
+.temp-chapter-title h2{
   font-size:clamp(48px,4.45vw,48px);
 }
 
-/* Final label normalization: 06/07 must behave exactly like 01–05. */
-.temp-about-head > p.temp-label,
-.temp-manifesto-statement > p.temp-label{
+/* About label keeps the exact label contract used by shared chapter headers. */
+.temp-about-head > p.temp-label{
   position:relative;
   display:inline-flex;
   align-items:center;
@@ -267,8 +187,7 @@
   letter-spacing:.12em;
   text-transform:uppercase;
 }
-.temp-about-head > p.temp-label::after,
-.temp-manifesto-statement > p.temp-label::after{
+.temp-about-head > p.temp-label::after{
   content:"";
   flex:0 0 42px;
   width:42px;
@@ -279,7 +198,6 @@
   transform-origin:left;
   transition:transform 560ms var(--ease) 120ms;
 }
-.temp-about-section.is-visible .temp-about-head > p.temp-label::after,
-.temp-manifesto-section.is-visible .temp-manifesto-statement > p.temp-label::after{
+.temp-about-section.is-visible .temp-about-head > p.temp-label::after{
   transform:scaleX(1);
 }
