@@ -1,0 +1,90 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  image?: string;
+  imageAlt?: string;
+  robots?: string;
+  themeColor?: string;
+}
+
+const {
+  title = 'henrico.works — produto, design, sistemas e IA aplicada',
+  description = 'henrico.works é a base profissional de Henrico Amaral: Product Design, UX/Service Design, Design Systems, IA aplicada, portfólio e produtos em operação.',
+  canonical = 'https://henrico.works/',
+  image = 'https://henrico.works/og/henrico-works.png',
+  imageAlt = 'henrico.works — Ideias em operação. Produto, design, sistemas digitais e IA aplicada.',
+  robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1',
+  themeColor = '#F2EFE9',
+} = Astro.props;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://henrico.works/#henrico-amaral',
+  name: 'Henrico Amaral',
+  url: 'https://henrico.works/',
+  jobTitle: 'Senior Product Designer',
+  sameAs: [
+    'https://www.linkedin.com/in/henrico-amaral/',
+    'https://github.com/henrico-design-amaral',
+  ],
+  knowsAbout: [
+    'Product Design',
+    'User Experience',
+    'Service Design',
+    'Design Systems',
+    'Artificial Intelligence',
+    'Digital Products',
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://henrico.works/#website',
+  url: 'https://henrico.works/',
+  name: 'henrico.works',
+  description,
+  inLanguage: 'pt-BR',
+  author: { '@id': 'https://henrico.works/#henrico-amaral' },
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content="Henrico Amaral" />
+<meta name="creator" content="Henrico Amaral" />
+<meta name="application-name" content="henrico.works" />
+<meta name="robots" content={robots} />
+<meta name="googlebot" content={robots} />
+<meta name="theme-color" content={themeColor} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="henrico.works" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:secure_url" content={image} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<script type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
+<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)}></script>
