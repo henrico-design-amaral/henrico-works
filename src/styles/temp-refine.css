@@ -201,3 +201,35 @@
 .temp-about-section.is-visible .temp-about-head > p.temp-label::after{
   transform:scaleX(1);
 }
+
+/* Manifesto label must use the exact same one-line contract as sections 01–06. */
+.temp-manifesto-head .temp-chapter-title > p.temp-label{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:12px;
+  width:max-content;
+  max-width:none;
+  margin:0 0 18px;
+  padding:0;
+  white-space:nowrap;
+  color:#E5CDAA;
+  font:600 12px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.temp-manifesto-head .temp-chapter-title > p.temp-label::after{
+  content:"";
+  flex:0 0 42px;
+  width:42px;
+  height:1px;
+  background:currentColor;
+  opacity:.55;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 560ms var(--ease) 120ms;
+}
+.temp-manifesto-section.is-visible .temp-manifesto-head .temp-chapter-title > p.temp-label::after{
+  transform:scaleX(1);
+}
