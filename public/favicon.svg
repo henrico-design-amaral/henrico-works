@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#17120E"/>
-  <text x="11" y="44" font-family="Inter, Arial, Helvetica, sans-serif" font-size="34" font-weight="600" letter-spacing="-2.4" fill="#C9B89F">h.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="henrico.works">
+  <rect width="64" height="64" rx="12" fill="#F2EFE9"/>
+  <text x="10" y="45" font-family="Inter, Arial, Helvetica, sans-serif" font-size="36" font-weight="600" letter-spacing="-2.8" fill="#17120E">h.</text>
 </svg>
