@@ -7,10 +7,15 @@ interface Props {
   canonical?: string;
   image?: string;
   imageAlt?: string;
+  imageType?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   robots?: string;
   themeColor?: string;
   ogType?: 'website' | 'profile' | 'article';
   pageName?: string;
+  socialTitle?: string;
+  socialDescription?: string;
 }
 
 const {
@@ -19,17 +24,24 @@ const {
   canonical = SITE.url,
   image = SITE.image,
   imageAlt = SITE.imageAlt,
+  imageType = SITE.imageType,
+  imageWidth = SITE.imageWidth,
+  imageHeight = SITE.imageHeight,
   robots = ROBOTS.public,
   themeColor = '#F2EFE9',
   ogType = 'website',
   pageName = SITE.name,
+  socialTitle = SITE.socialTitle,
+  socialDescription = SITE.socialDescription,
 } = Astro.props;
 
 const canonicalUrl = absoluteUrl(canonical);
 const imageUrl = absoluteUrl(image);
+const authorImageUrl = absoluteUrl(SITE.authorImage);
 const isIndexable = !robots.includes('noindex');
 
 const personId = `${SITE.url}#henrico-amaral`;
+const personImageId = `${SITE.url}#henrico-amaral-image`;
 const organizationId = `${SITE.url}#organization`;
 const websiteId = `${SITE.url}#website`;
 const pageId = `${canonicalUrl}#webpage`;
@@ -38,11 +50,18 @@ const servicesId = `${SITE.url}#services`;
 
 const graph = [
   {
+    '@type': 'ImageObject',
+    '@id': personImageId,
+    url: authorImageUrl,
+    contentUrl: authorImageUrl,
+    caption: `Retrato de ${SITE.author}`,
+  },
+  {
     '@type': 'Person',
     '@id': personId,
     name: SITE.author,
     url: SITE.url,
-    image: { '@id': imageId },
+    image: { '@id': personImageId },
     jobTitle: 'Senior Product Designer',
     worksFor: { '@id': organizationId },
     sameAs: [SITE.profiles.linkedin, SITE.profiles.github, SITE.profiles.portfolio],
@@ -60,8 +79,16 @@ const graph = [
     name: SITE.name,
     url: SITE.url,
     email: SITE.email,
+    description: SITE.description,
+    slogan: SITE.slogan,
     founder: { '@id': personId },
-    logo: absoluteUrl('/favicon.svg'),
+    logo: {
+      '@type': 'ImageObject',
+      url: SITE.logo,
+      contentUrl: SITE.logo,
+      width: 512,
+      height: 512,
+    },
     sameAs: [SITE.profiles.linkedin, SITE.profiles.github, SITE.profiles.portfolio],
     knowsAbout: SERVICES.map((service) => service.name),
   },
@@ -70,8 +97,9 @@ const graph = [
     '@id': imageId,
     url: imageUrl,
     contentUrl: imageUrl,
-    width: 1200,
-    height: 630,
+    encodingFormat: imageType,
+    width: imageWidth,
+    height: imageHeight,
     caption: imageAlt,
     representativeOfPage: true,
   },
@@ -97,6 +125,10 @@ const graph = [
         name: service.name,
         description: service.description,
         provider: { '@id': organizationId },
+        areaServed: {
+          '@type': 'Country',
+          name: 'Brasil',
+        },
       },
     })),
   },
@@ -142,19 +174,19 @@ const structuredData = {
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:locale" content={SITE.locale} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:title" content={socialTitle} />
+<meta property="og:description" content={socialDescription} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:secure_url" content={imageUrl} />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content={imageType} />
+<meta property="og:image:width" content={String(imageWidth)} />
+<meta property="og:image:height" content={String(imageHeight)} />
 <meta property="og:image:alt" content={imageAlt} />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:title" content={socialTitle} />
+<meta name="twitter:description" content={socialDescription} />
 <meta name="twitter:image" content={imageUrl} />
 <meta name="twitter:image:alt" content={imageAlt} />
 
