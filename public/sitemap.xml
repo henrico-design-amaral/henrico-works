@@ -9,9 +9,9 @@
     <priority>1.0</priority>
 
     <image:image>
-      <image:loc>https://henrico.works/og/henrico-works.png</image:loc>
-      <image:title>henrico.works — ideias em operação</image:title>
-      <image:caption>Identidade editorial da henrico.works para compartilhamento social.</image:caption>
+      <image:loc>https://henrico.works/og/henrico-works.jpg</image:loc>
+      <image:title>henrico.works — design, produto e estratégia</image:title>
+      <image:caption>Imagem oficial de compartilhamento da henrico.works com Henrico Amaral e a identidade editorial da marca.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://henrico.works/media/petrobras.webp</image:loc>
