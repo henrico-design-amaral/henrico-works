@@ -21,7 +21,7 @@ export const SITE = {
   imageAlt:
     'henrico.works — Design, produto e estratégia para o que importa. Henrico Amaral em uma composição editorial escura da marca.',
   authorImage: 'https://portfolio.henrico.works/assets/img/foto.png',
-  logo: 'https://henrico.works/icon-512.png',
+  logo: 'https://henrico.works/icon-512-20260905.png',
   slogan: 'Pense simples. Faça melhor. Torne-se inevitável.',
   profiles: {
     linkedin: 'https://www.linkedin.com/in/henrico-amaral/',
