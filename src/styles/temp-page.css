@@ -278,45 +278,6 @@
   line-height:1.58;
 }
 
-/* MANIFESTO */
-.temp-manifesto-body{
-  display:grid;
-  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-}
-.temp-manifesto-statement{
-  min-height:330px;
-  padding:38px 48px 34px 0;
-  border-right:1px solid rgba(248,244,238,.16);
-}
-.temp-manifesto-statement>p{
-  margin:28px 0 0;
-  max-width:13ch;
-  color:var(--pearl-soft);
-  font-size:clamp(38px,4vw,58px);
-  line-height:1.02;
-  letter-spacing:-.05em;
-  font-weight:500;
-}
-.temp-manifesto-copy{
-  display:grid;
-  align-content:start;
-  gap:0;
-  padding:38px 0 34px 48px;
-}
-.temp-manifesto-copy p{
-  margin:0;
-  padding:0 0 24px;
-  max-width:52ch;
-  color:#D8CCC1;
-  font-size:17px;
-  line-height:1.7;
-  letter-spacing:-.012em;
-}
-.temp-manifesto-copy p+p{
-  padding-top:24px;
-  border-top:1px solid rgba(248,244,238,.14);
-}
-
 /* FOOTER */
 .temp-footer-main{
   display:grid;
@@ -541,9 +502,7 @@
 .motion-ready .temp-reference-card,
 .motion-ready .temp-reference-state,
 .motion-ready .temp-about-grid>* ,
-.motion-ready .temp-about-principles>div,
-.motion-ready .temp-manifesto-statement,
-.motion-ready .temp-manifesto-copy>p{
+.motion-ready .temp-about-principles>div{
   opacity:0;
   transform:translateY(18px);
 }
@@ -552,21 +511,17 @@
 .motion-ready .is-visible .temp-reference-card,
 .motion-ready .is-visible .temp-reference-state,
 .motion-ready .is-visible .temp-about-grid>* ,
-.motion-ready .is-visible .temp-about-principles>div,
-.motion-ready .is-visible .temp-manifesto-statement,
-.motion-ready .is-visible .temp-manifesto-copy>p{
+.motion-ready .is-visible .temp-about-principles>div{
   opacity:1;
   transform:none;
   transition:opacity 520ms var(--ease),transform 520ms var(--ease);
 }
 .motion-ready .is-visible .temp-system-grid>article:nth-child(2),
 .motion-ready .is-visible .temp-reference-card:nth-child(2),
-.motion-ready .is-visible .temp-about-grid>*:nth-child(2),
-.motion-ready .is-visible .temp-manifesto-copy>p:nth-child(2){transition-delay:80ms}
+.motion-ready .is-visible .temp-about-grid>*:nth-child(2){transition-delay:80ms}
 .motion-ready .is-visible .temp-system-grid>article:nth-child(3),
 .motion-ready .is-visible .temp-reference-card:nth-child(3),
-.motion-ready .is-visible .temp-about-grid>*:nth-child(3),
-.motion-ready .is-visible .temp-manifesto-copy>p:nth-child(3){transition-delay:160ms}
+.motion-ready .is-visible .temp-about-grid>*:nth-child(3){transition-delay:160ms}
 .motion-ready .is-visible .temp-reference-card:nth-child(4){transition-delay:240ms}
 .motion-ready .is-visible .temp-reference-state{transition-delay:280ms}
 
@@ -640,11 +595,6 @@
   .temp-about-principles>div{padding-top:28px}
   .temp-about-principles>div:nth-child(n+3){padding-top:28px}
 
-  .temp-manifesto-body{grid-template-columns:1fr}
-  .temp-manifesto-statement{min-height:auto;padding:32px 0 34px;border-right:0;border-bottom:1px solid rgba(248,244,238,.16)}
-  .temp-manifesto-statement>p{max-width:15ch}
-  .temp-manifesto-copy{padding:32px 0 0}
-
   .temp-hero{background-position:62% center}
   .temp-hero::before{
     background:linear-gradient(90deg,
@@ -695,9 +645,6 @@
   }
   .temp-about-principles>div:last-child{border-bottom:0}
 
-  .temp-manifesto-statement>p{font-size:38px}
-  .temp-manifesto-copy p{font-size:16px}
-
   .temp-hero{background-position:66% center}
   .temp-hero::before{
     background:linear-gradient(180deg,
@@ -739,8 +686,6 @@
   .motion-ready .temp-reference-state,
   .motion-ready .temp-about-grid>* ,
   .motion-ready .temp-about-principles>div,
-  .motion-ready .temp-manifesto-statement,
-  .motion-ready .temp-manifesto-copy>p,
   .motion-ready .temp-footer-links .temp-footer-link,
   .motion-ready .temp-footer-bottom>*{opacity:1!important;transform:none!important}
 }
