@@ -3,14 +3,13 @@ import '../../styles/global.css';
 import '../../styles/finance-dashboard.css';
 
 const canonicalURL = new URL('/dashboard/', Astro.site);
-const authBaseURL = 'https://ep-soft-art-ac8jmjkt.neonauth.sa-east-1.aws.neon.tech/henrico_finance/auth';
 ---
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Painel financeiro pessoal privado de Henrico." />
+  <meta name="description" content="Painel financeiro pessoal de Henrico." />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="theme-color" content="#F8F4EE" />
   <link rel="canonical" href={canonicalURL} />
@@ -25,7 +24,7 @@ const authBaseURL = 'https://ep-soft-art-ac8jmjkt.neonauth.sa-east-1.aws.neon.te
       <a class="finance-brand" href="/" aria-label="Voltar para henrico.works">henrico.works</a>
       <div class="sync-state" aria-label="Estado do painel">
         <span class="sync-dot" aria-hidden="true"></span>
-        Financeiro pessoal · acesso privado
+        Financeiro pessoal · acesso direto
       </div>
     </div>
   </header>
@@ -33,9 +32,9 @@ const authBaseURL = 'https://ep-soft-art-ac8jmjkt.neonauth.sa-east-1.aws.neon.te
   <main id="main-content" class="finance-shell private-shell">
     <section class="finance-hero private-hero" aria-labelledby="finance-title">
       <div>
-        <p class="eyebrow">Financeiro pessoal / privado</p>
+        <p class="eyebrow">Financeiro pessoal</p>
         <h1 id="finance-title">Organizar a casa primeiro.</h1>
-        <p class="lead">O painel financeiro fica separado do MotoristaOPS e usa uma base própria. Nenhum saldo, extrato ou dívida é embutido no HTML público.</p>
+        <p class="lead">Este painel acompanha caixa, dívidas, apoio familiar, transferências próprias e receita de trabalho sem misturar a operação do MotoristaOPS.</p>
       </div>
       <aside class="hero-aside">
         <p class="meta-label">Regra atual</p>
@@ -44,14 +43,11 @@ const authBaseURL = 'https://ep-soft-art-ac8jmjkt.neonauth.sa-east-1.aws.neon.te
       </aside>
     </section>
 
-    <section class="access-grid" aria-label="Acesso ao financeiro">
+    <section class="access-grid" aria-label="Estado do financeiro">
       <article class="access-card panel">
         <p class="eyebrow">Acesso</p>
-        <h2>Entre com sua conta Google.</h2>
-        <p class="access-copy">O login é gerenciado pelo Neon Auth. Esta página não armazena senha, token bancário ou chave do Banco MCP no navegador.</p>
-        <button id="google-login" class="primary-action" type="button">Entrar com Google</button>
-        <button id="sign-out" class="secondary-action" type="button" hidden>Sair</button>
-        <p id="auth-status" class="auth-status" role="status" aria-live="polite">Verificando sessão…</p>
+        <h2>Direto, sem login.</h2>
+        <p class="access-copy">Nesta fase o dashboard abre diretamente. Credenciais do Banco MCP, tokens e chaves do banco de dados continuam restritos ao backend e não são enviados ao navegador.</p>
       </article>
 
       <article class="access-card panel">
@@ -66,10 +62,10 @@ const authBaseURL = 'https://ep-soft-art-ac8jmjkt.neonauth.sa-east-1.aws.neon.te
       </article>
     </section>
 
-    <section id="private-content" class="section private-content" hidden aria-labelledby="private-title">
+    <section id="finance-content" class="section private-content" aria-labelledby="finance-content-title">
       <div class="section-head">
-        <div><p class="eyebrow">Sessão autenticada</p><h2 id="private-title">Acesso liberado.</h2></div>
-        <p>O próximo passo é vincular esta sessão às permissões do banco e à sincronização automática do Banco MCP.</p>
+        <div><p class="eyebrow">Base financeira</p><h2 id="finance-content-title">Estrutura ativa.</h2></div>
+        <p>O próximo passo é alimentar o painel com a base henrico-finance e automatizar a sincronização do Banco MCP.</p>
       </div>
       <div class="rules-grid">
         <article class="rule-card"><p class="table-kicker">Classificação</p><h3>Apoio familiar</h3><p>Entradas familiares permanecem separadas de receita de trabalho.</p></article>
@@ -81,62 +77,7 @@ const authBaseURL = 'https://ep-soft-art-ac8jmjkt.neonauth.sa-east-1.aws.neon.te
   </main>
 
   <footer class="finance-footer">
-    <div class="finance-shell">henrico.works / financeiro pessoal · noindex · dados sensíveis fora do HTML público</div>
+    <div class="finance-shell">henrico.works / financeiro pessoal · noindex · acesso direto nesta fase</div>
   </footer>
-
-  <script type="module" define:vars={{ authBaseURL }}>
-    import { createAuthClient } from 'https://esm.sh/better-auth@1.3.8/client';
-
-    const auth = createAuthClient({ baseURL: authBaseURL });
-    const loginButton = document.querySelector('#google-login');
-    const logoutButton = document.querySelector('#sign-out');
-    const status = document.querySelector('#auth-status');
-    const privateContent = document.querySelector('#private-content');
-    const dashboardURL = new URL('/dashboard/', window.location.origin).toString();
-
-    const setSignedOut = () => {
-      loginButton.hidden = false;
-      logoutButton.hidden = true;
-      privateContent.hidden = true;
-      status.textContent = 'Sessão privada não iniciada.';
-    };
-
-    const setSignedIn = (session) => {
-      loginButton.hidden = true;
-      logoutButton.hidden = false;
-      privateContent.hidden = false;
-      const name = session?.user?.name || session?.user?.email || 'usuário autenticado';
-      status.textContent = `Sessão ativa: ${name}.`;
-    };
-
-    async function refreshSession() {
-      try {
-        const { data } = await auth.getSession();
-        if (data?.user) setSignedIn(data);
-        else setSignedOut();
-      } catch {
-        setSignedOut();
-        status.textContent = 'Não foi possível validar a sessão agora.';
-      }
-    }
-
-    loginButton?.addEventListener('click', async () => {
-      status.textContent = 'Abrindo autenticação Google…';
-      const { error } = await auth.signIn.social({
-        provider: 'google',
-        callbackURL: dashboardURL,
-        newUserCallbackURL: dashboardURL,
-        errorCallbackURL: dashboardURL,
-      });
-      if (error) status.textContent = 'Falha ao iniciar o login. Tente novamente.';
-    });
-
-    logoutButton?.addEventListener('click', async () => {
-      await auth.signOut();
-      setSignedOut();
-    });
-
-    refreshSession();
-  </script>
 </body>
 </html>
