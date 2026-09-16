@@ -1,0 +1,38 @@
+---
+import { snapshotMeta } from '../../data/financeSnapshot';
+---
+<section class="fd-section" id="movimentacoes" aria-labelledby="transactions-title">
+  <div class="fd-section-head">
+    <div>
+      <p class="fd-eyebrow">Contas e movimentações</p>
+      <h2 id="transactions-title">O extrato precisa virar informação.</h2>
+    </div>
+    <p>Nenhuma transação foi gravada no henrico-finance ainda. O módulo já está pronto para receber contas, cartão, faturas e lançamentos assim que a ingestão do Banco MCP estiver ativa.</p>
+  </div>
+
+  <div class="fd-transactions-grid">
+    <article class="fd-panel fd-account-card">
+      <div class="fd-panel-head">
+        <div><p class="fd-eyebrow">Contas</p><h3>Fontes esperadas</h3></div>
+        <span class="fd-badge fd-badge-warn">sincronização pendente</span>
+      </div>
+      <div class="fd-account-list">
+        <div><span>Nubank</span><strong>Conta principal</strong></div>
+        <div><span>C6</span><strong>Transferências próprias / apoio familiar</strong></div>
+        <div><span>Cartões</span><strong>Faturas e compras</strong></div>
+      </div>
+      <p class="fd-note">{snapshotMeta.bankStatus}</p>
+    </article>
+
+    <article class="fd-panel fd-empty-ledger">
+      <div class="fd-panel-head">
+        <div><p class="fd-eyebrow">Movimentações recentes</p><h3>Últimos lançamentos</h3></div>
+        <span class="fd-badge">0 registros</span>
+      </div>
+      <div class="fd-empty-state">
+        <strong>A primeira sincronização ainda não aconteceu.</strong>
+        <p>Quando entrar, cada lançamento terá data, descrição, conta, categoria, tipo, valor e regra de classificação. Transferências internas não serão somadas como renda.</p>
+      </div>
+    </article>
+  </div>
+</section>
