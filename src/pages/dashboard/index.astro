@@ -5,6 +5,7 @@ import '../../styles/finance-control.css';
 import '../../styles/finance-dashboard-kpi-fix.css';
 import FinanceKpis from '../../components/finance/FinanceKpis.astro';
 import FinanceCashflow from '../../components/finance/FinanceCashflow.astro';
+import FinanceCreditCard from '../../components/finance/FinanceCreditCard.astro';
 import FinanceDebts from '../../components/finance/FinanceDebts.astro';
 import FinancePlan from '../../components/finance/FinancePlan.astro';
 import FinanceControl from '../../components/finance/FinanceControl.astro';
@@ -25,7 +26,7 @@ const updatedLabel = bankReady && bankSnapshot.generatedAt
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Dashboard financeiro pessoal de Henrico: fluxo de caixa, dívidas, planejamento e educação financeira." />
+  <meta name="description" content="Dashboard financeiro pessoal de Henrico: fluxo de caixa, cartão de crédito, dívidas, planejamento e educação financeira." />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="theme-color" content="#F8F4EE" />
   <link rel="canonical" href={canonicalURL} />
@@ -41,6 +42,7 @@ const updatedLabel = bankReady && bankSnapshot.generatedAt
       <nav class="fd-nav" aria-label="Navegação do financeiro">
         <a href="#visao-geral">Visão geral</a>
         <a href="#fluxo">Fluxo</a>
+        <a href="#cartao">Cartão</a>
         <a href="#dividas">Dívidas</a>
         <a href="#plano">Plano</a>
         <a href="#controle">Controle</a>
@@ -59,7 +61,7 @@ const updatedLabel = bankReady && bankSnapshot.generatedAt
       <div class="fd-hero-copy">
         <p class="fd-eyebrow">Financeiro pessoal · acesso direto</p>
         <h1 id="finance-title">Seu dinheiro, sem adivinhação.</h1>
-        <p class="fd-hero-lead">Entradas, saídas, dívidas, caixa livre, prioridades e evolução financeira em um único lugar. O objetivo é simples: entender o que acontece com cada real antes de tomar a próxima decisão grande.</p>
+        <p class="fd-hero-lead">Entradas, saídas, cartão, dívidas, caixa livre, prioridades e evolução financeira em um único lugar. O objetivo é simples: entender o que acontece com cada real antes de tomar a próxima decisão grande.</p>
         <div class="fd-hero-meta">
           <span><b>{debtSummary.records}</b> registros de dívida</span>
           <span><b>{brl(debtSummary.knownOfferTotal)}</b> em ofertas conhecidas</span>
@@ -69,7 +71,7 @@ const updatedLabel = bankReady && bankSnapshot.generatedAt
       <aside class="fd-hero-aside">
         <p class="fd-eyebrow">Regra atual</p>
         <strong>Dívida antes do carro.</strong>
-        <p>Primeiro organizar fluxo, estabilizar despesas, quitar pendências e construir margem. Depois voltamos à decisão do próximo veículo com números reais.</p>
+        <p>Primeiro organizar fluxo, estabilizar despesas, cartão e compromissos recorrentes, quitar pendências e construir margem. Depois voltamos à decisão do próximo veículo com números reais.</p>
         <div class="fd-hero-status">
           <span>Base financeira</span><b>ativa</b>
           <span>Transações</span><b>{bankReady ? 'sincronizadas' : 'pendentes'}</b>
@@ -80,6 +82,7 @@ const updatedLabel = bankReady && bankSnapshot.generatedAt
 
     <FinanceKpis />
     <FinanceCashflow />
+    <FinanceCreditCard />
     <FinanceDebts />
     <FinancePlan />
     <FinanceControl />
