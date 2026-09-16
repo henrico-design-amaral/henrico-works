@@ -1,5 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {
+  categoryFromMcp,
+  flattenSearchText,
+  matchPersonalRule,
+  normalizeRuleText,
+} from './finance-rules.mjs';
 
 const apiKey = process.env.MCP_AI_API_KEY?.trim();
 const outputPath = path.resolve('src/data/bankSnapshot.generated.json');
@@ -148,38 +154,123 @@ function daysAgoString(days) {
   return `${year}-${month}-${day}`;
 }
 
-const norm = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+const norm = normalizeRuleText;
 
-function classifyTransaction(transaction, accountName) {
+function merchantFallback(haystack) {
+  if (['POSTO', 'SHELL', 'IPIRANGA', 'PETROBRAS', 'ALE COMBUSTIVEIS', 'COMBUST'].some((k) => haystack.includes(k))) {
+    return { category: 'Combustível', subcategory: 'Abastecimento' };
+  }
+  if (['IFOOD', 'RESTAUR', 'LANCH', 'PADARIA', 'MERCADO', 'SUPERMERC'].some((k) => haystack.includes(k))) {
+    return { category: 'Alimentação' };
+  }
+  if (['ENEL', 'SABESP', 'ALUGUEL', 'CONDOMINIO', 'VIVO', 'CLARO', 'TIM ', 'INTERNET'].some((k) => haystack.includes(k))) {
+    return { category: 'Moradia' };
+  }
+  if (['FARM', 'DROGA', 'HOSP', 'CLINIC', 'MEDIC', 'LABORATOR', 'ACADEMIA'].some((k) => haystack.includes(k))) {
+    return { category: 'Saúde' };
+  }
+  if (['ESTACION', 'PEDAGIO', 'SEM PARAR', 'CONECTCAR', 'UBER TRIP', '99POP'].some((k) => haystack.includes(k))) {
+    return { category: 'Mobilidade' };
+  }
+  if (['SERASA', 'ACORDO', 'NEGOCIACAO', 'CREDITAS', 'SAFRA', 'FATURY', 'ARC4'].some((k) => haystack.includes(k))) {
+    return { category: 'Dívidas' };
+  }
+  return null;
+}
+
+function classifyTransaction(transaction, accountName, rawSearchText = '') {
   const haystack = norm([
     transaction.description,
     transaction.merchant,
     transaction.counterparty,
     transaction.categoryRaw,
     accountName,
+    rawSearchText,
   ].filter(Boolean).join(' '));
 
+  const personal = matchPersonalRule(transaction, haystack);
+  const providerCategory = categoryFromMcp(transaction.categoryRaw);
   const familySupport = haystack.includes('MARIA DO CARMO');
-  const internalTransfer =
-    haystack.includes('TRANSFER') && ['C6', 'NUBANK'].some((keyword) => haystack.includes(keyword));
+  const explicitInternal =
+    (haystack.includes('TRANSFER') || haystack.includes('PIX')) &&
+    ['C6', 'NUBANK'].some((keyword) => haystack.includes(keyword));
 
-  const workIncome =
-    transaction.direction === 'credit' &&
-    ['UBER', '99 TECNOLOGIA', '99APP', 'MOTORISTAOPS', 'PAGAMENTO UBER'].some((keyword) => haystack.includes(keyword));
+  const directWorkSource = [
+    ['UBER', ['UBER DO BRASIL', 'PAGAMENTO UBER', 'UBER TECNOLOGIA']],
+    ['99', ['99 TECNOLOGIA', '99APP', '99 PAY', '99PAY']],
+    ['MotoristaOPS', ['MOTORISTAOPS']],
+  ].find(([, keys]) => transaction.direction === 'credit' && keys.some((key) => haystack.includes(key)));
+
+  const workIncome = Boolean(personal?.workIncome || directWorkSource);
+  const workSource = personal?.workSource || directWorkSource?.[0] || '';
+  const assetTransfer = Boolean(personal?.assetTransfer || providerCategory?.assetTransfer);
+  const cardPayment = Boolean(
+    personal?.cardPayment ||
+    providerCategory?.cardPayment ||
+    ['PAGAMENTO DE FATURA', 'PAGAMENTO FATURA', 'CREDIT CARD PAYMENT', 'CARD PAYMENT'].some((key) => haystack.includes(key))
+  );
 
   let category = 'Outros';
-  if (internalTransfer) category = 'Transferência interna';
-  else if (familySupport) category = 'Apoio familiar';
-  else if (workIncome) category = 'Receita de trabalho';
-  else if (['POSTO', 'SHELL', 'IPIRANGA', 'PETROBRAS', 'ALE COMBUSTIVEIS', 'COMBUST'].some((k) => haystack.includes(k))) category = 'Combustível';
-  else if (['IFOOD', 'RESTAUR', 'LANCH', 'PADARIA', 'MERCADO', 'SUPERMERC'].some((k) => haystack.includes(k))) category = 'Alimentação';
-  else if (['ENEL', 'SABESP', 'ALUGUEL', 'CONDOMINIO', 'VIVO', 'CLARO', 'TIM ', 'INTERNET'].some((k) => haystack.includes(k))) category = 'Casa';
-  else if (['FARM', 'DROGA', 'HOSP', 'CLINIC', 'MEDIC', 'LABORATOR', 'ACADEMIA'].some((k) => haystack.includes(k))) category = 'Saúde';
-  else if (['ESTACION', 'PEDAGIO', 'SEM PARAR', 'CONECTCAR', 'UBER TRIP', '99POP'].some((k) => haystack.includes(k))) category = 'Mobilidade';
-  else if (['SERASA', 'ACORDO', 'NEGOCIACAO', 'CREDITAS', 'SAFRA', 'FATURY', 'ARC4'].some((k) => haystack.includes(k))) category = 'Dívidas';
-  else if (transaction.direction === 'credit') category = 'Outras entradas';
+  let subcategory = '';
+  let confidence = 'fallback';
+  let classificationSource = 'fallback';
 
-  return { familySupport, internalTransfer, workIncome, category };
+  if (explicitInternal) {
+    category = 'Transferência interna';
+    subcategory = 'Entre contas próprias';
+    confidence = 'high';
+    classificationSource = 'explicit-transfer';
+  } else if (familySupport) {
+    category = 'Apoio familiar';
+    confidence = 'confirmed';
+    classificationSource = 'family-rule';
+  } else if (personal) {
+    category = personal.category;
+    subcategory = personal.subcategory || '';
+    confidence = personal.confidence || 'confirmed';
+    classificationSource = personal.classificationSource;
+  } else if (workIncome) {
+    category = 'Receita de trabalho';
+    subcategory = workSource;
+    confidence = 'high';
+    classificationSource = 'work-source';
+  } else if (providerCategory) {
+    category = providerCategory.category;
+    subcategory = providerCategory.subcategory || '';
+    confidence = providerCategory.confidence || 'provider';
+    classificationSource = providerCategory.classificationSource;
+  } else {
+    const fallback = merchantFallback(haystack);
+    if (fallback) {
+      category = fallback.category;
+      subcategory = fallback.subcategory || '';
+      confidence = 'medium';
+      classificationSource = 'merchant-fallback';
+    } else if (transaction.direction === 'credit') {
+      category = 'Outras entradas';
+      classificationSource = 'unclassified-credit';
+    }
+  }
+
+  if (cardPayment) {
+    category = 'Pagamento de cartão';
+    subcategory = 'Fatura';
+    confidence = providerCategory ? 'provider' : 'high';
+    classificationSource = providerCategory?.classificationSource || 'card-payment-rule';
+  }
+
+  return {
+    familySupport,
+    internalTransfer: explicitInternal,
+    assetTransfer,
+    workIncome,
+    workSource,
+    cardPayment,
+    category,
+    subcategory,
+    confidence,
+    classificationSource,
+  };
 }
 
 function normalizeConnection(raw) {
@@ -221,6 +312,8 @@ function normalizeTransaction(raw, account) {
   const merchant = textFrom(raw.merchant_name, raw.merchantName, raw.merchant);
   const counterparty = textFrom(raw.counterparty_name, raw.counterpartyName, raw.counterparty);
   const date = isoDate(raw.date ?? raw.occurred_at ?? raw.occurredAt ?? raw.timestamp ?? raw.datetime ?? raw.purchaseDate);
+  const categoryRaw = flattenSearchText(raw.category ?? raw.category_name ?? raw.categoryName ?? raw.categories ?? '');
+  const rawSearchText = flattenSearchText(raw);
   const transaction = {
     id: textFrom(raw.transaction_id, raw.id, raw.external_id, raw.externalId),
     date,
@@ -229,11 +322,58 @@ function normalizeTransaction(raw, account) {
     counterparty,
     amount,
     direction,
-    categoryRaw: textFrom(raw.category, raw.category_name, raw.categoryName),
+    categoryRaw,
     accountId: account.id,
     account: `${account.institution} · ${account.name}`,
+    accountType: account.type,
+    institution: account.institution,
+    rawSearchText,
   };
-  return { ...transaction, ...classifyTransaction(transaction, account.name) };
+  return { ...transaction, ...classifyTransaction(transaction, account.name, rawSearchText) };
+}
+
+function isTransferLike(item) {
+  const text = norm(`${item.description} ${item.merchant} ${item.counterparty} ${item.categoryRaw}`);
+  return text.includes('TRANSFER') || text.includes('PIX');
+}
+
+function reconcileInternalTransfers(transactions) {
+  const bank = transactions.filter((item) => item.accountType === 'BANK');
+  const debits = bank.filter((item) => item.direction === 'debit' && !item.internalTransfer && !item.assetTransfer && isTransferLike(item));
+  const credits = bank.filter((item) => item.direction === 'credit' && !item.internalTransfer && !item.assetTransfer && isTransferLike(item));
+  const used = new Set();
+
+  for (const credit of credits) {
+    const creditTime = new Date(credit.date || 0).getTime();
+    let best = null;
+    let bestDelta = Number.POSITIVE_INFINITY;
+    for (const debit of debits) {
+      if (used.has(debit)) continue;
+      if (debit.accountId === credit.accountId) continue;
+      if (Math.abs(debit.amount - credit.amount) > 0.01) continue;
+      const debitTime = new Date(debit.date || 0).getTime();
+      const delta = Math.abs(creditTime - debitTime);
+      if (delta > 36 * 60 * 60 * 1000) continue;
+      if (delta < bestDelta) {
+        best = debit;
+        bestDelta = delta;
+      }
+    }
+    if (!best) continue;
+    used.add(best);
+    for (const item of [credit, best]) {
+      item.internalTransfer = true;
+      item.assetTransfer = false;
+      item.familySupport = false;
+      item.workIncome = false;
+      item.workSource = '';
+      item.category = 'Transferência interna';
+      item.subcategory = 'Entre contas próprias';
+      item.confidence = 'high';
+      item.classificationSource = 'cross-account-reconciliation';
+    }
+  }
+  return transactions;
 }
 
 function isCurrentMonth(iso) {
@@ -367,27 +507,43 @@ async function main() {
     await sleep(550);
   }
 
+  reconcileInternalTransfers(transactions);
   transactions.sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime());
   const month = transactions.filter((item) => isCurrentMonth(item.date));
+  const bankMonth = month.filter((item) => item.accountType === 'BANK');
 
-  const monthInflows = aggregate(month, (item) => item.direction === 'credit' && !item.internalTransfer);
-  const monthOutflows = aggregate(month, (item) => item.direction === 'debit' && !item.internalTransfer);
-  const workIncome = aggregate(month, (item) => item.direction === 'credit' && item.workIncome);
-  const familySupport = aggregate(month, (item) => item.direction === 'credit' && item.familySupport);
-  const internalTransfers = aggregate(month, (item) => item.internalTransfer);
+  const monthInflows = aggregate(bankMonth, (item) => item.direction === 'credit' && !item.internalTransfer && !item.assetTransfer);
+  const monthOutflows = aggregate(bankMonth, (item) => item.direction === 'debit' && !item.internalTransfer && !item.assetTransfer);
+  const workIncome = aggregate(bankMonth, (item) => item.direction === 'credit' && item.workIncome && !item.internalTransfer && !item.assetTransfer);
+  const familySupport = aggregate(bankMonth, (item) => item.direction === 'credit' && item.familySupport && !item.internalTransfer && !item.assetTransfer);
+  const internalTransfers = aggregate(bankMonth, (item) => item.direction === 'credit' && item.internalTransfer);
+  const reserveContributions = aggregate(bankMonth, (item) => item.direction === 'debit' && item.assetTransfer && item.category === 'Reserva');
   const bankBalanceTotal = accounts.filter((account) => account.type === 'BANK').reduce((sum, account) => sum + account.balance, 0);
 
   const incomeMap = new Map([
     ['Receita de trabalho', workIncome],
     ['Apoio familiar', familySupport],
-    ['Outras entradas', aggregate(month, (item) => item.direction === 'credit' && !item.internalTransfer && !item.workIncome && !item.familySupport)],
+    ['Outras entradas', aggregate(bankMonth, (item) => item.direction === 'credit' && !item.internalTransfer && !item.assetTransfer && !item.workIncome && !item.familySupport)],
     ['Transferências próprias', internalTransfers],
   ]);
 
+  // Consumo: despesas debitadas diretamente da conta + compras no cartão.
+  // Transferências entre contas, aportes em patrimônio e pagamento de fatura não entram novamente no consumo.
+  const spendingTransactions = month.filter((item) => {
+    if (item.internalTransfer || item.assetTransfer) return false;
+    if (item.direction !== 'debit') return false;
+    if (item.accountType === 'CREDIT') return true;
+    return !item.cardPayment;
+  });
+
   const expenseMap = new Map();
-  for (const item of month.filter((row) => row.direction === 'debit' && !row.internalTransfer)) {
+  for (const item of spendingTransactions) {
     expenseMap.set(item.category, (expenseMap.get(item.category) || 0) + item.amount);
   }
+  const spendingTotal = spendingTransactions.reduce((sum, item) => sum + item.amount, 0);
+  const unclassifiedExpenses = spendingTransactions
+    .filter((item) => item.category === 'Outros')
+    .reduce((sum, item) => sum + item.amount, 0);
 
   const snapshot = {
     status: 'ok',
@@ -404,20 +560,30 @@ async function main() {
       workIncome,
       familySupport,
       internalTransfers,
+      reserveContributions,
+      spendingTotal,
+      unclassifiedExpenses,
     },
     incomeBySource: [...incomeMap.entries()].map(([label, value]) => ({ label, value })),
     expensesByCategory: [...expenseMap.entries()]
       .map(([label, value]) => ({ label, value }))
       .sort((a, b) => b.value - a.value),
     accounts: accounts.map(({ id, itemId, ...safe }) => safe),
-    transactionsRecent: transactions.slice(0, 80).map((item) => ({
+    transactionsRecent: transactions.slice(0, 120).map((item) => ({
       date: item.date,
       description: item.description,
       merchant: item.merchant || item.counterparty || '',
       amount: item.amount,
       direction: item.direction,
       category: item.category,
+      subcategory: item.subcategory,
+      confidence: item.confidence,
+      classificationSource: item.classificationSource,
+      workSource: item.workSource,
+      cardPayment: item.cardPayment,
+      assetTransfer: item.assetTransfer,
       account: item.account,
+      accountType: item.accountType,
       internalTransfer: item.internalTransfer,
       familySupport: item.familySupport,
       workIncome: item.workIncome,

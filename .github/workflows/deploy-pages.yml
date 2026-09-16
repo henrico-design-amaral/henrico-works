@@ -40,6 +40,12 @@ jobs:
           MCP_AI_API_KEY: ${{ secrets.MCP_AI_API_KEY }}
         run: node scripts/sync-banco-mcp.mjs
 
+      - name: Sync investments and emergency reserve
+        continue-on-error: true
+        env:
+          MCP_AI_API_KEY: ${{ secrets.MCP_AI_API_KEY }}
+        run: node scripts/sync-banco-mcp-investments.mjs
+
       - name: Persist finance snapshot for Hostinger
         shell: bash
         run: |

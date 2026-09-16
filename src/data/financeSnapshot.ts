@@ -13,10 +13,10 @@ export type DebtItem = {
 };
 
 export const snapshotMeta = {
-  updatedAt: '15/09/2026',
-  source: 'Neon henrico-finance + ofertas Serasa anexadas',
-  transactionSync: 'pending' as const,
-  bankStatus: 'Banco MCP conectado pelo usuário; ingestão automática ainda não ativa neste dashboard.'
+  updatedAt: '16/09/2026',
+  source: 'Banco MCP/Open Finance + Neon henrico-finance + ofertas Serasa anexadas',
+  transactionSync: 'active' as const,
+  bankStatus: 'Banco MCP ativo com Nubank e C6; snapshot financeiro sincronizado automaticamente.'
 };
 
 export const debtSummary = {
@@ -64,11 +64,14 @@ export const moneyInChannels = [
 ];
 
 export const moneyOutCategories = [
-  { label: 'Casa', value: null },
+  { label: 'Moradia', value: null },
   { label: 'Combustível', value: null },
   { label: 'Alimentação', value: null },
   { label: 'Saúde', value: null },
   { label: 'Mobilidade', value: null },
+  { label: 'Veículo / operação', value: null },
+  { label: 'Assinaturas', value: null },
+  { label: 'Cuidados pessoais', value: null },
   { label: 'Dívidas', value: null },
   { label: 'Outros', value: null }
 ];
@@ -76,23 +79,23 @@ export const moneyOutCategories = [
 export const financialRules = [
   { title: 'Renda não é movimentação', text: 'Transferência entre contas próprias não aumenta patrimônio e não pode inflar a receita.' },
   { title: 'Apoio familiar fica separado', text: 'Ajuda da família entra no caixa, mas não é confundida com renda gerada pelo trabalho.' },
-  { title: 'Dívida usa caixa livre', text: 'Pagamento de acordo deve sair do excedente real depois das obrigações correntes, não de novo crédito caro.' },
-  { title: 'Reserva vem com disciplina', text: 'Assim que o fluxo estabilizar, a reserva de emergência passa a receber aporte recorrente e separado.' },
+  { title: 'Reserva não é gasto', text: 'Aporte na reserva de emergência é transferência para patrimônio. Meta inicial: R$ 3.000, com R$ 30–50 por dia conforme o resultado do trabalho.' },
+  { title: 'Dívida usa caixa livre', text: 'Pagamento de acordo deve sair do excedente real depois das obrigações correntes e do aporte mínimo da reserva, não de novo crédito caro.' },
   { title: 'Carro só volta ao plano depois', text: 'A decisão do próximo veículo permanece pausada até a casa financeira estar organizada.' }
 ];
 
 export const actionPlan = [
   { step: '01', title: 'Fechar o inventário', text: 'Confirmar ARC4, Safra, Fatury e a quitação integral das 10 dívidas agrupadas pela Creditas.' },
-  { step: '02', title: 'Ativar o fluxo bancário', text: 'Trazer contas, cartão e transações do Banco MCP para classificar entradas, despesas e transferências próprias.' },
-  { step: '03', title: 'Definir caixa livre real', text: 'Separar renda do trabalho, apoio familiar, despesas essenciais e compromissos para saber quanto pode ir para dívidas.' },
+  { step: '02', title: 'Classificar o fluxo bancário', text: 'Usar categorias do Banco MCP e regras pessoais para reduzir “Outros”, identificar recorrências e separar consumo de transferência.' },
+  { step: '03', title: 'Definir caixa livre real', text: 'Separar renda do trabalho, apoio familiar, despesas essenciais, reserva e compromissos para saber quanto pode ir para dívidas.' },
   { step: '04', title: 'Executar a quitação', text: 'Escolher entre limpar negativação primeiro ou capturar os melhores descontos, sem comprometer despesas correntes.' },
-  { step: '05', title: 'Construir reserva', text: 'Depois da estabilização, iniciar a reserva de emergência com aportes recorrentes e mensuráveis.' }
+  { step: '05', title: 'Consolidar a reserva', text: 'Manter aportes diários de R$ 30–50 até completar a primeira etapa de R$ 3.000, acompanhando saldo e consistência no dashboard.' }
 ];
 
 export const healthChecks = [
   { label: 'Inventário de dívidas', status: 'parcial', detail: '13 registros; 4 blocos ainda precisam de validação.' },
-  { label: 'Fluxo bancário', status: 'pendente', detail: 'Banco MCP conectado, mas ainda sem ingestão no dashboard.' },
-  { label: 'Orçamento mensal', status: 'pendente', detail: 'Será calculado após a primeira sincronização de transações.' },
-  { label: 'Reserva de emergência', status: 'próxima fase', detail: 'Entrará no plano depois da estabilização do caixa e das dívidas.' },
+  { label: 'Fluxo bancário', status: 'ativo', detail: 'Nubank e C6 sincronizados pelo Banco MCP/Open Finance.' },
+  { label: 'Orçamento mensal', status: 'ativo', detail: 'Entradas, saídas e categorias já alimentam o dashboard; classificação está em refinamento.' },
+  { label: 'Reserva de emergência', status: 'ativa', detail: 'Meta inicial R$ 3.000; aportes-alvo de R$ 30–50 por dia conforme o resultado diário.' },
   { label: 'Compra do carro', status: 'pausada', detail: 'Mantida fora do plano até a estrutura financeira melhorar.' }
 ];
