@@ -1,15 +1,23 @@
 ---
 import { debtSummary } from '../../data/financeSnapshot';
+import bankSnapshot from '../../data/bankSnapshot.generated.json';
+
 const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+const bankReady = bankSnapshot.status === 'ok';
+const s = bankSnapshot.summary;
+const expenses = new Map((bankSnapshot.expensesByCategory || []).map((item) => [item.label, item.value]));
+const expense = (label: string) => Number(expenses.get(label) || 0);
+const essentialExpenses = expense('Casa') + expense('Alimentação') + expense('Saúde');
+const vehicleExpenses = expense('Combustível') + expense('Mobilidade');
 
 const budgetBuckets = [
-  { label: 'Receita de trabalho', detail: 'Uber, 99, particular e outros serviços' },
-  { label: 'Apoio familiar', detail: 'entra no caixa, separado da renda de trabalho' },
-  { label: 'Despesas essenciais', detail: 'casa, alimentação, saúde e compromissos fixos' },
-  { label: 'Veículo / operação', detail: 'combustível, manutenção e despesas ligadas ao trabalho' },
-  { label: 'Dívidas', detail: 'acordos e pagamentos efetivamente realizados' },
-  { label: 'Reserva', detail: 'aporte recorrente após estabilização do caixa' },
-  { label: 'Caixa livre', detail: 'o que sobra depois de tudo acima' }
+  { label: 'Receita de trabalho', detail: 'Uber, 99, particular e outros serviços', value: bankReady ? s.workIncome : null },
+  { label: 'Apoio familiar', detail: 'entra no caixa, separado da renda de trabalho', value: bankReady ? s.familySupport : null },
+  { label: 'Despesas essenciais', detail: 'casa, alimentação e saúde já classificadas', value: bankReady ? essentialExpenses : null },
+  { label: 'Veículo / operação', detail: 'combustível e mobilidade já identificados', value: bankReady ? vehicleExpenses : null },
+  { label: 'Dívidas', detail: 'pagamentos identificados no extrato', value: bankReady ? expense('Dívidas') : null },
+  { label: 'Reserva', detail: 'aporte recorrente após estabilização do caixa', value: null },
+  { label: 'Caixa livre seguro', detail: 'será calculado após separar contas futuras e compromissos', value: null }
 ];
 
 const alerts = [
@@ -17,7 +25,9 @@ const alerts = [
   ['Creditas', 'Confirmar se R$ 3.421,79 encerra integralmente as 10 dívidas agrupadas.'],
   ['Banco Safra', 'Falta valor original, desconto e condição detalhada da oferta.'],
   ['Fatury', 'Abrir as 9 ofertas e cadastrar cada contrato separadamente.'],
-  ['Banco MCP', 'Primeira ingestão ainda não ocorreu; fluxo de caixa permanece sem histórico bancário.']
+  bankReady
+    ? ['Classificação do extrato', `${brl(expense('Outros'))} das saídas ainda estão em “Outros”. Precisamos revisar categorias antes de transformar o resultado do mês em caixa livre para dívidas.`]
+    : ['Banco MCP', 'Primeira ingestão ainda não ocorreu; fluxo de caixa permanece sem histórico bancário.']
 ];
 
 const routine = [
@@ -32,24 +42,24 @@ const routine = [
       <p class="fd-eyebrow">Controle e evolução</p>
       <h2 id="control-title">Orçamento, metas, projeção e alertas.</h2>
     </div>
-    <p>Esta camada transforma os dados em rotina de gestão. Os valores mensais ficam pendentes até a primeira sincronização bancária; a estrutura já está pronta.</p>
+    <p>{bankReady ? 'O extrato já alimenta esta camada. Agora o trabalho é classificar melhor, separar compromissos e transformar movimentação em decisão.' : 'Esta camada transforma os dados em rotina de gestão. Os valores mensais ficam pendentes até a primeira sincronização bancária; a estrutura já está pronta.'}</p>
   </div>
 
   <div class="fd-control-grid">
     <article class="fd-panel fd-control-card fd-budget-card">
       <div class="fd-panel-head">
         <div><p class="fd-eyebrow">Orçamento mensal</p><h3>Para onde cada real precisa ir.</h3></div>
-        <span class="fd-badge fd-badge-warn">aguardando base</span>
+        <span class:list={['fd-badge', bankReady ? 'fd-badge-ok' : 'fd-badge-warn']}>{bankReady ? 'base real' : 'aguardando base'}</span>
       </div>
       <div class="fd-budget-list">
         {budgetBuckets.map((item) => (
           <div>
             <span><strong>{item.label}</strong><small>{item.detail}</small></span>
-            <b>—</b>
+            <b>{item.value === null ? '—' : brl(item.value)}</b>
           </div>
         ))}
       </div>
-      <p class="fd-note">O orçamento não usará percentual genérico. Ele será calculado em cima do seu custo real, renda real e compromissos reais.</p>
+      <p class="fd-note">O orçamento não usa percentual genérico. Caixa livre só será liberado para dívidas depois de separar despesas correntes, compromissos futuros e transferências entre contas próprias.</p>
     </article>
 
     <article class="fd-panel fd-control-card">
@@ -82,14 +92,14 @@ const routine = [
     <article class="fd-panel fd-control-card">
       <div class="fd-panel-head">
         <div><p class="fd-eyebrow">Projeção</p><h3>30 / 60 / 90 dias.</h3></div>
-        <span class="fd-badge fd-badge-warn">sem série histórica</span>
+        <span class:list={['fd-badge', bankReady ? 'fd-badge-ok' : 'fd-badge-warn']}>{bankReady ? 'histórico em calibração' : 'sem série histórica'}</span>
       </div>
       <div class="fd-forecast-grid">
         <div><span>30 dias</span><strong>—</strong><small>saldo projetado</small></div>
         <div><span>60 dias</span><strong>—</strong><small>saldo projetado</small></div>
         <div><span>90 dias</span><strong>—</strong><small>saldo projetado</small></div>
       </div>
-      <p class="fd-note">A projeção vai considerar renda recorrente, média móvel de gastos, contas fixas, pagamentos de dívida e aportes de reserva.</p>
+      <p class="fd-note">Já temos histórico bancário. Antes de projetar, vamos separar recorrências, transferências próprias, apoio familiar e gastos extraordinários para não transformar ruído em previsão.</p>
     </article>
 
     <article class="fd-panel fd-control-card fd-alert-card">
