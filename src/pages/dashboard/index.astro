@@ -11,9 +11,14 @@ import FinanceControl from '../../components/finance/FinanceControl.astro';
 import FinanceTransactions from '../../components/finance/FinanceTransactions.astro';
 import FinanceEducation from '../../components/finance/FinanceEducation.astro';
 import { debtSummary, snapshotMeta } from '../../data/financeSnapshot';
+import bankSnapshot from '../../data/bankSnapshot.generated.json';
 
 const canonicalURL = new URL('/dashboard/', Astro.site);
 const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+const bankReady = bankSnapshot.status === 'ok';
+const updatedLabel = bankReady && bankSnapshot.generatedAt
+  ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(new Date(bankSnapshot.generatedAt))
+  : snapshotMeta.updatedAt;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -44,7 +49,7 @@ const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency
       </nav>
       <div class="sync-state" aria-label="Estado do painel">
         <span class="sync-dot" aria-hidden="true"></span>
-        Snapshot {snapshotMeta.updatedAt}
+        {bankReady ? `Banco sincronizado · ${updatedLabel}` : `Snapshot ${updatedLabel}`}
       </div>
     </div>
   </header>
@@ -58,7 +63,7 @@ const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency
         <div class="fd-hero-meta">
           <span><b>{debtSummary.records}</b> registros de dívida</span>
           <span><b>{brl(debtSummary.knownOfferTotal)}</b> em ofertas conhecidas</span>
-          <span><b>Banco MCP</b> aguardando ingestão</span>
+          <span><b>Banco MCP</b> {bankReady ? 'sincronizado' : 'aguardando ingestão'}</span>
         </div>
       </div>
       <aside class="fd-hero-aside">
@@ -67,7 +72,7 @@ const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency
         <p>Primeiro organizar fluxo, estabilizar despesas, quitar pendências e construir margem. Depois voltamos à decisão do próximo veículo com números reais.</p>
         <div class="fd-hero-status">
           <span>Base financeira</span><b>ativa</b>
-          <span>Transações</span><b>pendentes</b>
+          <span>Transações</span><b>{bankReady ? 'sincronizadas' : 'pendentes'}</b>
           <span>Plano de dívida</span><b>em andamento</b>
         </div>
       </aside>
@@ -85,7 +90,7 @@ const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency
   <footer class="finance-footer">
     <div class="finance-shell fd-footer-inner">
       <span>henrico.works / financeiro pessoal</span>
-      <span>{snapshotMeta.source}</span>
+      <span>{bankReady ? 'Banco MCP + Neon henrico-finance' : snapshotMeta.source}</span>
       <span>noindex · acesso direto nesta fase</span>
     </div>
   </footer>
