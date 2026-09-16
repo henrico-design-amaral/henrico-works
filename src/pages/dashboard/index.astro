@@ -92,6 +92,7 @@ const authBaseURL = 'https://ep-soft-art-ac8jmjkt.neonauth.sa-east-1.aws.neon.te
     const logoutButton = document.querySelector('#sign-out');
     const status = document.querySelector('#auth-status');
     const privateContent = document.querySelector('#private-content');
+    const dashboardURL = new URL('/dashboard/', window.location.origin).toString();
 
     const setSignedOut = () => {
       loginButton.hidden = false;
@@ -123,8 +124,9 @@ const authBaseURL = 'https://ep-soft-art-ac8jmjkt.neonauth.sa-east-1.aws.neon.te
       status.textContent = 'Abrindo autenticação Google…';
       const { error } = await auth.signIn.social({
         provider: 'google',
-        callbackURL: window.location.href,
-        errorCallbackURL: window.location.href,
+        callbackURL: dashboardURL,
+        newUserCallbackURL: dashboardURL,
+        errorCallbackURL: dashboardURL,
       });
       if (error) status.textContent = 'Falha ao iniciar o login. Tente novamente.';
     });
