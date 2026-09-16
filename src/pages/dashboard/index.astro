@@ -1,10 +1,12 @@
 ---
 import '../../styles/global.css';
 import '../../styles/finance-dashboard.css';
+import '../../styles/finance-control.css';
 import FinanceKpis from '../../components/finance/FinanceKpis.astro';
 import FinanceCashflow from '../../components/finance/FinanceCashflow.astro';
 import FinanceDebts from '../../components/finance/FinanceDebts.astro';
 import FinancePlan from '../../components/finance/FinancePlan.astro';
+import FinanceControl from '../../components/finance/FinanceControl.astro';
 import FinanceTransactions from '../../components/finance/FinanceTransactions.astro';
 import FinanceEducation from '../../components/finance/FinanceEducation.astro';
 import { debtSummary, snapshotMeta } from '../../data/financeSnapshot';
@@ -35,6 +37,7 @@ const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency
         <a href="#fluxo">Fluxo</a>
         <a href="#dividas">Dívidas</a>
         <a href="#plano">Plano</a>
+        <a href="#controle">Controle</a>
         <a href="#movimentacoes">Movimentações</a>
         <a href="#educacao">Educação</a>
       </nav>
@@ -73,6 +76,7 @@ const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency
     <FinanceCashflow />
     <FinanceDebts />
     <FinancePlan />
+    <FinanceControl />
     <FinanceTransactions />
     <FinanceEducation />
   </main>

@@ -1,0 +1,114 @@
+---
+import { debtSummary } from '../../data/financeSnapshot';
+const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+
+const budgetBuckets = [
+  { label: 'Receita de trabalho', detail: 'Uber, 99, particular e outros serviços' },
+  { label: 'Apoio familiar', detail: 'entra no caixa, separado da renda de trabalho' },
+  { label: 'Despesas essenciais', detail: 'casa, alimentação, saúde e compromissos fixos' },
+  { label: 'Veículo / operação', detail: 'combustível, manutenção e despesas ligadas ao trabalho' },
+  { label: 'Dívidas', detail: 'acordos e pagamentos efetivamente realizados' },
+  { label: 'Reserva', detail: 'aporte recorrente após estabilização do caixa' },
+  { label: 'Caixa livre', detail: 'o que sobra depois de tudo acima' }
+];
+
+const alerts = [
+  ['ARC4', 'Confirmar valor de quitação à vista antes de colocar no cronograma.'],
+  ['Creditas', 'Confirmar se R$ 3.421,79 encerra integralmente as 10 dívidas agrupadas.'],
+  ['Banco Safra', 'Falta valor original, desconto e condição detalhada da oferta.'],
+  ['Fatury', 'Abrir as 9 ofertas e cadastrar cada contrato separadamente.'],
+  ['Banco MCP', 'Primeira ingestão ainda não ocorreu; fluxo de caixa permanece sem histórico bancário.']
+];
+
+const routine = [
+  { cadence: 'Diário', text: 'Classificar lançamentos novos e separar transferências próprias de renda real.' },
+  { cadence: 'Semanal', text: 'Revisar gastos fora do padrão, caixa livre e valor seguro para amortizar dívidas.' },
+  { cadence: 'Mensal', text: 'Fechar entradas e saídas, comparar categorias, atualizar metas e redefinir o plano do mês seguinte.' }
+];
+---
+<section class="fd-section" id="controle" aria-labelledby="control-title">
+  <div class="fd-section-head">
+    <div>
+      <p class="fd-eyebrow">Controle e evolução</p>
+      <h2 id="control-title">Orçamento, metas, projeção e alertas.</h2>
+    </div>
+    <p>Esta camada transforma os dados em rotina de gestão. Os valores mensais ficam pendentes até a primeira sincronização bancária; a estrutura já está pronta.</p>
+  </div>
+
+  <div class="fd-control-grid">
+    <article class="fd-panel fd-control-card fd-budget-card">
+      <div class="fd-panel-head">
+        <div><p class="fd-eyebrow">Orçamento mensal</p><h3>Para onde cada real precisa ir.</h3></div>
+        <span class="fd-badge fd-badge-warn">aguardando base</span>
+      </div>
+      <div class="fd-budget-list">
+        {budgetBuckets.map((item) => (
+          <div>
+            <span><strong>{item.label}</strong><small>{item.detail}</small></span>
+            <b>—</b>
+          </div>
+        ))}
+      </div>
+      <p class="fd-note">O orçamento não usará percentual genérico. Ele será calculado em cima do seu custo real, renda real e compromissos reais.</p>
+    </article>
+
+    <article class="fd-panel fd-control-card">
+      <div class="fd-panel-head">
+        <div><p class="fd-eyebrow">Metas</p><h3>O que estamos construindo.</h3></div>
+        <span class="fd-badge">3 frentes</span>
+      </div>
+      <div class="fd-goal-list">
+        <div class="fd-goal-item">
+          <div><span>01</span><strong>Quitar dívidas prioritárias</strong></div>
+          <b>{brl(debtSummary.paid)} / {brl(debtSummary.knownOfferTotal)}</b>
+          <div class="fd-progress"><span style="width:0%"></span></div>
+          <small>Meta-base até {debtSummary.targetDate}; ARC4 ainda fora do total conhecido.</small>
+        </div>
+        <div class="fd-goal-item">
+          <div><span>02</span><strong>Reserva de emergência</strong></div>
+          <b>Meta a definir</b>
+          <div class="fd-progress fd-progress-muted"><span style="width:0%"></span></div>
+          <small>Valor-alvo será calculado a partir das despesas essenciais médias.</small>
+        </div>
+        <div class="fd-goal-item">
+          <div><span>03</span><strong>Próximo veículo</strong></div>
+          <b>Pausado</b>
+          <div class="fd-progress fd-progress-muted"><span style="width:0%"></span></div>
+          <small>Volta ao plano depois que dívida, fluxo e reserva estiverem sob controle.</small>
+        </div>
+      </div>
+    </article>
+
+    <article class="fd-panel fd-control-card">
+      <div class="fd-panel-head">
+        <div><p class="fd-eyebrow">Projeção</p><h3>30 / 60 / 90 dias.</h3></div>
+        <span class="fd-badge fd-badge-warn">sem série histórica</span>
+      </div>
+      <div class="fd-forecast-grid">
+        <div><span>30 dias</span><strong>—</strong><small>saldo projetado</small></div>
+        <div><span>60 dias</span><strong>—</strong><small>saldo projetado</small></div>
+        <div><span>90 dias</span><strong>—</strong><small>saldo projetado</small></div>
+      </div>
+      <p class="fd-note">A projeção vai considerar renda recorrente, média móvel de gastos, contas fixas, pagamentos de dívida e aportes de reserva.</p>
+    </article>
+
+    <article class="fd-panel fd-control-card fd-alert-card">
+      <div class="fd-panel-head">
+        <div><p class="fd-eyebrow">Alertas</p><h3>O que não pode passar batido.</h3></div>
+        <span class="fd-badge fd-badge-warn">{alerts.length} pendências</span>
+      </div>
+      <div class="fd-alert-list">
+        {alerts.map(([title, text], index) => (
+          <div class="fd-alert-row"><span>{String(index + 1).padStart(2, '0')}</span><div><strong>{title}</strong><p>{text}</p></div></div>
+        ))}
+      </div>
+    </article>
+  </div>
+
+  <div class="fd-routine">
+    <div class="fd-routine-title"><p class="fd-eyebrow">Rotina financeira</p><h3>O dashboard precisa virar hábito.</h3></div>
+    {routine.map((item) => (
+      <article><strong>{item.cadence}</strong><p>{item.text}</p></article>
+    ))}
+  </div>
+</section>
