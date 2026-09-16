@@ -1,0 +1,53 @@
+---
+import { debts, debtSummary } from '../../data/financeSnapshot';
+const brl = (value: number | null) => value === null ? 'A confirmar' : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', review: 'Em revisão' };
+---
+<section class="fd-section" id="dividas" aria-labelledby="debts-title">
+  <div class="fd-section-head">
+    <div>
+      <p class="fd-eyebrow">Dívidas</p>
+      <h2 id="debts-title">Inventário completo do que já sabemos.</h2>
+    </div>
+    <p>{debtSummary.records} registros na base. As condições marcadas como “validar” não entram como verdade definitiva até conferirmos o detalhe do acordo.</p>
+  </div>
+
+  <div class="fd-debt-summary-grid">
+    <article class="fd-mini-stat"><span>Negativadas</span><strong>{debtSummary.negative}</strong><small>prioridade de saneamento</small></article>
+    <article class="fd-mini-stat"><span>Atrasadas</span><strong>{debtSummary.overdue}</strong><small>sem marcação explícita de negativação nas telas</small></article>
+    <article class="fd-mini-stat"><span>Em revisão</span><strong>{debtSummary.review}</strong><small>blocos ainda agregados ou incompletos</small></article>
+    <article class="fd-mini-stat"><span>Meta-base</span><strong>{brl(debtSummary.knownOfferTotal)}</strong><small>ofertas numericamente conhecidas, sem ARC4 à vista</small></article>
+  </div>
+
+  <div class="fd-table-wrap fd-panel">
+    <table class="fd-table">
+      <thead>
+        <tr>
+          <th>Prioridade</th>
+          <th>Credor</th>
+          <th>Status</th>
+          <th>Original</th>
+          <th>Oferta</th>
+          <th>Desconto</th>
+          <th>Confiabilidade</th>
+          <th>Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {debts.map((debt) => (
+          <tr>
+            <td><span class={`fd-priority fd-${debt.priority.toLowerCase()}`}>{debt.priority}</span></td>
+            <td><strong>{debt.creditor}</strong></td>
+            <td><span class={`fd-status fd-status-${debt.status}`}>{statusLabel[debt.status]}</span></td>
+            <td>{brl(debt.original)}</td>
+            <td><strong>{brl(debt.offer)}</strong></td>
+            <td>{debt.discount === null ? '—' : `${debt.discount}%`}</td>
+            <td><span class={`fd-badge ${debt.certainty === 'validar' ? 'fd-badge-warn' : 'fd-badge-ok'}`}>{debt.certainty}</span></td>
+            <td class="fd-table-note">{debt.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="fd-footnote">P1 = negativada com oferta confirmada. P2 = relevante, mas exige validação ou não está marcada como negativada. P3 = informação incompleta, desconto menor ou desembolso alto sem condição suficientemente clara.</p>
+</section>
