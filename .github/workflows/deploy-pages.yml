@@ -32,6 +32,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Diagnose Banco MCP
+        continue-on-error: true
+        env:
+          MCP_AI_API_KEY: ${{ secrets.MCP_AI_API_KEY }}
+        run: node scripts/diagnose-banco-mcp.mjs
+
       - name: Sync Banco MCP snapshot
         continue-on-error: true
         env:
