@@ -16,6 +16,16 @@ export const PERSONAL_RULES = [
     note: 'Aluguel mensal informado pelo usuário: Pix para Alessandra, normalmente R$ 1.250 no fim do mês.',
   },
   {
+    id: 'emergency-reserve-transfer',
+    direction: 'debit',
+    containsAny: ['CAIXINHA', 'RESERVA DE EMERGENCIA', 'RESERVA EMERGENCIA', 'APLICACAO RDB', 'APLICAÇÃO RDB'],
+    category: 'Reserva',
+    subcategory: 'Reserva de emergência',
+    assetTransfer: true,
+    confidence: 'confirmed',
+    note: 'Aporte para patrimônio; não é despesa de consumo.',
+  },
+  {
     id: 'food-acai46',
     direction: 'debit',
     containsAny: ['ACAI 46', 'K46'],
@@ -119,6 +129,7 @@ const MCP_CATEGORY_MAP = [
   { keys: ['EDUCATION', 'EDUCACAO'], category: 'Educação' },
   { keys: ['SHOPPING', 'RETAIL'], category: 'Compras' },
   { keys: ['ENTERTAINMENT', 'LEISURE', 'LAZER'], category: 'Lazer' },
+  { keys: ['INVESTMENT', 'INVESTIMENTO', 'APPLICATION', 'APLICACAO'], category: 'Reserva', subcategory: 'Investimentos', assetTransfer: true },
   { keys: ['CREDIT CARD PAYMENT', 'CARD PAYMENT', 'PAGAMENTO DE FATURA', 'PAGAMENTO FATURA'], category: 'Pagamento de cartão', cardPayment: true },
 ];
 
