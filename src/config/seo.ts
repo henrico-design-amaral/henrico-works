@@ -14,8 +14,8 @@ export const SITE = {
   socialTitle: 'henrico.works — design, produto e estratégia',
   socialDescription:
     'Produto, design, sistemas e IA aplicada por Henrico Amaral. Ideias transformadas em estrutura, decisão e execução.',
-  image: 'https://henrico.works/og/henrico-works.jpg',
-  imageType: 'image/webp',
+  image: 'https://henrico.works/og/henrico-works.jpg?v=20260916',
+  imageType: 'image/jpeg',
   imageWidth: 1200,
   imageHeight: 630,
   imageAlt:
