@@ -1,7 +1,13 @@
 ---
 import { debtSummary, snapshotMeta } from '../../data/financeSnapshot';
+import bankSnapshot from '../../data/bankSnapshot.generated.json';
 
 const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+const bankReady = bankSnapshot.status === 'ok';
+const s = bankSnapshot.summary;
+const updatedLabel = bankReady && bankSnapshot.generatedAt
+  ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(new Date(bankSnapshot.generatedAt))
+  : snapshotMeta.updatedAt;
 ---
 <section class="fd-section" id="visao-geral" aria-labelledby="overview-title">
   <div class="fd-section-head">
@@ -9,11 +15,31 @@ const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency
       <p class="fd-eyebrow">Visão geral</p>
       <h2 id="overview-title">A fotografia financeira de agora.</h2>
     </div>
-    <p>Snapshot de {snapshotMeta.updatedAt}. Valores bancários entram assim que a sincronização de transações estiver ativa.</p>
+    <p>{bankReady ? `Dados bancários sincronizados em ${updatedLabel}.` : `Snapshot de ${updatedLabel}. Falta somente autorizar a API do Banco MCP no backend.`}</p>
   </div>
 
   <div class="fd-kpi-grid">
     <article class="fd-kpi fd-kpi-featured">
+      <p class="fd-kpi-label">Saldo em contas</p>
+      <strong>{bankReady && s.bankBalanceTotal !== null ? brl(s.bankBalanceTotal) : '—'}</strong>
+      <span>{bankReady ? 'saldo consolidado das contas bancárias conectadas' : 'aguardando primeira sincronização bancária'}</span>
+    </article>
+    <article class="fd-kpi">
+      <p class="fd-kpi-label">Entradas do mês</p>
+      <strong>{bankReady && s.monthInflows !== null ? brl(s.monthInflows) : '—'}</strong>
+      <span>transferências internas não contam como renda</span>
+    </article>
+    <article class="fd-kpi">
+      <p class="fd-kpi-label">Saídas do mês</p>
+      <strong>{bankReady && s.monthOutflows !== null ? brl(s.monthOutflows) : '—'}</strong>
+      <span>despesas reais identificadas no extrato</span>
+    </article>
+    <article class="fd-kpi">
+      <p class="fd-kpi-label">Resultado do mês</p>
+      <strong>{bankReady && s.monthNet !== null ? brl(s.monthNet) : '—'}</strong>
+      <span>entradas menos saídas, sem duplicar contas próprias</span>
+    </article>
+    <article class="fd-kpi">
       <p class="fd-kpi-label">Dívidas · ofertas conhecidas</p>
       <strong>{brl(debtSummary.knownOfferTotal)}</strong>
       <span>+ ARC4 com condição à vista ainda não confirmada</span>
@@ -21,27 +47,7 @@ const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency
     <article class="fd-kpi">
       <p class="fd-kpi-label">Negativadas</p>
       <strong>{debtSummary.negative}</strong>
-      <span>registros que exigem atenção prioritária</span>
-    </article>
-    <article class="fd-kpi">
-      <p class="fd-kpi-label">Economia nas ofertas comparáveis</p>
-      <strong>{brl(debtSummary.comparableSavings)}</strong>
-      <span>{debtSummary.weightedDiscount.toFixed(2).replace('.', ',')}% de desconto ponderado em 10 registros</span>
-    </article>
-    <article class="fd-kpi">
-      <p class="fd-kpi-label">Quitado até agora</p>
-      <strong>{brl(debtSummary.paid)}</strong>
-      <span>progresso começa a ser medido a partir dos pagamentos registrados</span>
-    </article>
-    <article class="fd-kpi fd-kpi-pending">
-      <p class="fd-kpi-label">Entradas do mês</p>
-      <strong>—</strong>
-      <span>Aguardando Banco MCP</span>
-    </article>
-    <article class="fd-kpi fd-kpi-pending">
-      <p class="fd-kpi-label">Saídas do mês</p>
-      <strong>—</strong>
-      <span>Aguardando Banco MCP</span>
+      <span>{brl(debtSummary.comparableSavings)} de economia potencial nas ofertas comparáveis</span>
     </article>
   </div>
 </section>
