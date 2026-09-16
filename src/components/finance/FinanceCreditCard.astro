@@ -1,0 +1,209 @@
+---
+import bankSnapshot from '../../data/bankSnapshot.generated.json';
+
+const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+const snapshot = bankSnapshot as any;
+const bankReady = snapshot.status === 'ok';
+const transactions = Array.isArray(snapshot.transactionsRecent) ? snapshot.transactionsRecent : [];
+const accounts = Array.isArray(snapshot.accounts) ? snapshot.accounts : [];
+const summary = snapshot.summary || {};
+
+const current = snapshot.generatedAt ? new Date(snapshot.generatedAt) : new Date();
+const monthParts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Sao_Paulo',
+  year: 'numeric',
+  month: '2-digit',
+}).formatToParts(current).map((part) => [part.type, part.value]));
+const monthPrefix = `${monthParts.year}-${monthParts.month}`;
+
+const cardAccounts = accounts.filter((account: any) => account.type === 'CREDIT');
+const cardTransactions = transactions.filter((item: any) =>
+  item.accountType === 'CREDIT' &&
+  item.direction === 'debit' &&
+  !item.cardPayment &&
+  String(item.date || '').startsWith(monthPrefix)
+);
+
+const sum = (rows: any[]) => rows.reduce((total, item) => total + Number(item.amount || 0), 0);
+const monthCardSpend = sum(cardTransactions);
+const subscriptions = cardTransactions.filter((item: any) => item.category === 'Assinaturas');
+const subscriptionTotal = sum(subscriptions);
+const aiPattern = /OPENAI|CHATGPT|ANTHROPIC|CLAUDE|PERPLEXITY|GEMINI|GOOGLE AI|MIDJOURNEY/i;
+const aiSubscriptions = subscriptions.filter((item: any) =>
+  String(item.subcategory || '').toUpperCase().includes('IA') ||
+  aiPattern.test(`${item.description || ''} ${item.merchant || ''}`)
+);
+const aiTotal = sum(aiSubscriptions);
+const openBills = Number(summary.openCardBills || 0);
+
+const categoryMap = new Map<string, number>();
+for (const item of cardTransactions) {
+  const label = item.category || 'Outros';
+  categoryMap.set(label, (categoryMap.get(label) || 0) + Number(item.amount || 0));
+}
+const categories = [...categoryMap.entries()]
+  .map(([label, value]) => ({ label, value }))
+  .sort((a, b) => b.value - a.value)
+  .slice(0, 8);
+
+const accountRows = cardAccounts.map((account: any) => {
+  const label = `${account.institution} · ${account.name}`;
+  const spend = sum(cardTransactions.filter((item: any) => item.account === label));
+  return { ...account, label, spend };
+});
+
+const recurringRows = [...subscriptions]
+  .sort((a: any, b: any) => Number(b.amount || 0) - Number(a.amount || 0))
+  .slice(0, 8);
+---
+<section class="fd-section cc-module" id="cartao" aria-labelledby="credit-card-title">
+  <div class="fd-section-head">
+    <div>
+      <p class="fd-eyebrow">Cartão de crédito</p>
+      <h2 id="credit-card-title">Fatura, assinaturas e custo operacional.</h2>
+    </div>
+    <p>Compras no cartão entram como despesa quando acontecem. O pagamento da fatura é só liquidação financeira e não deve duplicar o gasto.</p>
+  </div>
+
+  <div class="cc-kpis">
+    <article class="fd-panel cc-kpi cc-kpi-featured">
+      <span>Faturas abertas</span>
+      <strong>{bankReady ? brl(openBills) : '—'}</strong>
+      <small>Total aberto informado pelos cartões conectados.</small>
+    </article>
+    <article class="fd-panel cc-kpi">
+      <span>Compras no cartão · mês</span>
+      <strong>{bankReady ? brl(monthCardSpend) : '—'}</strong>
+      <small>{cardTransactions.length} lançamento{cardTransactions.length === 1 ? '' : 's'} no mês atual.</small>
+    </article>
+    <article class="fd-panel cc-kpi">
+      <span>Assinaturas no cartão</span>
+      <strong>{bankReady ? brl(subscriptionTotal) : '—'}</strong>
+      <small>Compromissos recorrentes identificados neste mês.</small>
+    </article>
+    <article class="fd-panel cc-kpi">
+      <span>IA / ferramentas</span>
+      <strong>{bankReady ? brl(aiTotal) : '—'}</strong>
+      <small>Ferramentas de IA identificadas entre as assinaturas.</small>
+    </article>
+  </div>
+
+  <div class="cc-grid">
+    <article class="fd-panel cc-card">
+      <div class="fd-panel-head">
+        <div>
+          <p class="fd-eyebrow">Cartões conectados</p>
+          <h3>Uso por cartão.</h3>
+        </div>
+        <span class="fd-badge fd-badge-ok">{cardAccounts.length} ativo{cardAccounts.length === 1 ? '' : 's'}</span>
+      </div>
+      <div class="cc-list">
+        {accountRows.map((account: any) => (
+          <div class="cc-row">
+            <span>
+              <strong>{account.institution}</strong>
+              <small>{account.name}</small>
+            </span>
+            <span class="cc-row-value">
+              <b>{brl(account.spend)}</b>
+              <small>compras no mês</small>
+            </span>
+          </div>
+        ))}
+      </div>
+      <p class="fd-note">Limite, melhor dia de compra, fechamento e vencimento entram aqui assim que o Open Finance expuser esses campos de forma confiável. Até lá, não inventamos datas.</p>
+    </article>
+
+    <article class="fd-panel cc-card">
+      <div class="fd-panel-head">
+        <div>
+          <p class="fd-eyebrow">Assinaturas recorrentes</p>
+          <h3>O que já compromete o próximo caixa.</h3>
+        </div>
+        <span class="fd-badge">{recurringRows.length} cobrança{recurringRows.length === 1 ? '' : 's'}</span>
+      </div>
+      <div class="cc-list">
+        {recurringRows.length ? recurringRows.map((item: any) => (
+          <div class="cc-row">
+            <span>
+              <strong>{item.description || item.merchant || 'Assinatura'}</strong>
+              <small>{item.subcategory || item.category}</small>
+            </span>
+            <span class="cc-row-value">
+              <b>{brl(Number(item.amount || 0))}</b>
+              <small>{item.account?.replace('Nubank · ', '').replace('C6 Bank · ', '')}</small>
+            </span>
+          </div>
+        )) : (
+          <div class="cc-empty">Nenhuma assinatura identificada neste recorte.</div>
+        )}
+      </div>
+    </article>
+
+    <article class="fd-panel cc-card cc-category-card">
+      <div class="fd-panel-head">
+        <div>
+          <p class="fd-eyebrow">Composição do cartão</p>
+          <h3>Por categoria.</h3>
+        </div>
+      </div>
+      <div class="cc-category-list">
+        {categories.map((item) => {
+          const share = monthCardSpend > 0 ? Math.min(100, (item.value / monthCardSpend) * 100) : 0;
+          return (
+            <div class="cc-category-row">
+              <div><span>{item.label}</span><b>{brl(item.value)}</b></div>
+              <div class="cc-track"><span style={`width:${share}%`}></span></div>
+            </div>
+          );
+        })}
+      </div>
+    </article>
+  </div>
+
+  <div class="cc-rule">
+    <strong>Regra do cartão</strong>
+    <p>Mensalidade de IA, software, streaming ou qualquer compra feita no crédito entra no orçamento pelo consumo. Quando a fatura for paga, o débito bancário é marcado como “pagamento de cartão” e não vira uma segunda despesa.</p>
+  </div>
+</section>
+
+<style>
+  .cc-module { scroll-margin-top: 84px; }
+  .cc-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .cc-kpi { min-height:150px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
+  .cc-kpi > span { color:var(--fd-muted); font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .cc-kpi strong { margin:14px 0; font-size:clamp(28px,2.8vw,42px); letter-spacing:-.05em; line-height:1; }
+  .cc-kpi small { color:var(--fd-muted); font-size:11px; line-height:1.45; }
+  .cc-kpi-featured { background:var(--fd-dark); color:#fffaf3; border-color:var(--fd-dark); }
+  .cc-kpi-featured > span,.cc-kpi-featured small { color:#cfc3b7; }
+  .cc-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+  .cc-card { padding:24px; min-height:360px; }
+  .cc-category-card { grid-column:1 / -1; min-height:auto; }
+  .cc-list { margin-top:20px; }
+  .cc-row { display:flex; justify-content:space-between; gap:18px; padding:15px 0; border-bottom:1px solid var(--fd-rule); }
+  .cc-row:last-child { border-bottom:0; }
+  .cc-row > span { display:grid; gap:5px; }
+  .cc-row strong { font-size:14px; }
+  .cc-row small { color:var(--fd-muted); font-size:11px; line-height:1.4; }
+  .cc-row-value { text-align:right; justify-items:end; }
+  .cc-row-value b { font-size:15px; }
+  .cc-empty { padding:38px 0; color:var(--fd-muted); font-size:13px; text-align:center; }
+  .cc-category-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 28px; margin-top:24px; }
+  .cc-category-row > div:first-child { display:flex; justify-content:space-between; gap:16px; margin-bottom:8px; font-size:12px; }
+  .cc-category-row span { color:var(--fd-muted); }
+  .cc-track { height:7px; overflow:hidden; border-radius:999px; background:#eee8df; }
+  .cc-track span { display:block; height:100%; border-radius:inherit; background:var(--fd-accent); }
+  .cc-rule { display:grid; grid-template-columns:180px 1fr; gap:22px; margin-top:14px; padding:18px 22px; border-left:3px solid var(--fd-accent); background:#faf5ef; }
+  .cc-rule strong { font-size:13px; }
+  .cc-rule p { margin:0; color:var(--fd-muted); font-size:12px; line-height:1.55; }
+  @media (max-width:980px) {
+    .cc-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .cc-grid { grid-template-columns:1fr; }
+    .cc-category-card { grid-column:auto; }
+    .cc-category-list { grid-template-columns:1fr; }
+  }
+  @media (max-width:640px) {
+    .cc-kpis { grid-template-columns:1fr; }
+    .cc-rule { grid-template-columns:1fr; }
+  }
+</style>
