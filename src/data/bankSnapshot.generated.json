@@ -1,0 +1,20 @@
+{
+  "status": "pending",
+  "generatedAt": null,
+  "period": { "from": null, "to": null },
+  "summary": {
+    "bankBalanceTotal": null,
+    "openCardBills": null,
+    "monthInflows": null,
+    "monthOutflows": null,
+    "monthNet": null,
+    "workIncome": null,
+    "familySupport": null,
+    "internalTransfers": null
+  },
+  "incomeBySource": [],
+  "expensesByCategory": [],
+  "accounts": [],
+  "transactionsRecent": [],
+  "warnings": ["Banco MCP ainda não sincronizado neste build."]
+}

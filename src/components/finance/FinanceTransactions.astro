@@ -1,5 +1,12 @@
 ---
 import { snapshotMeta } from '../../data/financeSnapshot';
+import bankSnapshot from '../../data/bankSnapshot.generated.json';
+
+const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+const bankReady = bankSnapshot.status === 'ok';
+const formatDate = (value: string | null) => value
+  ? new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' }).format(new Date(value))
+  : '—';
 ---
 <section class="fd-section" id="movimentacoes" aria-labelledby="transactions-title">
   <div class="fd-section-head">
@@ -7,32 +14,55 @@ import { snapshotMeta } from '../../data/financeSnapshot';
       <p class="fd-eyebrow">Contas e movimentações</p>
       <h2 id="transactions-title">O extrato precisa virar informação.</h2>
     </div>
-    <p>Nenhuma transação foi gravada no henrico-finance ainda. O módulo já está pronto para receber contas, cartão, faturas e lançamentos assim que a ingestão do Banco MCP estiver ativa.</p>
+    <p>{bankReady ? 'Contas e últimos lançamentos já vêm do snapshot do Banco MCP.' : 'A estrutura está pronta; falta a primeira sincronização autenticada do Banco MCP.'}</p>
   </div>
 
   <div class="fd-transactions-grid">
     <article class="fd-panel fd-account-card">
       <div class="fd-panel-head">
-        <div><p class="fd-eyebrow">Contas</p><h3>Fontes esperadas</h3></div>
-        <span class="fd-badge fd-badge-warn">sincronização pendente</span>
+        <div><p class="fd-eyebrow">Contas</p><h3>{bankReady ? 'Contas conectadas' : 'Fontes esperadas'}</h3></div>
+        <span class={`fd-badge ${bankReady ? 'fd-badge-ok' : 'fd-badge-warn'}`}>{bankReady ? 'sincronizado' : 'sincronização pendente'}</span>
       </div>
       <div class="fd-account-list">
-        <div><span>Nubank</span><strong>Conta principal</strong></div>
-        <div><span>C6</span><strong>Transferências próprias / apoio familiar</strong></div>
-        <div><span>Cartões</span><strong>Faturas e compras</strong></div>
+        {bankReady && bankSnapshot.accounts.length > 0 ? bankSnapshot.accounts.map((account) => (
+          <div>
+            <span>{account.institution}</span>
+            <strong>{account.type === 'BANK' ? brl(account.balance) : account.name}</strong>
+          </div>
+        )) : (
+          <>
+            <div><span>Nubank</span><strong>Conta principal</strong></div>
+            <div><span>C6</span><strong>Transferências próprias / apoio familiar</strong></div>
+            <div><span>Cartões</span><strong>Faturas e compras</strong></div>
+          </>
+        )}
       </div>
-      <p class="fd-note">{snapshotMeta.bankStatus}</p>
+      <p class="fd-note">{bankReady ? `${bankSnapshot.accounts.length} contas/cartões identificados no último snapshot.` : snapshotMeta.bankStatus}</p>
     </article>
 
     <article class="fd-panel fd-empty-ledger">
       <div class="fd-panel-head">
         <div><p class="fd-eyebrow">Movimentações recentes</p><h3>Últimos lançamentos</h3></div>
-        <span class="fd-badge">0 registros</span>
+        <span class="fd-badge">{bankReady ? `${bankSnapshot.transactionsRecent.length} registros` : '0 registros'}</span>
       </div>
-      <div class="fd-empty-state">
-        <strong>A primeira sincronização ainda não aconteceu.</strong>
-        <p>Quando entrar, cada lançamento terá data, descrição, conta, categoria, tipo, valor e regra de classificação. Transferências internas não serão somadas como renda.</p>
-      </div>
+      {bankReady && bankSnapshot.transactionsRecent.length > 0 ? (
+        <div class="fd-list-stack">
+          {bankSnapshot.transactionsRecent.slice(0, 12).map((item) => (
+            <div class="fd-list-row">
+              <div>
+                <strong>{item.description}</strong>
+                <span>{formatDate(item.date)} · {item.account} · {item.category}</span>
+              </div>
+              <b>{item.direction === 'credit' ? '+' : '−'} {brl(item.amount)}</b>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="fd-empty-state">
+          <strong>A primeira sincronização ainda não aconteceu.</strong>
+          <p>Assim que a chave do workspace estiver no backend, o build puxa contas, saldo e até 90 dias de transações automaticamente.</p>
+        </div>
+      )}
     </article>
   </div>
 </section>
