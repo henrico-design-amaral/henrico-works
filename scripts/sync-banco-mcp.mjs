@@ -203,6 +203,7 @@ function classifyTransaction(transaction, accountName, rawSearchText = '') {
 
   const workIncome = Boolean(personal?.workIncome || directWorkSource);
   const workSource = personal?.workSource || directWorkSource?.[0] || '';
+  const assetTransfer = Boolean(personal?.assetTransfer || providerCategory?.assetTransfer);
   const cardPayment = Boolean(
     personal?.cardPayment ||
     providerCategory?.cardPayment ||
@@ -261,6 +262,7 @@ function classifyTransaction(transaction, accountName, rawSearchText = '') {
   return {
     familySupport,
     internalTransfer: explicitInternal,
+    assetTransfer,
     workIncome,
     workSource,
     cardPayment,
@@ -337,8 +339,8 @@ function isTransferLike(item) {
 
 function reconcileInternalTransfers(transactions) {
   const bank = transactions.filter((item) => item.accountType === 'BANK');
-  const debits = bank.filter((item) => item.direction === 'debit' && !item.internalTransfer && isTransferLike(item));
-  const credits = bank.filter((item) => item.direction === 'credit' && !item.internalTransfer && isTransferLike(item));
+  const debits = bank.filter((item) => item.direction === 'debit' && !item.internalTransfer && !item.assetTransfer && isTransferLike(item));
+  const credits = bank.filter((item) => item.direction === 'credit' && !item.internalTransfer && !item.assetTransfer && isTransferLike(item));
   const used = new Set();
 
   for (const credit of credits) {
@@ -361,6 +363,7 @@ function reconcileInternalTransfers(transactions) {
     used.add(best);
     for (const item of [credit, best]) {
       item.internalTransfer = true;
+      item.assetTransfer = false;
       item.familySupport = false;
       item.workIncome = false;
       item.workSource = '';
@@ -509,24 +512,25 @@ async function main() {
   const month = transactions.filter((item) => isCurrentMonth(item.date));
   const bankMonth = month.filter((item) => item.accountType === 'BANK');
 
-  const monthInflows = aggregate(bankMonth, (item) => item.direction === 'credit' && !item.internalTransfer);
-  const monthOutflows = aggregate(bankMonth, (item) => item.direction === 'debit' && !item.internalTransfer);
-  const workIncome = aggregate(bankMonth, (item) => item.direction === 'credit' && item.workIncome && !item.internalTransfer);
-  const familySupport = aggregate(bankMonth, (item) => item.direction === 'credit' && item.familySupport && !item.internalTransfer);
+  const monthInflows = aggregate(bankMonth, (item) => item.direction === 'credit' && !item.internalTransfer && !item.assetTransfer);
+  const monthOutflows = aggregate(bankMonth, (item) => item.direction === 'debit' && !item.internalTransfer && !item.assetTransfer);
+  const workIncome = aggregate(bankMonth, (item) => item.direction === 'credit' && item.workIncome && !item.internalTransfer && !item.assetTransfer);
+  const familySupport = aggregate(bankMonth, (item) => item.direction === 'credit' && item.familySupport && !item.internalTransfer && !item.assetTransfer);
   const internalTransfers = aggregate(bankMonth, (item) => item.direction === 'credit' && item.internalTransfer);
+  const reserveContributions = aggregate(bankMonth, (item) => item.direction === 'debit' && item.assetTransfer && item.category === 'Reserva');
   const bankBalanceTotal = accounts.filter((account) => account.type === 'BANK').reduce((sum, account) => sum + account.balance, 0);
 
   const incomeMap = new Map([
     ['Receita de trabalho', workIncome],
     ['Apoio familiar', familySupport],
-    ['Outras entradas', aggregate(bankMonth, (item) => item.direction === 'credit' && !item.internalTransfer && !item.workIncome && !item.familySupport)],
+    ['Outras entradas', aggregate(bankMonth, (item) => item.direction === 'credit' && !item.internalTransfer && !item.assetTransfer && !item.workIncome && !item.familySupport)],
     ['Transferências próprias', internalTransfers],
   ]);
 
   // Consumo: despesas debitadas diretamente da conta + compras no cartão.
-  // Pagamento da fatura sai do fluxo de caixa, mas não entra novamente no consumo.
+  // Transferências entre contas, aportes em patrimônio e pagamento de fatura não entram novamente no consumo.
   const spendingTransactions = month.filter((item) => {
-    if (item.internalTransfer) return false;
+    if (item.internalTransfer || item.assetTransfer) return false;
     if (item.direction !== 'debit') return false;
     if (item.accountType === 'CREDIT') return true;
     return !item.cardPayment;
@@ -556,6 +560,7 @@ async function main() {
       workIncome,
       familySupport,
       internalTransfers,
+      reserveContributions,
       spendingTotal,
       unclassifiedExpenses,
     },
@@ -576,6 +581,7 @@ async function main() {
       classificationSource: item.classificationSource,
       workSource: item.workSource,
       cardPayment: item.cardPayment,
+      assetTransfer: item.assetTransfer,
       account: item.account,
       accountType: item.accountType,
       internalTransfer: item.internalTransfer,
