@@ -1,6 +1,15 @@
 ---
 import { debtComposition, moneyInChannels, moneyOutCategories, snapshotMeta } from '../../data/financeSnapshot';
+import bankSnapshot from '../../data/bankSnapshot.generated.json';
+
 const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+const bankReady = bankSnapshot.status === 'ok';
+const incomeRows = bankReady
+  ? bankSnapshot.incomeBySource.map((item) => ({ label: item.label, detail: item.label === 'Transferências próprias' ? 'não contam como renda' : 'mês atual', value: item.value }))
+  : moneyInChannels;
+const expenseRows = bankReady
+  ? bankSnapshot.expensesByCategory
+  : moneyOutCategories;
 ---
 <section class="fd-section" id="fluxo" aria-labelledby="cashflow-title">
   <div class="fd-section-head">
@@ -8,40 +17,42 @@ const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency
       <p class="fd-eyebrow">Fluxo do dinheiro</p>
       <h2 id="cashflow-title">De onde vem. Para onde vai.</h2>
     </div>
-    <p>{snapshotMeta.bankStatus}</p>
+    <p>{bankReady ? 'Espelho bancário ativo: entradas e saídas do mês vêm do Banco MCP.' : snapshotMeta.bankStatus}</p>
   </div>
 
   <div class="fd-three-grid">
     <article class="fd-panel fd-money-card">
       <div class="fd-panel-head">
         <div><p class="fd-eyebrow">Entradas</p><h3>Origem do dinheiro</h3></div>
-        <span class="fd-badge fd-badge-warn">dados pendentes</span>
+        <span class={`fd-badge ${bankReady ? 'fd-badge-ok' : 'fd-badge-warn'}`}>{bankReady ? 'sincronizado' : 'dados pendentes'}</span>
       </div>
       <div class="fd-list-stack">
-        {moneyInChannels.map((item) => (
+        {incomeRows.map((item) => (
           <div class="fd-list-row">
-            <div><strong>{item.label}</strong><span>{item.detail}</span></div>
+            <div><strong>{item.label}</strong><span>{'detail' in item ? item.detail : 'mês atual'}</span></div>
             <b>{item.value === null ? '—' : brl(item.value)}</b>
           </div>
         ))}
       </div>
-      <p class="fd-note">A regra principal já está definida: apoio familiar entra no caixa, mas não é tratado como renda de trabalho; C6 ↔ Nubank é transferência interna.</p>
+      <p class="fd-note">Apoio familiar entra no caixa, mas não é renda de trabalho. C6 ↔ Nubank permanece classificado como transferência interna para não inflar receita.</p>
     </article>
 
     <article class="fd-panel fd-money-card">
       <div class="fd-panel-head">
         <div><p class="fd-eyebrow">Saídas</p><h3>Destino do dinheiro</h3></div>
-        <span class="fd-badge fd-badge-warn">dados pendentes</span>
+        <span class={`fd-badge ${bankReady ? 'fd-badge-ok' : 'fd-badge-warn'}`}>{bankReady ? 'sincronizado' : 'dados pendentes'}</span>
       </div>
       <div class="fd-category-grid">
-        {moneyOutCategories.map((item) => (
+        {expenseRows.length > 0 ? expenseRows.map((item) => (
           <div class="fd-category-item">
             <span>{item.label}</span>
             <strong>{item.value === null ? '—' : brl(item.value)}</strong>
           </div>
-        ))}
+        )) : (
+          <div class="fd-category-item"><span>Sem saídas classificadas</span><strong>R$ 0,00</strong></div>
+        )}
       </div>
-      <p class="fd-note">Depois da primeira sincronização, este bloco mostra percentual por categoria, média semanal, recorrência e comparação com o mês anterior.</p>
+      <p class="fd-note">Com a sincronização ativa, este bloco passa a mostrar a composição real dos gastos do mês e evidencia rapidamente onde o dinheiro está concentrado.</p>
     </article>
 
     <article class="fd-panel fd-money-card">
