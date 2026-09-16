@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-16T08:38:41.681Z",
+  "generatedAt": "2026-09-16T14:13:33.478Z",
   "period": {
     "from": "2026-06-18",
     "to": "2026-09-16",
@@ -10,18 +10,10 @@
     "ok": true,
     "degraded": true,
     "indicator": "minor",
-    "description": "11 conector(es) degradado(s) • 9 incidente(s) aberto(s)",
+    "description": "10 conector(es) degradado(s) • 9 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
-      {
-        "name": "99Pay — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "804",
-        "product": "dados"
-      },
       {
         "name": "Banco do Brasil Previdência — dados",
         "status": "degraded_performance",
@@ -349,7 +341,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 322.18,
+    "bankBalanceTotal": 162.28,
     "openCardBills": 358.48,
     "monthInflows": 6129.08,
     "monthOutflows": 5757.419999999998,
@@ -437,7 +429,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 304.18,
+      "balance": 144.28,
       "currency": "BRL"
     },
     {
