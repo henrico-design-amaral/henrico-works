@@ -14,12 +14,12 @@ export const SITE = {
   socialTitle: 'henrico.works — design, produto e estratégia',
   socialDescription:
     'Produto, design, sistemas e IA aplicada por Henrico Amaral. Ideias transformadas em estrutura, decisão e execução.',
-  image: 'https://henrico.works/og/henrico-works.jpg',
-  imageType: 'image/webp',
+  image: 'https://henrico.works/og/henrico-works.jpg?v=20260916',
+  imageType: 'image/jpeg',
   imageWidth: 1200,
   imageHeight: 630,
   imageAlt:
-    'henrico.works — Design, produto e estratégia para o que importa. Henrico Amaral em uma composição editorial escura da marca.',
+    'henrico.works — composição editorial em papel quente com a marca h., design, produto e estratégia.',
   authorImage: 'https://portfolio.henrico.works/assets/img/foto.png',
   logo: 'https://henrico.works/icon-512-20260905.png',
   slogan: 'Pense simples. Faça melhor. Torne-se inevitável.',
