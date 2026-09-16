@@ -18,25 +18,36 @@ const reserve = snapshot.emergencyReserve || {
   balance: null,
   monthlyDeposits: null,
   validated: false,
+  confidence: 'unresolved',
   source: 'user-plan'
 };
 const reserveTarget = Number(reserve.target || 3000);
 const reserveBalance = typeof reserve.balance === 'number' ? reserve.balance : null;
 const reserveMonthlyDeposits = typeof reserve.monthlyDeposits === 'number' ? reserve.monthlyDeposits : null;
+const reserveConfidence = reserve.confidence || (reserve.validated ? 'confirmed' : 'unresolved');
 const reserveProgress = reserveBalance === null || reserveTarget <= 0
   ? 0
   : Math.min(100, Math.max(0, (reserveBalance / reserveTarget) * 100));
 const reserveRemaining = reserveBalance === null ? null : Math.max(0, reserveTarget - reserveBalance);
+const openCardBills = bankReady ? Number(s.openCardBills || 0) : null;
 
 const budgetBuckets = [
   { label: 'Receita de trabalho', detail: 'Uber, 99, particular e outros serviços', value: bankReady ? s.workIncome : null },
   { label: 'Apoio familiar', detail: 'entra no caixa, separado da renda de trabalho', value: bankReady ? s.familySupport : null },
   { label: 'Despesas essenciais', detail: 'moradia, alimentação e saúde já classificadas', value: bankReady ? essentialExpenses : null },
   { label: 'Veículo / operação', detail: 'combustível, mobilidade e custos do carro', value: bankReady ? vehicleExpenses : null },
+  { label: 'Cartão · faturas abertas', detail: 'compromisso de caixa; não somar novamente às compras já classificadas', value: openCardBills },
+  { label: 'Assinaturas', detail: 'IAs, softwares, streaming e serviços recorrentes já identificados', value: bankReady ? expense('Assinaturas') : null },
   { label: 'Dívidas', detail: 'pagamentos identificados no extrato', value: bankReady ? expense('Dívidas') : null },
   { label: 'Reserva', detail: `meta inicial ${brl(reserveTarget)} · aportes de ${brl(reserve.dailyMin || 30)} a ${brl(reserve.dailyMax || 50)}/dia`, value: reserveMonthlyDeposits },
-  { label: 'Caixa livre seguro', detail: 'será calculado após separar contas futuras e compromissos', value: null }
+  { label: 'Caixa livre seguro', detail: 'só existe depois de separar contas, cartão, assinaturas, reserva e compromissos futuros', value: null }
 ];
+
+const reserveAlert = reserveBalance !== null && reserveConfidence === 'probable'
+  ? ['Reserva de emergência', `Saldo provável de ${brl(reserveBalance)} no CDB do Nubank. O Open Finance não trouxe o nome da caixinha, então mantemos a identificação como provável até confirmação nominal.`]
+  : reserve.validated
+    ? ['Reserva de emergência', `Reserva identificada no Open Finance. Meta inicial ${brl(reserveTarget)}; falta ${brl(reserveRemaining || 0)} para concluir a primeira etapa.`]
+    : ['Reserva de emergência', `Meta de ${brl(reserveTarget)} e aportes de ${brl(reserve.dailyMin || 30)}–${brl(reserve.dailyMax || 50)}/dia estão definidos; saldo ainda não isolado com segurança no Open Finance.`];
 
 const alerts = [
   ['ARC4', 'Confirmar valor de quitação à vista antes de colocar no cronograma.'],
@@ -46,15 +57,16 @@ const alerts = [
   bankReady
     ? ['Classificação do extrato', `${brl(Number(s.unclassifiedExpenses ?? expense('Outros')))} das despesas de consumo ainda estão em “Outros”. Vamos reduzir esse bloco usando categoria do Banco MCP + regras pessoais.`]
     : ['Banco MCP', 'Primeira ingestão ainda não ocorreu; fluxo de caixa permanece sem histórico bancário.'],
-  reserve.validated
-    ? ['Reserva de emergência', `Reserva identificada no Open Finance. Meta inicial ${brl(reserveTarget)}; falta ${brl(reserveRemaining || 0)} para concluir a primeira etapa.`]
-    : ['Reserva de emergência', `Meta de ${brl(reserveTarget)} e aportes de ${brl(reserve.dailyMin || 30)}–${brl(reserve.dailyMax || 50)}/dia estão definidos; aguardando o Open Finance identificar nominalmente a posição/caixinha para validar o saldo.`]
+  openCardBills !== null
+    ? ['Cartão de crédito', `${brl(openCardBills)} em faturas abertas. Esse valor é compromisso de liquidez, mas as compras já estão contabilizadas no consumo.`]
+    : ['Cartão de crédito', 'Faturas ainda sem leitura bancária.'],
+  reserveAlert
 ];
 
 const routine = [
   { cadence: 'Diário', text: `Classificar lançamentos novos, separar transferências próprias de renda real e fazer aporte de ${brl(reserve.dailyMin || 30)}–${brl(reserve.dailyMax || 50)} na reserva conforme o resultado do dia.` },
-  { cadence: 'Semanal', text: 'Revisar gastos fora do padrão, consistência dos aportes, caixa livre e valor seguro para amortizar dívidas.' },
-  { cadence: 'Mensal', text: 'Fechar entradas e saídas, comparar categorias, medir avanço da reserva, atualizar metas e redefinir o plano do mês seguinte.' }
+  { cadence: 'Semanal', text: 'Revisar fatura do cartão, novas assinaturas, gastos fora do padrão, consistência dos aportes, caixa livre e valor seguro para amortizar dívidas.' },
+  { cadence: 'Mensal', text: 'Fechar entradas e saídas, comparar categorias, conferir assinaturas/IA, medir avanço da reserva, atualizar metas e redefinir o plano do mês seguinte.' }
 ];
 ---
 <section class="fd-section" id="controle" aria-labelledby="control-title">
@@ -80,7 +92,7 @@ const routine = [
           </div>
         ))}
       </div>
-      <p class="fd-note">O orçamento não usa percentual genérico. Caixa livre só será liberado para dívidas depois de separar despesas correntes, compromissos futuros, aportes da reserva e transferências entre contas próprias.</p>
+      <p class="fd-note">O orçamento não usa percentual genérico. Caixa livre só será liberado para dívidas depois de separar despesas correntes, compromissos futuros, cartão, aportes da reserva e transferências entre contas próprias.</p>
     </article>
 
     <article class="fd-panel fd-control-card">
@@ -101,15 +113,15 @@ const routine = [
           <div class:list={['fd-progress', reserveBalance === null && 'fd-progress-muted']}><span style={`width:${reserveProgress}%`}></span></div>
           <small>
             {reserveBalance === null
-              ? `Plano ativo: aportar ${brl(reserve.dailyMin || 30)}–${brl(reserve.dailyMax || 50)} por dia conforme o ganho. Saldo da caixinha ainda em validação pelo Open Finance.`
-              : `${reserveProgress.toFixed(1)}% concluído · faltam ${brl(reserveRemaining || 0)} · aportes do mês ${reserveMonthlyDeposits === null ? 'em validação' : brl(reserveMonthlyDeposits)}.`}
+              ? `Plano ativo: aportar ${brl(reserve.dailyMin || 30)}–${brl(reserve.dailyMax || 50)} por dia conforme o ganho. Saldo ainda em validação pelo Open Finance.`
+              : `${reserveProgress.toFixed(1)}% concluído · faltam ${brl(reserveRemaining || 0)} · aportes do mês ${reserveMonthlyDeposits === null ? 'em validação' : brl(reserveMonthlyDeposits)}${reserveConfidence === 'probable' ? ' · saldo provável' : ''}.`}
           </small>
         </div>
         <div class="fd-goal-item">
           <div><span>03</span><strong>Próximo veículo</strong></div>
           <b>Pausado</b>
           <div class="fd-progress fd-progress-muted"><span style="width:0%"></span></div>
-          <small>Volta ao plano depois que dívida, fluxo e reserva estiverem sob controle.</small>
+          <small>Volta ao plano depois que dívida, fluxo, cartão e reserva estiverem sob controle.</small>
         </div>
       </div>
     </article>
@@ -124,7 +136,7 @@ const routine = [
         <div><span>60 dias</span><strong>—</strong><small>saldo projetado</small></div>
         <div><span>90 dias</span><strong>—</strong><small>saldo projetado</small></div>
       </div>
-      <p class="fd-note">Já temos histórico bancário. Antes de projetar, vamos separar recorrências, transferências próprias, apoio familiar, reserva e gastos extraordinários para não transformar ruído em previsão.</p>
+      <p class="fd-note">Já temos histórico bancário. Antes de projetar, vamos separar recorrências, cartão, transferências próprias, apoio familiar, reserva e gastos extraordinários para não transformar ruído em previsão.</p>
     </article>
 
     <article class="fd-panel fd-control-card fd-alert-card">
