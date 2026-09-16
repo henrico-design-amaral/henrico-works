@@ -1,0 +1,180 @@
+const norm = (value) => String(value ?? '')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toUpperCase();
+
+export const PERSONAL_RULES = [
+  {
+    id: 'rent-alessandra',
+    direction: 'debit',
+    containsAny: ['ALESSANDRA'],
+    amount: 1250,
+    amountTolerance: 2,
+    category: 'Moradia',
+    subcategory: 'Aluguel',
+    confidence: 'confirmed',
+    note: 'Aluguel mensal informado pelo usuário: Pix para Alessandra, normalmente R$ 1.250 no fim do mês.',
+  },
+  {
+    id: 'food-acai46',
+    direction: 'debit',
+    containsAny: ['ACAI 46', 'K46'],
+    category: 'Alimentação',
+    subcategory: 'Açaí / lanches',
+    confidence: 'confirmed',
+  },
+  {
+    id: 'transport-uber-trip',
+    direction: 'debit',
+    containsAny: ['UBER *TRIP', 'UBER UBER *TRIP', 'TRIP HELP.U'],
+    category: 'Mobilidade',
+    subcategory: 'Transporte por app',
+    confidence: 'confirmed',
+  },
+  {
+    id: 'food-drinks',
+    direction: 'debit',
+    containsAny: ['BEBIDAS'],
+    category: 'Alimentação',
+    subcategory: 'Bebidas',
+    confidence: 'confirmed',
+  },
+  {
+    id: 'streaming-spotify',
+    direction: 'debit',
+    containsAny: ['SPOTIFY'],
+    category: 'Assinaturas',
+    subcategory: 'Streaming',
+    confidence: 'confirmed',
+  },
+  {
+    id: 'food-sacolao',
+    direction: 'debit',
+    containsAny: ['SACOLAO'],
+    category: 'Alimentação',
+    subcategory: 'Hortifruti',
+    confidence: 'confirmed',
+  },
+  {
+    id: 'food-convenience',
+    direction: 'debit',
+    containsAny: ['CONVENIENCIA', 'CONVENIÊNCIA'],
+    category: 'Alimentação',
+    subcategory: 'Conveniência',
+    confidence: 'confirmed',
+  },
+  {
+    id: 'streaming-amazon-digital',
+    direction: 'debit',
+    containsAny: ['AMAZON.COM.BR DIGITAL', 'AMAZON DIGITAL'],
+    category: 'Assinaturas',
+    subcategory: 'Streaming / digital',
+    confidence: 'confirmed',
+  },
+  {
+    id: 'personal-care-barber',
+    direction: 'debit',
+    containsAny: ['BARBEARIA', 'OLD DUTCH'],
+    category: 'Cuidados pessoais',
+    subcategory: 'Barbearia',
+    confidence: 'confirmed',
+  },
+  {
+    id: 'health-gym',
+    direction: 'debit',
+    containsAny: ['ACADEMIA'],
+    category: 'Saúde',
+    subcategory: 'Academia',
+    confidence: 'confirmed',
+  },
+  {
+    id: 'work-99-specific-20260915',
+    direction: 'credit',
+    containsAny: ['CARLOS HENRICO AMARAL DE ASSIS'],
+    amount: 81.39,
+    amountTolerance: 0.01,
+    datePrefix: '2026-09-15',
+    category: 'Receita de trabalho',
+    subcategory: '99',
+    workIncome: true,
+    workSource: '99',
+    confidence: 'confirmed',
+    note: 'Transferência de R$ 81,39 confirmada pelo usuário como repasse da 99.',
+  },
+];
+
+const MCP_CATEGORY_MAP = [
+  { keys: ['RENT', 'ALUGUEL'], category: 'Moradia', subcategory: 'Aluguel' },
+  { keys: ['HOUSING', 'HOME', 'MORADIA'], category: 'Moradia' },
+  { keys: ['GROCER', 'SUPERMARKET', 'SUPERMERC', 'HORTIFRUT'], category: 'Alimentação', subcategory: 'Mercado / hortifruti' },
+  { keys: ['FOOD', 'DRINK', 'RESTAURANT', 'ALIMENT'], category: 'Alimentação' },
+  { keys: ['DIGITAL SERVICE', 'SUBSCRIPTION', 'STREAMING'], category: 'Assinaturas', subcategory: 'Digital / streaming' },
+  { keys: ['PERSONAL CARE', 'BEAUTY', 'BARBER'], category: 'Cuidados pessoais' },
+  { keys: ['HEALTH', 'MEDICAL', 'PHARMACY', 'PHARMAC', 'SAUDE'], category: 'Saúde' },
+  { keys: ['GYM', 'FITNESS'], category: 'Saúde', subcategory: 'Academia / fitness' },
+  { keys: ['FUEL', 'GAS STATION', 'COMBUST'], category: 'Combustível' },
+  { keys: ['AUTOMOTIVE', 'CAR SERVICE', 'VEHICLE'], category: 'Veículo / operação' },
+  { keys: ['TRANSPORTATION', 'TRANSPORT', 'RIDE HAILING', 'TAXI'], category: 'Mobilidade' },
+  { keys: ['BANK FEE', 'BANKING FEE', 'TARIFA'], category: 'Tarifas financeiras' },
+  { keys: ['EDUCATION', 'EDUCACAO'], category: 'Educação' },
+  { keys: ['SHOPPING', 'RETAIL'], category: 'Compras' },
+  { keys: ['ENTERTAINMENT', 'LEISURE', 'LAZER'], category: 'Lazer' },
+  { keys: ['CREDIT CARD PAYMENT', 'CARD PAYMENT', 'PAGAMENTO DE FATURA', 'PAGAMENTO FATURA'], category: 'Pagamento de cartão', cardPayment: true },
+];
+
+export function flattenSearchText(value, maxDepth = 4) {
+  const parts = [];
+  const seen = new WeakSet();
+  const visit = (current, depth) => {
+    if (current == null || depth > maxDepth) return;
+    if (typeof current === 'string' || typeof current === 'number' || typeof current === 'boolean') {
+      parts.push(String(current));
+      return;
+    }
+    if (typeof current !== 'object') return;
+    if (seen.has(current)) return;
+    seen.add(current);
+    if (Array.isArray(current)) {
+      for (const item of current.slice(0, 50)) visit(item, depth + 1);
+      return;
+    }
+    for (const [key, item] of Object.entries(current)) {
+      if (/token|secret|password|credential|reconnect_url/i.test(key)) continue;
+      visit(item, depth + 1);
+    }
+  };
+  visit(value, 0);
+  return norm(parts.join(' '));
+}
+
+export function categoryFromMcp(rawCategory) {
+  const source = norm(rawCategory);
+  if (!source) return null;
+  for (const mapping of MCP_CATEGORY_MAP) {
+    if (mapping.keys.some((key) => source.includes(norm(key)))) {
+      return { ...mapping, confidence: 'provider', classificationSource: 'mcp-category' };
+    }
+  }
+  return null;
+}
+
+export function matchPersonalRule(transaction, searchText) {
+  const direction = transaction.direction;
+  const amount = Number(transaction.amount || 0);
+  const date = String(transaction.date || '');
+  for (const rule of PERSONAL_RULES) {
+    if (rule.direction && rule.direction !== direction) continue;
+    if (rule.datePrefix && !date.startsWith(rule.datePrefix)) continue;
+    if (Number.isFinite(rule.amount)) {
+      const tolerance = Number(rule.amountTolerance ?? 0.01);
+      if (Math.abs(amount - rule.amount) > tolerance) continue;
+    }
+    if (rule.containsAny?.length && !rule.containsAny.some((needle) => searchText.includes(norm(needle)))) continue;
+    return { ...rule, classificationSource: `personal:${rule.id}` };
+  }
+  return null;
+}
+
+export function normalizeRuleText(value) {
+  return norm(value);
+}
