@@ -1,20 +1,28 @@
 ---
 import '../../styles/global.css';
 import '../../styles/finance-dashboard.css';
+import FinanceKpis from '../../components/finance/FinanceKpis.astro';
+import FinanceCashflow from '../../components/finance/FinanceCashflow.astro';
+import FinanceDebts from '../../components/finance/FinanceDebts.astro';
+import FinancePlan from '../../components/finance/FinancePlan.astro';
+import FinanceTransactions from '../../components/finance/FinanceTransactions.astro';
+import FinanceEducation from '../../components/finance/FinanceEducation.astro';
+import { debtSummary, snapshotMeta } from '../../data/financeSnapshot';
 
 const canonicalURL = new URL('/dashboard/', Astro.site);
+const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 ---
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Painel financeiro pessoal de Henrico." />
+  <meta name="description" content="Dashboard financeiro pessoal de Henrico: fluxo de caixa, dívidas, planejamento e educação financeira." />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="theme-color" content="#F8F4EE" />
   <link rel="canonical" href={canonicalURL} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <title>Financeiro pessoal — henrico.works</title>
+  <title>Dashboard financeiro — henrico.works</title>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Ir para conteúdo principal</a>
@@ -22,62 +30,59 @@ const canonicalURL = new URL('/dashboard/', Astro.site);
   <header class="finance-topbar">
     <div class="finance-shell finance-topbar-inner">
       <a class="finance-brand" href="/" aria-label="Voltar para henrico.works">henrico.works</a>
+      <nav class="fd-nav" aria-label="Navegação do financeiro">
+        <a href="#visao-geral">Visão geral</a>
+        <a href="#fluxo">Fluxo</a>
+        <a href="#dividas">Dívidas</a>
+        <a href="#plano">Plano</a>
+        <a href="#movimentacoes">Movimentações</a>
+        <a href="#educacao">Educação</a>
+      </nav>
       <div class="sync-state" aria-label="Estado do painel">
         <span class="sync-dot" aria-hidden="true"></span>
-        Financeiro pessoal · acesso direto
+        Snapshot {snapshotMeta.updatedAt}
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="finance-shell private-shell">
-    <section class="finance-hero private-hero" aria-labelledby="finance-title">
-      <div>
-        <p class="eyebrow">Financeiro pessoal</p>
-        <h1 id="finance-title">Organizar a casa primeiro.</h1>
-        <p class="lead">Este painel acompanha caixa, dívidas, apoio familiar, transferências próprias e receita de trabalho sem misturar a operação do MotoristaOPS.</p>
+  <main id="main-content" class="finance-shell">
+    <section class="fd-hero" aria-labelledby="finance-title">
+      <div class="fd-hero-copy">
+        <p class="fd-eyebrow">Financeiro pessoal · acesso direto</p>
+        <h1 id="finance-title">Seu dinheiro, sem adivinhação.</h1>
+        <p class="fd-hero-lead">Entradas, saídas, dívidas, caixa livre, prioridades e evolução financeira em um único lugar. O objetivo é simples: entender o que acontece com cada real antes de tomar a próxima decisão grande.</p>
+        <div class="fd-hero-meta">
+          <span><b>{debtSummary.records}</b> registros de dívida</span>
+          <span><b>{brl(debtSummary.knownOfferTotal)}</b> em ofertas conhecidas</span>
+          <span><b>Banco MCP</b> aguardando ingestão</span>
+        </div>
       </div>
-      <aside class="hero-aside">
-        <p class="meta-label">Regra atual</p>
+      <aside class="fd-hero-aside">
+        <p class="fd-eyebrow">Regra atual</p>
         <strong>Dívida antes do carro.</strong>
-        <p>Primeiro estabilizar caixa, quitar pendências e construir margem. Depois reabrimos a decisão do próximo veículo.</p>
+        <p>Primeiro organizar fluxo, estabilizar despesas, quitar pendências e construir margem. Depois voltamos à decisão do próximo veículo com números reais.</p>
+        <div class="fd-hero-status">
+          <span>Base financeira</span><b>ativa</b>
+          <span>Transações</span><b>pendentes</b>
+          <span>Plano de dívida</span><b>em andamento</b>
+        </div>
       </aside>
     </section>
 
-    <section class="access-grid" aria-label="Estado do financeiro">
-      <article class="access-card panel">
-        <p class="eyebrow">Acesso</p>
-        <h2>Direto, sem login.</h2>
-        <p class="access-copy">Nesta fase o dashboard abre diretamente. Credenciais do Banco MCP, tokens e chaves do banco de dados continuam restritos ao backend e não são enviados ao navegador.</p>
-      </article>
-
-      <article class="access-card panel">
-        <p class="eyebrow">Arquitetura</p>
-        <h2>Financeiro isolado.</h2>
-        <div class="architecture-list">
-          <div><span>Banco MCP</span><strong>Open Finance / leitura</strong></div>
-          <div><span>Neon</span><strong>henrico-finance</strong></div>
-          <div><span>Dashboard</span><strong>henrico.works/dashboard</strong></div>
-          <div><span>MotoristaOPS</span><strong>permanece separado</strong></div>
-        </div>
-      </article>
-    </section>
-
-    <section id="finance-content" class="section private-content" aria-labelledby="finance-content-title">
-      <div class="section-head">
-        <div><p class="eyebrow">Base financeira</p><h2 id="finance-content-title">Estrutura ativa.</h2></div>
-        <p>O próximo passo é alimentar o painel com a base henrico-finance e automatizar a sincronização do Banco MCP.</p>
-      </div>
-      <div class="rules-grid">
-        <article class="rule-card"><p class="table-kicker">Classificação</p><h3>Apoio familiar</h3><p>Entradas familiares permanecem separadas de receita de trabalho.</p></article>
-        <article class="rule-card"><p class="table-kicker">Classificação</p><h3>Transferências próprias</h3><p>Movimentações entre contas próprias não contam duas vezes como renda.</p></article>
-        <article class="rule-card"><p class="table-kicker">Receita</p><h3>Trabalho</h3><p>Uber, 99, particular e outras receitas de trabalho entram no financeiro pessoal.</p></article>
-        <article class="rule-card"><p class="table-kicker">Separação</p><h3>MotoristaOPS</h3><p>O financeiro recebe o resultado do trabalho sem absorver métricas operacionais, rotas ou corridas.</p></article>
-      </div>
-    </section>
+    <FinanceKpis />
+    <FinanceCashflow />
+    <FinanceDebts />
+    <FinancePlan />
+    <FinanceTransactions />
+    <FinanceEducation />
   </main>
 
   <footer class="finance-footer">
-    <div class="finance-shell">henrico.works / financeiro pessoal · noindex · acesso direto nesta fase</div>
+    <div class="finance-shell fd-footer-inner">
+      <span>henrico.works / financeiro pessoal</span>
+      <span>{snapshotMeta.source}</span>
+      <span>noindex · acesso direto nesta fase</span>
+    </div>
   </footer>
 </body>
 </html>
