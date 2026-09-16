@@ -8,7 +8,7 @@ on:
     - cron: '17 * * * *'
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -37,6 +39,19 @@ jobs:
         env:
           MCP_AI_API_KEY: ${{ secrets.MCP_AI_API_KEY }}
         run: node scripts/sync-banco-mcp.mjs
+
+      - name: Persist finance snapshot for Hostinger
+        shell: bash
+        run: |
+          if git diff --quiet -- src/data/bankSnapshot.generated.json; then
+            echo "Finance snapshot unchanged."
+            exit 0
+          fi
+          git config user.name "henrico-works finance bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/data/bankSnapshot.generated.json
+          git commit -m "chore: refresh finance snapshot [skip ci]"
+          git push origin HEAD:main
 
       - name: Build
         run: npm run build
