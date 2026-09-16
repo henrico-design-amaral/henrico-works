@@ -1,20 +1,1398 @@
 {
-  "status": "pending",
-  "generatedAt": null,
-  "period": { "from": null, "to": null },
-  "summary": {
-    "bankBalanceTotal": null,
-    "openCardBills": null,
-    "monthInflows": null,
-    "monthOutflows": null,
-    "monthNet": null,
-    "workIncome": null,
-    "familySupport": null,
-    "internalTransfers": null
+  "status": "ok",
+  "generatedAt": "2026-09-16T03:22:22.430Z",
+  "period": {
+    "from": "2026-06-18",
+    "to": "2026-09-16",
+    "monthFrom": "2026-09-01"
   },
-  "incomeBySource": [],
-  "expensesByCategory": [],
-  "accounts": [],
-  "transactionsRecent": [],
-  "warnings": ["Banco MCP ainda não sincronizado neste build."]
+  "providerStatus": {
+    "ok": true,
+    "degraded": true,
+    "indicator": "minor",
+    "description": "11 conector(es) degradado(s) • 9 incidente(s) aberto(s)",
+    "status_page_url": "https://status.pluggy.ai",
+    "incidents_unavailable": false,
+    "degraded_components": [
+      {
+        "name": "99Pay — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "804",
+        "product": "dados"
+      },
+      {
+        "name": "Banco do Brasil Previdência — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "279",
+        "product": "dados"
+      },
+      {
+        "name": "Banco Sofisa — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "714",
+        "product": "dados"
+      },
+      {
+        "name": "Banco Sofisa Empresas — dados",
+        "status": "partial_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "715",
+        "product": "dados"
+      },
+      {
+        "name": "Bradesco — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "603",
+        "product": "dados"
+      },
+      {
+        "name": "Caixa Econômica Federal — dados",
+        "status": "partial_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "619",
+        "product": "dados"
+      },
+      {
+        "name": "Neon — dados",
+        "status": "partial_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "689",
+        "product": "dados"
+      },
+      {
+        "name": "Santander Empresas — dados",
+        "status": "partial_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "221",
+        "product": "dados"
+      },
+      {
+        "name": "Sicredi — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "661",
+        "product": "dados"
+      },
+      {
+        "name": "Sicredi Empresas — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "627",
+        "product": "dados"
+      },
+      {
+        "name": "XP Banking — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "602",
+        "product": "dados"
+      }
+    ],
+    "open_incidents": [
+      {
+        "name": "Instabilidade no conector Santander Empresas",
+        "impact": "minor",
+        "status": "identified",
+        "components": [
+          "Santander Empresas"
+        ],
+        "connector_ids": [
+          "221"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-14T21:55:33.040861+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Instabilidade no conector Banco Sofisa Empresas",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Banco Sofisa Empresas"
+        ],
+        "connector_ids": [
+          "715"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-12T11:55:35.189541+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Banco Sofisa — Desempenho degradado",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Banco Sofisa"
+        ],
+        "connector_ids": [
+          "714"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-12T06:55:51.697389+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Banco do Brasil Previdência — Desempenho degradado",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Banco do Brasil Previdência"
+        ],
+        "connector_ids": [
+          "279"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-09T23:56:01.562919+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Instabilidade no conector Neon",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Neon"
+        ],
+        "connector_ids": [
+          "689"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-09T08:55:46.917275+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Indisponibilidade Não Programada — CAIXA ECONOMICA FEDERAL",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Caixa Econômica Federal"
+        ],
+        "connector_ids": [
+          "619"
+        ],
+        "product": "dados",
+        "started_at": "2026-08-27T17:40:54.029431+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Sicredi - Histórico anterior à conexão não disponível",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Sicredi Empresas",
+          "Sicredi"
+        ],
+        "connector_ids": [
+          "627",
+          "661"
+        ],
+        "product": "dados",
+        "started_at": "2026-08-14T20:09:26.950598+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "XP Banking - Compras parceladas não sendo retornadas",
+        "impact": "minor",
+        "status": "identified",
+        "components": [
+          "XP Banking"
+        ],
+        "connector_ids": [
+          "602"
+        ],
+        "product": "dados",
+        "started_at": "2026-07-23T13:40:41.70654+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Bradesco - Transações de conta corrente não sendo retornada",
+        "impact": "minor",
+        "status": "identified",
+        "components": [
+          "Bradesco"
+        ],
+        "connector_ids": [
+          "603"
+        ],
+        "product": "dados",
+        "started_at": "2026-07-22T21:01:22.090382+00:00",
+        "shortlink": ""
+      }
+    ],
+    "your_connected_banks": [
+      "Nubank",
+      "C6 Bank"
+    ],
+    "your_banks_affected": [],
+    "note": "Instabilidade no provedor de Open Finance. Se houver incidente nos seus bancos (your_banks_affected), o dado incompleto é causa upstream — reconectar não resolve até normalizar."
+  },
+  "connections": [
+    {
+      "connectorId": "612",
+      "connectorName": "Nubank",
+      "status": "UPDATED",
+      "detail": {
+        "id": "2351b7c1-e4a9-41cf-ae04-745bb8b99476",
+        "status": "UPDATED",
+        "executionStatus": "SUCCESS",
+        "connector": {
+          "id": 612,
+          "name": "Nubank"
+        },
+        "createdAt": "2026-09-16T00:42:09.623Z",
+        "updatedAt": "2026-09-16T02:45:24.374Z",
+        "lastUpdatedAt": "2026-09-16T02:45:24.366Z",
+        "products": [
+          "ACCOUNTS",
+          "CREDIT_CARDS",
+          "TRANSACTIONS",
+          "INVESTMENTS",
+          "IDENTITY",
+          "INVESTMENTS_TRANSACTIONS",
+          "PAYMENT_DATA",
+          "BROKERAGE_NOTE",
+          "LOANS"
+        ],
+        "consent": {
+          "id": "bd93c372-ebcb-4dd7-a81b-b9a36830a82e",
+          "products": [
+            "ACCOUNTS",
+            "CREDIT_CARDS",
+            "TRANSACTIONS",
+            "INVESTMENTS",
+            "IDENTITY",
+            "INVESTMENTS_TRANSACTIONS",
+            "PAYMENT_DATA",
+            "BROKERAGE_NOTE",
+            "LOANS"
+          ],
+          "open_finance_permissions_granted": [
+            "REGISTRATION_ALL",
+            "ACCOUNTS_ALL",
+            "CREDIT_CARDS_ALL",
+            "CREDIT_OPERATIONS_ALL",
+            "INVESTMENTS_ALL"
+          ],
+          "created_at": "2026-09-16T00:43:00.561Z",
+          "expires_at": null,
+          "revoked_at": null
+        },
+        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
+      }
+    },
+    {
+      "connectorId": "626",
+      "connectorName": "C6 Bank",
+      "status": "UPDATED",
+      "detail": {
+        "id": "ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c",
+        "status": "UPDATED",
+        "executionStatus": "SUCCESS",
+        "connector": {
+          "id": 626,
+          "name": "C6 Bank"
+        },
+        "createdAt": "2026-09-16T03:18:00.291Z",
+        "updatedAt": "2026-09-16T03:18:37.315Z",
+        "lastUpdatedAt": "2026-09-16T03:18:37.308Z",
+        "products": [
+          "ACCOUNTS",
+          "CREDIT_CARDS",
+          "TRANSACTIONS",
+          "INVESTMENTS",
+          "IDENTITY",
+          "INVESTMENTS_TRANSACTIONS",
+          "PAYMENT_DATA",
+          "BROKERAGE_NOTE",
+          "LOANS"
+        ],
+        "consent": {
+          "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
+          "products": [
+            "ACCOUNTS",
+            "CREDIT_CARDS",
+            "TRANSACTIONS",
+            "INVESTMENTS",
+            "IDENTITY",
+            "INVESTMENTS_TRANSACTIONS",
+            "PAYMENT_DATA",
+            "BROKERAGE_NOTE",
+            "LOANS"
+          ],
+          "open_finance_permissions_granted": [
+            "REGISTRATION_ALL",
+            "ACCOUNTS_ALL",
+            "CREDIT_CARDS_ALL",
+            "CREDIT_OPERATIONS_ALL",
+            "INVESTMENTS_ALL"
+          ],
+          "created_at": "2026-09-16T03:18:36.869Z",
+          "expires_at": null,
+          "revoked_at": null
+        },
+        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
+      }
+    }
+  ],
+  "summary": {
+    "bankBalanceTotal": 322.18,
+    "openCardBills": 358.48,
+    "monthInflows": 6273.42,
+    "monthOutflows": 6361.079999999997,
+    "monthNet": -87.65999999999713,
+    "workIncome": 2425.68,
+    "familySupport": 1200,
+    "internalTransfers": 2645.27
+  },
+  "incomeBySource": [
+    {
+      "label": "Receita de trabalho",
+      "value": 2425.68
+    },
+    {
+      "label": "Apoio familiar",
+      "value": 1200
+    },
+    {
+      "label": "Outras entradas",
+      "value": 2647.7400000000002
+    },
+    {
+      "label": "Transferências próprias",
+      "value": 2645.27
+    }
+  ],
+  "expensesByCategory": [
+    {
+      "label": "Outros",
+      "value": 5310.879999999999
+    },
+    {
+      "label": "Mobilidade",
+      "value": 335.27
+    },
+    {
+      "label": "Saúde",
+      "value": 292
+    },
+    {
+      "label": "Casa",
+      "value": 202.74
+    },
+    {
+      "label": "Combustível",
+      "value": 179.34
+    },
+    {
+      "label": "Alimentação",
+      "value": 40.85
+    }
+  ],
+  "accounts": [
+    {
+      "institution": "Nubank",
+      "name": "gold",
+      "type": "CREDIT",
+      "balance": 26.35,
+      "currency": "BRL"
+    },
+    {
+      "institution": "Nubank",
+      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
+      "type": "BANK",
+      "balance": 304.18,
+      "currency": "BRL"
+    },
+    {
+      "institution": "C6 Bank",
+      "name": "C6 BANK",
+      "type": "BANK",
+      "balance": 18,
+      "currency": "BRL"
+    },
+    {
+      "institution": "C6 Bank",
+      "name": "BANDEIRADO",
+      "type": "CREDIT",
+      "balance": -0.3,
+      "currency": "BRL"
+    }
+  ],
+  "transactionsRecent": [
+    {
+      "date": "2026-09-15T23:08:36.136Z",
+      "description": "Compra no débito|ACAI 46",
+      "merchant": "",
+      "amount": 83.88,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-15T23:04:59.604Z",
+      "description": "Transferência Recebida|CARLOS HENRICO AMARAL DE ASSIS",
+      "merchant": "",
+      "amount": 81.39,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-15T23:03:49.720Z",
+      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA",
+      "merchant": "Uber",
+      "amount": 171.36,
+      "direction": "credit",
+      "category": "Receita de trabalho",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": true
+    },
+    {
+      "date": "2026-09-15T20:56:52.050Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 24.6,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-15T18:42:46.275Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 13.89,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-15T14:35:53.169Z",
+      "description": "EBW*Spotify",
+      "merchant": "",
+      "amount": 23.9,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-15T14:24:51.238Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 10.86,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-15T14:06:14.436Z",
+      "description": "Compra no débito|SACOLAO      NK",
+      "merchant": "",
+      "amount": 116.78,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-15T13:47:21.073Z",
+      "description": "Compra no débito|OLD DUTCH BARBEARIA LT",
+      "merchant": "",
+      "amount": 179.9,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-15T03:00:00.000Z",
+      "description": "Pagamento recebido",
+      "merchant": "",
+      "amount": 350,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-15T01:51:26.532Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 31.24,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-14T23:42:35.310Z",
+      "description": "Compra no débito|Amazon.com.br Digital",
+      "merchant": "",
+      "amount": 19.99,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-14T18:14:38.064Z",
+      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA                   .",
+      "merchant": "Uber",
+      "amount": 913.43,
+      "direction": "credit",
+      "category": "Receita de trabalho",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": true
+    },
+    {
+      "date": "2026-09-14T17:14:55.046Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 19.22,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-14T14:52:48.000Z",
+      "description": "DR. CONSULTA CENTRO MEDICO LTDA",
+      "merchant": "",
+      "amount": 139,
+      "direction": "debit",
+      "category": "Saúde",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-14T14:46:22.000Z",
+      "description": "DR. CONSULTA CENTRO MEDICO LTDA",
+      "merchant": "",
+      "amount": 153,
+      "direction": "debit",
+      "category": "Saúde",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-14T14:35:40.000Z",
+      "description": "Pix recebido de jose luiz cavalcante pereira",
+      "merchant": "",
+      "amount": 300,
+      "direction": "credit",
+      "category": "Transferência interna",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": true,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-13T07:03:15.140Z",
+      "description": "IOF de compra internacional",
+      "merchant": "",
+      "amount": 0.74,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-13T01:53:46.001Z",
+      "description": "Estrela de David",
+      "merchant": "",
+      "amount": 99.39,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-13T00:44:47.564Z",
+      "description": "Compra no débito|99Food *Villas Hamburg",
+      "merchant": "99 food",
+      "amount": 111.3,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-12T22:08:22.363Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 27.54,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-12T18:20:29.000Z",
+      "description": "PIX RECEBIDO",
+      "merchant": "",
+      "amount": 10,
+      "direction": "credit",
+      "category": "Transferência interna",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": true,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-12T16:53:05.001Z",
+      "description": "Github, Inc.",
+      "merchant": "",
+      "amount": 4,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-12T00:33:39.601Z",
+      "description": "Compra no débito via NuPay|EBW*Spotify",
+      "merchant": "",
+      "amount": 12.9,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-12T00:31:42.383Z",
+      "description": "Transferência enviada|NU PAGAMENTOS S/A",
+      "merchant": "",
+      "amount": 89.05,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-12T00:30:13.424Z",
+      "description": "Transferência enviada|COMPANHIA DE GAS DE SAO PAULO COMGAS",
+      "merchant": "",
+      "amount": 15.34,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-12T00:29:57.292Z",
+      "description": "Transferência enviada|CLARO S A",
+      "merchant": "",
+      "amount": 202.74,
+      "direction": "debit",
+      "category": "Casa",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-11T22:35:33.666Z",
+      "description": "Transferência enviada|AUTO POSTO SF 1638 LTDA",
+      "merchant": "",
+      "amount": 123.34,
+      "direction": "debit",
+      "category": "Combustível",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-11T16:23:27.592Z",
+      "description": "Transferência Recebida|CARLOS HENRICO AMARAL DE ASSIS",
+      "merchant": "",
+      "amount": 600,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-11T13:23:26.000Z",
+      "description": "Pix enviado para Carlos Henrico Amaral de Assis",
+      "merchant": "",
+      "amount": 600,
+      "direction": "debit",
+      "category": "Transferência interna",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": true,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-11T13:19:13.000Z",
+      "description": "Pix recebido de jose luiz cavalcante pereira",
+      "merchant": "",
+      "amount": 600,
+      "direction": "credit",
+      "category": "Transferência interna",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": true,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-11T12:35:08.000Z",
+      "description": "Pix enviado para Sem Parar Instituicao de Pagamento Ltda",
+      "merchant": "",
+      "amount": 335.27,
+      "direction": "debit",
+      "category": "Mobilidade",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-11T12:31:04.000Z",
+      "description": "Pix recebido de JOSE LUIZ CAVALCANTE PEREIRA",
+      "merchant": "",
+      "amount": 335.27,
+      "direction": "credit",
+      "category": "Transferência interna",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": true,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-11T11:49:12.001Z",
+      "description": "Mp *Araujosalgate",
+      "merchant": "",
+      "amount": 21,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-10T17:33:04.001Z",
+      "description": "Dirceu Antonio Bianco",
+      "merchant": "",
+      "amount": 50,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-10T13:45:09.784Z",
+      "description": "Pagamento recebido",
+      "merchant": "",
+      "amount": 300,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-10T13:45:09.663Z",
+      "description": "Pagamento de fatura",
+      "merchant": "",
+      "amount": 300,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-10T13:44:13.265Z",
+      "description": "Transferência enviada|FERNANDA DE OLIVEIRA JOSIAS",
+      "merchant": "",
+      "amount": 300,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-10T12:20:12.001Z",
+      "description": "Amazon Servicos de Var",
+      "merchant": "",
+      "amount": 19.9,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-09T23:28:41.642Z",
+      "description": "Transferência Recebida|THAIS PEREIRA DA SILVA",
+      "merchant": "",
+      "amount": 470,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-09T22:30:06.178Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 14.35,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-09T19:57:00.045Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 6.43,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-09T16:04:55.818Z",
+      "description": "Transferência enviada|REDE TABOAO TELECOMUNICACOES LTDA",
+      "merchant": "",
+      "amount": 129.9,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-09T15:22:42.940Z",
+      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA",
+      "merchant": "Uber",
+      "amount": 191.78,
+      "direction": "credit",
+      "category": "Receita de trabalho",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": true
+    },
+    {
+      "date": "2026-09-09T04:36:19.240Z",
+      "description": "IOF de compra internacional",
+      "merchant": "",
+      "amount": 9.39,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-09T03:00:00.000Z",
+      "description": "Rod Raf Center",
+      "merchant": "",
+      "amount": 56.36,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-09T03:00:00.000Z",
+      "description": "Openai *Chatgpt Subscr",
+      "merchant": "openai",
+      "amount": 50.72,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-08T21:00:35.647Z",
+      "description": "Transferência enviada|AMC - SERVICOS EDUCACIONAIS LTDA",
+      "merchant": "",
+      "amount": 1205.07,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-08T20:26:53.355Z",
+      "description": "Compra no débito|SORVETES LAC FRUT",
+      "merchant": "",
+      "amount": 59,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-08T19:31:27.554Z",
+      "description": "Transferência Recebida|MARIA DO CARMO AMARAL PEREIRA",
+      "merchant": "",
+      "amount": 1200,
+      "direction": "credit",
+      "category": "Apoio familiar",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": true,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-08T17:52:29.321Z",
+      "description": "Transferência Recebida|CARLOS HENRICO AMARAL DE ASSIS",
+      "merchant": "",
+      "amount": 91.74,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-08T15:42:45.328Z",
+      "description": "Transferência Recebida|Diego Patrick Nogueira Filho",
+      "merchant": "",
+      "amount": 4,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-08T14:13:22.400Z",
+      "description": "Transferência enviada|FIX PAY ADMINISTRACAO DE PAGAMENTOS LTDA",
+      "merchant": "",
+      "amount": 1.56,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-08T14:12:13.309Z",
+      "description": "Pagamento recebido",
+      "merchant": "",
+      "amount": 300,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-08T14:12:13.196Z",
+      "description": "Pagamento de fatura",
+      "merchant": "",
+      "amount": 300,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-08T14:11:48.300Z",
+      "description": "Pagamento recebido",
+      "merchant": "",
+      "amount": 199.61,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-08T14:11:48.150Z",
+      "description": "Pagamento de fatura",
+      "merchant": "",
+      "amount": 199.61,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-07T22:28:46.187Z",
+      "description": "Transferência Recebida|Gabriel Dantas Leite",
+      "merchant": "",
+      "amount": 3,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-07T20:26:57.299Z",
+      "description": "Transferência Recebida|THIAGO DA SILVA SIRTOLI",
+      "merchant": "",
+      "amount": 8,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-07T16:43:36.453Z",
+      "description": "Compra no débito|AUTO POSTO DAS OLIVEIR",
+      "merchant": "",
+      "amount": 21,
+      "direction": "debit",
+      "category": "Combustível",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-07T15:52:11.321Z",
+      "description": "Compra no débito|Wellhub Melissa Amaral",
+      "merchant": "",
+      "amount": 119.9,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-07T13:56:48.617Z",
+      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA                   .",
+      "merchant": "Uber",
+      "amount": 707.1,
+      "direction": "credit",
+      "category": "Receita de trabalho",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": true
+    },
+    {
+      "date": "2026-09-06T10:09:25.192Z",
+      "description": "Pagamento recebido",
+      "merchant": "",
+      "amount": 40,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · gold",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-06T10:09:24.992Z",
+      "description": "Pagamento de fatura",
+      "merchant": "",
+      "amount": 40,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-05T13:17:10.334Z",
+      "description": "Compra no débito|JoseDeLimaMoura",
+      "merchant": "",
+      "amount": 7,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-04T23:26:47.188Z",
+      "description": "Compra no débito|99Food *Jo Pizzaria",
+      "merchant": "99 food",
+      "amount": 63.53,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-04T22:57:53.101Z",
+      "description": "Transferência Recebida|CARLOS HENRICO AMARAL DE ASSIS",
+      "merchant": "",
+      "amount": 100,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-04T19:57:51.000Z",
+      "description": "Pix enviado para Carlos Henrico Amaral de Assis",
+      "merchant": "",
+      "amount": 100,
+      "direction": "debit",
+      "category": "Transferência interna",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": true,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-04T18:28:26.000Z",
+      "description": "Pix enviado para TONAN ESPECIALIZADA",
+      "merchant": "",
+      "amount": 400,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-04T16:03:44.000Z",
+      "description": "Pix recebido de JOSE LUIZ CAVALCANTE PEREIRA",
+      "merchant": "",
+      "amount": 500,
+      "direction": "credit",
+      "category": "Transferência interna",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": true,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-04T15:25:46.772Z",
+      "description": "Compra no débito|IFD*ARCOS DOURADOS COM",
+      "merchant": "",
+      "amount": 92.58,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-04T15:05:17.565Z",
+      "description": "Transferência Recebida|CARLOS HENRICO AMARAL DE ASSIS",
+      "merchant": "",
+      "amount": 100,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-04T12:05:15.000Z",
+      "description": "Pix enviado para Carlos Henrico Amaral de Assis",
+      "merchant": "",
+      "amount": 100,
+      "direction": "debit",
+      "category": "Transferência interna",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": true,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-04T12:02:06.000Z",
+      "description": "Pix recebido de JOSE LUIZ CAVALCANTE PEREIRA",
+      "merchant": "",
+      "amount": 100,
+      "direction": "credit",
+      "category": "Transferência interna",
+      "account": "C6 Bank · C6 BANK",
+      "internalTransfer": true,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-04T03:50:31.771Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 26.74,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-04T00:30:02.864Z",
+      "description": "Compra no débito|Amazon.com.br Digital",
+      "merchant": "",
+      "amount": 34.9,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-03T21:50:46.478Z",
+      "description": "Transferência enviada|FM IMPRESSOS PERSONALIZADOS LTDA.",
+      "merchant": "",
+      "amount": 16.72,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-03T21:29:24.020Z",
+      "description": "Transferência enviada|FM IMPRESSOS PERSONALIZADOS LTDA.",
+      "merchant": "",
+      "amount": 95.2,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-03T16:52:40.250Z",
+      "description": "Compra no débito|99Food *Samba da N",
+      "merchant": "99 food",
+      "amount": 91.11,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-03T14:46:25.292Z",
+      "description": "Transferência enviada|TONAN ESPECIALIZADA",
+      "merchant": "",
+      "amount": 50,
+      "direction": "debit",
+      "category": "Outros",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    }
+  ],
+  "warnings": []
 }
