@@ -1,0 +1,36 @@
+---
+import { financialRules, healthChecks } from '../../data/financeSnapshot';
+---
+<section class="fd-section" id="educacao" aria-labelledby="education-title">
+  <div class="fd-section-head">
+    <div>
+      <p class="fd-eyebrow">Educação financeira</p>
+      <h2 id="education-title">Regras simples para não perder o controle.</h2>
+    </div>
+    <p>Este bloco existe para transformar o dashboard em rotina de decisão, não apenas em uma tela de números.</p>
+  </div>
+
+  <div class="fd-education-layout">
+    <div class="fd-rules-list">
+      {financialRules.map((rule, index) => (
+        <article class="fd-rule-line">
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <div><h3>{rule.title}</h3><p>{rule.text}</p></div>
+        </article>
+      ))}
+    </div>
+
+    <aside class="fd-panel fd-health-card">
+      <p class="fd-eyebrow">Saúde financeira</p>
+      <h3>O que já está medido e o que falta.</h3>
+      <div class="fd-health-list">
+        {healthChecks.map((item) => (
+          <div class="fd-health-row">
+            <div><strong>{item.label}</strong><span>{item.detail}</span></div>
+            <b>{item.status}</b>
+          </div>
+        ))}
+      </div>
+    </aside>
+  </div>
+</section>
