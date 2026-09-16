@@ -1,0 +1,47 @@
+---
+import { debtSummary, snapshotMeta } from '../../data/financeSnapshot';
+
+const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+---
+<section class="fd-section" id="visao-geral" aria-labelledby="overview-title">
+  <div class="fd-section-head">
+    <div>
+      <p class="fd-eyebrow">Visão geral</p>
+      <h2 id="overview-title">A fotografia financeira de agora.</h2>
+    </div>
+    <p>Snapshot de {snapshotMeta.updatedAt}. Valores bancários entram assim que a sincronização de transações estiver ativa.</p>
+  </div>
+
+  <div class="fd-kpi-grid">
+    <article class="fd-kpi fd-kpi-featured">
+      <p class="fd-kpi-label">Dívidas · ofertas conhecidas</p>
+      <strong>{brl(debtSummary.knownOfferTotal)}</strong>
+      <span>+ ARC4 com condição à vista ainda não confirmada</span>
+    </article>
+    <article class="fd-kpi">
+      <p class="fd-kpi-label">Negativadas</p>
+      <strong>{debtSummary.negative}</strong>
+      <span>registros que exigem atenção prioritária</span>
+    </article>
+    <article class="fd-kpi">
+      <p class="fd-kpi-label">Economia nas ofertas comparáveis</p>
+      <strong>{brl(debtSummary.comparableSavings)}</strong>
+      <span>{debtSummary.weightedDiscount.toFixed(2).replace('.', ',')}% de desconto ponderado em 10 registros</span>
+    </article>
+    <article class="fd-kpi">
+      <p class="fd-kpi-label">Quitado até agora</p>
+      <strong>{brl(debtSummary.paid)}</strong>
+      <span>progresso começa a ser medido a partir dos pagamentos registrados</span>
+    </article>
+    <article class="fd-kpi fd-kpi-pending">
+      <p class="fd-kpi-label">Entradas do mês</p>
+      <strong>—</strong>
+      <span>Aguardando Banco MCP</span>
+    </article>
+    <article class="fd-kpi fd-kpi-pending">
+      <p class="fd-kpi-label">Saídas do mês</p>
+      <strong>—</strong>
+      <span>Aguardando Banco MCP</span>
+    </article>
+  </div>
+</section>
