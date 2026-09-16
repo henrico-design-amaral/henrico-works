@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -29,6 +31,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Sync Banco MCP snapshot
+        continue-on-error: true
+        env:
+          MCP_AI_API_KEY: ${{ secrets.MCP_AI_API_KEY }}
+        run: node scripts/sync-banco-mcp.mjs
 
       - name: Build
         run: npm run build
