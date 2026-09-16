@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-16T03:41:51.611Z",
+  "generatedAt": "2026-09-16T03:42:31.438Z",
   "period": {
     "from": "2026-06-18",
     "to": "2026-09-16",
@@ -2821,12 +2821,13 @@
     "target": 3000,
     "dailyMin": 30,
     "dailyMax": 50,
-    "balance": null,
-    "monthlyDeposits": null,
-    "name": "Reserva de emergência",
+    "balance": 50.01,
+    "monthlyDeposits": 50,
+    "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
     "institution": "Nubank",
-    "source": "user-plan",
+    "source": "open-finance-fixed-income-candidate",
     "validated": false,
-    "note": "Meta e cadência confirmadas pelo usuário; saldo ainda não identificado nominalmente na carteira Open Finance."
+    "confidence": "probable",
+    "note": "O Open Finance não expôs o nome da caixinha. Há um único CDB/RDB positivo do Nubank dentro da meta inicial; tratado como reserva provável até confirmação nominal."
   }
 }
