@@ -1,0 +1,62 @@
+name: Verify henrico.works production SEO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/config/seo.ts'
+      - 'src/components/SeoHead.astro'
+      - 'src/pages/og/**'
+      - 'public/robots.txt'
+      - 'public/sitemap.xml'
+      - '.github/workflows/verify-production-seo.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Pages convergence
+        run: sleep 15
+
+      - name: Verify public SEO contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6 7 8; do
+            cache="$(date +%s)-${attempt}"
+            home="$(curl -fsSL --connect-timeout 8 --max-time 20 -H 'Cache-Control: no-cache' "https://henrico.works/?verify=${cache}" || true)"
+            robots="$(curl -fsSL --connect-timeout 8 --max-time 20 "https://henrico.works/robots.txt?verify=${cache}" || true)"
+            sitemap="$(curl -fsSL --connect-timeout 8 --max-time 20 "https://henrico.works/sitemap.xml?verify=${cache}" || true)"
+            image_status="$(curl -sS -o /dev/null -w '%{http_code}' --connect-timeout 8 --max-time 20 "https://henrico.works/og/henrico-works.jpg?v=20260916&verify=${cache}" || true)"
+            image_type="$(curl -sSI --connect-timeout 8 --max-time 20 "https://henrico.works/og/henrico-works.jpg?v=20260916&verify=${cache}" | tr -d '\r' | awk 'BEGIN{IGNORECASE=1} /^content-type:/ {print $2; exit}' || true)"
+            canonical_effective="$(curl -sS -L -o /dev/null -w '%{url_effective}' --connect-timeout 8 --max-time 20 'http://henrico.works/' || true)"
+
+            if grep -qF '<link rel="canonical" href="https://henrico.works/">' <<<"$home" \
+              && grep -qF '<link rel="alternate" hreflang="pt-BR" href="https://henrico.works/">' <<<"$home" \
+              && grep -qF 'property="og:image" content="https://henrico.works/og/henrico-works.jpg?v=20260916"' <<<"$home" \
+              && grep -qF 'property="og:image:type" content="image/jpeg"' <<<"$home" \
+              && grep -qF 'property="og:image:width" content="1200"' <<<"$home" \
+              && grep -qF 'property="og:image:height" content="630"' <<<"$home" \
+              && grep -qF 'name="twitter:card" content="summary_large_image"' <<<"$home" \
+              && grep -qF 'name="twitter:image" content="https://henrico.works/og/henrico-works.jpg?v=20260916"' <<<"$home" \
+              && grep -qF 'name="bingbot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"' <<<"$home" \
+              && grep -qF 'Sitemap: https://henrico.works/sitemap.xml' <<<"$robots" \
+              && grep -qF '<loc>https://henrico.works/</loc>' <<<"$sitemap" \
+              && grep -qF 'https://henrico.works/og/henrico-works.jpg?v=20260916' <<<"$sitemap" \
+              && test "$canonical_effective" = 'https://henrico.works/' \
+              && test "$image_status" = '200' \
+              && test "$image_type" = 'image/jpeg'; then
+              echo 'henrico.works production SEO verification passed.'
+              exit 0
+            fi
+
+            echo "Attempt ${attempt}: image_status=${image_status} image_type=${image_type} canonical=${canonical_effective}"
+            sleep 5
+          done
+
+          echo 'henrico.works production SEO verification failed after convergence window.'
+          exit 1
