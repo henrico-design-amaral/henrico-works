@@ -3,51 +3,14 @@ import '../../styles/global.css';
 import '../../styles/finance-dashboard.css';
 
 const canonicalURL = new URL('/dashboard/', Astro.site);
-const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-
-const debts = [
-  { id: 'itau-01', creditor: 'Itaú', detail: 'Dívida negativada no CPF', original: 5369.44, offer: 259.35, offerText: null, discount: 95, status: 'negative' },
-  { id: 'itau-02', creditor: 'Itaú', detail: 'Dívida negativada no CPF', original: 7878.91, offer: 402.62, offerText: null, discount: 94, status: 'negative' },
-  { id: 'itau-03', creditor: 'Itaú', detail: 'Dívida negativada no CPF', original: 14581.14, offer: 680.94, offerText: null, discount: 95, status: 'negative' },
-  { id: 'arc4-01', creditor: 'ARC4 Gestão de Ativos', detail: 'SuperSim · dívida negativada no CPF', original: 2053.94, offer: null, offerText: 'até 12x R$ 148,09', discount: 49, status: 'negative', needsVerification: true },
-  { id: 'itau-04', creditor: 'Itaú', detail: 'Dívida negativada no CPF', original: 30120.24, offer: 1388.54, offerText: null, discount: 95, status: 'negative' },
-  { id: 'itau-05', creditor: 'Itaú', detail: 'Dívida negativada no CPF', original: 31040.84, offer: 1430.98, offerText: null, discount: 95, status: 'negative' },
-  { id: 'itau-06', creditor: 'Itaú', detail: 'Dívida negativada no CPF', original: 34737.29, offer: 1594.43, offerText: null, discount: 95, status: 'negative' },
-  { id: 'itau-07', creditor: 'Itaú', detail: 'Dívida negativada no CPF', original: 46130.02, offer: 2117.37, offerText: null, discount: 95, status: 'negative' },
-  { id: 'itau-08', creditor: 'Itaú', detail: 'Dívida negativada no CPF', original: 18324.16, offer: 3820.59, offerText: null, discount: 79, status: 'negative' },
-
-  { id: 'fatury-01', creditor: 'Fatury Protestos e Custos', detail: 'Conta atrasada no CPF', original: 142.40, offer: 121.04, offerText: null, discount: 15, status: 'overdue' },
-  { id: 'fatury-02', creditor: 'Fatury Protestos e Custos', detail: 'Conta atrasada no CPF', original: 142.41, offer: 121.05, offerText: null, discount: 15, status: 'overdue' },
-  { id: 'fatury-03', creditor: 'Fatury Protestos e Custos', detail: 'Conta atrasada no CPF', original: 142.41, offer: 121.05, offerText: null, discount: 15, status: 'overdue' },
-  { id: 'fatury-04', creditor: 'Fatury Protestos e Custos', detail: 'Conta atrasada no CPF', original: 142.41, offer: 121.05, offerText: null, discount: 15, status: 'overdue' },
-  { id: 'fatury-05', creditor: 'Fatury Protestos e Custos', detail: 'Conta atrasada no CPF', original: 142.41, offer: 121.05, offerText: null, discount: 15, status: 'overdue' },
-  { id: 'fatury-06', creditor: 'Fatury Protestos e Custos', detail: 'Conta atrasada no CPF', original: 185.83, offer: 157.96, offerText: null, discount: 15, status: 'overdue' },
-  { id: 'fatury-07', creditor: 'Fatury Protestos e Custos', detail: 'Conta atrasada no CPF', original: 185.83, offer: 157.96, offerText: null, discount: 15, status: 'overdue' },
-  { id: 'fatury-08', creditor: 'Fatury Protestos e Custos', detail: 'Conta atrasada no CPF', original: 185.83, offer: 157.96, offerText: null, discount: 15, status: 'overdue' },
-  { id: 'fatury-09', creditor: 'Fatury Protestos e Custos', detail: 'Conta atrasada no CPF', original: 196.90, offer: 167.36, offerText: null, discount: 15, status: 'overdue' },
-  { id: 'mercado-pago-01', creditor: 'Mercado Pago Instituição de Pagamento', detail: 'Conta atrasada no CPF', original: 857.77, offer: 386.00, offerText: null, discount: 55, status: 'overdue' },
-  { id: 'creditas-01', creditor: 'Creditas', detail: 'Grupo de dívidas no CPF · oferta reúne 10 dívidas', original: 276643.50, offer: 3421.79, offerText: null, discount: 98, status: 'overdue', needsVerification: true },
-  { id: 'safra-01', creditor: 'Banco Safra / SafraPay', detail: 'Conta atrasada no CPF · cartão de crédito', original: null, offer: 8862.79, offerText: null, discount: null, status: 'overdue', needsVerification: true },
-];
-
-const negativeDebts = debts.filter((debt) => debt.status === 'negative');
-const overdueDebts = debts.filter((debt) => debt.status === 'overdue');
-const knownOriginal = debts.reduce((total, debt) => total + (debt.original ?? 0), 0);
-const knownPayoff = debts.reduce((total, debt) => total + (debt.offer ?? 0), 0);
-
-const debtRow = (debt) => ({
-  ...debt,
-  originalLabel: debt.original === null ? 'não exibido' : brl.format(debt.original),
-  offerLabel: debt.offer !== null ? brl.format(debt.offer) : debt.offerText,
-  discountLabel: debt.discount === null ? '—' : `${debt.discount}%`,
-});
+const authBaseURL = 'https://ep-soft-art-ac8jmjkt.neonauth.sa-east-1.aws.neon.tech/henrico_finance/auth';
 ---
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Painel financeiro pessoal de Henrico — fluxo de caixa, dívidas e plano de organização." />
+  <meta name="description" content="Painel financeiro pessoal privado de Henrico." />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="theme-color" content="#F8F4EE" />
   <link rel="canonical" href={canonicalURL} />
@@ -60,158 +23,118 @@ const debtRow = (debt) => ({
   <header class="finance-topbar">
     <div class="finance-shell finance-topbar-inner">
       <a class="finance-brand" href="/" aria-label="Voltar para henrico.works">henrico.works</a>
-      <div class="sync-state" aria-label="Estado da sincronização">
+      <div class="sync-state" aria-label="Estado do painel">
         <span class="sync-dot" aria-hidden="true"></span>
-        Banco MCP · backend pendente
+        Financeiro pessoal · acesso privado
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="finance-shell">
-    <section class="finance-hero" aria-labelledby="finance-title">
+  <main id="main-content" class="finance-shell private-shell">
+    <section class="finance-hero private-hero" aria-labelledby="finance-title">
       <div>
-        <p class="eyebrow">Financeiro pessoal / v0.1</p>
+        <p class="eyebrow">Financeiro pessoal / privado</p>
         <h1 id="finance-title">Organizar a casa primeiro.</h1>
-        <p class="lead">Uma visão separada do MotoristaOPS para acompanhar caixa, contas e quitação de dívidas com clareza. Trabalho entra como receita; operação continua no painel próprio.</p>
+        <p class="lead">O painel financeiro fica separado do MotoristaOPS e usa uma base própria. Nenhum saldo, extrato ou dívida é embutido no HTML público.</p>
       </div>
       <aside class="hero-aside">
         <p class="meta-label">Regra atual</p>
         <strong>Dívida antes do carro.</strong>
-        <p>Primeiro estabilizar fluxo de caixa, limpar pendências e construir margem. A compra do próximo veículo volta à mesa depois.</p>
+        <p>Primeiro estabilizar caixa, quitar pendências e construir margem. Depois reabrimos a decisão do próximo veículo.</p>
       </aside>
     </section>
 
-    <section class="metrics-grid" aria-label="Resumo financeiro">
-      <article class="metric">
-        <p class="metric-label">Oferta/valor visível</p>
-        <span class="metric-value">{brl.format(knownPayoff)}</span>
-        <p class="metric-note">Soma dos valores numéricos exibidos. ARC4 ainda não entra porque falta confirmar a quitação à vista.</p>
+    <section class="access-grid" aria-label="Acesso ao financeiro">
+      <article class="access-card panel">
+        <p class="eyebrow">Acesso</p>
+        <h2>Entre com sua conta Google.</h2>
+        <p class="access-copy">O login é gerenciado pelo Neon Auth. Esta página não armazena senha, token bancário ou chave do Banco MCP no navegador.</p>
+        <button id="google-login" class="primary-action" type="button">Entrar com Google</button>
+        <button id="sign-out" class="secondary-action" type="button" hidden>Sair</button>
+        <p id="auth-status" class="auth-status" role="status" aria-live="polite">Verificando sessão…</p>
       </article>
-      <article class="metric">
-        <p class="metric-label">Itens capturados</p>
-        <span class="metric-value">{debts.length}</span>
-        <p class="metric-note">A tela Serasa mostra 21 itens/ofertas; a Creditas informa que um deles reúne 10 dívidas.</p>
-      </article>
-      <article class="metric">
-        <p class="metric-label">Negativadas</p>
-        <span class="metric-value">{negativeDebts.length}</span>
-        <p class="metric-note">Itens que aparecem explicitamente com o aviso de dívida negativada no CPF.</p>
-      </article>
-      <article class="metric">
-        <p class="metric-label">Valor original identificado</p>
-        <span class="metric-value">{brl.format(knownOriginal)}</span>
-        <p class="metric-note">Soma dos valores originais visíveis. Safra não exibe um valor “de” na captura.</p>
+
+      <article class="access-card panel">
+        <p class="eyebrow">Arquitetura</p>
+        <h2>Financeiro isolado.</h2>
+        <div class="architecture-list">
+          <div><span>Banco MCP</span><strong>Open Finance / leitura</strong></div>
+          <div><span>Neon</span><strong>henrico-finance</strong></div>
+          <div><span>Dashboard</span><strong>henrico.works/dashboard</strong></div>
+          <div><span>MotoristaOPS</span><strong>permanece separado</strong></div>
+        </div>
       </article>
     </section>
 
-    <section class="section" aria-labelledby="plan-title">
+    <section id="private-content" class="section private-content" hidden aria-labelledby="private-title">
       <div class="section-head">
-        <div><p class="eyebrow">Plano base</p><h2 id="plan-title">Limpar, estabilizar, depois crescer.</h2></div>
-        <p>O plano final só será fechado depois de cruzar as ofertas com o caixa real, despesas essenciais e datas de vencimento.</p>
-      </div>
-      <div class="plan-grid">
-        <article class="panel plan-card">
-          <p class="table-kicker">Sequência</p>
-          <h3>Quatro movimentos</h3>
-          <ol>
-            <li>Confirmar as condições reais de quitação, principalmente ARC4, Safra e o agrupamento Creditas.</li>
-            <li>Separar receita de trabalho, apoio familiar e transferências internas para não inflar a renda.</li>
-            <li>Definir o caixa livre mensal sem comprometer moradia, alimentação, carro atual e obrigações correntes.</li>
-            <li>Quitar por lotes e registrar cada baixa; só então reabrir o projeto de troca do carro.</li>
-          </ol>
-        </article>
-        <article class="panel plan-card">
-          <p class="table-kicker">Integração</p>
-          <h3>Banco MCP entra como leitura.</h3>
-          <p>O dashboard vai receber contas, saldos, transações e faturas por um backend seguro. Nenhuma chave privada ou URL tokenizada deve aparecer no navegador ou no Git.</p>
-          <div class="notice">Até o backend ficar pronto, a tela usa apenas os dados das capturas. Não há saldo ou extrato bancário ao vivo nesta versão.</div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="negative-title">
-      <div class="section-head">
-        <div><p class="eyebrow">Prioridade de análise A</p><h2 id="negative-title">Negativadas no CPF</h2></div>
-        <p>Estas aparecem com o alerta explícito de negativação. A ordem de pagamento ainda depende do caixa livre e da validade das ofertas.</p>
-      </div>
-      <div class="debt-table-wrap">
-        <table>
-          <thead><tr><th>Credor</th><th>Original</th><th>Oferta/condição</th><th>Desconto</th><th>Status</th><th>Validação</th></tr></thead>
-          <tbody>
-            {negativeDebts.map((item) => {
-              const debt = debtRow(item);
-              return <tr>
-                <td class="debt-name"><strong>{debt.creditor}</strong><span>{debt.detail}</span></td>
-                <td class="amount">{debt.originalLabel}</td>
-                <td class="amount">{debt.offerLabel}</td>
-                <td>{debt.discountLabel}</td>
-                <td><span class="status negative">negativada</span></td>
-                <td>{debt.needsVerification ? <span class="status verify">confirmar detalhes</span> : 'captura suficiente'}</td>
-              </tr>;
-            })}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="overdue-title">
-      <div class="section-head">
-        <div><p class="eyebrow">Prioridade de análise B</p><h2 id="overdue-title">Contas atrasadas</h2></div>
-        <p>Separadas das negativadas porque a própria tela usa outro status. Isso evita tratar situações diferentes como se fossem a mesma coisa.</p>
-      </div>
-      <div class="debt-table-wrap">
-        <table>
-          <thead><tr><th>Credor</th><th>Original</th><th>Oferta/valor</th><th>Desconto</th><th>Status</th><th>Validação</th></tr></thead>
-          <tbody>
-            {overdueDebts.map((item) => {
-              const debt = debtRow(item);
-              return <tr>
-                <td class="debt-name"><strong>{debt.creditor}</strong><span>{debt.detail}</span></td>
-                <td class="amount">{debt.originalLabel}</td>
-                <td class="amount">{debt.offerLabel}</td>
-                <td>{debt.discountLabel}</td>
-                <td><span class="status overdue">atrasada</span></td>
-                <td>{debt.needsVerification ? <span class="status verify">confirmar detalhes</span> : 'captura suficiente'}</td>
-              </tr>;
-            })}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="rules-title">
-      <div class="section-head">
-        <div><p class="eyebrow">Classificação</p><h2 id="rules-title">Regras que evitam contar dinheiro duas vezes.</h2></div>
-        <p>Essas regras serão aplicadas ao histórico bancário antes de qualquer gráfico de renda ou gasto.</p>
+        <div><p class="eyebrow">Sessão autenticada</p><h2 id="private-title">Acesso liberado.</h2></div>
+        <p>O próximo passo é vincular esta sessão às permissões do banco e à sincronização automática do Banco MCP.</p>
       </div>
       <div class="rules-grid">
-        <article class="rule-card"><p class="table-kicker">Apoio familiar</p><h3>Maria do Carmo</h3><p>Entradas identificadas dessa origem ficam como apoio familiar / despesas domésticas. Entram no caixa disponível, mas não em receita de trabalho.</p></article>
-        <article class="rule-card"><p class="table-kicker">Transferência própria</p><h3>C6 → Nubank</h3><p>Transferências da conta C6 do próprio Henrico para o Nubank são movimentação interna. Nunca contam como nova receita.</p></article>
-        <article class="rule-card"><p class="table-kicker">Receita</p><h3>Trabalho</h3><p>Recebimentos ligados a corridas, particular e demais trabalhos entram como receita ganha e podem alimentar o resumo financeiro pessoal.</p></article>
-        <article class="rule-card"><p class="table-kicker">Separação</p><h3>MotoristaOPS continua próprio</h3><p>O financeiro pessoal recebe o resultado do trabalho, mas não absorve rotas, corridas, métricas de operação ou o dashboard operacional.</p></article>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="missing-title">
-      <div class="section-head">
-        <div><p class="eyebrow">Próximos dados</p><h2 id="missing-title">O que ainda falta para fechar o plano.</h2></div>
-        <p>Com estes pontos resolvidos, o painel pode sair de fotografia estática para acompanhamento real.</p>
-      </div>
-      <div class="panel plan-card">
-        <ul class="checklist">
-          <li><span class="checkmark" aria-hidden="true"></span><span><strong>Banco MCP no ChatGPT:</strong> instalar o app MCP remoto no workspace e autenticar pelo fluxo OAuth. Os links tokenizados enviados na conversa não serão salvos no projeto.</span></li>
-          <li><span class="checkmark" aria-hidden="true"></span><span><strong>API para o dashboard:</strong> gerar uma Workspace API key do Banco MCP e guardá-la somente em um backend/secret. Nunca no frontend.</span></li>
-          <li><span class="checkmark" aria-hidden="true"></span><span><strong>ARC4/SuperSim:</strong> abrir o detalhe da oferta e confirmar valor à vista, quantidade de parcelas e se a condição quita integralmente o débito.</span></li>
-          <li><span class="checkmark" aria-hidden="true"></span><span><strong>Safra:</strong> abrir o detalhe para confirmar valor original, eventual desconto e forma de pagamento.</span></li>
-          <li><span class="checkmark" aria-hidden="true"></span><span><strong>Caixa livre:</strong> identificar despesas essenciais mensais e obrigações correntes para definir quanto pode ir para dívidas sem estrangular o mês.</span></li>
-          <li><span class="checkmark" aria-hidden="true"></span><span><strong>Acesso privado:</strong> publicar dados bancários somente atrás de acesso passwordless (magic link/passkey ou equivalente). URL escondida + noindex não protege extrato.</span></li>
-        </ul>
+        <article class="rule-card"><p class="table-kicker">Classificação</p><h3>Apoio familiar</h3><p>Entradas familiares permanecem separadas de receita de trabalho.</p></article>
+        <article class="rule-card"><p class="table-kicker">Classificação</p><h3>Transferências próprias</h3><p>Movimentações entre contas próprias não contam duas vezes como renda.</p></article>
+        <article class="rule-card"><p class="table-kicker">Receita</p><h3>Trabalho</h3><p>Uber, 99, particular e outras receitas de trabalho entram no financeiro pessoal.</p></article>
+        <article class="rule-card"><p class="table-kicker">Separação</p><h3>MotoristaOPS</h3><p>O financeiro recebe o resultado do trabalho sem absorver métricas operacionais, rotas ou corridas.</p></article>
       </div>
     </section>
   </main>
 
   <footer class="finance-footer">
-    <div class="finance-shell">henrico.works / financeiro pessoal · dados bancários ao vivo ainda não habilitados</div>
+    <div class="finance-shell">henrico.works / financeiro pessoal · noindex · dados sensíveis fora do HTML público</div>
   </footer>
+
+  <script type="module" define:vars={{ authBaseURL }}>
+    import { createAuthClient } from 'https://esm.sh/better-auth@1.3.8/client';
+
+    const auth = createAuthClient({ baseURL: authBaseURL });
+    const loginButton = document.querySelector('#google-login');
+    const logoutButton = document.querySelector('#sign-out');
+    const status = document.querySelector('#auth-status');
+    const privateContent = document.querySelector('#private-content');
+
+    const setSignedOut = () => {
+      loginButton.hidden = false;
+      logoutButton.hidden = true;
+      privateContent.hidden = true;
+      status.textContent = 'Sessão privada não iniciada.';
+    };
+
+    const setSignedIn = (session) => {
+      loginButton.hidden = true;
+      logoutButton.hidden = false;
+      privateContent.hidden = false;
+      const name = session?.user?.name || session?.user?.email || 'usuário autenticado';
+      status.textContent = `Sessão ativa: ${name}.`;
+    };
+
+    async function refreshSession() {
+      try {
+        const { data } = await auth.getSession();
+        if (data?.user) setSignedIn(data);
+        else setSignedOut();
+      } catch {
+        setSignedOut();
+        status.textContent = 'Não foi possível validar a sessão agora.';
+      }
+    }
+
+    loginButton?.addEventListener('click', async () => {
+      status.textContent = 'Abrindo autenticação Google…';
+      const { error } = await auth.signIn.social({
+        provider: 'google',
+        callbackURL: window.location.href,
+        errorCallbackURL: window.location.href,
+      });
+      if (error) status.textContent = 'Falha ao iniciar o login. Tente novamente.';
+    });
+
+    logoutButton?.addEventListener('click', async () => {
+      await auth.signOut();
+      setSignedOut();
+    });
+
+    refreshSession();
+  </script>
 </body>
 </html>
