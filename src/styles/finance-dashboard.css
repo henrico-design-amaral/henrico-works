@@ -142,34 +142,6 @@ main { padding-bottom: 88px; }
   line-height: 1.55;
 }
 
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-bottom: 1px solid var(--fd-rule);
-}
-
-.metric {
-  min-height: 162px;
-  padding: 30px 26px 26px 0;
-  border-right: 1px solid var(--fd-rule);
-}
-.metric + .metric { padding-left: 26px; }
-.metric:last-child { border-right: 0; }
-.metric-value {
-  display: block;
-  margin-top: 13px;
-  font-size: clamp(28px, 3vw, 45px);
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -.045em;
-}
-.metric-note {
-  margin: 12px 0 0;
-  color: var(--fd-muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
 .section {
   padding: 70px 0 0;
 }
@@ -204,89 +176,6 @@ main { padding-bottom: 88px; }
   overflow: hidden;
 }
 
-.plan-grid {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 18px;
-}
-
-.plan-card {
-  padding: 28px;
-}
-
-.plan-card h3 {
-  margin: 8px 0 8px;
-  font-size: 24px;
-  letter-spacing: -.025em;
-}
-
-.plan-card p,
-.plan-card li {
-  color: var(--fd-muted);
-  line-height: 1.55;
-}
-
-.plan-card ol,
-.plan-card ul {
-  margin: 18px 0 0;
-  padding-left: 20px;
-}
-
-.notice {
-  padding: 18px 20px;
-  border-left: 3px solid var(--fd-warning);
-  background: #f7f0e6;
-  color: #5e4b36;
-  line-height: 1.5;
-}
-
-.debt-table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--fd-rule);
-  border-radius: 16px;
-  background: var(--fd-panel);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 920px;
-}
-
-th, td {
-  padding: 17px 18px;
-  border-bottom: 1px solid var(--fd-rule);
-  text-align: left;
-  vertical-align: top;
-  font-size: 14px;
-}
-th {
-  color: var(--fd-muted);
-  font-size: 11px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  font-weight: 600;
-  background: #f5f0e8;
-}
-tbody tr:last-child td { border-bottom: 0; }
-.amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.debt-name strong { display: block; font-size: 15px; }
-.debt-name span { display: block; margin-top: 4px; color: var(--fd-muted); font-size: 12px; }
-
-.status {
-  display: inline-flex;
-  min-height: 28px;
-  align-items: center;
-  padding: 5px 9px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.status.negative { background: #f8e6e8; color: var(--fd-danger); }
-.status.overdue { background: #f5ecdf; color: var(--fd-warning); }
-.status.verify { background: #e9efe9; color: var(--fd-positive); }
-
 .rules-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -301,28 +190,75 @@ tbody tr:last-child td { border-bottom: 0; }
 .rule-card h3 { margin: 8px 0; font-size: 19px; }
 .rule-card p { margin: 0; color: var(--fd-muted); line-height: 1.5; }
 
-.checklist {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.checklist li {
+.private-shell { min-height: calc(100vh - 146px); }
+.private-hero { border-bottom: 0; }
+
+.access-grid {
   display: grid;
-  grid-template-columns: 18px 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 0 0 18px;
+}
+
+.access-card { padding: 30px; }
+.access-card h2 {
+  margin: 10px 0 12px;
+  font-size: clamp(28px, 3vw, 42px);
+  letter-spacing: -.04em;
+  line-height: 1.04;
+}
+.access-copy {
+  max-width: 62ch;
+  margin: 0 0 24px;
+  color: var(--fd-muted);
+  line-height: 1.6;
+}
+
+.primary-action,
+.secondary-action {
+  min-height: 46px;
+  border-radius: 10px;
+  padding: 0 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.primary-action {
+  border: 1px solid var(--fd-ink);
+  background: var(--fd-ink);
+  color: var(--fd-pearl-soft);
+}
+.secondary-action {
+  margin-left: 8px;
+  border: 1px solid var(--fd-rule);
+  background: transparent;
+  color: var(--fd-ink);
+}
+.primary-action:focus-visible,
+.secondary-action:focus-visible {
+  outline: 3px solid rgba(128, 108, 91, .3);
+  outline-offset: 3px;
+}
+.auth-status {
+  min-height: 24px;
+  margin: 16px 0 0;
+  color: var(--fd-muted);
+  font-size: 13px;
+}
+
+.architecture-list { margin-top: 20px; }
+.architecture-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
   padding: 15px 0;
   border-bottom: 1px solid var(--fd-rule);
-  color: #4f4841;
-  line-height: 1.5;
 }
-.checklist li:last-child { border-bottom: 0; }
-.checkmark {
-  width: 18px;
-  height: 18px;
-  border: 1px solid var(--fd-sand);
-  border-radius: 50%;
-  margin-top: 2px;
-}
+.architecture-list div:last-child { border-bottom: 0; }
+.architecture-list span { color: var(--fd-muted); }
+.architecture-list strong { text-align: right; font-weight: 600; }
+
+.private-content[hidden] { display: none; }
+.private-content { padding-bottom: 18px; }
 
 .finance-footer {
   border-top: 1px solid var(--fd-rule);
@@ -343,11 +279,7 @@ tbody tr:last-child td { border-bottom: 0; }
   .finance-shell { padding-inline: 20px; }
   .finance-hero { grid-template-columns: 1fr; gap: 30px; padding-top: 54px; }
   .hero-aside { border-left: 0; border-top: 1px solid var(--fd-rule); padding: 22px 0 0; }
-  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-  .metric:nth-child(2) { border-right: 0; }
-  .metric:nth-child(3), .metric:nth-child(4) { border-top: 1px solid var(--fd-rule); }
-  .metric:nth-child(3) { padding-left: 0; }
-  .plan-grid, .rules-grid { grid-template-columns: 1fr; }
+  .rules-grid, .access-grid { grid-template-columns: 1fr; }
   .section-head { align-items: flex-start; flex-direction: column; }
   .section-head > p { text-align: left; }
 }
@@ -358,11 +290,10 @@ tbody tr:last-child td { border-bottom: 0; }
   .sync-state { font-size: 12px; }
   .finance-hero { padding-top: 42px; padding-bottom: 36px; }
   .finance-hero h1 { font-size: clamp(44px, 16vw, 64px); }
-  .metrics-grid { grid-template-columns: 1fr; }
-  .metric, .metric + .metric { min-height: 0; padding: 24px 0; border-right: 0; border-top: 1px solid var(--fd-rule); }
-  .metric:first-child { border-top: 0; }
   .section { padding-top: 54px; }
-  .plan-card { padding: 22px; }
+  .access-card { padding: 22px; }
+  .architecture-list div { flex-direction: column; gap: 4px; }
+  .architecture-list strong { text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
