@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-17T23:34:16.297Z",
+  "generatedAt": "2026-09-18T04:48:21.495Z",
   "period": {
-    "from": "2026-06-19",
-    "to": "2026-09-17",
+    "from": "2026-06-20",
+    "to": "2026-09-18",
     "monthFrom": "2026-09-01"
   },
   "providerStatus": {
@@ -246,8 +246,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-09-17T07:47:26.273Z",
-        "lastUpdatedAt": "2026-09-17T07:47:26.258Z",
+        "updatedAt": "2026-09-17T23:47:29.729Z",
+        "lastUpdatedAt": "2026-09-17T23:47:29.719Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -299,8 +299,8 @@
           "name": "Nubank"
         },
         "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-09-17T07:47:30.482Z",
-        "lastUpdatedAt": "2026-09-17T07:47:30.472Z",
+        "updatedAt": "2026-09-17T23:47:32.351Z",
+        "lastUpdatedAt": "2026-09-17T23:47:32.347Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -341,17 +341,17 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 247.52,
+    "bankBalanceTotal": 97.52,
     "openCardBills": 358.48,
-    "monthInflows": 6704.360000000001,
-    "monthOutflows": 6741.459999999998,
-    "monthNet": -37.099999999997635,
+    "monthInflows": 6958.360000000001,
+    "monthOutflows": 6961.359999999999,
+    "monthNet": -2.999999999998181,
     "workIncome": 2831.1499999999996,
-    "familySupport": 1400,
+    "familySupport": 1550,
     "internalTransfers": 800,
     "reserveContributions": 100,
-    "spendingTotal": 6150.259999999998,
-    "unclassifiedExpenses": 2375.21
+    "spendingTotal": 6170.159999999998,
+    "unclassifiedExpenses": 2395.1099999999997
   },
   "incomeBySource": [
     {
@@ -360,11 +360,11 @@
     },
     {
       "label": "Apoio familiar",
-      "value": 1400
+      "value": 1550
     },
     {
       "label": "Outras entradas",
-      "value": 2473.21
+      "value": 2577.21
     },
     {
       "label": "Transferências próprias",
@@ -374,11 +374,11 @@
   "expensesByCategory": [
     {
       "label": "Outros",
-      "value": 2375.21
+      "value": 2395.1099999999997
     },
     {
       "label": "Compras",
-      "value": 1063.71
+      "value": 1083.6100000000001
     },
     {
       "label": "Alimentação",
@@ -398,7 +398,7 @@
     },
     {
       "label": "Assinaturas",
-      "value": 285.01
+      "value": 265.11
     },
     {
       "label": "Moradia",
@@ -429,25 +429,177 @@
       "institution": "C6 Bank",
       "name": "BANDEIRADO",
       "type": "CREDIT",
-      "balance": 0,
+      "balance": -0.3,
       "currency": "BRL"
     },
     {
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 221.52,
+      "balance": 71.52,
       "currency": "BRL"
     },
     {
       "institution": "Nubank",
       "name": "gold",
       "type": "CREDIT",
-      "balance": 210.88,
+      "balance": 259.51,
       "currency": "BRL"
     }
   ],
   "transactionsRecent": [
+    {
+      "date": "2026-09-17T17:52:38.523Z",
+      "description": "Transferência Recebida|MARIA DO CARMO AMARAL PEREIRA",
+      "merchant": "",
+      "amount": 150,
+      "direction": "credit",
+      "category": "Apoio familiar",
+      "subcategory": "",
+      "confidence": "confirmed",
+      "classificationSource": "family-rule",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": true,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-17T15:52:17.000Z",
+      "description": "Pix recebido de Diego Patrick Nogueira Filho",
+      "merchant": "",
+      "amount": 4,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "unclassified-credit",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "C6 Bank · C6 BANK",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-17T15:37:42.790Z",
+      "description": "Compra no débito|AmazonPrimeBR AMZN Pri",
+      "merchant": "",
+      "amount": 19.9,
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-17T15:24:43.212Z",
+      "description": "Pagamento recebido",
+      "merchant": "",
+      "amount": 100,
+      "direction": "credit",
+      "category": "Pagamento de cartão",
+      "subcategory": "Fatura",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": true,
+      "assetTransfer": false,
+      "account": "Nubank · gold",
+      "accountType": "CREDIT",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-17T15:24:43.077Z",
+      "description": "Pagamento de fatura",
+      "merchant": "",
+      "amount": 100,
+      "direction": "debit",
+      "category": "Pagamento de cartão",
+      "subcategory": "Fatura",
+      "confidence": "high",
+      "classificationSource": "card-payment-rule",
+      "workSource": "",
+      "cardPayment": true,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-17T14:07:54.054Z",
+      "description": "Transferência Recebida|CANUTA CANDIDA DE OLIVEIRA",
+      "merchant": "",
+      "amount": 100,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "unclassified-credit",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-17T10:47:06.025Z",
+      "description": "Pagamento recebido",
+      "merchant": "",
+      "amount": 100,
+      "direction": "credit",
+      "category": "Pagamento de cartão",
+      "subcategory": "Fatura",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": true,
+      "assetTransfer": false,
+      "account": "Nubank · gold",
+      "accountType": "CREDIT",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-17T10:47:05.888Z",
+      "description": "Pagamento de fatura",
+      "merchant": "",
+      "amount": 100,
+      "direction": "debit",
+      "category": "Pagamento de cartão",
+      "subcategory": "Fatura",
+      "confidence": "high",
+      "classificationSource": "card-payment-rule",
+      "workSource": "",
+      "cardPayment": true,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-09-17T00:25:08.774Z",
       "description": "Transferência enviada|GATEBRIDGE SETTLE LTDA",
@@ -601,25 +753,6 @@
       "workIncome": false
     },
     {
-      "date": "2026-09-16T16:10:32.000Z",
-      "description": "Pix recebido de Diego Patrick Nogueira Filho",
-      "merchant": "",
-      "amount": 4,
-      "direction": "credit",
-      "category": "Outras entradas",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "unclassified-credit",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
       "date": "2026-09-16T16:07:13.635Z",
       "description": "Transferência Recebida|MARIA DO CARMO AMARAL PEREIRA",
       "merchant": "",
@@ -652,6 +785,25 @@
       "cardPayment": false,
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-16T13:10:31.000Z",
+      "description": "Pix recebido de Diego Patrick Nogueira Filho",
+      "merchant": "",
+      "amount": 4,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "unclassified-credit",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "C6 Bank · C6 BANK",
       "accountType": "BANK",
       "internalTransfer": false,
       "familySupport": false,
@@ -1461,10 +1613,10 @@
       "merchant": "",
       "amount": 19.9,
       "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Digital / streaming",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
+      "category": "Outros",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "fallback",
       "workSource": "",
       "cardPayment": false,
       "assetTransfer": false,
@@ -2575,158 +2727,6 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-09-01T18:57:39.127Z",
-      "description": "Transferência enviada|AUTORIZOU INTERMEDIACAO DE NEGOCIOS LTDA",
-      "merchant": "",
-      "amount": 34,
-      "direction": "debit",
-      "category": "Outros",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "fallback",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-01T16:13:02.202Z",
-      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
-      "merchant": "",
-      "amount": 9.32,
-      "direction": "debit",
-      "category": "Mobilidade",
-      "subcategory": "Transporte por app",
-      "confidence": "confirmed",
-      "classificationSource": "personal:transport-uber-trip",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-01T01:00:27.058Z",
-      "description": "Compra no débito|Wellhub Henrico Amaral",
-      "merchant": "",
-      "amount": 119.9,
-      "direction": "debit",
-      "category": "Saúde",
-      "subcategory": "Academia",
-      "confidence": "confirmed",
-      "classificationSource": "personal:health-wellhub",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-08-31T23:35:14.364Z",
-      "description": "Compra no débito|CENTRO AUTOMOTIVO PINZ",
-      "merchant": "",
-      "amount": 78.96,
-      "direction": "debit",
-      "category": "Veículo / operação",
-      "subcategory": "",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-08-31T23:01:15.444Z",
-      "description": "Compra no débito|AUTO POSTO DAS OLIVEIR",
-      "merchant": "",
-      "amount": 21,
-      "direction": "debit",
-      "category": "Combustível",
-      "subcategory": "",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-08-31T22:58:18.856Z",
-      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA",
-      "merchant": "Uber",
-      "amount": 249.44,
-      "direction": "credit",
-      "category": "Receita de trabalho",
-      "subcategory": "UBER",
-      "confidence": "high",
-      "classificationSource": "work-source",
-      "workSource": "UBER",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": true
-    },
-    {
-      "date": "2026-08-31T22:40:58.415Z",
-      "description": "Compra no débito|Amazon.com.br Digital",
-      "merchant": "",
-      "amount": 10,
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Streaming / digital",
-      "confidence": "confirmed",
-      "classificationSource": "personal:streaming-amazon-digital",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-08-31T16:25:12.149Z",
-      "description": "Compra no débito|DROGASIL1808",
-      "merchant": "",
-      "amount": 46.98,
-      "direction": "debit",
-      "category": "Saúde",
-      "subcategory": "Farmácia",
-      "confidence": "confirmed",
-      "classificationSource": "personal:health-pharmacy",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "warnings": [],
@@ -2740,80 +2740,80 @@
     },
     {
       "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 50.01
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 50.01
-    },
-    {
-      "institution": "Nubank",
       "name": "VGHF11",
       "issuer": "VALORA HEDGE FUND FDO. INV. IMOB.",
       "type": "EQUITY",
       "value": 10.02
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 50.01
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 50.01
     }
   ],
   "emergencyReserve": {
