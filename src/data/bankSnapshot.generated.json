@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-19T20:44:23.137Z",
+  "generatedAt": "2026-09-19T23:10:02.380Z",
   "period": {
     "from": "2026-06-21",
     "to": "2026-09-19",
@@ -2851,13 +2851,6 @@
       "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
       "type": "FIXED_INCOME",
       "value": 50.01
-    },
-    {
-      "institution": "C6 Bank",
-      "name": "CDB - BANCO C6 S.A.",
-      "issuer": "BANCO C6 S.A.",
-      "type": "FIXED_INCOME",
-      "value": 2.1
     }
   ],
   "emergencyReserve": {
