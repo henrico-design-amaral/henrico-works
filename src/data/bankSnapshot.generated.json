@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-19T14:28:02.624Z",
+  "generatedAt": "2026-09-19T18:04:16.931Z",
   "period": {
     "from": "2026-06-21",
     "to": "2026-09-19",
@@ -343,8 +343,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-09-19T02:46:14.801Z",
-        "lastUpdatedAt": "2026-09-19T02:46:14.797Z",
+        "updatedAt": "2026-09-19T14:48:14.984Z",
+        "lastUpdatedAt": "2026-09-19T14:48:14.976Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -385,7 +385,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 171.99,
+    "bankBalanceTotal": 71.99,
     "openCardBills": 358.48,
     "monthInflows": 6958.360000000001,
     "monthOutflows": 7160.839999999998,
@@ -466,7 +466,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 167.99,
+      "balance": 67.99,
       "currency": "BRL"
     },
     {
@@ -531,25 +531,6 @@
       "workIncome": false
     },
     {
-      "date": "2026-09-18T21:57:07.000Z",
-      "description": "Pix enviado para Carlos Henrico Amaral de Assis",
-      "merchant": "",
-      "amount": 22,
-      "direction": "debit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": true,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
       "date": "2026-09-18T20:56:10.718Z",
       "description": "Compra no débito|Uber UBER *TRIP HELP.U",
       "merchant": "",
@@ -565,6 +546,25 @@
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
       "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-18T18:57:06.000Z",
+      "description": "Pix enviado para Carlos Henrico Amaral de Assis",
+      "merchant": "",
+      "amount": 22,
+      "direction": "debit",
+      "category": "Transferência interna",
+      "subcategory": "Entre contas próprias",
+      "confidence": "high",
+      "classificationSource": "cross-account-reconciliation",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "C6 Bank · C6 BANK",
+      "accountType": "BANK",
+      "internalTransfer": true,
       "familySupport": false,
       "workIncome": false
     },
