@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-20T06:21:42.068Z",
+  "generatedAt": "2026-09-20T12:25:42.891Z",
   "period": {
     "from": "2026-06-22",
     "to": "2026-09-20",
@@ -10,7 +10,7 @@
     "ok": true,
     "degraded": true,
     "indicator": "minor",
-    "description": "12 conector(es) degradado(s) • 11 incidente(s) aberto(s)",
+    "description": "9 conector(es) degradado(s) • 8 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -55,30 +55,6 @@
         "product": "dados"
       },
       {
-        "name": "Caixa Econômica Federal — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "619",
-        "product": "dados"
-      },
-      {
-        "name": "Caixa Econômica Federal Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "616",
-        "product": "dados"
-      },
-      {
-        "name": "Caixa Tem — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "783",
-        "product": "dados"
-      },
-      {
         "name": "Neon — dados",
         "status": "partial_outage",
         "group": false,
@@ -115,7 +91,7 @@
       {
         "name": "CAIXA - clientes sem conta — Desempenho degradado",
         "impact": "minor",
-        "status": "investigating",
+        "status": "monitoring",
         "components": [
           "CAIXA - clientes sem conta"
         ],
@@ -124,48 +100,6 @@
         ],
         "product": "dados",
         "started_at": "2026-09-19T07:55:57.172537+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Caixa Econômica Federal — Desempenho degradado",
-        "impact": "minor",
-        "status": "monitoring",
-        "components": [
-          "Caixa Econômica Federal"
-        ],
-        "connector_ids": [
-          "619"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-19T05:56:11.216332+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Caixa Tem — Desempenho degradado",
-        "impact": "minor",
-        "status": "monitoring",
-        "components": [
-          "Caixa Tem"
-        ],
-        "connector_ids": [
-          "783"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-19T05:56:01.386529+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Caixa Econômica Federal Empresas — Desempenho degradado",
-        "impact": "minor",
-        "status": "monitoring",
-        "components": [
-          "Caixa Econômica Federal Empresas"
-        ],
-        "connector_ids": [
-          "616"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-19T05:55:51.042029+00:00",
         "shortlink": ""
       },
       {
