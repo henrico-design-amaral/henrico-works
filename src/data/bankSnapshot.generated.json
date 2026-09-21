@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-21T06:24:50.709Z",
+  "generatedAt": "2026-09-21T19:33:40.296Z",
   "period": {
     "from": "2026-06-23",
     "to": "2026-09-21",
@@ -344,7 +344,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 230.31,
+    "bankBalanceTotal": 17.92,
     "openCardBills": 358.48,
     "monthInflows": 7882.2300000000005,
     "monthOutflows": 7540.249999999997,
@@ -437,16 +437,16 @@
     },
     {
       "institution": "Nubank",
-      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
-      "type": "BANK",
-      "balance": 230.31,
+      "name": "gold",
+      "type": "CREDIT",
+      "balance": 364.39,
       "currency": "BRL"
     },
     {
       "institution": "Nubank",
-      "name": "gold",
-      "type": "CREDIT",
-      "balance": 364.39,
+      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
+      "type": "BANK",
+      "balance": 17.92,
       "currency": "BRL"
     }
   ],
@@ -2733,7 +2733,15 @@
     }
   ],
   "warnings": [],
-  "investments": [],
+  "investments": [
+    {
+      "institution": "C6 Bank",
+      "name": "CDB - BANCO C6 S.A.",
+      "issuer": "BANCO C6 S.A.",
+      "type": "FIXED_INCOME",
+      "value": 2.1
+    }
+  ],
   "emergencyReserve": {
     "target": 3000,
     "dailyMin": 30,
