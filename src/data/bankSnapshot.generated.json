@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-22T18:57:24.988Z",
+  "generatedAt": "2026-09-22T22:13:00.135Z",
   "period": {
     "from": "2026-06-24",
     "to": "2026-09-22",
@@ -337,7 +337,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 67.92,
+    "bankBalanceTotal": 2.92,
     "openCardBills": 358.48,
     "monthInflows": 8424.220000000001,
     "monthOutflows": 8606.82,
@@ -432,7 +432,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 67.92,
+      "balance": 2.92,
       "currency": "BRL"
     },
     {
