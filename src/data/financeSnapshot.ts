@@ -10,6 +10,14 @@ export type DebtItem = {
   priority: Priority;
   certainty: 'confirmado' | 'validar';
   note: string;
+  agreement?: {
+    downPayment: number;
+    installmentCount: number;
+    installmentValue: number;
+    totalAgreement: number;
+    firstDueDate: string;
+    dueDay: number;
+  };
 };
 
 export const snapshotMeta = {
@@ -24,7 +32,7 @@ export const debtSummary = {
   negative: 9,
   overdue: 3,
   review: 1,
-  knownOfferTotal: 25611.88,
+  knownOfferTotal: 21226.69,
   comparableOriginal: 465683.31,
   comparableOffer: 15502.61,
   comparableSavings: 450180.70,
@@ -46,15 +54,15 @@ export const debts: DebtItem[] = [
   { creditor: 'Mercado Pago', status: 'overdue', original: 857.77, offer: 386.00, discount: 55, priority: 'P2', certainty: 'confirmado', note: 'Conta atrasada no CPF.' },
   { creditor: 'Creditas', status: 'overdue', original: 276643.50, offer: 3421.79, discount: 98, priority: 'P2', certainty: 'validar', note: 'Oferta agrupa 10 dívidas. Confirmar se o pagamento encerra integralmente todas elas.' },
   { creditor: 'Fatury Protestos e Custos', status: 'review', original: null, offer: 1246.48, discount: 15, priority: 'P3', certainty: 'validar', note: 'Resumo provisório de 9 ofertas. Abrir detalhes para cadastrar cada contrato separadamente.' },
-  { creditor: 'Banco Safra', status: 'overdue', original: null, offer: 8862.79, discount: null, priority: 'P3', certainty: 'validar', note: 'Cartão de crédito. Validar valor original, desconto e condição antes de priorizar.' }
+  { creditor: 'Banco Safra', status: 'overdue', original: null, offer: 4477.60, discount: null, priority: 'P2', certainty: 'confirmado', note: 'Acordo confirmado: entrada de R$ 200,00 em 30/09/2026 + 20 parcelas de R$ 213,88, com vencimento informado para todo dia 30. Total contratual: R$ 4.477,60.', agreement: { downPayment: 200, installmentCount: 20, installmentValue: 213.88, totalAgreement: 4477.60, firstDueDate: '30/09/2026', dueDay: 30 } }
 ];
 
 export const debtComposition = [
-  { label: 'Itaú', value: 11694.82, share: 45.66 },
-  { label: 'Banco Safra', value: 8862.79, share: 34.60 },
-  { label: 'Creditas', value: 3421.79, share: 13.36 },
-  { label: 'Fatury', value: 1246.48, share: 4.87 },
-  { label: 'Mercado Pago', value: 386.00, share: 1.51 }
+  { label: 'Itaú', value: 11694.82, share: 55.09 },
+  { label: 'Banco Safra', value: 4477.60, share: 21.09 },
+  { label: 'Creditas', value: 3421.79, share: 16.12 },
+  { label: 'Fatury', value: 1246.48, share: 5.87 },
+  { label: 'Mercado Pago', value: 386.00, share: 1.82 }
 ];
 
 export const moneyInChannels = [
@@ -85,7 +93,7 @@ export const financialRules = [
 ];
 
 export const actionPlan = [
-  { step: '01', title: 'Fechar o inventário', text: 'Confirmar ARC4, Safra, Fatury e a quitação integral das 10 dívidas agrupadas pela Creditas.' },
+  { step: '01', title: 'Fechar o inventário', text: 'Safra já está em acordo. Confirmar ARC4, Fatury e a quitação integral das 10 dívidas agrupadas pela Creditas.' },
   { step: '02', title: 'Classificar o fluxo bancário', text: 'Usar categorias do Banco MCP e regras pessoais para reduzir “Outros”, identificar recorrências e separar consumo de transferência.' },
   { step: '03', title: 'Definir caixa livre real', text: 'Separar renda do trabalho, apoio familiar, despesas essenciais, reserva e compromissos para saber quanto pode ir para dívidas.' },
   { step: '04', title: 'Executar a quitação', text: 'Escolher entre limpar negativação primeiro ou capturar os melhores descontos, sem comprometer despesas correntes.' },
@@ -93,7 +101,7 @@ export const actionPlan = [
 ];
 
 export const healthChecks = [
-  { label: 'Inventário de dívidas', status: 'parcial', detail: '13 registros; 4 blocos ainda precisam de validação.' },
+  { label: 'Inventário de dívidas', status: 'parcial', detail: '13 registros; Safra confirmado em acordo e 3 blocos ainda precisam de validação.' },
   { label: 'Fluxo bancário', status: 'ativo', detail: 'Nubank e C6 sincronizados pelo Banco MCP/Open Finance.' },
   { label: 'Orçamento mensal', status: 'ativo', detail: 'Entradas, saídas e categorias já alimentam o dashboard; classificação está em refinamento.' },
   { label: 'Reserva de emergência', status: 'ativa', detail: 'Meta inicial R$ 3.000; aportes-alvo de R$ 30–50 por dia conforme o resultado diário.' },
