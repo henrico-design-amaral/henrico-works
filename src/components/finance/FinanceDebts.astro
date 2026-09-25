@@ -1,7 +1,8 @@
 ---
 import { debts, debtSummary } from '../../data/financeSnapshot';
 const brl = (value: number | null) => value === null ? 'A confirmar' : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
-const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', review: 'Em revisão' };
+const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'Em acordo', review: 'Em revisão' };
+const safra = debts.find((debt) => debt.creditor === 'Banco Safra');
 ---
 <section class="fd-section" id="dividas" aria-labelledby="debts-title">
   <div class="fd-section-head">
@@ -18,6 +19,21 @@ const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', review: 'Em r
     <article class="fd-mini-stat"><span>Em revisão</span><strong>{debtSummary.review}</strong><small>blocos ainda agregados ou incompletos</small></article>
     <article class="fd-mini-stat"><span>Meta-base</span><strong>{brl(debtSummary.knownOfferTotal)}</strong><small>ofertas numericamente conhecidas, sem ARC4 à vista</small></article>
   </div>
+
+  {safra?.agreement && (
+    <article class="fd-panel fd-agreement-card" aria-label="Acordo Banco Safra">
+      <div>
+        <p class="fd-eyebrow">Próximo compromisso</p>
+        <h3>Banco Safra · acordo ativo</h3>
+        <p>Entrada em <strong>{safra.agreement.firstDueDate}</strong> e depois <strong>{safra.agreement.installmentCount}× de {brl(safra.agreement.installmentValue)}</strong>, com vencimento informado para todo dia {safra.agreement.dueDay}.</p>
+      </div>
+      <div class="fd-agreement-numbers">
+        <span><small>Entrada</small><strong>{brl(safra.agreement.downPayment)}</strong></span>
+        <span><small>Total do acordo</small><strong>{brl(safra.agreement.totalAgreement)}</strong></span>
+      </div>
+      <p class="fd-note">Para meses sem dia 30, a data efetiva deve seguir a regra do contrato do Safra; não vamos presumir automaticamente.</p>
+    </article>
+  )}
 
   <div class="fd-table-wrap fd-panel">
     <table class="fd-table">
@@ -51,3 +67,30 @@ const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', review: 'Em r
   </div>
   <p class="fd-footnote">P1 = negativada com oferta confirmada. P2 = relevante, mas exige validação ou não está marcada como negativada. P3 = informação incompleta, desconto menor ou desembolso alto sem condição suficientemente clara.</p>
 </section>
+
+<style>
+  .fd-status-agreement { background: var(--fd-positive-soft); color: var(--fd-positive); }
+  .fd-agreement-card {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:28px;
+    align-items:center;
+    margin-bottom:14px;
+    padding:22px 24px;
+  }
+  .fd-agreement-card h3 { margin:8px 0 8px; font-size:24px; letter-spacing:-.035em; }
+  .fd-agreement-card p:not(.fd-eyebrow):not(.fd-note) { margin:0; color:var(--fd-muted); line-height:1.55; }
+  .fd-agreement-numbers { display:flex; gap:28px; }
+  .fd-agreement-numbers span { display:grid; gap:5px; min-width:140px; }
+  .fd-agreement-numbers small { color:var(--fd-muted); font-size:10px; text-transform:uppercase; letter-spacing:.08em; }
+  .fd-agreement-numbers strong { font-size:24px; letter-spacing:-.04em; }
+  .fd-agreement-card .fd-note { grid-column:1 / -1; margin:0; padding-top:14px; border-top:1px solid var(--fd-rule); }
+  @media (max-width:820px) {
+    .fd-agreement-card { grid-template-columns:1fr; }
+    .fd-agreement-numbers { justify-content:space-between; }
+  }
+  @media (max-width:560px) {
+    .fd-agreement-numbers { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .fd-agreement-numbers span { min-width:0; }
+  }
+</style>
