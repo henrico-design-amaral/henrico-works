@@ -1,4 +1,4 @@
-export type DebtStatus = 'negative' | 'overdue' | 'review';
+export type DebtStatus = 'negative' | 'overdue' | 'agreement' | 'review';
 export type Priority = 'P1' | 'P2' | 'P3';
 
 export type DebtItem = {
@@ -30,7 +30,7 @@ export const snapshotMeta = {
 export const debtSummary = {
   records: 13,
   negative: 9,
-  overdue: 3,
+  overdue: 2,
   review: 1,
   knownOfferTotal: 21226.69,
   comparableOriginal: 465683.31,
@@ -54,7 +54,7 @@ export const debts: DebtItem[] = [
   { creditor: 'Mercado Pago', status: 'overdue', original: 857.77, offer: 386.00, discount: 55, priority: 'P2', certainty: 'confirmado', note: 'Conta atrasada no CPF.' },
   { creditor: 'Creditas', status: 'overdue', original: 276643.50, offer: 3421.79, discount: 98, priority: 'P2', certainty: 'validar', note: 'Oferta agrupa 10 dívidas. Confirmar se o pagamento encerra integralmente todas elas.' },
   { creditor: 'Fatury Protestos e Custos', status: 'review', original: null, offer: 1246.48, discount: 15, priority: 'P3', certainty: 'validar', note: 'Resumo provisório de 9 ofertas. Abrir detalhes para cadastrar cada contrato separadamente.' },
-  { creditor: 'Banco Safra', status: 'overdue', original: null, offer: 4477.60, discount: null, priority: 'P2', certainty: 'confirmado', note: 'Acordo confirmado: entrada de R$ 200,00 em 30/09/2026 + 20 parcelas de R$ 213,88, com vencimento informado para todo dia 30. Total contratual: R$ 4.477,60.', agreement: { downPayment: 200, installmentCount: 20, installmentValue: 213.88, totalAgreement: 4477.60, firstDueDate: '30/09/2026', dueDay: 30 } }
+  { creditor: 'Banco Safra', status: 'agreement', original: null, offer: 4477.60, discount: null, priority: 'P2', certainty: 'confirmado', note: 'Acordo confirmado: entrada de R$ 200,00 em 30/09/2026 + 20 parcelas de R$ 213,88, com vencimento informado para todo dia 30. Total contratual: R$ 4.477,60.', agreement: { downPayment: 200, installmentCount: 20, installmentValue: 213.88, totalAgreement: 4477.60, firstDueDate: '30/09/2026', dueDay: 30 } }
 ];
 
 export const debtComposition = [
