@@ -1,5 +1,5 @@
 ---
-import { debtSummary } from '../../data/financeSnapshot';
+import { debtSummary, debtPaymentSummary } from '../../data/financeSnapshot';
 import bankSnapshot from '../../data/bankSnapshot.generated.json';
 
 const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
@@ -38,7 +38,8 @@ const budgetBuckets = [
   { label: 'Veículo / operação', detail: 'combustível, mobilidade e custos do carro', value: bankReady ? vehicleExpenses : null },
   { label: 'Cartão · faturas abertas', detail: 'compromisso de caixa; não somar novamente às compras já classificadas', value: openCardBills },
   { label: 'Assinaturas', detail: 'IAs, softwares, streaming e serviços recorrentes já identificados', value: bankReady ? expense('Assinaturas') : null },
-  { label: 'Dívidas', detail: 'pagamentos identificados no extrato', value: bankReady ? expense('Dívidas') : null },
+  { label: 'Acordos · próximo vencimento', detail: `${debtPaymentSummary.nextDueDate} · Safra + Itaú`, value: debtPaymentSummary.nextDueTotal },
+  { label: 'Dívidas · pagamentos extras', detail: 'pagamentos identificados no extrato além dos acordos ativos', value: bankReady ? expense('Dívidas') : null },
   { label: 'Reserva', detail: `meta inicial ${brl(reserveTarget)} · aportes de ${brl(reserve.dailyMin || 30)} a ${brl(reserve.dailyMax || 50)}/dia`, value: reserveMonthlyDeposits },
   { label: 'Caixa livre seguro', detail: 'só existe depois de separar contas, cartão, assinaturas, reserva e compromissos futuros', value: null }
 ];
@@ -52,7 +53,8 @@ const reserveAlert = reserveBalance !== null && reserveConfidence === 'probable'
 const alerts = [
   ['ARC4', 'Confirmar valor de quitação à vista antes de colocar no cronograma.'],
   ['Creditas', 'Confirmar se R$ 3.421,79 encerra integralmente as 10 dívidas agrupadas.'],
-  ['Banco Safra', 'Falta valor original, desconto e condição detalhada da oferta.'],
+  ['Acordos 30/09', `Reservar ${brl(debtPaymentSummary.nextDueTotal)} para as entradas de Safra e Itaú. Depois, o compromisso combinado passa a ${brl(debtPaymentSummary.combinedMonthlyAfterEntry)}/mês enquanto os dois estiverem ativos.`],
+  ['Itaú', 'Acordo ativo registrado. Manter as oito ofertas antigas somente como histórico até confirmar formalmente se o acordo cobre todo o bloco anterior.'],
   ['Fatury', 'Abrir as 9 ofertas e cadastrar cada contrato separadamente.'],
   bankReady
     ? ['Classificação do extrato', `${brl(Number(s.unclassifiedExpenses ?? expense('Outros')))} das despesas de consumo ainda estão em “Outros”. Vamos reduzir esse bloco usando categoria do Banco MCP + regras pessoais.`]
@@ -66,7 +68,7 @@ const alerts = [
 const routine = [
   { cadence: 'Diário', text: `Classificar lançamentos novos, separar transferências próprias de renda real e fazer aporte de ${brl(reserve.dailyMin || 30)}–${brl(reserve.dailyMax || 50)} na reserva conforme o resultado do dia.` },
   { cadence: 'Semanal', text: 'Revisar fatura do cartão, novas assinaturas, gastos fora do padrão, consistência dos aportes, caixa livre e valor seguro para amortizar dívidas.' },
-  { cadence: 'Mensal', text: 'Fechar entradas e saídas, comparar categorias, conferir assinaturas/IA, medir avanço da reserva, atualizar metas e redefinir o plano do mês seguinte.' }
+  { cadence: 'Mensal', text: 'Antes do dia 30, separar o valor dos acordos Safra/Itaú; depois fechar entradas e saídas, conferir cartão/assinaturas, medir a reserva e atualizar as demais dívidas.' }
 ];
 ---
 <section class="fd-section" id="controle" aria-labelledby="control-title">
