@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-25T14:13:38.637Z",
+  "generatedAt": "2026-09-25T14:15:29.745Z",
   "period": {
     "from": "2026-06-27",
     "to": "2026-09-25",
@@ -237,13 +237,101 @@
           "BROKERAGE_NOTE",
           "LOANS"
         ],
+        "consent": {
+          "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
+          "products": [
+            "ACCOUNTS",
+            "CREDIT_CARDS",
+            "TRANSACTIONS",
+            "INVESTMENTS",
+            "IDENTITY",
+            "INVESTMENTS_TRANSACTIONS",
+            "PAYMENT_DATA",
+            "BROKERAGE_NOTE",
+            "LOANS"
+          ],
+          "open_finance_permissions_granted": [
+            "REGISTRATION_ALL",
+            "ACCOUNTS_ALL",
+            "CREDIT_CARDS_ALL",
+            "CREDIT_OPERATIONS_ALL",
+            "INVESTMENTS_ALL"
+          ],
+          "created_at": "2026-09-16T03:18:36.869Z",
+          "expires_at": null,
+          "revoked_at": null
+        },
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
       }
     },
     {
       "connectorId": "612",
       "connectorName": "Nubank",
-      "status": "UPDATED"
+      "status": "UPDATED",
+      "detail": {
+        "id": "2351b7c1-e4a9-41cf-ae04-745bb8b99476",
+        "status": "UPDATED",
+        "executionStatus": "PARTIAL_SUCCESS",
+        "connector": {
+          "id": 612,
+          "name": "Nubank"
+        },
+        "createdAt": "2026-09-16T00:42:09.623Z",
+        "updatedAt": "2026-09-25T09:46:42.355Z",
+        "lastUpdatedAt": "2026-09-25T09:46:42.343Z",
+        "products": [
+          "ACCOUNTS",
+          "CREDIT_CARDS",
+          "TRANSACTIONS",
+          "INVESTMENTS",
+          "IDENTITY",
+          "INVESTMENTS_TRANSACTIONS",
+          "PAYMENT_DATA",
+          "BROKERAGE_NOTE",
+          "LOANS"
+        ],
+        "statusDetail": {
+          "accounts": {
+            "warnings": [],
+            "isUpdated": true,
+            "lastUpdatedAt": "2026-09-25T09:46:42.343Z"
+          },
+          "creditCards": {
+            "warnings": [
+              {
+                "message": "Open Finance monthly rate limit reached (HTTP 423) on product 'creditCards', number 9275. The product could not be updated.",
+                "providerMessage": "Access to this resource is temporarily unavailable because the participant has reached the operational limit.",
+                "code": "004"
+              }
+            ],
+            "isUpdated": false,
+            "lastUpdatedAt": "2026-09-21T23:44:21.112Z"
+          },
+          "transactions": {
+            "warnings": [],
+            "isUpdated": true,
+            "lastUpdatedAt": "2026-09-25T09:46:42.343Z"
+          },
+          "investmentsTransactions": null,
+          "investments": {
+            "warnings": [],
+            "isUpdated": true,
+            "lastUpdatedAt": "2026-09-25T09:46:42.343Z"
+          },
+          "identity": {
+            "warnings": [],
+            "isUpdated": true,
+            "lastUpdatedAt": "2026-09-25T09:46:42.343Z"
+          },
+          "paymentData": null,
+          "loans": {
+            "warnings": [],
+            "isUpdated": true,
+            "lastUpdatedAt": "2026-09-25T09:46:42.343Z"
+          }
+        },
+        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
+      }
     }
   ],
   "summary": {
@@ -281,19 +369,10 @@
   "accounts": [],
   "transactionsRecent": [],
   "warnings": [
-    "Status Nubank: connections/status: Pluggy rate-limit: 2 req/s por aplicação excedido (fila cheia). Tente de novo em alguns segundos.",
     "Contas C6 Bank: accounts/list: Pluggy rate-limit: 2 req/s por aplicação excedido (fila cheia). Tente de novo em alguns segundos.",
     "Contas Nubank: accounts/list: Pluggy rate-limit: 2 req/s por aplicação excedido (fila cheia). Tente de novo em alguns segundos."
   ],
-  "investments": [
-    {
-      "institution": "C6 Bank",
-      "name": "CDB - BANCO C6 S.A.",
-      "issuer": "BANCO C6 S.A.",
-      "type": "FIXED_INCOME",
-      "value": 2.11
-    }
-  ],
+  "investments": [],
   "emergencyReserve": {
     "target": 3000,
     "dailyMin": 30,
