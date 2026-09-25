@@ -1,7 +1,6 @@
 ---
-import { actionPlan, debts, debtSummary } from '../../data/financeSnapshot';
+import { actionPlan, debtAgreements, debtPaymentSummary } from '../../data/financeSnapshot';
 const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
-const p1 = debts.filter((debt) => debt.priority === 'P1' && debt.offer !== null);
 ---
 <section class="fd-section" id="plano" aria-labelledby="plan-title">
   <div class="fd-section-head">
@@ -9,7 +8,7 @@ const p1 = debts.filter((debt) => debt.priority === 'P1' && debt.offer !== null)
       <p class="fd-eyebrow">Plano de quitação</p>
       <h2 id="plan-title">Sair do improviso e trabalhar por etapas.</h2>
     </div>
-    <p>Meta-base registrada: {brl(debtSummary.knownOfferTotal)} até {debtSummary.targetDate}. O ritmo mensal só será definido depois de conhecermos o caixa livre real.</p>
+    <p>Acordos ativos: {brl(debtPaymentSummary.totalContracted)} contratados. Próximo vencimento em {debtPaymentSummary.nextDueDate}: {brl(debtPaymentSummary.nextDueTotal)}. Quitações extras continuam subordinadas ao caixa livre real.</p>
   </div>
 
   <div class="fd-plan-layout">
@@ -24,16 +23,16 @@ const p1 = debts.filter((debt) => debt.priority === 'P1' && debt.offer !== null)
 
     <div class="fd-strategy-stack">
       <article class="fd-panel fd-strategy-card">
-        <p class="fd-eyebrow">Estratégia A</p>
-        <h3>Limpar negativação primeiro</h3>
-        <p>Ataca os registros P1 confirmados e reduz a quantidade de pendências negativadas antes de decisões maiores.</p>
+        <p class="fd-eyebrow">Prioridade 1</p>
+        <h3>Não perder os acordos ativos.</h3>
+        <p>Safra e Itaú passam a ser obrigações fixas do orçamento. A primeira reserva é para as entradas de 30/09; depois, o compromisso combinado sobe para {brl(debtPaymentSummary.combinedMonthlyAfterEntry)} por mês.</p>
         <div class="fd-chip-list">
-          {p1.map((debt) => <span>{debt.creditor} · {brl(debt.offer!)}</span>)}
+          {debtAgreements.map((agreement) => <span>{agreement.creditor} · {brl(agreement.installmentValue)}/mês</span>)}
         </div>
       </article>
 
       <article class="fd-panel fd-strategy-card">
-        <p class="fd-eyebrow">Estratégia B</p>
+        <p class="fd-eyebrow">Prioridade 2</p>
         <h3>Capturar desconto relevante</h3>
         <p>A Creditas aparece com 98% de desconto e uma oferta que agrupa 10 dívidas. Só entra como prioridade depois de confirmarmos que o valor encerra integralmente o bloco.</p>
         <div class="fd-callout"><strong>R$ 3.421,79</strong><span>oferta exibida · validar quitação integral</span></div>
