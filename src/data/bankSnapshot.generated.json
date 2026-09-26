@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-25T22:24:11.675Z",
+  "generatedAt": "2026-09-26T01:37:20.854Z",
   "period": {
     "from": "2026-06-27",
     "to": "2026-09-25",
@@ -10,7 +10,7 @@
     "ok": true,
     "degraded": true,
     "indicator": "major",
-    "description": "9 conector(es) degradado(s) • 8 incidente(s) aberto(s)",
+    "description": "10 conector(es) degradado(s) • 9 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -24,7 +24,7 @@
       },
       {
         "name": "Banco Sofisa — dados",
-        "status": "partial_outage",
+        "status": "degraded_performance",
         "group": false,
         "group_id": null,
         "connector_id": "714",
@@ -63,6 +63,14 @@
         "product": "dados"
       },
       {
+        "name": "Santander Empresas — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "221",
+        "product": "dados"
+      },
+      {
         "name": "Sicredi — dados",
         "status": "degraded_performance",
         "group": false,
@@ -89,6 +97,20 @@
     ],
     "open_incidents": [
       {
+        "name": "Santander Empresas — Desempenho degradado",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Santander Empresas"
+        ],
+        "connector_ids": [
+          "221"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-25T22:55:55.799614+00:00",
+        "shortlink": ""
+      },
+      {
         "name": "Indisponibilidade Não Programada — PicPay",
         "impact": "minor",
         "status": "investigating",
@@ -103,20 +125,6 @@
         "shortlink": ""
       },
       {
-        "name": "Indisponibilidade Não Programada — BCO SOFISA S.A",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Banco Sofisa"
-        ],
-        "connector_ids": [
-          "714"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-23T17:40:52.5332+00:00",
-        "shortlink": ""
-      },
-      {
         "name": "Instabilidade no conector Banco Sofisa Empresas",
         "impact": "minor",
         "status": "investigating",
@@ -128,6 +136,20 @@
         ],
         "product": "dados",
         "started_at": "2026-09-12T11:55:35.189541+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Banco Sofisa — Desempenho degradado",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Banco Sofisa"
+        ],
+        "connector_ids": [
+          "714"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-12T06:55:51.697389+00:00",
         "shortlink": ""
       },
       {
