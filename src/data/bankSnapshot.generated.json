@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-27T14:04:45.423Z",
+  "generatedAt": "2026-09-27T18:27:44.371Z",
   "period": {
     "from": "2026-06-29",
     "to": "2026-09-27",
@@ -10,7 +10,7 @@
     "ok": true,
     "degraded": true,
     "indicator": "major",
-    "description": "9 conector(es) degradado(s) • 7 incidente(s) aberto(s)",
+    "description": "8 conector(es) degradado(s) • 6 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -47,14 +47,6 @@
         "product": "dados"
       },
       {
-        "name": "EQI — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "802",
-        "product": "dados"
-      },
-      {
         "name": "Neon — dados",
         "status": "partial_outage",
         "group": false,
@@ -88,20 +80,6 @@
       }
     ],
     "open_incidents": [
-      {
-        "name": "EQI — Desempenho degradado",
-        "impact": "minor",
-        "status": "monitoring",
-        "components": [
-          "EQI"
-        ],
-        "connector_ids": [
-          "802"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-27T03:55:57.276231+00:00",
-        "shortlink": ""
-      },
       {
         "name": "Instabilidade no conector Banco Sofisa Empresas",
         "impact": "minor",
@@ -345,7 +323,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 1037.02,
+    "bankBalanceTotal": 366.29,
     "openCardBills": 358.48,
     "monthInflows": 10149.47,
     "monthOutflows": 10113.079999999998,
@@ -426,7 +404,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 1037.02,
+      "balance": 366.29,
       "currency": "BRL"
     },
     {
