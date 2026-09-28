@@ -1,7 +1,7 @@
 ---
-import { debts, debtSummary, debtAgreements, debtPaymentSummary } from '../../data/financeSnapshot';
+import { debts, debtSummary, debtAgreements, debtPaymentSummary, debtPayments } from '../../data/financeSnapshot';
 const brl = (value: number | null) => value === null ? 'A confirmar' : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
-const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'Em acordo', review: 'Em revisão' };
+const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'Em acordo', review: 'Em revisão', paid: 'Quitada' };
 ---
 <section class="fd-section" id="dividas" aria-labelledby="debts-title">
   <div class="fd-section-head">
@@ -15,7 +15,7 @@ const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'E
   <div class="fd-debt-summary-grid">
     <article class="fd-mini-stat"><span>Negativadas</span><strong>{debtSummary.negative}</strong><small>prioridade de saneamento</small></article>
     <article class="fd-mini-stat"><span>Atrasadas</span><strong>{debtSummary.overdue}</strong><small>sem marcação explícita de negativação nas telas</small></article>
-    <article class="fd-mini-stat"><span>Em revisão</span><strong>{debtSummary.review}</strong><small>blocos ainda agregados ou incompletos</small></article>
+    <article class="fd-mini-stat"><span>Quitadas</span><strong>{debtSummary.settledDebts}</strong><small>{brl(debtSummary.paid)} pagos até agora</small></article>
     <article class="fd-mini-stat"><span>Compromissos conhecidos</span><strong>{brl(debtSummary.knownOfferTotal)}</strong><small>acordos ativos + ofertas conhecidas; ARC4 à vista ainda fora</small></article>
   </div>
 
@@ -23,11 +23,11 @@ const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'E
     <div>
       <p class="fd-eyebrow">Próximo vencimento</p>
       <h3>{debtPaymentSummary.nextDueDate} · {brl(debtPaymentSummary.nextDueTotal)}</h3>
-      <p>{debtPaymentSummary.nextDueDetail}. A partir do ciclo seguinte, o compromisso combinado é <strong>{brl(debtPaymentSummary.combinedMonthlyAfterEntry)}</strong> por mês enquanto Safra e Itaú estiverem simultaneamente ativos.</p>
+      <p>{debtPaymentSummary.nextDueDetail}. A entrada do Safra já foi paga; a partir do ciclo seguinte, o compromisso combinado é <strong>{brl(debtPaymentSummary.combinedMonthlyAfterEntry)}</strong> por mês enquanto Safra e Itaú estiverem simultaneamente ativos.</p>
     </div>
     <div class="fd-agreement-numbers">
-      <span><small>Total contratado</small><strong>{brl(debtPaymentSummary.totalContracted)}</strong></span>
-      <span><small>Depois do Safra</small><strong>{brl(debtPaymentSummary.itauMonthlyAfterSafra)}/mês</strong></span>
+      <span><small>Restante nos acordos</small><strong>{brl(debtPaymentSummary.activeAgreementsRemaining)}</strong></span>
+      <span><small>Pago nos acordos</small><strong>{brl(debtPaymentSummary.paidToDate)}</strong></span>
     </div>
     <p class="fd-note">{debtPaymentSummary.note}</p>
   </article>
@@ -38,16 +38,39 @@ const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'E
         <div>
           <p class="fd-eyebrow">Acordo ativo</p>
           <h3>{agreement.creditor}</h3>
-          <p>Entrada de <strong>{brl(agreement.downPayment)}</strong> em <strong>{agreement.firstDueDate}</strong>; depois <strong>{agreement.installmentCount}× de {brl(agreement.installmentValue)}</strong>, com vencimento informado para todo dia {agreement.dueDay}.</p>
+          <p>
+            {agreement.downPaymentPaidAt
+              ? <>Entrada de <strong>{brl(agreement.downPayment)}</strong> paga em <strong>{agreement.downPaymentPaidAt}</strong>. Próximo pagamento: <strong>{brl(agreement.nextPaymentAmount)}</strong> em <strong>{agreement.nextPaymentDate}</strong>.</>
+              : <>Entrada de <strong>{brl(agreement.downPayment)}</strong> pendente para <strong>{agreement.firstDueDate}</strong>; depois <strong>{agreement.installmentCount}× de {brl(agreement.installmentValue)}</strong>.</>}
+          </p>
         </div>
         <div class="fd-agreement-numbers">
-          <span><small>Total do acordo</small><strong>{brl(agreement.totalAgreement)}</strong></span>
-          <span><small>Término estimado</small><strong>{agreement.estimatedEnd}</strong></span>
+          <span><small>Saldo remanescente</small><strong>{brl(agreement.remainingAmount)}</strong></span>
+          <span><small>Pago até agora</small><strong>{brl(agreement.paidToDate)}</strong></span>
         </div>
         <p class="fd-note">{agreement.note}</p>
       </article>
     ))}
   </div>
+
+  <article class="fd-panel fd-paid-panel" aria-label="Pagamentos de dívidas registrados">
+    <div class="fd-panel-head">
+      <div>
+        <p class="fd-eyebrow">Pagamentos registrados</p>
+        <h3>O que já saiu do passivo.</h3>
+      </div>
+      <span class="fd-badge fd-badge-ok">{brl(debtSummary.paid)} pagos</span>
+    </div>
+    <div class="fd-paid-list">
+      {debtPayments.map((payment) => (
+        <div>
+          <span><strong>{payment.creditor}</strong><small>{payment.date} · {payment.kind}</small></span>
+          <b>{brl(payment.amount)}</b>
+        </div>
+      ))}
+    </div>
+    <p class="fd-note">Crefaz foi quitada por {brl(29.54)} sobre uma dívida de {brl(445.67)}, gerando economia de {brl(debtSummary.settledSavings)}.</p>
+  </article>
 
   <div class="fd-table-wrap fd-panel">
     <table class="fd-table">
@@ -66,7 +89,7 @@ const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'E
       <tbody>
         {debts.map((debt) => (
           <tr>
-            <td><span class={`fd-priority fd-${debt.priority.toLowerCase()}`}>{debt.priority}</span></td>
+            <td>{debt.status === 'paid' ? <span class="fd-badge fd-badge-ok">OK</span> : <span class={`fd-priority fd-${debt.priority.toLowerCase()}`}>{debt.priority}</span>}</td>
             <td><strong>{debt.creditor}</strong></td>
             <td><span class={`fd-status fd-status-${debt.status}`}>{statusLabel[debt.status]}</span></td>
             <td>{brl(debt.original)}</td>
@@ -83,7 +106,13 @@ const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'E
 </section>
 
 <style>
-  .fd-status-agreement { background: var(--fd-positive-soft); color: var(--fd-positive); }
+  .fd-status-agreement, .fd-status-paid { background: var(--fd-positive-soft); color: var(--fd-positive); }
+  .fd-paid-panel { margin-bottom:14px; padding:22px 24px; }
+  .fd-paid-list { margin-top:16px; }
+  .fd-paid-list > div { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid var(--fd-rule); }
+  .fd-paid-list > div:last-child { border-bottom:0; }
+  .fd-paid-list span { display:grid; gap:4px; }
+  .fd-paid-list small { color:var(--fd-muted); }
   .fd-agreement-overview,
   .fd-agreement-card {
     display:grid;
