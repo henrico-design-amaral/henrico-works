@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-28T06:58:41.716Z",
+  "generatedAt": "2026-09-28T15:14:10.961Z",
   "period": {
     "from": "2026-06-30",
     "to": "2026-09-28",
@@ -10,7 +10,7 @@
     "ok": true,
     "degraded": true,
     "indicator": "major",
-    "description": "8 conector(es) degradado(s) • 6 incidente(s) aberto(s)",
+    "description": "10 conector(es) degradado(s) • 8 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -55,6 +55,22 @@
         "product": "dados"
       },
       {
+        "name": "Sicoob — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "658",
+        "product": "dados"
+      },
+      {
+        "name": "Sicoob Empresas — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "628",
+        "product": "dados"
+      },
+      {
         "name": "Sicredi — dados",
         "status": "degraded_performance",
         "group": false,
@@ -81,6 +97,22 @@
     ],
     "open_incidents": [
       {
+        "name": "Sicoob | OF | Conta Corrente não sendo retornada no Consentimento",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Sicoob Empresas",
+          "Sicoob"
+        ],
+        "connector_ids": [
+          "628",
+          "658"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-28T13:38:40.668394+00:00",
+        "shortlink": ""
+      },
+      {
         "name": "Instabilidade no conector Banco Sofisa Empresas",
         "impact": "minor",
         "status": "investigating",
@@ -92,6 +124,20 @@
         ],
         "product": "dados",
         "started_at": "2026-09-12T11:55:35.189541+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Banco Sofisa — Desempenho degradado",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Banco Sofisa"
+        ],
+        "connector_ids": [
+          "714"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-12T06:55:51.697389+00:00",
         "shortlink": ""
       },
       {
@@ -336,7 +382,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 169.29,
+    "bankBalanceTotal": 343.96,
     "openCardBills": 358.48,
     "monthInflows": 12149.470000000001,
     "monthOutflows": 12133.809999999998,
@@ -417,7 +463,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 169.29,
+      "balance": 343.96,
       "currency": "BRL"
     },
     {
