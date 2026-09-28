@@ -25,9 +25,9 @@ const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency
       <article class="fd-panel fd-strategy-card">
         <p class="fd-eyebrow">Prioridade 1</p>
         <h3>Não perder os acordos ativos.</h3>
-        <p>Safra e Itaú passam a ser obrigações fixas do orçamento. A primeira reserva é para as entradas de 30/09; depois, o compromisso combinado sobe para {brl(debtPaymentSummary.combinedMonthlyAfterEntry)} por mês.</p>
+        <p>A entrada do Safra já foi paga. A próxima reserva é somente para a entrada do Itaú em 30/09; depois, o compromisso combinado fica em {brl(debtPaymentSummary.combinedMonthlyAfterEntry)} por mês enquanto os dois acordos estiverem ativos.</p>
         <div class="fd-chip-list">
-          {debtAgreements.map((agreement) => <span>{agreement.creditor} · {brl(agreement.installmentValue)}/mês</span>)}
+          {debtAgreements.map((agreement) => <span>{agreement.creditor} · {agreement.paidToDate > 0 ? `${brl(agreement.paidToDate)} pago` : `${brl(agreement.nextPaymentAmount)} pendente`}</span>)}
         </div>
       </article>
 
