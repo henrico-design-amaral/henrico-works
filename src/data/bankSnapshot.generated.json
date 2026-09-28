@@ -1,12 +1,179 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-28T00:52:16.937Z",
+  "generatedAt": "2026-09-28T06:58:41.716Z",
   "period": {
-    "from": "2026-06-29",
-    "to": "2026-09-27",
+    "from": "2026-06-30",
+    "to": "2026-09-28",
     "monthFrom": "2026-09-01"
   },
-  "providerStatus": null,
+  "providerStatus": {
+    "ok": true,
+    "degraded": true,
+    "indicator": "major",
+    "description": "8 conector(es) degradado(s) • 6 incidente(s) aberto(s)",
+    "status_page_url": "https://status.pluggy.ai",
+    "incidents_unavailable": false,
+    "degraded_components": [
+      {
+        "name": "Banco do Brasil Previdência — dados",
+        "status": "major_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "279",
+        "product": "dados"
+      },
+      {
+        "name": "Banco Sofisa — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "714",
+        "product": "dados"
+      },
+      {
+        "name": "Banco Sofisa Empresas — dados",
+        "status": "partial_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "715",
+        "product": "dados"
+      },
+      {
+        "name": "Bradesco — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "603",
+        "product": "dados"
+      },
+      {
+        "name": "Neon — dados",
+        "status": "partial_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "689",
+        "product": "dados"
+      },
+      {
+        "name": "Sicredi — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "661",
+        "product": "dados"
+      },
+      {
+        "name": "Sicredi Empresas — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "627",
+        "product": "dados"
+      },
+      {
+        "name": "XP Banking — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "602",
+        "product": "dados"
+      }
+    ],
+    "open_incidents": [
+      {
+        "name": "Instabilidade no conector Banco Sofisa Empresas",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Banco Sofisa Empresas"
+        ],
+        "connector_ids": [
+          "715"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-12T11:55:35.189541+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Banco do Brasil Previdência — Conector indisponível",
+        "impact": "major",
+        "status": "identified",
+        "components": [
+          "Banco do Brasil Previdência"
+        ],
+        "connector_ids": [
+          "279"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-09T23:56:01.562919+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Instabilidade no conector Neon",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Neon"
+        ],
+        "connector_ids": [
+          "689"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-09T08:55:46.917275+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Sicredi - Histórico anterior à conexão não disponível",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Sicredi Empresas",
+          "Sicredi"
+        ],
+        "connector_ids": [
+          "627",
+          "661"
+        ],
+        "product": "dados",
+        "started_at": "2026-08-14T20:09:26.950598+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "XP Banking - Compras parceladas não sendo retornadas",
+        "impact": "minor",
+        "status": "identified",
+        "components": [
+          "XP Banking"
+        ],
+        "connector_ids": [
+          "602"
+        ],
+        "product": "dados",
+        "started_at": "2026-07-23T13:40:41.70654+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Bradesco - Transações de conta corrente não sendo retornada",
+        "impact": "minor",
+        "status": "identified",
+        "components": [
+          "Bradesco"
+        ],
+        "connector_ids": [
+          "603"
+        ],
+        "product": "dados",
+        "started_at": "2026-07-22T21:01:22.090382+00:00",
+        "shortlink": ""
+      }
+    ],
+    "your_connected_banks": [
+      "Nubank",
+      "C6 Bank"
+    ],
+    "your_banks_affected": [],
+    "note": "Instabilidade no provedor de Open Finance. Se houver incidente nos seus bancos (your_banks_affected), o dado incompleto é causa upstream — reconectar não resolve até normalizar."
+  },
   "connections": [
     {
       "connectorId": "612",
@@ -169,7 +336,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 366.29,
+    "bankBalanceTotal": 169.29,
     "openCardBills": 358.48,
     "monthInflows": 12149.470000000001,
     "monthOutflows": 12133.809999999998,
@@ -250,7 +417,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 366.29,
+      "balance": 169.29,
       "currency": "BRL"
     },
     {
@@ -2557,9 +2724,7 @@
       "workIncome": false
     }
   ],
-  "warnings": [
-    "Provider status: provider/status: HTTP 404"
-  ],
+  "warnings": [],
   "investments": [
     {
       "institution": "Nubank",
