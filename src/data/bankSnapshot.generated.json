@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-29T08:35:48.447Z",
+  "generatedAt": "2026-09-29T15:56:05.389Z",
   "period": {
     "from": "2026-07-01",
     "to": "2026-09-29",
@@ -244,8 +244,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-09-28T17:47:36.774Z",
-        "lastUpdatedAt": "2026-09-28T17:47:36.770Z",
+        "updatedAt": "2026-09-29T15:43:53.512Z",
+        "lastUpdatedAt": "2026-09-29T15:43:53.508Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -297,8 +297,8 @@
           "name": "Nubank"
         },
         "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-09-28T17:47:36.694Z",
-        "lastUpdatedAt": "2026-09-28T17:47:36.669Z",
+        "updatedAt": "2026-09-29T15:44:00.185Z",
+        "lastUpdatedAt": "2026-09-29T15:44:00.176Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -314,12 +314,12 @@
           "accounts": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-09-28T17:47:36.669Z"
+            "lastUpdatedAt": "2026-09-29T15:44:00.176Z"
           },
           "creditCards": {
             "warnings": [
               {
-                "message": "Open Finance monthly rate limit reached (HTTP 423) on product 'creditCards', number 9275. The product could not be updated.",
+                "message": "Open Finance monthly rate limit reached (HTTP 423) on product 'creditCards' for this CPF/CNPJ and institution. The product could not be updated.",
                 "providerMessage": "Access to this resource is temporarily unavailable because the participant has reached the operational limit.",
                 "code": "004"
               }
@@ -330,30 +330,24 @@
           "transactions": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-09-28T17:47:36.669Z"
+            "lastUpdatedAt": "2026-09-29T15:44:00.176Z"
           },
           "investmentsTransactions": null,
           "investments": {
-            "warnings": [
-              {
-                "message": "Open Finance monthly rate limit reached (HTTP 423) on product 'investments', number 5b06eab4-d846-45aa-bec6-c67d1da1e1fb624cb3f2-ccd9-4259-aa3c-61b07f0d2b6b. The product could not be updated.",
-                "providerMessage": "Access to this resource is temporarily unavailable because the participant has reached the operational limit.",
-                "code": "004"
-              }
-            ],
-            "isUpdated": false,
-            "lastUpdatedAt": "2026-09-27T19:44:20.375Z"
+            "warnings": [],
+            "isUpdated": true,
+            "lastUpdatedAt": "2026-09-29T15:44:00.176Z"
           },
           "identity": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-09-28T17:47:36.669Z"
+            "lastUpdatedAt": "2026-09-29T15:44:00.176Z"
           },
           "paymentData": null,
           "loans": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-09-28T17:47:36.669Z"
+            "lastUpdatedAt": "2026-09-29T15:44:00.176Z"
           }
         },
         "consent": {
@@ -385,17 +379,17 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 668.61,
-    "openCardBills": 358.48,
-    "monthInflows": 15692.060000000001,
-    "monthOutflows": 15384.299999999994,
-    "monthNet": 307.7600000000075,
+    "bankBalanceTotal": 518.36,
+    "openCardBills": 239.61,
+    "monthInflows": 14861.79,
+    "monthOutflows": 14694.059999999992,
+    "monthNet": 167.73000000000866,
     "workIncome": 5414.420000000001,
     "familySupport": 2100,
-    "internalTransfers": 4467,
+    "internalTransfers": 0,
     "reserveContributions": 100,
-    "spendingTotal": 13946.399999999989,
-    "unclassifiedExpenses": 4142.869999999999
+    "spendingTotal": 13679.69999999999,
+    "unclassifiedExpenses": 4117.969999999999
   },
   "incomeBySource": [
     {
@@ -408,17 +402,17 @@
     },
     {
       "label": "Outras entradas",
-      "value": 8177.639999999999
+      "value": 7347.369999999999
     },
     {
       "label": "Transferências próprias",
-      "value": 4467
+      "value": 0
     }
   ],
   "expensesByCategory": [
     {
       "label": "Outros",
-      "value": 4142.869999999999
+      "value": 4117.969999999999
     },
     {
       "label": "Moradia",
@@ -426,7 +420,7 @@
     },
     {
       "label": "Compras",
-      "value": 1704.45
+      "value": 2000.23
     },
     {
       "label": "Educação",
@@ -437,24 +431,24 @@
       "value": 872.3
     },
     {
-      "label": "Saúde",
-      "value": 798.4699999999999
-    },
-    {
-      "label": "Mobilidade",
-      "value": 630.14
-    },
-    {
       "label": "Combustível",
-      "value": 621.12
+      "value": 710.8100000000001
     },
     {
       "label": "Assinaturas",
       "value": 596.3799999999999
     },
     {
+      "label": "Saúde",
+      "value": 506.47
+    },
+    {
       "label": "Veículo / operação",
       "value": 364.8
+    },
+    {
+      "label": "Mobilidade",
+      "value": 294.87
     },
     {
       "label": "Dívidas",
@@ -467,35 +461,135 @@
   ],
   "accounts": [
     {
-      "institution": "C6 Bank",
-      "name": "C6 BANK",
-      "type": "BANK",
-      "balance": 0,
-      "currency": "BRL"
-    },
-    {
-      "institution": "C6 Bank",
-      "name": "BANDEIRADO",
-      "type": "CREDIT",
-      "balance": -0.3,
-      "currency": "BRL"
-    },
-    {
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 668.61,
+      "balance": 518.36,
       "currency": "BRL"
     },
     {
       "institution": "Nubank",
       "name": "gold",
       "type": "CREDIT",
-      "balance": 158.89,
+      "balance": 312.84,
       "currency": "BRL"
     }
   ],
   "transactionsRecent": [
+    {
+      "date": "2026-09-29T15:41:02.642Z",
+      "description": "Transferência enviada|CONSUMIDOR POSITIVO LTDA",
+      "merchant": "",
+      "amount": 150.25,
+      "direction": "debit",
+      "category": "Outros",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "fallback",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-29T03:08:58.591Z",
+      "description": "IOF de compra internacional",
+      "merchant": "",
+      "amount": 3.95,
+      "direction": "debit",
+      "category": "Outros",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "fallback",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · gold",
+      "accountType": "CREDIT",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-29T02:03:09.001Z",
+      "description": "Mp *Melimais",
+      "merchant": "",
+      "amount": 150,
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · gold",
+      "accountType": "CREDIT",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-28T23:12:30.702Z",
+      "description": "Compra no débito|POPEYES",
+      "merchant": "",
+      "amount": 88.9,
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-28T21:35:50.942Z",
+      "description": "Transferência Recebida|THAMARA ALESSANDRA SILVA DE OLIVEIRA",
+      "merchant": "",
+      "amount": 156,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "unclassified-credit",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-28T18:24:00.388Z",
+      "description": "Compra no débito|Ingresso.com",
+      "merchant": "",
+      "amount": 56.88,
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-09-28T17:44:27.581Z",
       "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA                   .",
@@ -516,6 +610,25 @@
       "workIncome": true
     },
     {
+      "date": "2026-09-28T15:56:44.001Z",
+      "description": "Abastec*Abastece Ai",
+      "merchant": "",
+      "amount": 89.69,
+      "direction": "debit",
+      "category": "Combustível",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · gold",
+      "accountType": "CREDIT",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
       "date": "2026-09-28T15:43:04.618Z",
       "description": "Pagamento efetuado|COMPANHIA DE GAS DE SP COMGAS",
       "merchant": "",
@@ -530,6 +643,25 @@
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-28T15:15:04.001Z",
+      "description": "Manus Ai",
+      "merchant": "",
+      "amount": 20.9,
+      "direction": "debit",
+      "category": "Outros",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "fallback",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · gold",
+      "accountType": "CREDIT",
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
@@ -654,35 +786,16 @@
       "merchant": "",
       "amount": 3000,
       "direction": "credit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
+      "category": "Outras entradas",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "unclassified-credit",
       "workSource": "",
       "cardPayment": false,
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
-      "internalTransfer": true,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-28T14:58:20.000Z",
-      "description": "Pix enviado para Carlos Henrico Amaral de Assis",
-      "merchant": "",
-      "amount": 3000,
-      "direction": "debit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": true,
+      "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
     },
@@ -719,25 +832,6 @@
       "cardPayment": false,
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-28T14:17:17.000Z",
-      "description": "Pix recebido de jose luiz cavalcante pereira",
-      "merchant": "",
-      "amount": 3000,
-      "direction": "credit",
-      "category": "Outras entradas",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "unclassified-credit",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
       "accountType": "BANK",
       "internalTransfer": false,
       "familySupport": false,
@@ -1224,16 +1318,16 @@
       "merchant": "",
       "amount": 100,
       "direction": "credit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
+      "category": "Outras entradas",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "unclassified-credit",
       "workSource": "",
       "cardPayment": false,
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
-      "internalTransfer": true,
+      "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
     },
@@ -1255,44 +1349,6 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": true
-    },
-    {
-      "date": "2026-09-25T12:27:11.000Z",
-      "description": "Pix enviado para Carlos Henrico Amaral de Assis",
-      "merchant": "",
-      "amount": 100,
-      "direction": "debit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": true,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-25T11:59:13.000Z",
-      "description": "Pix recebido de JOSE LUIZ CAVALCANTE PEREIRA",
-      "merchant": "",
-      "amount": 100,
-      "direction": "credit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": true,
-      "familySupport": false,
-      "workIncome": false
     },
     {
       "date": "2026-09-25T10:13:45.986Z",
@@ -1376,16 +1432,16 @@
       "merchant": "",
       "amount": 100,
       "direction": "debit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
+      "category": "Pagamento de cartão",
+      "subcategory": "Fatura",
       "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
+      "classificationSource": "card-payment-rule",
       "workSource": "",
       "cardPayment": true,
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
-      "internalTransfer": true,
+      "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
     },
@@ -1566,63 +1622,6 @@
       "merchant": "",
       "amount": 41,
       "direction": "credit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": true,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-23T18:50:23.000Z",
-      "description": "Pix enviado para Carlos Henrico Amaral de Assis",
-      "merchant": "",
-      "amount": 41,
-      "direction": "debit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": true,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-23T14:35:41.000Z",
-      "description": "DEBITO DE CARTAO",
-      "merchant": "",
-      "amount": 259,
-      "direction": "debit",
-      "category": "Pagamento de cartão",
-      "subcategory": "Fatura",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": true,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-23T10:41:34.000Z",
-      "description": "Pix recebido de JOSE LUIZ CAVALCANTE PEREIRA",
-      "merchant": "",
-      "amount": 300,
-      "direction": "credit",
       "category": "Outras entradas",
       "subcategory": "",
       "confidence": "fallback",
@@ -1630,7 +1629,7 @@
       "workSource": "",
       "cardPayment": false,
       "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
       "internalTransfer": false,
       "familySupport": false,
@@ -1984,16 +1983,16 @@
       "merchant": "",
       "amount": 204,
       "direction": "credit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
+      "category": "Outras entradas",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "unclassified-credit",
       "workSource": "",
       "cardPayment": false,
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
-      "internalTransfer": true,
+      "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
     },
@@ -2036,40 +2035,21 @@
       "workIncome": false
     },
     {
-      "date": "2026-09-20T19:26:40.000Z",
-      "description": "Pix enviado para Carlos Henrico Amaral de Assis",
-      "merchant": "",
-      "amount": 204,
-      "direction": "debit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": true,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
       "date": "2026-09-20T14:46:53.615Z",
       "description": "Transferência enviada|Fausto Guilherme Amaral Ferretti",
       "merchant": "",
       "amount": 200,
       "direction": "debit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
+      "category": "Outros",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "fallback",
       "workSource": "",
       "cardPayment": false,
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
-      "internalTransfer": true,
+      "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
     },
@@ -2108,25 +2088,6 @@
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
       "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-20T12:45:04.000Z",
-      "description": "Pix recebido de jose luiz cavalcante pereira",
-      "merchant": "",
-      "amount": 200,
-      "direction": "credit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": true,
       "familySupport": false,
       "workIncome": false
     },
@@ -2345,16 +2306,16 @@
       "merchant": "",
       "amount": 22,
       "direction": "credit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
+      "category": "Outras entradas",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "unclassified-credit",
       "workSource": "",
       "cardPayment": false,
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
-      "internalTransfer": true,
+      "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
     },
@@ -2374,25 +2335,6 @@
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
       "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-18T18:57:06.000Z",
-      "description": "Pix enviado para Carlos Henrico Amaral de Assis",
-      "merchant": "",
-      "amount": 22,
-      "direction": "debit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": true,
       "familySupport": false,
       "workIncome": false
     },
@@ -2644,25 +2586,6 @@
       "workIncome": false
     },
     {
-      "date": "2026-09-17T12:52:16.000Z",
-      "description": "Pix recebido de Diego Patrick Nogueira Filho",
-      "merchant": "",
-      "amount": 4,
-      "direction": "credit",
-      "category": "Outras entradas",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "unclassified-credit",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
       "date": "2026-09-17T10:47:06.025Z",
       "description": "Pagamento recebido",
       "merchant": "",
@@ -2775,16 +2698,75 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
+    },
+    {
+      "date": "2026-09-16T22:28:46.717Z",
+      "description": "Compra no débito|ESTRELA DE DAVID",
+      "merchant": "",
+      "amount": 115.24,
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-16T22:27:25.158Z",
+      "description": "Transferência Recebida|CARLOS HENRICO AMARAL DE ASSIS",
+      "merchant": "",
+      "amount": 47.2,
+      "direction": "credit",
+      "category": "Outras entradas",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "unclassified-credit",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-16T22:26:29.683Z",
+      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA",
+      "merchant": "Uber",
+      "amount": 324.08,
+      "direction": "credit",
+      "category": "Receita de trabalho",
+      "subcategory": "UBER",
+      "confidence": "high",
+      "classificationSource": "work-source",
+      "workSource": "UBER",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": true
     }
   ],
-  "warnings": [],
+  "warnings": [
+    "Contas C6 Bank: accounts/list: Pluggy rate-limit: 2 req/s por aplicação excedido (fila cheia). Tente de novo em alguns segundos."
+  ],
   "investments": [
     {
       "institution": "C6 Bank",
       "name": "CDB - BANCO C6 S.A.",
       "issuer": "BANCO C6 S.A.",
       "type": "FIXED_INCOME",
-      "value": 2.11
+      "value": 2.1
     },
     {
       "institution": "Nubank",
