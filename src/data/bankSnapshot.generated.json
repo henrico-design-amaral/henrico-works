@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-09-30T06:46:36.406Z",
+  "generatedAt": "2026-09-30T13:48:06.867Z",
   "period": {
     "from": "2026-07-02",
     "to": "2026-09-30",
@@ -275,8 +275,8 @@
           "name": "Nubank"
         },
         "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-09-29T15:44:00.185Z",
-        "lastUpdatedAt": "2026-09-29T15:44:00.176Z",
+        "updatedAt": "2026-09-30T10:45:16.825Z",
+        "lastUpdatedAt": "2026-09-30T10:45:16.820Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -292,12 +292,12 @@
           "accounts": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-09-29T15:44:00.176Z"
+            "lastUpdatedAt": "2026-09-30T10:45:16.820Z"
           },
           "creditCards": {
             "warnings": [
               {
-                "message": "Open Finance monthly rate limit reached (HTTP 423) on product 'creditCards' for this CPF/CNPJ and institution. The product could not be updated.",
+                "message": "Open Finance monthly rate limit reached (HTTP 423) on product 'creditCards', number 9275. The product could not be updated.",
                 "providerMessage": "Access to this resource is temporarily unavailable because the participant has reached the operational limit.",
                 "code": "004"
               }
@@ -308,24 +308,24 @@
           "transactions": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-09-29T15:44:00.176Z"
+            "lastUpdatedAt": "2026-09-30T10:45:16.820Z"
           },
           "investmentsTransactions": null,
           "investments": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-09-29T15:44:00.176Z"
+            "lastUpdatedAt": "2026-09-30T10:45:16.820Z"
           },
           "identity": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-09-29T15:44:00.176Z"
+            "lastUpdatedAt": "2026-09-30T10:45:16.820Z"
           },
           "paymentData": null,
           "loans": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-09-29T15:44:00.176Z"
+            "lastUpdatedAt": "2026-09-30T10:45:16.820Z"
           }
         },
         "consent": {
@@ -360,14 +360,14 @@
     "bankBalanceTotal": 296.28,
     "openCardBills": 358.48,
     "monthInflows": 15848.060000000001,
-    "monthOutflows": 15680.329999999994,
-    "monthNet": 167.73000000000684,
+    "monthOutflows": 15902.409999999993,
+    "monthNet": -54.34999999999127,
     "workIncome": 5414.420000000001,
     "familySupport": 2100,
     "internalTransfers": 4467,
     "reserveContributions": 100,
-    "spendingTotal": 14506.96999999999,
-    "unclassifiedExpenses": 4317.97
+    "spendingTotal": 14729.04999999999,
+    "unclassifiedExpenses": 4377.97
   },
   "incomeBySource": [
     {
@@ -390,7 +390,7 @@
   "expensesByCategory": [
     {
       "label": "Outros",
-      "value": 4317.97
+      "value": 4377.97
     },
     {
       "label": "Moradia",
@@ -398,7 +398,7 @@
     },
     {
       "label": "Compras",
-      "value": 2000.23
+      "value": 2084.12
     },
     {
       "label": "Educação",
@@ -414,7 +414,7 @@
     },
     {
       "label": "Combustível",
-      "value": 710.8100000000001
+      "value": 789
     },
     {
       "label": "Mobilidade",
@@ -468,6 +468,82 @@
     }
   ],
   "transactionsRecent": [
+    {
+      "date": "2026-09-30T00:25:52.463Z",
+      "description": "Compra no débito|AUTO POSTO DAS OLIVEIR",
+      "merchant": "",
+      "amount": 57.19,
+      "direction": "debit",
+      "category": "Combustível",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-29T23:56:00.431Z",
+      "description": "Compra no débito|AUTO POSTO DAS OLIVEIR",
+      "merchant": "",
+      "amount": 21,
+      "direction": "debit",
+      "category": "Combustível",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-29T20:10:51.461Z",
+      "description": "Transferência enviada|Melissa de Oliveira Amaral",
+      "merchant": "",
+      "amount": 60,
+      "direction": "debit",
+      "category": "Outros",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "fallback",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-09-29T18:03:45.233Z",
+      "description": "Compra no débito|PORTAL DO UMARIZAL",
+      "merchant": "",
+      "amount": 83.89,
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-09-29T15:41:02.642Z",
       "description": "Transferência enviada|CONSUMIDOR POSITIVO LTDA",
@@ -2668,82 +2744,6 @@
       "assetTransfer": false,
       "account": "Nubank · gold",
       "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-17T17:52:38.523Z",
-      "description": "Transferência Recebida|MARIA DO CARMO AMARAL PEREIRA",
-      "merchant": "",
-      "amount": 150,
-      "direction": "credit",
-      "category": "Apoio familiar",
-      "subcategory": "",
-      "confidence": "confirmed",
-      "classificationSource": "family-rule",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": true,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-17T15:37:42.790Z",
-      "description": "Compra no débito|AmazonPrimeBR AMZN Pri",
-      "merchant": "",
-      "amount": 19.9,
-      "direction": "debit",
-      "category": "Compras",
-      "subcategory": "",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-17T15:24:43.212Z",
-      "description": "Pagamento recebido",
-      "merchant": "",
-      "amount": 100,
-      "direction": "credit",
-      "category": "Pagamento de cartão",
-      "subcategory": "Fatura",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": true,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-17T15:24:43.077Z",
-      "description": "Pagamento de fatura",
-      "merchant": "",
-      "amount": 100,
-      "direction": "debit",
-      "category": "Pagamento de cartão",
-      "subcategory": "Fatura",
-      "confidence": "high",
-      "classificationSource": "card-payment-rule",
-      "workSource": "",
-      "cardPayment": true,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
