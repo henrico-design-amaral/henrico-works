@@ -51,8 +51,8 @@ const reserveAlert = reserveBalance !== null && reserveConfidence === 'probable'
     : ['Reserva de emergência', `Meta de ${brl(reserveTarget)} e aportes de ${brl(reserve.dailyMin || 30)}–${brl(reserve.dailyMax || 50)}/dia estão definidos; saldo ainda não isolado com segurança no Open Finance.`];
 
 const alerts = [
-  ['ARC4', 'Confirmar valor de quitação à vista antes de colocar no cronograma.'],
-  ['Creditas', 'Confirmar se R$ 3.421,79 encerra integralmente as 10 dívidas agrupadas.'],
+  ['ARC4', `Acordo ativo: parcela 1/12 paga. Próxima parcela de ${brl(150.25)} em 05/10/2026; depois, todo dia 05.`],
+  ['Creditas', `Quitada por ${brl(debtSummary.familyFundedSettlement)} em 3× no cartão do pai, com pagamento assumido pela mãe. Não contar como saída do seu caixa nem como fatura pessoal.`],
   ['Acordos 30/09', `Entrada do Safra já paga. Reservar ${brl(debtPaymentSummary.nextDueTotal)} para a entrada do Itaú em ${debtPaymentSummary.nextDueDate}. Depois, o compromisso combinado passa a ${brl(debtPaymentSummary.combinedMonthlyAfterEntry)}/mês enquanto os dois estiverem ativos.`],
   ['Crefaz', `Quitada por ${brl(29.54)} sobre R$ 445,67. Economia registrada: ${brl(debtSummary.settledSavings)}.`],
   ['Itaú', 'Acordo ativo registrado. Manter as oito ofertas antigas somente como histórico até confirmar formalmente se o acordo cobre todo o bloco anterior.'],
@@ -69,7 +69,7 @@ const alerts = [
 const routine = [
   { cadence: 'Diário', text: `Classificar lançamentos novos, separar transferências próprias de renda real e fazer aporte de ${brl(reserve.dailyMin || 30)}–${brl(reserve.dailyMax || 50)} na reserva conforme o resultado do dia.` },
   { cadence: 'Semanal', text: 'Revisar fatura do cartão, novas assinaturas, gastos fora do padrão, consistência dos aportes, caixa livre e valor seguro para amortizar dívidas.' },
-  { cadence: 'Mensal', text: 'Antes do dia 30, separar o valor dos acordos ativos. Em setembro, falta somente a entrada do Itaú; depois fechar entradas e saídas, conferir cartão/assinaturas, medir a reserva e atualizar as demais dívidas.' }
+  { cadence: 'Mensal', text: 'Separar os acordos por vencimento: ARC4 todo dia 05; Itaú e Safra todo dia 30. Em setembro, falta somente a entrada do Itaú; depois fechar entradas e saídas, conferir cartão/assinaturas, medir a reserva e atualizar as demais dívidas.' }
 ];
 ---
 <section class="fd-section" id="controle" aria-labelledby="control-title">
@@ -106,9 +106,9 @@ const routine = [
       <div class="fd-goal-list">
         <div class="fd-goal-item">
           <div><span>01</span><strong>Quitar dívidas prioritárias</strong></div>
-          <b>{brl(debtSummary.paid)} pagos · {brl(debtSummary.knownOfferTotal)} restantes conhecidos</b>
+          <b>{brl(debtSummary.paid)} liquidados · {brl(debtSummary.knownOfferTotal)} restantes conhecidos</b>
           <div class="fd-progress"><span style={`width:${Math.min(100, (debtSummary.paid / (debtSummary.paid + debtSummary.knownOfferTotal)) * 100)}%`}></span></div>
-          <small>{debtSummary.settledDebts} dívida quitada · Crefaz encerrada · meta-base até {debtSummary.targetDate}; ARC4 ainda fora do total conhecido.</small>
+          <small>{debtSummary.settledDebts} dívidas quitadas · Crefaz e Creditas encerradas · {brl(debtSummary.cashPaidByUser)} saiu do seu caixa; {brl(debtSummary.familyFundedSettlement)} foi coberto pela família.</small>
         </div>
         <div class="fd-goal-item">
           <div><span>02</span><strong>Reserva de emergência · etapa 1</strong></div>
