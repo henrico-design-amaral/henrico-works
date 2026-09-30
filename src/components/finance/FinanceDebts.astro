@@ -15,7 +15,7 @@ const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'E
   <div class="fd-debt-summary-grid">
     <article class="fd-mini-stat"><span>Negativadas</span><strong>{debtSummary.negative}</strong><small>prioridade de saneamento</small></article>
     <article class="fd-mini-stat"><span>Atrasadas</span><strong>{debtSummary.overdue}</strong><small>sem marcação explícita de negativação nas telas</small></article>
-    <article class="fd-mini-stat"><span>Quitadas</span><strong>{debtSummary.settledDebts}</strong><small>{brl(debtSummary.paid)} pagos até agora</small></article>
+    <article class="fd-mini-stat"><span>Quitadas</span><strong>{debtSummary.settledDebts}</strong><small>{brl(debtSummary.paid)} liquidados em acordos/quitações</small></article>
     <article class="fd-mini-stat"><span>Compromissos conhecidos</span><strong>{brl(debtSummary.knownOfferTotal)}</strong><small>acordos ativos + ofertas conhecidas; ARC4 à vista ainda fora</small></article>
   </div>
 
@@ -23,7 +23,7 @@ const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'E
     <div>
       <p class="fd-eyebrow">Próximo vencimento</p>
       <h3>{debtPaymentSummary.nextDueDate} · {brl(debtPaymentSummary.nextDueTotal)}</h3>
-      <p>{debtPaymentSummary.nextDueDetail}. A entrada do Safra já foi paga; a partir do ciclo seguinte, o compromisso combinado é <strong>{brl(debtPaymentSummary.combinedMonthlyAfterEntry)}</strong> por mês enquanto Safra e Itaú estiverem simultaneamente ativos.</p>
+      <p>{debtPaymentSummary.nextDueDetail}. Safra e ARC4 já tiveram o primeiro pagamento. Depois da entrada do Itaú, os três acordos somam <strong>{brl(debtPaymentSummary.combinedMonthlyAfterEntry)}</strong> por mês até o fim do ARC4.</p>
     </div>
     <div class="fd-agreement-numbers">
       <span><small>Restante nos acordos</small><strong>{brl(debtPaymentSummary.activeAgreementsRemaining)}</strong></span>
@@ -40,8 +40,8 @@ const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'E
           <h3>{agreement.creditor}</h3>
           <p>
             {agreement.downPaymentPaidAt
-              ? <>Entrada de <strong>{brl(agreement.downPayment)}</strong> paga em <strong>{agreement.downPaymentPaidAt}</strong>. Próximo pagamento: <strong>{brl(agreement.nextPaymentAmount)}</strong> em <strong>{agreement.nextPaymentDate}</strong>.</>
-              : <>Entrada de <strong>{brl(agreement.downPayment)}</strong> pendente para <strong>{agreement.firstDueDate}</strong>; depois <strong>{agreement.installmentCount}× de {brl(agreement.installmentValue)}</strong>.</>}
+              ? <>Primeiro pagamento de <strong>{brl(agreement.downPayment)}</strong> realizado em <strong>{agreement.downPaymentPaidAt}</strong>. Próximo pagamento: <strong>{brl(agreement.nextPaymentAmount)}</strong> em <strong>{agreement.nextPaymentDate}</strong>.</>
+              : <>Primeiro pagamento de <strong>{brl(agreement.downPayment)}</strong> pendente para <strong>{agreement.firstDueDate}</strong>; depois seguem as parcelas previstas no acordo.</>}
           </p>
         </div>
         <div class="fd-agreement-numbers">
@@ -59,17 +59,17 @@ const statusLabel = { negative: 'Negativada', overdue: 'Atrasada', agreement: 'E
         <p class="fd-eyebrow">Pagamentos registrados</p>
         <h3>O que já saiu do passivo.</h3>
       </div>
-      <span class="fd-badge fd-badge-ok">{brl(debtSummary.paid)} pagos</span>
+      <span class="fd-badge fd-badge-ok">{brl(debtSummary.paid)} liquidados</span>
     </div>
     <div class="fd-paid-list">
       {debtPayments.map((payment) => (
         <div>
-          <span><strong>{payment.creditor}</strong><small>{payment.date} · {payment.kind}</small></span>
+          <span><strong>{payment.creditor}</strong><small>{payment.date} · {payment.kind}{'funding' in payment ? ` · ${payment.funding}` : ''}</small></span>
           <b>{brl(payment.amount)}</b>
         </div>
       ))}
     </div>
-    <p class="fd-note">Crefaz foi quitada por {brl(29.54)} sobre uma dívida de {brl(445.67)}, gerando economia de {brl(debtSummary.settledSavings)}.</p>
+    <p class="fd-note">Do total liquidado, {brl(debtSummary.cashPaidByUser)} saiu do seu caixa. A quitação da Creditas, de {brl(debtSummary.familyFundedSettlement)}, foi feita no cartão do seu pai e será paga pela sua mãe; por isso não entra como despesa nem como fatura pessoal. A economia acumulada nas dívidas já quitadas é {brl(debtSummary.settledSavings)}.</p>
   </article>
 
   <div class="fd-table-wrap fd-panel">
