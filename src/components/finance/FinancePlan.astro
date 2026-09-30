@@ -25,17 +25,17 @@ const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency
       <article class="fd-panel fd-strategy-card">
         <p class="fd-eyebrow">Prioridade 1</p>
         <h3>Não perder os acordos ativos.</h3>
-        <p>A entrada do Safra já foi paga. A próxima reserva é somente para a entrada do Itaú em 30/09; depois, o compromisso combinado fica em {brl(debtPaymentSummary.combinedMonthlyAfterEntry)} por mês enquanto os dois acordos estiverem ativos.</p>
+        <p>Safra e ARC4 já tiveram o primeiro pagamento. A próxima reserva é somente para a entrada do Itaú em 30/09; depois, os três acordos somam {brl(debtPaymentSummary.combinedMonthlyAfterEntry)} por mês até o fim do ARC4.</p>
         <div class="fd-chip-list">
           {debtAgreements.map((agreement) => <span>{agreement.creditor} · {agreement.paidToDate > 0 ? `${brl(agreement.paidToDate)} pago` : `${brl(agreement.nextPaymentAmount)} pendente`}</span>)}
         </div>
       </article>
 
       <article class="fd-panel fd-strategy-card">
-        <p class="fd-eyebrow">Prioridade 2</p>
-        <h3>Capturar desconto relevante</h3>
-        <p>A Creditas aparece com 98% de desconto e uma oferta que agrupa 10 dívidas. Só entra como prioridade depois de confirmarmos que o valor encerra integralmente o bloco.</p>
-        <div class="fd-callout"><strong>R$ 3.421,79</strong><span>oferta exibida · validar quitação integral</span></div>
+        <p class="fd-eyebrow">Dívida encerrada</p>
+        <h3>Creditas saiu do passivo pessoal.</h3>
+        <p>A quitação de R$ 3.421,79 foi feita em 3× no cartão do seu pai e será paga pela sua mãe. Isso reduz sua dívida, mas não cria despesa nem fatura no seu fluxo pessoal.</p>
+        <div class="fd-callout"><strong>R$ 3.421,79</strong><span>quitado · financiamento familiar externo ao seu caixa</span></div>
       </article>
 
       <article class="fd-panel fd-strategy-card fd-strategy-muted">
