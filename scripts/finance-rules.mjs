@@ -27,6 +27,7 @@ export const PERSONAL_RULES = [
   { id:'health-dr-consulta', direction:'debit', containsAny:['DR. CONSULTA','DR CONSULTA'], category:'Saúde', subcategory:'Consulta / clínica', confidence:'confirmed' },
   { id:'debt-safra-entry-20260928', direction:'debit', containsAny:['SAFRA','SAFRAPAY'], amount:200, amountTolerance:0.01, datePrefix:'2026-09-28', category:'Dívidas', subcategory:'Safra · entrada do acordo', confidence:'confirmed', note:'Entrada do acordo Safra paga em 28/09/2026.' },
   { id:'debt-crefaz-settlement-20260928', direction:'debit', containsAny:['CREFAZ'], amount:29.54, amountTolerance:0.01, datePrefix:'2026-09-28', category:'Dívidas', subcategory:'Crefaz · quitação integral', confidence:'confirmed', note:'Quitação da Crefaz por R$ 29,54 em 28/09/2026.' },
+  { id:'debt-arc4-installment-20260929', direction:'debit', containsAny:['ARC4','SUPER SIM','SUPERSIM'], amount:150.25, amountTolerance:0.01, datePrefix:'2026-09-29', category:'Dívidas', subcategory:'ARC4 · parcela 1/12', confidence:'confirmed', note:'Parcela 1/12 do acordo ARC4 paga em 29/09/2026.' },
   { id:'work-99-specific-20260915', direction:'credit', containsAny:['CARLOS HENRICO AMARAL DE ASSIS'], amount:81.39, amountTolerance:0.01, datePrefix:'2026-09-15', category:'Receita de trabalho', subcategory:'99', workIncome:true, workSource:'99', confidence:'confirmed', note:'Transferência de R$ 81,39 confirmada pelo usuário como repasse da 99.' },
 ];
 
