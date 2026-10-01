@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-01T13:22:39.835Z",
+  "generatedAt": "2026-10-01T19:34:40.779Z",
   "period": {
     "from": "2026-07-03",
     "to": "2026-10-01",
@@ -9,19 +9,11 @@
   "providerStatus": {
     "ok": true,
     "degraded": true,
-    "indicator": "major",
+    "indicator": "minor",
     "description": "10 conector(es) degradado(s) • 9 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
-      {
-        "name": "Banco do Brasil Previdência — dados",
-        "status": "major_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "279",
-        "product": "dados"
-      },
       {
         "name": "Banco Sofisa Empresas — dados",
         "status": "partial_outage",
@@ -79,6 +71,14 @@
         "product": "dados"
       },
       {
+        "name": "Stone Pagamentos — dados",
+        "status": "partial_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "787",
+        "product": "dados"
+      },
+      {
         "name": "Stone Pagamentos Empresas — dados",
         "status": "degraded_performance",
         "group": false,
@@ -96,6 +96,20 @@
       }
     ],
     "open_incidents": [
+      {
+        "name": "Indisponibilidade Não Programada — STONE PAGAMENTOS S.A.",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Stone Pagamentos"
+        ],
+        "connector_ids": [
+          "787"
+        ],
+        "product": "dados",
+        "started_at": "2026-10-01T17:40:52.366104+00:00",
+        "shortlink": ""
+      },
       {
         "name": "Stone Pagamentos Empresas — Desempenho degradado",
         "impact": "minor",
@@ -148,20 +162,6 @@
         ],
         "product": "dados",
         "started_at": "2026-09-12T11:55:35.189541+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Banco do Brasil Previdência — Conector indisponível",
-        "impact": "major",
-        "status": "identified",
-        "components": [
-          "Banco do Brasil Previdência"
-        ],
-        "connector_ids": [
-          "279"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-09T23:56:01.562919+00:00",
         "shortlink": ""
       },
       {
@@ -339,7 +339,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 962.05,
+    "bankBalanceTotal": 613.57,
     "openCardBills": 358.48,
     "monthInflows": 0,
     "monthOutflows": 0,
@@ -375,7 +375,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 962.05,
+      "balance": 613.57,
       "currency": "BRL"
     },
     {
