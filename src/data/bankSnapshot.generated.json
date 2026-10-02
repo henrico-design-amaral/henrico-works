@@ -1,213 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-02T12:41:17.070Z",
+  "generatedAt": "2026-10-02T18:28:11.250Z",
   "period": {
     "from": "2026-07-04",
     "to": "2026-10-02",
     "monthFrom": "2026-10-01"
   },
-  "providerStatus": {
-    "ok": true,
-    "degraded": true,
-    "indicator": "minor",
-    "description": "9 conector(es) degradado(s) • 8 incidente(s) aberto(s)",
-    "status_page_url": "https://status.pluggy.ai",
-    "incidents_unavailable": false,
-    "degraded_components": [
-      {
-        "name": "Banco Sofisa Empresas — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "715",
-        "product": "dados"
-      },
-      {
-        "name": "Bradesco — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "603",
-        "product": "dados"
-      },
-      {
-        "name": "Neon — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "689",
-        "product": "dados"
-      },
-      {
-        "name": "Sicoob — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "658",
-        "product": "dados"
-      },
-      {
-        "name": "Sicoob Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "628",
-        "product": "dados"
-      },
-      {
-        "name": "Sicredi — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "661",
-        "product": "dados"
-      },
-      {
-        "name": "Sicredi Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "627",
-        "product": "dados"
-      },
-      {
-        "name": "Stone Pagamentos — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "787",
-        "product": "dados"
-      },
-      {
-        "name": "XP Banking — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "602",
-        "product": "dados"
-      }
-    ],
-    "open_incidents": [
-      {
-        "name": "Indisponibilidade Não Programada — STONE PAGAMENTOS S.A.",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Stone Pagamentos"
-        ],
-        "connector_ids": [
-          "787"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-01T17:40:52.366104+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Indisponibilidade Não Programada — BANCO CSF S/A",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [],
-        "connector_ids": [],
-        "product": "dados",
-        "started_at": "2026-09-28T17:40:51.916502+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Sicoob | OF | Conta Corrente não sendo retornada no Consentimento",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Sicoob Empresas",
-          "Sicoob"
-        ],
-        "connector_ids": [
-          "628",
-          "658"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-28T13:38:40.668394+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Banco Sofisa Empresas",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Banco Sofisa Empresas"
-        ],
-        "connector_ids": [
-          "715"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-12T11:55:35.189541+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Neon",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Neon"
-        ],
-        "connector_ids": [
-          "689"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-09T08:55:46.917275+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Sicredi - Histórico anterior à conexão não disponível",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Sicredi Empresas",
-          "Sicredi"
-        ],
-        "connector_ids": [
-          "627",
-          "661"
-        ],
-        "product": "dados",
-        "started_at": "2026-08-14T20:09:26.950598+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "XP Banking - Compras parceladas não sendo retornadas",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "XP Banking"
-        ],
-        "connector_ids": [
-          "602"
-        ],
-        "product": "dados",
-        "started_at": "2026-07-23T13:40:41.70654+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Bradesco - Transações de conta corrente não sendo retornada",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "Bradesco"
-        ],
-        "connector_ids": [
-          "603"
-        ],
-        "product": "dados",
-        "started_at": "2026-07-22T21:01:22.090382+00:00",
-        "shortlink": ""
-      }
-    ],
-    "your_connected_banks": [
-      "C6 Bank",
-      "Nubank"
-    ],
-    "your_banks_affected": [],
-    "note": "Instabilidade no provedor de Open Finance. Se houver incidente nos seus bancos (your_banks_affected), o dado incompleto é causa upstream — reconectar não resolve até normalizar."
-  },
+  "providerStatus": null,
   "connections": [
     {
       "connectorId": "626",
@@ -317,7 +116,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 361.6,
+    "bankBalanceTotal": 668.42,
     "openCardBills": 358.48,
     "monthInflows": 0,
     "monthOutflows": 468.5,
@@ -384,7 +183,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 361.6,
+      "balance": 668.42,
       "currency": "BRL"
     },
     {
@@ -2677,7 +2476,9 @@
       "workIncome": false
     }
   ],
-  "warnings": [],
+  "warnings": [
+    "Provider status: provider/status: resposta HTTP 502 sem JSON válido"
+  ],
   "investments": [
     {
       "institution": "C6 Bank",
