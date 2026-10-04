@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-04T00:41:41.167Z",
+  "generatedAt": "2026-10-04T06:58:50.663Z",
   "period": {
-    "from": "2026-07-05",
-    "to": "2026-10-03",
+    "from": "2026-07-06",
+    "to": "2026-10-04",
     "monthFrom": "2026-10-01"
   },
   "providerStatus": {
@@ -331,7 +331,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 185.19,
+    "bankBalanceTotal": 88.15,
     "openCardBills": 142.45,
     "monthInflows": 522.45,
     "monthOutflows": 1283.95,
@@ -396,7 +396,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 185.19,
+      "balance": 88.15,
       "currency": "BRL"
     },
     {
@@ -4652,29 +4652,6 @@
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-07-05T16:19:57.001Z",
-      "description": "Github, Inc.",
-      "merchant": "",
-      "amount": 21.51,
-      "originalAmount": 4,
-      "currencyCode": "USD",
-      "amountInAccountCurrency": 21.51,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Ferramentas / desenvolvimento",
-      "confidence": "confirmed",
-      "classificationSource": "personal:work-software-github",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
