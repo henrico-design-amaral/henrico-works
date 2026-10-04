@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-03T22:41:34.092Z",
+  "generatedAt": "2026-10-04T00:41:41.167Z",
   "period": {
     "from": "2026-07-05",
     "to": "2026-10-03",
@@ -236,8 +236,8 @@
           "name": "Nubank"
         },
         "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-10-03T10:44:31.940Z",
-        "lastUpdatedAt": "2026-10-03T10:44:31.918Z",
+        "updatedAt": "2026-10-03T22:46:11.636Z",
+        "lastUpdatedAt": "2026-10-03T22:46:11.624Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -289,8 +289,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-10-03T10:44:29.649Z",
-        "lastUpdatedAt": "2026-10-03T10:44:29.625Z",
+        "updatedAt": "2026-10-03T22:46:11.576Z",
+        "lastUpdatedAt": "2026-10-03T22:46:11.568Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -331,16 +331,16 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 200.55,
+    "bankBalanceTotal": 185.19,
     "openCardBills": 142.45,
     "monthInflows": 522.45,
-    "monthOutflows": 1116.08,
-    "monthNet": -593.6299999999999,
+    "monthOutflows": 1283.95,
+    "monthNet": -761.5,
     "workIncome": 522.45,
     "familySupport": 0,
     "internalTransfers": 0,
     "reserveContributions": 0,
-    "spendingTotal": 1119.3000000000002,
+    "spendingTotal": 1287.17,
     "unclassifiedExpenses": 573.65
   },
   "incomeBySource": [
@@ -367,12 +367,16 @@
       "value": 573.65
     },
     {
-      "label": "Saúde",
-      "value": 143.41
+      "label": "Compras",
+      "value": 187.91
     },
     {
-      "label": "Compras",
-      "value": 132.91
+      "label": "Saúde",
+      "value": 153.4
+    },
+    {
+      "label": "Alimentação",
+      "value": 131.87
     },
     {
       "label": "Veículo / operação",
@@ -381,10 +385,6 @@
     {
       "label": "Combustível",
       "value": 114.67000000000002
-    },
-    {
-      "label": "Alimentação",
-      "value": 28.99
     },
     {
       "label": "Assinaturas",
@@ -396,7 +396,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 200.55,
+      "balance": 185.19,
       "currency": "BRL"
     },
     {
@@ -422,6 +422,98 @@
     }
   ],
   "transactionsRecent": [
+    {
+      "date": "2026-10-03T20:49:13.122Z",
+      "description": "Compra no débito|ACAI 46 PARQUE PINHE",
+      "merchant": "",
+      "amount": 102.88,
+      "originalAmount": 102.88,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Alimentação",
+      "subcategory": "Açaí / lanches",
+      "confidence": "confirmed",
+      "classificationSource": "personal:food-acai46",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-10-03T20:04:06.795Z",
+      "description": "Compra no débito|MP *FARMACIADOPOV",
+      "merchant": "",
+      "amount": 9.99,
+      "originalAmount": 9.99,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Saúde",
+      "subcategory": "Farmácia",
+      "confidence": "confirmed",
+      "classificationSource": "personal:health-pharmacy",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-10-03T13:39:30.719Z",
+      "description": "Compra no débito|WAKU E MITANI",
+      "merchant": "",
+      "amount": 16,
+      "originalAmount": 16,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-10-03T13:38:22.497Z",
+      "description": "Compra no débito|WAKU E MITANI",
+      "merchant": "",
+      "amount": 39,
+      "originalAmount": 39,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-10-03T07:40:07.907Z",
       "description": "IOF de compra internacional",
@@ -3089,98 +3181,6 @@
       "internalTransfer": true,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-09-20T14:45:57.361Z",
-      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA",
-      "merchant": "Uber",
-      "amount": 573.82,
-      "originalAmount": 573.82,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "credit",
-      "category": "Receita de trabalho",
-      "subcategory": "UBER",
-      "confidence": "high",
-      "classificationSource": "work-source",
-      "workSource": "UBER",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": true
-    },
-    {
-      "date": "2026-09-20T13:26:07.941Z",
-      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
-      "merchant": "",
-      "amount": 18.31,
-      "originalAmount": 18.31,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Mobilidade",
-      "subcategory": "Transporte por app",
-      "confidence": "confirmed",
-      "classificationSource": "personal:transport-uber-trip",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-20T12:45:04.000Z",
-      "description": "Pix recebido de jose luiz cavalcante pereira",
-      "merchant": "",
-      "amount": 200,
-      "originalAmount": 200,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "credit",
-      "category": "Transferência interna",
-      "subcategory": "Entre contas próprias",
-      "confidence": "high",
-      "classificationSource": "cross-account-reconciliation",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "C6 Bank · C6 BANK",
-      "accountType": "BANK",
-      "internalTransfer": true,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-09-20T02:53:21.025Z",
-      "description": "Compra no débito|LANCHONETE NOVA FAROL",
-      "merchant": "",
-      "amount": 35,
-      "originalAmount": 35,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Compras",
-      "subcategory": "",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "digitalTransactions90d": [
@@ -4687,7 +4687,7 @@
       "name": "VGHF11",
       "issuer": "VALORA HEDGE FUND FDO. INV. IMOB.",
       "type": "EQUITY",
-      "value": 9.92
+      "value": 9.94
     },
     {
       "institution": "Nubank",
