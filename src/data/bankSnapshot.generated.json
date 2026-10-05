@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-05T00:58:29.275Z",
+  "generatedAt": "2026-10-05T07:06:58.356Z",
   "period": {
-    "from": "2026-07-06",
-    "to": "2026-10-04",
+    "from": "2026-07-07",
+    "to": "2026-10-05",
     "monthFrom": "2026-10-01"
   },
   "providerStatus": {
@@ -4656,29 +4656,6 @@
       "assetTransfer": false,
       "account": "Nubank · gold",
       "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-07-06T12:23:52.629Z",
-      "description": "Transferência enviada|LAUNCH PAD TECNOLOGIA, SERVICOS E PAGAMENTOS LTDA.",
-      "merchant": "",
-      "amount": 29.9,
-      "originalAmount": 29.9,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Digital / streaming",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
