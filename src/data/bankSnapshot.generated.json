@@ -1,16 +1,16 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-07T01:35:46.205Z",
+  "generatedAt": "2026-10-07T08:43:59.227Z",
   "period": {
-    "from": "2026-07-08",
-    "to": "2026-10-06",
+    "from": "2026-07-09",
+    "to": "2026-10-07",
     "monthFrom": "2026-10-01"
   },
   "providerStatus": {
     "ok": true,
     "degraded": true,
-    "indicator": "major",
-    "description": "11 conector(es) degradado(s) • 11 incidente(s) aberto(s)",
+    "indicator": "minor",
+    "description": "10 conector(es) degradado(s) • 10 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -20,14 +20,6 @@
         "group": false,
         "group_id": null,
         "connector_id": "603",
-        "product": "dados"
-      },
-      {
-        "name": "Cora — dados",
-        "status": "major_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "250",
         "product": "dados"
       },
       {
@@ -107,7 +99,7 @@
       {
         "name": "Santander Empresas — Desempenho degradado",
         "impact": "minor",
-        "status": "investigating",
+        "status": "monitoring",
         "components": [
           "Santander Empresas"
         ],
@@ -116,20 +108,6 @@
         ],
         "product": "dados",
         "started_at": "2026-10-06T19:56:05.519517+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Cora — Conector indisponível",
-        "impact": "major",
-        "status": "monitoring",
-        "components": [
-          "Cora"
-        ],
-        "connector_ids": [
-          "250"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-06T02:55:52.518349+00:00",
         "shortlink": ""
       },
       {
@@ -260,66 +238,13 @@
       }
     ],
     "your_connected_banks": [
-      "C6 Bank",
-      "Nubank"
+      "Nubank",
+      "C6 Bank"
     ],
     "your_banks_affected": [],
     "note": "Instabilidade no provedor de Open Finance. Se houver incidente nos seus bancos (your_banks_affected), o dado incompleto é causa upstream — reconectar não resolve até normalizar."
   },
   "connections": [
-    {
-      "connectorId": "626",
-      "connectorName": "C6 Bank",
-      "status": "UPDATED",
-      "detail": {
-        "id": "ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c",
-        "status": "UPDATED",
-        "executionStatus": "SUCCESS",
-        "connector": {
-          "id": 626,
-          "name": "C6 Bank"
-        },
-        "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-10-06T13:48:30.673Z",
-        "lastUpdatedAt": "2026-10-06T13:48:30.665Z",
-        "products": [
-          "ACCOUNTS",
-          "CREDIT_CARDS",
-          "TRANSACTIONS",
-          "INVESTMENTS",
-          "IDENTITY",
-          "INVESTMENTS_TRANSACTIONS",
-          "PAYMENT_DATA",
-          "BROKERAGE_NOTE",
-          "LOANS"
-        ],
-        "consent": {
-          "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
-          "products": [
-            "ACCOUNTS",
-            "CREDIT_CARDS",
-            "TRANSACTIONS",
-            "INVESTMENTS",
-            "IDENTITY",
-            "INVESTMENTS_TRANSACTIONS",
-            "PAYMENT_DATA",
-            "BROKERAGE_NOTE",
-            "LOANS"
-          ],
-          "open_finance_permissions_granted": [
-            "REGISTRATION_ALL",
-            "ACCOUNTS_ALL",
-            "CREDIT_CARDS_ALL",
-            "CREDIT_OPERATIONS_ALL",
-            "INVESTMENTS_ALL"
-          ],
-          "created_at": "2026-09-16T03:18:36.869Z",
-          "expires_at": null,
-          "revoked_at": null
-        },
-        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
-      }
-    },
     {
       "connectorId": "612",
       "connectorName": "Nubank",
@@ -372,10 +297,63 @@
         },
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
       }
+    },
+    {
+      "connectorId": "626",
+      "connectorName": "C6 Bank",
+      "status": "UPDATED",
+      "detail": {
+        "id": "ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c",
+        "status": "UPDATED",
+        "executionStatus": "SUCCESS",
+        "connector": {
+          "id": 626,
+          "name": "C6 Bank"
+        },
+        "createdAt": "2026-09-16T03:18:00.291Z",
+        "updatedAt": "2026-10-07T06:44:16.062Z",
+        "lastUpdatedAt": "2026-10-07T06:44:16.056Z",
+        "products": [
+          "ACCOUNTS",
+          "CREDIT_CARDS",
+          "TRANSACTIONS",
+          "INVESTMENTS",
+          "IDENTITY",
+          "INVESTMENTS_TRANSACTIONS",
+          "PAYMENT_DATA",
+          "BROKERAGE_NOTE",
+          "LOANS"
+        ],
+        "consent": {
+          "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
+          "products": [
+            "ACCOUNTS",
+            "CREDIT_CARDS",
+            "TRANSACTIONS",
+            "INVESTMENTS",
+            "IDENTITY",
+            "INVESTMENTS_TRANSACTIONS",
+            "PAYMENT_DATA",
+            "BROKERAGE_NOTE",
+            "LOANS"
+          ],
+          "open_finance_permissions_granted": [
+            "REGISTRATION_ALL",
+            "ACCOUNTS_ALL",
+            "CREDIT_CARDS_ALL",
+            "CREDIT_OPERATIONS_ALL",
+            "INVESTMENTS_ALL"
+          ],
+          "created_at": "2026-09-16T03:18:36.869Z",
+          "expires_at": null,
+          "revoked_at": null
+        },
+        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
+      }
     }
   ],
   "summary": {
-    "bankBalanceTotal": 431.76,
+    "bankBalanceTotal": 464.81,
     "openCardBills": 142.45,
     "monthInflows": 3150.55,
     "monthOutflows": 2066.76,
@@ -441,6 +419,20 @@
   ],
   "accounts": [
     {
+      "institution": "Nubank",
+      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
+      "type": "BANK",
+      "balance": 464.81,
+      "currency": "BRL"
+    },
+    {
+      "institution": "Nubank",
+      "name": "gold",
+      "type": "CREDIT",
+      "balance": 363.83,
+      "currency": "BRL"
+    },
+    {
       "institution": "C6 Bank",
       "name": "C6 BANK",
       "type": "BANK",
@@ -452,20 +444,6 @@
       "name": "Bandeirado",
       "type": "CREDIT",
       "balance": -0.3,
-      "currency": "BRL"
-    },
-    {
-      "institution": "Nubank",
-      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
-      "type": "BANK",
-      "balance": 431.76,
-      "currency": "BRL"
-    },
-    {
-      "institution": "Nubank",
-      "name": "gold",
-      "type": "CREDIT",
-      "balance": 363.83,
       "currency": "BRL"
     }
   ],
@@ -4680,86 +4658,10 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-07-08T23:33:56.001Z",
-      "description": "Google Pocket Sort Co",
-      "merchant": "",
-      "amount": 26.99,
-      "originalAmount": 26.99,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Digital / streaming",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-07-08T14:04:10.001Z",
-      "description": "Google Pocket Sort Co",
-      "merchant": "",
-      "amount": 37.99,
-      "originalAmount": 37.99,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Digital / streaming",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-07-08T02:29:27.001Z",
-      "description": "Amazon Digital",
-      "merchant": "",
-      "amount": 38.77,
-      "originalAmount": 38.77,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Streaming / digital",
-      "confidence": "confirmed",
-      "classificationSource": "personal:streaming-amazon-digital",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "warnings": [],
   "investments": [
-    {
-      "institution": "C6 Bank",
-      "name": "CDB - BANCO C6 S.A.",
-      "issuer": "BANCO C6 S.A.",
-      "type": "FIXED_INCOME",
-      "value": 2.11
-    },
     {
       "institution": "Nubank",
       "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
@@ -4836,6 +4738,13 @@
       "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
       "type": "FIXED_INCOME",
       "value": 0
+    },
+    {
+      "institution": "C6 Bank",
+      "name": "CDB - BANCO C6 S.A.",
+      "issuer": "BANCO C6 S.A.",
+      "type": "FIXED_INCOME",
+      "value": 2.11
     }
   ],
   "emergencyReserve": {
