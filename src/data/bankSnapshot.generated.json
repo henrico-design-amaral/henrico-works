@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-11T01:56:56.539Z",
+  "generatedAt": "2026-10-11T08:57:23.302Z",
   "period": {
-    "from": "2026-07-12",
-    "to": "2026-10-10",
+    "from": "2026-07-13",
+    "to": "2026-10-11",
     "monthFrom": "2026-10-01"
   },
   "providerStatus": {
@@ -353,7 +353,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 36.08,
+    "bankBalanceTotal": 6.08,
     "openCardBills": 142.45,
     "monthInflows": 5644.009999999999,
     "monthOutflows": 6569.98,
@@ -440,7 +440,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 36.08,
+      "balance": 6.08,
       "currency": "BRL"
     },
     {
@@ -4567,29 +4567,6 @@
       "assetTransfer": false,
       "account": "Nubank · gold",
       "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-07-12T00:33:38.185Z",
-      "description": "Compra no débito via NuPay|EBW*Spotify",
-      "merchant": "",
-      "amount": 12.9,
-      "originalAmount": 12.9,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Streaming",
-      "confidence": "confirmed",
-      "classificationSource": "personal:streaming-spotify",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
