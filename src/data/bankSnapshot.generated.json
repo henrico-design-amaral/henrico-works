@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-15T22:23:56.667Z",
+  "generatedAt": "2026-10-16T01:24:31.674Z",
   "period": {
     "from": "2026-07-17",
     "to": "2026-10-15",
@@ -382,7 +382,7 @@
   ],
   "summary": {
     "bankBalanceTotal": 141.51,
-    "openCardBills": 23.58,
+    "openCardBills": 142.45,
     "monthInflows": 9551.94,
     "monthOutflows": 9854.469999999998,
     "monthNet": -302.529999999997,
