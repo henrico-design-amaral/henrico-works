@@ -1,0 +1,123 @@
+{
+  "schema": "henricoops.visual-lock.v1",
+  "project": "henrico.works",
+  "status": "PARTIAL",
+  "version": "1.0.0",
+  "authority": {
+    "sources": ["docs/brand.md", "STYLE_GUIDE.md", "DESIGN_SYSTEM.md", "DESIGN.md", "DECISIONS.md"],
+    "last_reviewed": "2026-09-04"
+  },
+  "tokens": {
+    "source": "DESIGN.md + STYLE_GUIDE.md; project-local machine-readable token source still pending",
+    "format": "HenricoOPS semantic roles",
+    "generated_targets": []
+  },
+  "identity": {
+    "locked": [
+      "semantic brand henrico.works",
+      "approved reduced mark h.",
+      "approved lockup h. + henrico.works",
+      "mark remains flat, monochrome/neutral and unornamented"
+    ],
+    "bounded": ["approved reduced mark or full lockup according to surface"],
+    "forbidden": ["decorative logo effects", "provider-generated substitute mark", "unapproved rebrand"]
+  },
+  "typography": {
+    "locked": [
+      "Inter 400 body",
+      "Inter 500 titles/UI",
+      "Inter 600 display/strong hierarchy",
+      "native monospace only for indexes, states, versions and small technical metadata",
+      "hero 62-112px desktop / line-height 0.90-0.94",
+      "major heading 36-60px",
+      "card/column title 19-26px",
+      "lead 20-30px",
+      "body 15-18px / about 1.5-1.65",
+      "metadata 11-12px"
+    ],
+    "bounded": ["responsive scaling within declared role ranges"],
+    "forbidden": ["Syne", "serif as v1.0 public primary", "essential text below 12px", "flattened hierarchy"]
+  },
+  "color": {
+    "locked": [
+      "Ink #17120E",
+      "Surface #211A14",
+      "Raised #2A211A",
+      "Pearl #F2EFE9",
+      "Pearl Muted #CFC7BC",
+      "Sand #C9B89F",
+      "Light Rule #D8D0C5",
+      "Dark Rule #3A3028",
+      "Mocha #806C5B reserved",
+      "Sand is a small signal, not spectacle"
+    ],
+    "bounded": ["light-first Pearl Shadow public surface with dark closing field"],
+    "forbidden": ["Signal Yellow #FFC83D as current public accent", "cobalt/electric palette", "glow", "neon", "gradient mesh", "heavy shadows"]
+  },
+  "geometry": {
+    "locked": [
+      "wide desktop shell max-width 1760px",
+      "wide desktop gutter minimum 56px",
+      "desktop/tablet gutters 32-48px",
+      "mobile gutters 16-20px",
+      "reading text near 65ch",
+      "spacing base 8px",
+      "section padding 64-72px desktop and 48-56px mobile",
+      "Lucide-style informative icons 24px / about 1.75px stroke"
+    ],
+    "bounded": ["page chapters may use distinct composition grammar while retaining system rhythm"],
+    "forbidden": ["narrow centered desktop page on wide screens", "card-wall normalization", "icon tiles", "uncontrolled horizontal overflow"]
+  },
+  "graphic_language": {
+    "locked": [
+      "editorial, technical, warm, precise, quiet and human",
+      "thin rules instead of shadows",
+      "columns and ledgers before card walls",
+      "Lucide-style outline icons only when informative",
+      "real approved hero image used as continuous background",
+      "dark closing band for contact/footer"
+    ],
+    "bounded": ["subtle purposeful motion only", "current approved factual product/case/system visualizations"],
+    "forbidden": ["generic agency/SaaS/dashboard skin", "AI showcase aesthetic", "mixed icon families", "fake evidence/destinations", "ambient/parallax/cursor gimmicks"]
+  },
+  "composition": {
+    "locked": [
+      "public organizing idea sistema · trabalho · prova",
+      "hero statement Ideias em operação.",
+      "hero copy stays on naturally quiet left side of approved hero image",
+      "Atuação uses four editorial columns",
+      "Camadas uses one shared editorial layer for Portfolio and active products",
+      "Como trabalhamos uses spec -> plan -> tasks -> implement -> converge",
+      "contact/footer closes in dark Ink field"
+    ],
+    "bounded": ["chapter-specific composition allowed inside approved hierarchy and grid"],
+    "forbidden": ["blank-canvas reinterpretation of current v1.0", "portfolio privileged standalone section", "dead-end saiba mais links", "fake screenshots or metrics"]
+  },
+  "content_slots": [
+    {"id": "identity", "mode": "LOCKED", "rule": "Use approved h./henrico.works identity only."},
+    {"id": "hero_copy", "mode": "BOUNDED", "rule": "Core statement and concise support; no unnecessary eyebrow above H1."},
+    {"id": "evidence_content", "mode": "CONTENT_SLOT", "rule": "May change only when tied to canonical product/case evidence."},
+    {"id": "responsive_layout", "mode": "FORMAT_TRANSFORM", "rule": "Mobile/tablet are designed transformations, not compressed desktop."}
+  ],
+  "format_transforms": [
+    {
+      "id": "desktop-web",
+      "canvas": "responsive browser / wide desktop",
+      "rules": ["max-width 1760px", "56px minimum wide gutter", "editorial wide composition", "hero height follows image proportion"]
+    },
+    {
+      "id": "mobile-web",
+      "canvas": "responsive browser / mobile",
+      "rules": ["16-20px gutters", "48-56px section padding", "deliberate hero crop/contrast", "horizontal sequences become clear vertical flows"]
+    }
+  ],
+  "pattern_masters": [],
+  "baselines": [],
+  "exceptions": [
+    {
+      "status": "OPEN_GAP",
+      "reason": "Current Style Guide/DESIGN authority is strong, but project-local machine-readable tokens and formal Pattern Master/Golden Screen registrations are not yet materialized.",
+      "next_action": "Promote current visual constants into project tokens and register the approved homepage/hero family as Pattern Master + Golden Screens before moving to READY."
+    }
+  ]
+}
