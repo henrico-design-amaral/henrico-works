@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-25T01:13:44.558Z",
+  "generatedAt": "2026-10-25T06:12:35.947Z",
   "period": {
-    "from": "2026-07-26",
-    "to": "2026-10-24",
+    "from": "2026-07-27",
+    "to": "2026-10-25",
     "monthFrom": "2026-10-01"
   },
   "providerStatus": {
@@ -270,8 +270,8 @@
           "name": "Nubank"
         },
         "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-10-24T01:51:17.251Z",
-        "lastUpdatedAt": "2026-10-24T01:51:17.239Z",
+        "updatedAt": "2026-10-25T01:52:15.861Z",
+        "lastUpdatedAt": "2026-10-25T01:52:15.858Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -287,7 +287,7 @@
           "accounts": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-10-24T01:51:17.239Z"
+            "lastUpdatedAt": "2026-10-25T01:52:15.858Z"
           },
           "creditCards": {
             "warnings": [
@@ -303,29 +303,24 @@
           "transactions": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-10-24T01:51:17.239Z"
+            "lastUpdatedAt": "2026-10-25T01:52:15.858Z"
           },
           "investmentsTransactions": null,
           "investments": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-10-24T01:51:17.239Z"
+            "lastUpdatedAt": "2026-10-25T01:52:15.858Z"
           },
           "identity": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-10-24T01:51:17.239Z"
+            "lastUpdatedAt": "2026-10-25T01:52:15.858Z"
           },
           "paymentData": null,
           "loans": {
-            "warnings": [
-              {
-                "code": "LOAN_005",
-                "message": "Failed to sync Loan Installments, using fallback data from previous sync"
-              }
-            ],
+            "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-10-24T01:51:17.239Z"
+            "lastUpdatedAt": "2026-10-25T01:52:15.858Z"
           }
         },
         "consent": {
@@ -368,8 +363,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-10-24T01:52:07.492Z",
-        "lastUpdatedAt": "2026-10-24T01:52:07.489Z",
+        "updatedAt": "2026-10-25T01:53:07.855Z",
+        "lastUpdatedAt": "2026-10-25T01:53:07.851Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -412,14 +407,14 @@
   "summary": {
     "bankBalanceTotal": 92.64,
     "openCardBills": 142.45,
-    "monthInflows": 12128.550000000001,
-    "monthOutflows": 12877.809999999996,
-    "monthNet": -749.2599999999948,
+    "monthInflows": 12328.550000000001,
+    "monthOutflows": 12992.359999999995,
+    "monthNet": -663.809999999994,
     "workIncome": 3553.55,
-    "familySupport": 6200,
+    "familySupport": 6400,
     "internalTransfers": 1068.2,
     "reserveContributions": 0,
-    "spendingTotal": 12939.409999999996,
+    "spendingTotal": 13083.859999999995,
     "unclassifiedExpenses": 5358.369999999999
   },
   "incomeBySource": [
@@ -429,7 +424,7 @@
     },
     {
       "label": "Apoio familiar",
-      "value": 6200
+      "value": 6400
     },
     {
       "label": "Outras entradas",
@@ -451,7 +446,7 @@
     },
     {
       "label": "Compras",
-      "value": 1157.9599999999998
+      "value": 1232.74
     },
     {
       "label": "Educação",
@@ -459,7 +454,7 @@
     },
     {
       "label": "Assinaturas",
-      "value": 867.4799999999999
+      "value": 897.3799999999998
     },
     {
       "label": "Alimentação",
@@ -470,12 +465,12 @@
       "value": 607.8700000000001
     },
     {
-      "label": "Saúde",
-      "value": 351.8
+      "label": "Mobilidade",
+      "value": 366.76
     },
     {
-      "label": "Mobilidade",
-      "value": 326.99
+      "label": "Saúde",
+      "value": 351.8
     },
     {
       "label": "Moradia",
@@ -498,7 +493,7 @@
       "institution": "Nubank",
       "name": "gold",
       "type": "CREDIT",
-      "balance": 365.26,
+      "balance": 395.16,
       "currency": "BRL"
     },
     {
@@ -517,6 +512,144 @@
     }
   ],
   "transactionsRecent": [
+    {
+      "date": "2026-10-24T19:47:14.408Z",
+      "description": "Transferência Recebida|MARIA DO CARMO AMARAL PEREIRA",
+      "merchant": "",
+      "amount": 200,
+      "originalAmount": 200,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "credit",
+      "category": "Apoio familiar",
+      "subcategory": "",
+      "confidence": "confirmed",
+      "classificationSource": "family-rule",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": true,
+      "workIncome": false
+    },
+    {
+      "date": "2026-10-24T14:45:01.186Z",
+      "description": "Compra no débito|PASTEIS MITANI",
+      "merchant": "",
+      "amount": 65,
+      "originalAmount": 65,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-10-24T13:36:10.253Z",
+      "description": "Compra no débito|MERC PQ PINHEIROS",
+      "merchant": "",
+      "amount": 9.78,
+      "originalAmount": 9.78,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-10-24T12:43:23.653Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 12.98,
+      "originalAmount": 12.98,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Mobilidade",
+      "subcategory": "Transporte por app",
+      "confidence": "confirmed",
+      "classificationSource": "personal:transport-uber-trip",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-10-24T02:42:30.001Z",
+      "description": "Banco Mcp",
+      "merchant": "",
+      "amount": 29.9,
+      "originalAmount": 29.9,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Assinaturas",
+      "subcategory": "Financeiro / Open Finance",
+      "confidence": "confirmed",
+      "classificationSource": "personal:work-finance-banco-mcp",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · gold",
+      "accountType": "CREDIT",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-10-24T00:28:24.134Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 26.79,
+      "originalAmount": 26.79,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Mobilidade",
+      "subcategory": "Transporte por app",
+      "confidence": "confirmed",
+      "classificationSource": "personal:transport-uber-trip",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-10-23T21:09:06.531Z",
       "description": "Compra no débito|Uber UBER *TRIP HELP.U",
@@ -564,7 +697,7 @@
       "workIncome": false
     },
     {
-      "date": "2026-10-23T20:47:25.000Z",
+      "date": "2026-10-23T20:47:23.000Z",
       "description": "Pix enviado para Carlos Henrico Amaral de Assis",
       "merchant": "",
       "amount": 150,
@@ -587,7 +720,7 @@
       "workIncome": false
     },
     {
-      "date": "2026-10-23T19:40:42.000Z",
+      "date": "2026-10-23T19:40:43.000Z",
       "description": "Pix recebido de JOSE LUIZ CAVALCANTE PEREIRA",
       "merchant": "",
       "amount": 150,
@@ -3138,147 +3271,32 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-10-09T06:07:59.001Z",
-      "description": "Openai *Chatgpt Subscr",
-      "merchant": "openai",
-      "amount": 270.4,
-      "originalAmount": 51.9,
-      "currencyCode": "USD",
-      "amountInAccountCurrency": 270.4,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "IA / ChatGPT",
-      "confidence": "confirmed",
-      "classificationSource": "personal:work-ai-openai",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-10-09T03:00:00.000Z",
-      "description": "EBW*Meta",
-      "merchant": "",
-      "amount": 75.1,
-      "originalAmount": 75.1,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Outros",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "fallback",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-10-08T22:36:04.363Z",
-      "description": "Pagamento recebido",
-      "merchant": "",
-      "amount": 250,
-      "originalAmount": 250,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "credit",
-      "category": "Pagamento de cartão",
-      "subcategory": "Fatura",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": true,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-10-08T22:36:04.196Z",
-      "description": "Pagamento de fatura",
-      "merchant": "",
-      "amount": 250,
-      "originalAmount": 250,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Pagamento de cartão",
-      "subcategory": "Fatura",
-      "confidence": "high",
-      "classificationSource": "card-payment-rule",
-      "workSource": "",
-      "cardPayment": true,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-10-08T22:19:48.270Z",
-      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA",
-      "merchant": "Uber",
-      "amount": 127.21,
-      "originalAmount": 127.21,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "credit",
-      "category": "Receita de trabalho",
-      "subcategory": "UBER",
-      "confidence": "high",
-      "classificationSource": "work-source",
-      "workSource": "UBER",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": true
-    },
-    {
-      "date": "2026-10-08T22:07:32.901Z",
-      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
-      "merchant": "",
-      "amount": 25.58,
-      "originalAmount": 25.58,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Mobilidade",
-      "subcategory": "Transporte por app",
-      "confidence": "confirmed",
-      "classificationSource": "personal:transport-uber-trip",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "digitalTransactions90d": [
+    {
+      "date": "2026-10-24T02:42:30.001Z",
+      "description": "Banco Mcp",
+      "merchant": "",
+      "amount": 29.9,
+      "originalAmount": 29.9,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Assinaturas",
+      "subcategory": "Financeiro / Open Finance",
+      "confidence": "confirmed",
+      "classificationSource": "personal:work-finance-banco-mcp",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · gold",
+      "accountType": "CREDIT",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-10-22T08:50:46.851Z",
       "description": "IOF de \"Metricool.Com\"",
@@ -4713,7 +4731,7 @@
       "name": "VGHF11",
       "issuer": "VALORA HEDGE FUND FDO. INV. IMOB.",
       "type": "EQUITY",
-      "value": 11.58
+      "value": 11.64
     },
     {
       "institution": "Nubank",
