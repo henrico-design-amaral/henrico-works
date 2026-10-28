@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "type": "housing_obligation_reconciliation",
+  "project": "henrico-works / financeiro",
+  "beneficiary": "Condomínio Conj. Residencial Vale dos Pinheiros",
+  "classification": {
+    "category": "Moradia",
+    "postingType": "boleto/pagamento ao condomínio",
+    "debitCategory": "Condomínio · finalidade da cobrança a conciliar"
+  },
+  "observedBankPayments": [
+    {
+      "postingDate": "2026-09-28",
+      "amountBRL": 359.35,
+      "beneficiary": "Condomínio Conj. Residencial Vale dos Pinheiros",
+      "paymentType": "unassigned",
+      "competence": null,
+      "evidence": "Banco MCP/Open Finance debit record"
+    },
+    {
+      "postingDate": "2026-09-28",
+      "amountBRL": 442.43,
+      "beneficiary": "Condomínio Conj. Residencial Vale dos Pinheiros",
+      "paymentType": "unassigned",
+      "competence": null,
+      "evidence": "Banco MCP/Open Finance debit record"
+    },
+    {
+      "postingDate": "2026-09-28",
+      "amountBRL": 504.62,
+      "beneficiary": "Condomínio Conj. Residencial Vale dos Pinheiros",
+      "paymentType": "unassigned",
+      "competence": null,
+      "evidence": "Banco MCP/Open Finance debit record"
+    }
+  ],
+  "history": [
+    {
+      "referenceMonth": "2026-09",
+      "regularMonthlyObligations": 1,
+      "agreementInstallments": 2,
+      "source": "user-confirmed 2026-10-28",
+      "certainty": "confirmed_structure_only",
+      "individualAmounts": null,
+      "dueDates": null,
+      "note": "Três pagamentos ao condomínio identificados em 28/09; distribuição de valores e competência dos boletos ainda não conciliadas."
+    },
+    {
+      "referenceMonth": "2026-10",
+      "regularMonthlyObligations": 1,
+      "agreementInstallments": 1,
+      "source": "user-confirmed 2026-10-28",
+      "certainty": "confirmed_structure_only",
+      "individualAmounts": null,
+      "dueDates": null,
+      "paidStatus": "unverified",
+      "note": "Uma parcela de acordo a menos do que setembro. Não inferir quitação formal ou valor de outubro."
+    }
+  ],
+  "safeguards": [
+    "Não atribuir arbitrariamente qual dos três valores pagos em 28/09 corresponde à mensalidade normal ou aos dois acordos.",
+    "Não marcar obrigações de outubro como pagas sem vínculo com transação do banco e competência.",
+    "Não registrar um acordo como extinto ou quitado apenas porque sua parcela deixou de integrar as obrigações correntes.",
+    "Não incorporar estes dados pessoais ao HTML estático, script de frontend público ou snapshot sob public/.",
+    "Manter categorias Moradia/Mensalidade de condomínio e Moradia/Acordo de condomínio separadas no orçamento, sem dupla contagem."
+  ]
+}
