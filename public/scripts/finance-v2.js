@@ -232,7 +232,7 @@
   $('clear-data').addEventListener('click',()=>{
     state.snapshot=null;state.transactions=[];state.obligations=[];state.overrides={};state.month='';state.fileName='';state.page=40;
     ['balance-value','work-value','spending-value','net-value','uber-value','ninety-nine-value','vehicle-value'].forEach(id=>$(id).textContent='—');
-    ['income-breakdown','expense-breakdown','obligation-list','account-list','card-debt-list','transaction-list'].forEach(id=>$(id).innerHTML=defaultText);
+    ['income-breakdown','expense-breakdown','daily-chart','budget-list','obligation-list','account-list','card-debt-list','transaction-list'].forEach(id=>$(id).innerHTML=defaultText);
     $('connection-state').textContent='Modo privado · sem dados carregados';document.querySelector('.fv-state-dot').classList.remove('is-loaded');
     $('period-label').textContent='Período: não selecionado';$('updated-label').textContent='Última sincronização: não disponível';$('coverage-label').textContent='Cobertura: aguardando dados';
     $('transaction-count').textContent='Sem lançamentos';$('export-review').disabled=true;$('month-select').innerHTML='';$('flow-details').innerHTML='';
