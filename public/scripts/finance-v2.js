@@ -25,6 +25,9 @@
     const s = normal(x.description+' '+x.merchant);
     if (isBorrowing(x)) return 'Crédito / financiamento';
     if (['Moradia · Condomínio mensal','Moradia · Acordo de condomínio'].includes(x.category)) return x.category;
+    const subcategory=normal(x.subcategory);
+    if(subcategory.includes('CONDOMINIO VALE DOS PINHEIROS')&&subcategory.includes('MENSALIDADE NORMAL'))return 'Moradia · Condomínio mensal';
+    if(subcategory.includes('CONDOMINIO VALE DOS PINHEIROS')&&subcategory.includes('ACORDO'))return 'Moradia · Acordo de condomínio';
     if (/DROGASIL|DROGARIA|FARMACIA|DROGA RAIA|WELLHUB|GYMPASS|DR\. CONSULTA|FM SERVICOS DE SAUDE/.test(s)) return 'Saúde';
     if (/ATACADAO|CESTTO|SACOLAO|SUPERMERC|PADARIA|MERCADO|MERC PQ|NE VILLE|OXXO|99FOOD|IFOOD|RESTAUR|LANCHONETE|ACAI 46|PASTEIS|SORVET|DOCES|CHURROS/.test(s)) return 'Alimentação';
     if (/AMAZON\.COM\.BR DIGITAL|AMAZON PRIME|AMAZONPRIMEBR|SPOTIFY|YOUTUBE PREMIUM|UBER \*ONE MEMBERSHIP|METRICOOL|OPENAI|CHATGPT|ELEVENLABS|BANCO MCP|GITHUB|MAGNIFIC/.test(s)) return 'Assinaturas';
@@ -46,7 +49,7 @@
     const description = plain(t.description || t.name || 'Movimentação sem descrição');
     const accountType = plain(t.accountType || t.type || 'BANK').toUpperCase().includes('CREDIT') ? 'CREDIT':'BANK';
     const key = plain(t.id || t.external_transaction_id || t.transaction_id || (plain(t.date)+'|'+description+'|'+signed+'|'+plain(t.account || t.account_id)+'|'+i));
-    const x = {key,original:t, date:plain(t.date || t.occurred_at).slice(0,10),description, merchant:plain(t.merchant || t.merchantInfo?.businessName || t.paymentData?.receiver || ''),account:plain(t.account || t.bank || t.account_id || 'Conta não identificada'),accountType,amount:Math.abs(signed),direction:dir,category:plain(t.category),internalTransfer:!!t.internalTransfer,assetTransfer:!!t.assetTransfer,cardPayment:!!t.cardPayment,familySupport:!!t.familySupport,workIncome:!!t.workIncome,workSource:plain(t.workSource),confidence:plain(t.confidence || 'provider')};
+    const x = {key,original:t, date:plain(t.date || t.occurred_at).slice(0,10),description, merchant:plain(t.merchant || t.merchantInfo?.businessName || t.paymentData?.receiver || ''),account:plain(t.account || t.bank || t.account_id || 'Conta não identificada'),accountType,amount:Math.abs(signed),direction:dir,category:plain(t.category),subcategory:plain(t.subcategory),internalTransfer:!!t.internalTransfer,assetTransfer:!!t.assetTransfer,cardPayment:!!t.cardPayment,familySupport:!!t.familySupport,workIncome:!!t.workIncome,workSource:plain(t.workSource),confidence:plain(t.confidence || 'provider')};
     x.category = updateCategory(x);
     return x;
   }
