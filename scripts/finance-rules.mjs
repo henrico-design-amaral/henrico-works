@@ -6,7 +6,7 @@ const norm = (value) => String(value ?? '')
 export const PERSONAL_RULES = [
 
   // Merchant rules are purpose classifications, NOT independent proof of a paid invoice.
-  { id:'housing-condominium-vale', direction:'debit', containsAny:['CONDOM CONJ RES VALE PINHEIROS','CONDOMINIO CONJ RES VALE DOS PINHEIROS'], category:'Moradia', subcategory:'Condomínio Vale dos Pinheiros', confidence:'high', note:'Destinatário nominal reconhecido no boleto. Competência e quitação de cada mês dependem de conciliação.' },
+  { id:'housing-condominium-vale', direction:'debit', containsAny:['CONDOM CONJ RES VALE PINHEIROS','CONDOMINIO CONJ RES VALE DOS PINHEIROS'], category:'Moradia', subcategory:'Condomínio Vale dos Pinheiros · tipo a conciliar', confidence:'high', note:'Um boleto pode corresponder à mensalidade normal ou a uma parcela de acordo. A estrutura mensal é registrada separadamente; não atribuir tipo, valor ou competência a este lançamento sem evidência individual.' },
   { id:'housing-comgas', direction:'debit', containsAny:['COMPANHIA DE GAS DE SP COMGAS','COMPANHIA DE GAS DE SAO PAULO COMGAS','COMGAS'], category:'Moradia', subcategory:'Gás / Comgás', confidence:'high' },
   { id:'housing-enel', direction:'debit', containsAny:['ENEL DISTRIBUICAO','ELETROPAULO'], category:'Moradia', subcategory:'Energia elétrica', confidence:'high' },
   { id:'vehicle-ppf-downpayment-20261014', direction:'debit', containsAny:['AP SOUND CENTRO AUTOMOTIVO'], amount:2000, amountTolerance:0.01, datePrefix:'2026-10-14', category:'Veículo extraordinário', subcategory:'Entrada do PPF · veículo', confidence:'confirmed', note:'Natureza extraordinária confirmada pelo usuário. Não incorporar a manutenção mensal recorrente.' },
