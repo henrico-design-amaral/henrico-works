@@ -49,7 +49,7 @@ const canonicalURL = new URL('/dashboard/', Astro.site);
       </div>
     </section>
     <div class="fv-banner" id="data-banner" role="status" aria-live="polite"><strong>Fonte não carregada</strong><span>Por segurança, esta página estática não incorpora saldos, extratos, CPF ou credenciais. Importe um snapshot privado para ativar os painéis.</span></div>
-    <div class="fv-section-tools"><span id="period-label">Período: não selecionado</span><span id="updated-label">Última sincronização: não disponível</span><span id="coverage-label">Cobertura: aguardando dados</span></div>
+    <div class="fv-section-tools"><label class="fv-period-select">Competência <select id="month-select" aria-label="Selecionar competência mensal"><option value="">Sem dados</option></select></label><span id="period-label">Período: não selecionado</span><span id="updated-label">Última sincronização: não disponível</span><span id="coverage-label">Cobertura: aguardando dados</span></div>
     <section class="fv-kpis" aria-label="Indicadores principais">
       <article class="fv-kpi fv-kpi-lead"><span>Saldo bancário informado</span><strong id="balance-value">—</strong><small>Saldo de contas conectadas, não equivale a caixa livre.</small></article>
       <article class="fv-kpi"><span>Entradas de trabalho</span><strong id="work-value">—</strong><small>Repasses reconhecidos, separados de apoio e PIX próprios.</small></article>
