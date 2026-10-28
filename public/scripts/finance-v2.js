@@ -8,7 +8,7 @@
   const number = (value) => { const n = typeof value === 'number' ? value : Number(plain(value).replace(',','.')); return Number.isFinite(n) ? n : 0; };
   const safeWidth = (value) => Math.max(0, Math.min(100, Number(value) || 0));
   const defaultText = '<div class="fv-empty">Informação indisponível na fonte importada.</div>';
-  const categories = ['Moradia','Alimentação','Saúde','Combustível','Veículo / operação','Veículo extraordinário','Telefonia','Educação','Assinaturas','Mobilidade','Seguros','Dívidas','Tarifas financeiras','Compras','Lazer','Cuidados pessoais','Pagamento de cartão','Transferência interna','Apoio familiar','Receita de trabalho','Crédito / financiamento','Outras entradas','Outros'];
+  const categories = ['Moradia','Moradia · Condomínio mensal','Moradia · Acordo de condomínio','Alimentação','Saúde','Combustível','Veículo / operação','Veículo extraordinário','Telefonia','Educação','Assinaturas','Mobilidade','Seguros','Dívidas','Tarifas financeiras','Compras','Lazer','Cuidados pessoais','Pagamento de cartão','Transferência interna','Apoio familiar','Receita de trabalho','Crédito / financiamento','Outras entradas','Outros'];
   const state = { snapshot:null, transactions:[], obligations:[], housingHistory:[], page:40, month:'', fileName:'', overrides:{} };
   const today = () => { const f = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()); const d=Object.fromEntries(f.map(p=>[p.type,p.value])); return d.year+'-'+d.month+'-'+d.day; };
   const currentMonth = () => today().slice(0,7);
@@ -24,6 +24,7 @@
     if (state.overrides[x.key]) return state.overrides[x.key];
     const s = normal(x.description+' '+x.merchant);
     if (isBorrowing(x)) return 'Crédito / financiamento';
+    if (['Moradia · Condomínio mensal','Moradia · Acordo de condomínio'].includes(x.category)) return x.category;
     if (/DROGASIL|DROGARIA|FARMACIA|DROGA RAIA|WELLHUB|GYMPASS|DR\. CONSULTA|FM SERVICOS DE SAUDE/.test(s)) return 'Saúde';
     if (/ATACADAO|CESTTO|SACOLAO|SUPERMERC|PADARIA|MERCADO|MERC PQ|NE VILLE|OXXO|99FOOD|IFOOD|RESTAUR|LANCHONETE|ACAI 46|PASTEIS|SORVET|DOCES|CHURROS/.test(s)) return 'Alimentação';
     if (/AMAZON\.COM\.BR DIGITAL|AMAZON PRIME|AMAZONPRIMEBR|SPOTIFY|YOUTUBE PREMIUM|UBER \*ONE MEMBERSHIP|METRICOOL|OPENAI|CHATGPT|ELEVENLABS|BANCO MCP|GITHUB|MAGNIFIC/.test(s)) return 'Assinaturas';
