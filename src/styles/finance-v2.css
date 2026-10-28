@@ -20,3 +20,18 @@
 
 
 .fv-timeline-grid{margin-top:12px}.fv-daily-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:13px 3px 9px;border-bottom:1px solid var(--fv-rule)}.fv-daily-columns{min-width:max-content;display:flex;gap:5px;height:178px;align-items:end}.fv-daily-item{width:27px;display:flex;align-items:center;flex-direction:column;gap:8px;color:var(--fv-muted);font-size:10px}.fv-daily-bars{width:100%;height:140px;display:flex;gap:3px;align-items:end;border-bottom:1px solid var(--fv-rule)}.fv-daily-bars>span{display:block;width:12px;min-height:2px;border-radius:2px 2px 0 0}.fv-daily-in{background:var(--fv-green)}.fv-daily-out{background:#b27a68}.fv-daily-key{display:flex;gap:16px;color:var(--fv-muted);font-size:11px;padding-top:12px}.fv-daily-key span{display:flex;gap:7px;align-items:center}.fv-daily-key i{width:8px;height:8px;border-radius:1px;display:inline-block}.fv-key-in{background:var(--fv-green)}.fv-key-out{background:#b27a68}.fv-budget-item{display:grid;gap:7px;padding:6px 0 12px;border-bottom:1px solid var(--fv-rule)}.fv-budget-item:last-child{border-bottom:0}.fv-budget-item>.fv-bar-label b{font-size:12px}.fv-budget-item>.fv-bar-label small,.fv-budget-item>small{color:var(--fv-muted);font-size:10px;font-weight:400}.fv-budget-item .fv-bar-track>span{background:var(--fv-green)}.fv-budget-item .fv-bar-track>span.fv-budget-over{background:var(--fv-red)}
+
+/* Private imported monthly housing structure; no personal numbers are bundled in this stylesheet. */
+.fv-housing{margin-top:24px;padding:22px 0 0;border-top:1px solid var(--fv-rule)}
+.fv-housing[hidden]{display:none}
+.fv-housing-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.fv-housing-head h4{margin:0;font-size:18px;font-weight:600;letter-spacing:-.025em}
+.fv-housing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fv-housing-card{min-width:0;padding:18px;border:1px solid var(--fv-rule);border-radius:8px;background:#f8f4ee}
+.fv-housing-month{font-size:12px;font-weight:700;letter-spacing:.04em;color:#655749}
+.fv-housing-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.fv-housing-counts>div{border-top:1px solid var(--fv-rule);padding-top:10px}
+.fv-housing-counts span{display:block;font-size:11px;color:var(--fv-muted)}
+.fv-housing-counts strong{display:block;font-size:32px;font-weight:600;letter-spacing:-.05em;margin:6px 0 0}
+.fv-housing-card p{margin:0;color:var(--fv-muted);font-size:11px;line-height:1.6}
+@media(max-width:640px){.fv-housing-head{display:grid;align-items:start}.fv-housing-head .fv-chip{justify-self:start}.fv-housing-grid{grid-template-columns:1fr}.fv-housing-card{padding:16px}}
