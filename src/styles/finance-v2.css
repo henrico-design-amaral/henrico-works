@@ -35,3 +35,9 @@
 .fv-housing-counts strong{display:block;font-size:32px;font-weight:600;letter-spacing:-.05em;margin:6px 0 0}
 .fv-housing-card p{margin:0;color:var(--fv-muted);font-size:11px;line-height:1.6}
 @media(max-width:640px){.fv-housing-head{display:grid;align-items:start}.fv-housing-head .fv-chip{justify-self:start}.fv-housing-grid{grid-template-columns:1fr}.fv-housing-card{padding:16px}}
+
+.fv-housing-postings{display:grid;gap:0;margin-top:15px;border-top:1px solid var(--fv-rule)}
+.fv-housing-postings>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--fv-rule)}
+.fv-housing-postings>div span{font-size:11px;line-height:1.5;color:var(--fv-muted)}
+.fv-housing-postings>div b{white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.fv-housing-reference{margin-top:14px!important;padding:12px;background:#eee6d9;border-left:2px solid var(--fv-warn);border-radius:0 3px 3px 0}
