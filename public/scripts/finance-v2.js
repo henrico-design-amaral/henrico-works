@@ -1,0 +1,228 @@
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const money = (v) => new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'}).format(Number(v) || 0);
+  const plain = (v) => String(v ?? '');
+  const escapeHTML = (s) => plain(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const normal = (value) => plain(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+  const number = (value) => { const n = typeof value === 'number' ? value : Number(plain(value).replace(',','.')); return Number.isFinite(n) ? n : 0; };
+  const safeWidth = (value) => Math.max(0, Math.min(100, Number(value) || 0));
+  const defaultText = '<div class="fv-empty">Informação indisponível na fonte importada.</div>';
+  const categories = ['Moradia','Alimentação','Saúde','Combustível','Veículo / operação','Veículo extraordinário','Telefonia','Educação','Assinaturas','Mobilidade','Seguros','Dívidas','Tarifas financeiras','Compras','Lazer','Cuidados pessoais','Pagamento de cartão','Transferência interna','Apoio familiar','Receita de trabalho','Outras entradas','Outros'];
+  const state = { snapshot:null, transactions:[], obligations:[], page:40, month:'', fileName:'', overrides:{} };
+  const today = () => { const f = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()); const d=Object.fromEntries(f.map(p=>[p.type,p.value])); return d.year+'-'+d.month+'-'+d.day; };
+  const currentMonth = () => today().slice(0,7);
+  const labelDate = (v) => { if (!v) return 'Data não informada'; const s=plain(v).slice(0,10);return /^\d{4}-\d\d-\d\d$/.test(s) ? s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4) : escapeHTML(s); };
+  const sum = (items, predicate) => items.reduce((n,tx) => n + (predicate(tx) ? tx.amount : 0), 0);
+  const cardPayment = (x) => x.cardPayment || x.category === 'Pagamento de cartão' || /PAGAMENTO DE FATURA|PAGAMENTO FATURA|DEBITO DE CARTAO|CREDIT CARD PAYMENT/.test(normal(x.description));
+  const isOwn = (x) => x.internalTransfer || x.category === 'Transferência interna' || x.category === 'Same person transfer';
+  const isAsset = (x) => x.assetTransfer === true || x.category === 'Reserva';
+  const isWork = (x) => x.workIncome || (x.accountType === 'BANK' && x.direction === 'credit' && /UBER DO BRASIL|99 TECNOLOGIA|99APP|99 PAY|MOTORISTAOPS/.test(normal(x.description+' '+x.merchant)));
+  const isFamily = (x) => x.familySupport === true || (x.accountType === 'BANK' && x.direction === 'credit' && /MARIA DO CARMO/.test(normal(x.description+' '+x.merchant)));
+  function updateCategory(x) {
+    if (state.overrides[x.key]) return state.overrides[x.key];
+    const s = normal(x.description+' '+x.merchant);
+    if (/DROGASIL|DROGARIA|FARMACIA|DROGA RAIA|WELLHUB|GYMPASS|DR\. CONSULTA|FM SERVICOS DE SAUDE/.test(s)) return 'Saúde';
+    if (/ATACADAO|CESTTO|SACOLAO|SUPERMERC|PADARIA|MERCADO|MERC PQ|NE VILLE|OXXO|99FOOD|IFOOD|RESTAUR|LANCHONETE|ACAI 46|PASTEIS|SORVET|DOCES|CHURROS/.test(s)) return 'Alimentação';
+    if (/AMAZON\.COM\.BR DIGITAL|AMAZON PRIME|AMAZONPRIMEBR|SPOTIFY|YOUTUBE PREMIUM|UBER \*ONE MEMBERSHIP|METRICOOL|OPENAI|CHATGPT|ELEVENLABS|BANCO MCP|GITHUB|MAGNIFIC/.test(s)) return 'Assinaturas';
+    if (/CONDOM CONJ RES VALE|CONDOMINIO|COMGAS|ENEL|SABESP/.test(s)) return 'Moradia';
+    if (/AUTO POSTO|ABASTEC|ESTRELA DE DAVI|IPIRANGA|SHELL|GAS STATION|COMBUST/.test(s)) return 'Combustível';
+    if (/LAVA RAPIDO|CENTRO AUTOMOTIVO|REPARACAO MECANICA/.test(s)) return 'Veículo / operação';
+    if (/SEM PARAR|ESTACIONAM|SENAPARK|GARAGE STOP|ZUL 2|PEDAGIO/.test(s)) return 'Mobilidade';
+    if (/CLARO S A|REDE TABOAO TELECOM|TELEFON|CELULAR/.test(s)) return 'Telefonia';
+    if (/SUHAI|CONFIX|SEGURADORA/.test(s)) return 'Seguros';
+    if (/AMC - SERVICOS EDUCACIONAIS|UNIVERSIDADE|FACULDADE/.test(s)) return 'Educação';
+    if (/OLD DUTCH|BARBEARIA/.test(s)) return 'Cuidados pessoais';
+    if (cardPayment(x)) return 'Pagamento de cartão';
+    if (isOwn(x)) return 'Transferência interna';
+    return x.category || (x.direction === 'credit' ? 'Outras entradas' : 'Outros');
+  }
+  function normalizeRecord(t, i) {
+    const signed = number(t.amount ?? t.value);
+    const dir = t.direction === 'credit' || t.direction === 'debit' ? t.direction : (t.type === 'DEBIT' || signed < 0 ? 'debit':'credit');
+    const description = plain(t.description || t.name || 'Movimentação sem descrição');
+    const accountType = plain(t.accountType || t.type || 'BANK').toUpperCase().includes('CREDIT') ? 'CREDIT':'BANK';
+    const key = plain(t.id || t.external_transaction_id || t.transaction_id || (plain(t.date)+'|'+description+'|'+signed+'|'+plain(t.account || t.account_id)+'|'+i));
+    const x = {key,original:t, date:plain(t.date || t.occurred_at).slice(0,10),description, merchant:plain(t.merchant || t.merchantInfo?.businessName || t.paymentData?.receiver || ''),account:plain(t.account || t.bank || t.account_id || 'Conta não identificada'),accountType,amount:Math.abs(signed),direction:dir,category:plain(t.category),internalTransfer:!!t.internalTransfer,assetTransfer:!!t.assetTransfer,cardPayment:!!t.cardPayment,familySupport:!!t.familySupport,workIncome:!!t.workIncome,workSource:plain(t.workSource),confidence:plain(t.confidence || 'provider')};
+    x.category = updateCategory(x);
+    return x;
+  }
+  function setBanner(title, note, status) {
+    const banner = $('data-banner');
+    banner.dataset.status = status || '';
+    banner.innerHTML = '<strong>'+escapeHTML(title)+'</strong><span>'+escapeHTML(note)+'</span>';
+  }
+  function filteredMonth() { return state.transactions.filter(x => x.date.slice(0,7) === state.month && x.date <= today()); }
+  function drawBars(target, entries) {
+    const holder=$(target);
+    const list = entries.filter(item => item[1] > .005).sort((a,b)=>b[1]-a[1]);
+    if (!list.length) { holder.innerHTML=defaultText;return; }
+    const max = list[0][1] || 1;
+    holder.innerHTML = list.slice(0,12).map(([name,value]) =>
+      '<div class="fv-bar"><div class="fv-bar-label"><span>'+escapeHTML(name)+'</span><b>'+money(value)+'</b></div><div class="fv-bar-track" aria-hidden="true"><span style="width:'+safeWidth(100*value/max).toFixed(1)+'%"></span></div></div>'
+    ).join('');
+  }
+  function accountLabel(x) { return x.account.replace(/\s+/g,' ').trim(); }
+  function reclassify(x) { return state.overrides[x.key] || x.category; }
+  function renderOverview() {
+    const month = filteredMonth();
+    const bank = month.filter(x => x.accountType === 'BANK');
+    const inflows = sum(bank,x=>x.direction==='credit');
+    const outflows = sum(bank,x=>x.direction==='debit');
+    const cashNet = inflows - outflows;
+    const earned = sum(bank,x=>x.direction==='credit' && isWork(x) && !isOwn(x));
+    const family = sum(bank,x=>x.direction==='credit' && isFamily(x) && !isOwn(x));
+    const internal = sum(bank,x=>isOwn(x));
+    const cardPay = sum(bank,x=>x.direction==='debit' && cardPayment(x));
+    const spend = month.filter(x=>!isOwn(x)&&!isAsset(x)&&
+      ((x.accountType==='BANK' && x.direction==='debit'&&!cardPayment(x)) ||
+       (x.accountType==='CREDIT'&&x.direction==='credit')));
+    const totalSpent = spend.reduce((n,x)=>n+x.amount,0);
+    const summary = state.snapshot?.summary || {};
+    const accounts = Array.isArray(state.snapshot?.accounts) ? state.snapshot.accounts : [];
+    const accountBalance = accounts.filter(a=>a.type==='BANK').reduce((n,a)=>n+number(a.balance),0);
+    const safeBalance = accounts.length ? accountBalance : (typeof summary.bankBalanceTotal==='number' ? summary.bankBalanceTotal : null);
+    $('balance-value').textContent = safeBalance === null ? '—' : money(safeBalance);
+    $('work-value').textContent = money(earned);
+    $('spending-value').textContent = money(totalSpent);
+    $('net-value').textContent = money(cashNet);
+    const categoriesOut = new Map();
+    for(const x of spend) { const k=reclassify(x); categoriesOut.set(k,(categoriesOut.get(k)||0)+x.amount); }
+    drawBars('expense-breakdown',[...categoriesOut]);
+    const otherCredits = sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&!isWork(x)&&!isFamily(x)&&!isAsset(x));
+    drawBars('income-breakdown', [['Trabalho / repasses',earned],['Apoio familiar identificado',family],['Outras origens externas (revisar)',otherCredits],['Transferências próprias (não é renda)',sum(bank,x=>x.direction==='credit'&&isOwn(x))]]);
+    const review = spend.filter(x=>['Outros','Compras','Transfers','Transfer - PIX'].includes(reclassify(x))).length;
+    $('flow-details').innerHTML='<div><span>Movimentações próprias no recorte</span><strong>'+money(internal)+'</strong></div><div><span>Pagamentos de fatura no banco</span><strong>'+money(cardPay)+'</strong></div><div><span>Compras e saídas para revisar</span><strong>'+review+'</strong></div>';
+    const uber = sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&(x.workSource==='Uber'||/UBER DO BRASIL|UBER TECNOLOGIA/.test(normal(x.description))));
+    const ninetynine = sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&(x.workSource==='99'||/99 TECNOLOGIA|99PAY/.test(normal(x.description))));
+    const vehicle = [...categoriesOut].filter(([name])=>['Combustível','Veículo / operação','Veículo extraordinário','Mobilidade','Seguros'].includes(name)).reduce((n,[,value])=>n+value,0);
+    $('uber-value').textContent=money(uber);
+    $('ninety-nine-value').textContent=money(ninetynine);
+    $('vehicle-value').textContent=money(vehicle);
+  }
+  function renderObligations() {
+    const items=state.obligations.slice().sort((a,b)=>plain(a.dueDate).localeCompare(plain(b.dueDate)));
+    $('obligation-count').textContent=items.length+' compromissos';
+    if (!items.length){$('obligation-list').innerHTML='<div class="fv-empty">Sem obrigações verificadas na fonte. Cadastre para montar o calendário.</div>';return;}
+    $('obligation-list').innerHTML=items.map(x=>{
+      const amount=number(x.amount);
+      const status=x.paymentConfirmed===true || x.status==='paid'&&x.paymentConfirmed!==false?'paid':x.status==='review'?'review':'pending';
+      const statusLabel=status==='paid'?'Quitação confirmada':status==='review'?'A conciliar':'Previsto / sem quitação comprovada';
+      return '<div class="fv-obligation"><div><strong>'+escapeHTML(x.name||x.description||'Compromisso')+'</strong><small>'+escapeHTML(x.category||'Categoria pendente')+' · Vencimento '+labelDate(x.dueDate)+'</small></div><b>'+money(amount)+'</b><span class="fv-status '+status+'">'+statusLabel+'</span></div>';
+    }).join('');
+  }
+  function renderAccounts() {
+    const accounts=Array.isArray(state.snapshot?.accounts)?state.snapshot.accounts:[];
+    $('account-list').innerHTML=accounts.length?accounts.map(x=>
+      '<div class="fv-row"><div><strong>'+escapeHTML(x.institution||x.bank||x.name||'Conta')+'</strong><small>'+escapeHTML(x.name||'')+' · '+(x.type==='CREDIT'?'Cartão de crédito':'Conta bancária')+'</small></div><b>'+(x.type==='BANK'?money(x.balance):'Cartão')+'</b></div>'
+    ).join(''):defaultText;
+    const bills=Array.isArray(state.snapshot?.bills)?state.snapshot.bills:[];
+    const loans=Array.isArray(state.snapshot?.loans)?state.snapshot.loans:[];
+    const bs=bills.map(x=>'<div class="fv-row"><div><strong>'+escapeHTML(x.bank||x.name||'Fatura')+'</strong><small>Vencimento '+labelDate(x.dueDate)+' · '+escapeHTML(x.status||x.payment_status||'A verificar')+'</small></div><b>'+money(x.totalAmount??x.amount)+'</b></div>');
+    const ls=loans.map(x=>'<div class="fv-row"><div><strong>'+escapeHTML(x.name||x.productName||'Empréstimo')+'</strong><small>'+escapeHTML(x.status||'Contrato')+' · Saldo contratual informado</small></div><b>'+money(x.outstandingBalance??x.contractOutstandingBalance)+'</b></div>');
+    $('card-debt-list').innerHTML=bs.concat(ls).join('')||'<div class="fv-empty">O total oficial da fatura e o calendário contratual não constam deste arquivo. Lançamentos pendentes do cartão não são uma fatura fechada.</div>';
+  }
+  function updateFilters() {
+    const acc=new Set(state.transactions.map(accountLabel).filter(Boolean));
+    const cat=new Set(state.transactions.map(x=>reclassify(x)).filter(Boolean));
+    function replace(id,items,label){const elem=$(id),prev=elem.value;elem.innerHTML='<option value="">'+label+'</option>'+[...items].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(v=>'<option value="'+escapeHTML(v)+'">'+escapeHTML(v)+'</option>').join('');if([...items].includes(prev))elem.value=prev;}
+    replace('filter-account',acc,'Todas as contas');
+    replace('filter-category',cat,'Todas as categorias');
+  }
+  function listTransactions() {
+    const term=normal($('search-tx').value),account=$('filter-account').value,cat=$('filter-category').value,nature=$('filter-nature').value;
+    const rows=state.transactions.filter(x=>{
+      if(account&&accountLabel(x)!==account)return false;
+      if(cat&&reclassify(x)!==cat)return false;
+      if(nature==='review'&&!['Outros','Compras','Transfers','Transfer - PIX'].includes(reclassify(x)))return false;
+      if(nature==='credit'||nature==='debit'){if(x.direction!==nature)return false;}
+      return !term||normal(x.description+' '+x.merchant+' '+x.account+' '+reclassify(x)).includes(term);
+    }).sort((a,b)=>b.date.localeCompare(a.date));
+    const display=rows.slice(0,state.page);
+    $('transaction-count').textContent=rows.length+' lançamentos encontrados · '+state.transactions.length+' importados';
+    $('transaction-list').innerHTML=display.length?display.map(x=>{
+      const selected=reclassify(x);
+      const options=categories.map(c=>'<option value="'+escapeHTML(c)+'" '+(selected===c?'selected':'')+'>'+escapeHTML(c)+'</option>').join('');
+      const isBankDebit=x.accountType==='BANK'&&x.direction==='debit';
+      const isCardDebit=x.accountType==='CREDIT'&&x.direction==='debit';
+      const valueClass=isBankDebit?'out':(x.accountType==='BANK'&&!isBankDebit?'in':'');
+      const sign=isBankDebit?'−':(x.accountType==='BANK'&&!isBankDebit?'+':'');
+      const review=['Outros','Compras','Transfers','Transfer - PIX'].includes(selected);
+      return '<article class="fv-tx"><span class="fv-tx-date">'+labelDate(x.date)+'</span>'+
+        '<div class="fv-tx-title">'+escapeHTML(x.description)+'<small>'+escapeHTML(x.account)+' · '+(x.accountType==='CREDIT'?(isCardDebit?'Crédito / pagamento':'Compra no cartão'):(x.direction==='debit'?'Saída bancária':'Entrada bancária'))+'</small></div>'+
+        '<label class="fv-tx-cat"><span class="fv-sr-only">Categoria para '+escapeHTML(x.description)+'</span><select aria-label="Categoria de '+escapeHTML(x.description)+'" data-key="'+escapeHTML(x.key)+'">'+options+'</select>'+(review?'<span class="fv-tx-review">Classificação requer revisão</span>':'')+'</label>'+
+        '<span class="fv-tx-amount '+valueClass+'">'+sign+money(x.amount)+'</span></article>';
+    }).join(''):'<div class="fv-empty">Nenhum lançamento corresponde aos filtros.</div>';
+    $('page-info').textContent='Exibindo '+display.length+' de '+rows.length;
+    $('load-more').hidden=rows.length<=state.page;
+  }
+  function render() {
+    renderOverview();renderObligations();renderAccounts();updateFilters();listTransactions();
+    const months=[...new Set(state.transactions.map(x=>x.date.slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
+    const monthSel=$('month-select');const prev=state.month;
+    monthSel.innerHTML=months.map(m=>'<option value="'+m+'" '+(m===prev?'selected':'')+'>'+m.slice(5,7)+'/'+m.slice(0,4)+'</option>').join('');
+    $('period-label').textContent='Período de análise: '+(state.month?state.month.slice(5,7)+'/'+state.month.slice(0,4):'não selecionado');
+    const meta=state.snapshot?.generatedAt||state.snapshot?.updatedAt;
+    $('updated-label').textContent='Última sincronização da fonte: '+(meta?new Date(meta).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'não informada');
+    const partial=!!state.snapshot?.transactionsRecent&&!state.snapshot?.transactions;
+    $('coverage-label').textContent=partial?'Cobertura PARCIAL: últimas '+state.transactions.length+' transações, não o extrato completo':'Cobertura: '+state.transactions.length+' lançamentos importados';
+    $('export-review').disabled=false;
+    $('connection-state').textContent='Snapshot local carregado · não é sincronização ao vivo';
+    document.querySelector('.fv-state-dot').classList.add('is-loaded');
+    setBanner('Dados carregados neste dispositivo',partial?'Snapshot limitado aos lançamentos recentes; totais calculados sobre a amostra, não sobre o mês completo.':'Confira datas, saldos e conciliação antes de tomar decisões.', 'loaded');
+  }
+  $('finance-file').addEventListener('change',async function(ev){
+    const file=ev.target.files?.[0];if(!file)return;
+    if(file.size > 15*1024*1024){setBanner('Arquivo grande demais','Limite de 15 MB nesta importação.','error');return;}
+    try {
+      const snapshot=JSON.parse(await file.text());
+      const rows=Array.isArray(snapshot.transactions)?snapshot.transactions:Array.isArray(snapshot.transactionsRecent)?snapshot.transactionsRecent:null;
+      if(!rows && !Array.isArray(snapshot.accounts))throw Error('O arquivo não possui contas ou transações reconhecíveis.');
+      state.snapshot=snapshot;state.fileName=file.name;
+      state.transactions=(rows||[]).map(normalizeRecord);
+      state.obligations=Array.isArray(snapshot.obligations)?snapshot.obligations.map(x=>({...x})):[];
+      state.overrides=snapshot.classificationOverrides && typeof snapshot.classificationOverrides==='object'?{...snapshot.classificationOverrides}:{};
+      for (const tx of state.transactions)tx.category=updateCategory(tx);
+      const months=[...new Set(state.transactions.map(x=>x.date.slice(0,7)))].sort();
+      state.month=months.includes(currentMonth())?currentMonth():(months[months.length-1]||currentMonth());
+      state.page=40;render();
+    }catch(e){setBanner('Não foi possível importar',plain(e.message||e),'error');}
+    ev.target.value='';
+  });
+  $('clear-data').addEventListener('click',()=>{
+    state.snapshot=null;state.transactions=[];state.obligations=[];state.overrides={};state.month='';state.fileName='';state.page=40;
+    ['balance-value','work-value','spending-value','net-value','uber-value','ninety-nine-value','vehicle-value'].forEach(id=>$(id).textContent='—');
+    ['income-breakdown','expense-breakdown','obligation-list','account-list','card-debt-list','transaction-list'].forEach(id=>$(id).innerHTML=defaultText);
+    $('connection-state').textContent='Modo privado · sem dados carregados';document.querySelector('.fv-state-dot').classList.remove('is-loaded');
+    $('period-label').textContent='Período: não selecionado';$('updated-label').textContent='Última sincronização: não disponível';$('coverage-label').textContent='Cobertura: aguardando dados';
+    $('transaction-count').textContent='Sem lançamentos';$('export-review').disabled=true;$('month-select').innerHTML='';$('flow-details').innerHTML='';
+    setBanner('Sessão limpa','Informações importadas foram descartadas da memória desta página.','');
+  });
+  ['search-tx','filter-account','filter-category','filter-nature'].forEach(id=>$(id).addEventListener(id==='search-tx'?'input':'change',()=>{state.page=40;listTransactions();}));
+  $('month-select').addEventListener('change',ev=>{state.month=ev.target.value;renderOverview();$('period-label').textContent='Período de análise: '+state.month.slice(5,7)+'/'+state.month.slice(0,4);});
+  $('load-more').addEventListener('click',()=>{state.page+=40;listTransactions();});
+  $('transaction-list').addEventListener('change',ev=>{
+    const target=ev.target;if(!(target instanceof HTMLSelectElement)||!target.dataset.key)return;
+    state.overrides[target.dataset.key]=target.value;
+    const tx=state.transactions.find(x=>x.key===target.dataset.key);
+    if(tx)tx.category=target.value;
+    renderOverview();updateFilters();listTransactions();
+  });
+  $('obligation-form').addEventListener('submit',ev=>{
+    ev.preventDefault();const data=new FormData(ev.currentTarget);
+    const name=plain(data.get('name')).trim(),amount=number(data.get('amount')),dueDate=plain(data.get('dueDate'));
+    if(!name||!(amount>0)||!(/^\d{4}-\d\d-\d\d$/.test(dueDate)))return;
+    state.obligations.push({name,amount,dueDate,category:plain(data.get('category')),status:'pending',paymentConfirmed:false,source:'manual-session'});
+    renderObligations();ev.currentTarget.reset();
+  });
+  $('export-review').addEventListener('click',()=>{
+    const payload={schemaVersion:'2.0',exportedAt:new Date().toISOString(),sourceFileName:state.fileName,classificationOverrides:state.overrides,obligations:state.obligations,notes:'Correções locais pendentes de ingestão, sem alteração direta no Banco MCP'};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='financeiro-revisao-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  });
+  document.querySelectorAll('.fv-nav a').forEach(link=>link.addEventListener('click',()=>{
+    document.querySelectorAll('.fv-nav a').forEach(a=>a.removeAttribute('aria-current'));
+    link.setAttribute('aria-current','location');
+  }));
+})();
