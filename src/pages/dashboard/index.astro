@@ -62,6 +62,10 @@ const canonicalURL = new URL('/dashboard/', Astro.site);
         <article class="fv-panel"><div class="fv-panel-top"><h3>De onde veio</h3><span class="fv-chip">Entradas</span></div><div id="income-breakdown" class="fv-bars fv-empty">Importe um snapshot para visualizar.</div></article>
         <article class="fv-panel"><div class="fv-panel-top"><h3>Para onde foi</h3><span class="fv-chip">Consumo</span></div><div id="expense-breakdown" class="fv-bars fv-empty">Importe um snapshot para visualizar.</div></article>
       </div>
+      <div class="fv-grid-2 fv-timeline-grid">
+        <article class="fv-panel"><div class="fv-panel-top"><h3>Evolução diária de caixa</h3><span class="fv-chip">Créditos × débitos bancários</span></div><div id="daily-chart" class="fv-daily-scroll" role="region" tabindex="0" aria-label="Gráfico diário de entradas e saídas, rolável horizontalmente"><div class="fv-empty">Dados ainda não carregados.</div></div><p class="fv-annotation">Valores de caixa por data bancária. O tamanho da barra indica o valor, não o lucro do dia.</p></article>
+        <article class="fv-panel"><div class="fv-panel-top"><h3>Orçamento × realizado</h3><span class="fv-chip">Competência mensal</span></div><div id="budget-list" class="fv-bars"><div class="fv-empty">O orçamento precisa estar presente no arquivo privado.</div></div><p class="fv-annotation">O realizado vem dos lançamentos classificados; valores não conciliados podem alterar os saldos.</p></article>
+      </div>
       <div class="fv-micro-grid" id="flow-details"><div><span>Transferências próprias</span><strong>—</strong></div><div><span>Pagamentos de fatura</span><strong>—</strong></div><div><span>Lançamentos para revisar</span><strong>—</strong></div></div>
       <p class="fv-annotation">Compras no cartão entram na competência de consumo; o pagamento da fatura é saída de caixa, não uma segunda despesa. Movimentações entre suas contas não são receitas.</p>
     </section>
