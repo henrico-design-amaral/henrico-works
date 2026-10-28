@@ -2,20 +2,30 @@
 
 Status: **PR em validação; não publicado**. Superfície planejada: \`https://henrico.works/dashboard/\`.
 
-## Conciliação de condomínio: mensalidade vs acordos (28/10/2026)
+## Condomínio Vale dos Pinheiros: conciliação confirmada em 28/10/2026
 
-A fonte canônica **privada** desta distinção é `ops/finance/vale-dos-pinheiros-reconciliation-2026.json`, fora do HTML público e dos assets de `public/`.
+A referência privada é `ops/finance/vale-dos-pinheiros-reconciliation-2026.json`, jamais embutida no HTML público nem nos assets de `public/`.
 
-- **Setembro de 2026:** uma mensalidade normal mais duas parcelas de acordo.
-- **Outubro de 2026:** uma mensalidade normal mais uma parcela de acordo. **Uma obrigação a menos**, sem valor da redução comprovado até a identificação da parcela encerrada.
-- **Registro bancário:** três pagamentos ao beneficiário do condomínio no dia 28/09/2026; seus valores individuais são conhecidos no ledger privado.
-- **Relação obrigação ↔ pagamento:** ainda não é possível atribuir qual dos três valores de 28/09 se refere à mensalidade e quais são dos dois acordos, nem identificar a competência de cada boleto.
-- **Quitação de outubro:** não confirmada por pagamento nominal nas fontes consultadas; a declaração do titular refere-se à composição das obrigações, não à liquidação bancária.
-- **Status dos acordos:** deixar de existir uma parcela no mês **não é prova** de extinção ou quitação formal do acordo; só registrar encerramento mediante comprovação.
+**Pagamentos bancários de 28/09/2026**: três débitos ao beneficiário identificado, num total de **R$ 1.306,40**:
 
-Categorias no orçamento: `Moradia / Condomínio / mensalidade normal` e `Moradia / Condomínio / parcela de acordo`. Ambas integram o gasto com moradia, sem repetir o mesmo débito. O favorecido bancário sozinho recebe `Condomínio · tipo a conciliar`, nunca um subtipo inventado.
+| Pagamento confirmado no extrato | Valor | Natureza informada pelo titular |
+|---|---:|---|
+| 28/09/2026 | R$ 504,62 | Mensalidade normal do condomínio (maior valor) |
+| 28/09/2026 | R$ 359,35 | Parcela do acordo que permanece no calendário de outubro (menor valor) |
+| 28/09/2026 | R$ 442,43 | Segundo acordo do período anterior, não previsto na composição relatada para outubro |
 
-O importador privado do dashboard aceita `housingSchedule` em um snapshot consolidado ou diretamente o arquivo privado `type: housing_obligation_reconciliation`. A interface mostra a composição mensal lado a lado e o total de débitos localizados, **sem distribuir valores entre os subtipos** quando não houver evidência individual. Um arquivo contendo apenas histórico de condomínio não deve inventar saldos ou fluxo bancário.
+A classificação acima é confirmada pelo titular; **a competência efetiva de cada boleto permanece não verificada**. Data de débito não prova o mês a que se refere a obrigação.
+
+- Em setembro, havia uma mensalidade normal e duas parcelas de acordo.
+- Em outubro, o titular informou uma mensalidade normal e **apenas um** acordo.
+- Como parâmetro histórico, **R$ 504,62 + R$ 359,35 = R$ 863,97** se os valores das duas obrigações remanescentes permanecerem iguais. Esse total **não é boleto nem obrigação atual verificada**.
+- Comparando os valores observados em 28/09 com esse cenário condicional, a diferença seria de **R$ 442,43**. Não tratar esse valor como economia efetivamente realizada sem dados de outubro.
+- Não há prova bancária nominal de quitação das obrigações de outubro nas contas consultadas até 28/10. Tampouco é possível declarar atraso com base nisso.
+- Uma parcela não mais prevista no calendário **não demonstra que seu acordo foi extinto, liquidado ou quitado**.
+
+**Modelagem**: contabilizar mensalidade e acordos separadamente em `Moradia / Condomínio / mensalidade normal` e `Moradia / Condomínio / parcela de acordo`. A classificação específica de 28/09 usa **beneficiário + data + valor**, não heurística de valores para meses futuros. Quando faltar correspondência completa, exibir `Condomínio Vale dos Pinheiros · tipo a conciliar`.
+
+O importador privado do dashboard aceita `housingSchedule` no snapshot consolidado ou `type: housing_obligation_reconciliation` diretamente. Quando os pagamentos importados incluírem `paymentType`, a interface exibirá cada valor com sua finalidade, sem tratar setembro como competência confirmada. Com apenas o arquivo de obrigações, não inventar saldos ou fluxo bancário.
 
 ## Autoridades de dados
 
