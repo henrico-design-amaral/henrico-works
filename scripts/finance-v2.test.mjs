@@ -61,8 +61,29 @@ test('Vale dos Pinheiros private ledger separates monthly charges from agreement
   assert.equal(september.agreementInstallments-october.agreementInstallments,1);
   assert.equal(ledger.observedBankPayments.length,3);
   assert.equal(Math.round(ledger.observedBankPayments.reduce((s,x)=>s+x.amountBRL,0)*100)/100,1306.40);
-  assert.ok(ledger.observedBankPayments.every(x=>x.paymentType==='unassigned'&&x.competence===null));
+  const tagged=new Map(ledger.observedBankPayments.map(x=>[x.amountBRL,x]));
+  assert.equal(tagged.get(504.62)?.paymentType,'regular_monthly_fee');
+  assert.equal(tagged.get(359.35)?.paymentType,'agreement_installment');
+  assert.equal(tagged.get(359.35)?.agreementInOctober,'continues');
+  assert.equal(tagged.get(442.43)?.paymentType,'agreement_installment');
+  assert.equal(tagged.get(442.43)?.agreementInOctober,'not_in_current_schedule');
+  assert.ok(ledger.observedBankPayments.every(x=>x.competence===null));
+  assert.deepEqual(october.lastKnownAmountsFromSeptember, {
+    regularMonthlyBRL:504.62,
+    continuingAgreementBRL:359.35,
+    noLongerScheduledAgreementBRL:442.43,
+    illustrativeTotalIfUnchangedBRL:863.97,
+    confirmedOctoberValues:false
+  });
   assert.equal(october.paidStatus,'unverified');
+});
+test('Sept 28 condominium postings have user-confirmed individual purposes',()=>{
+  const beneficiary='Pagamento efetuado|CONDOM CONJ RES VALE PINHEIROS';
+  assert.equal(personalRule(beneficiary,504.62,'2026-09-28')?.subcategory,'Condomínio Vale dos Pinheiros · mensalidade normal');
+  assert.equal(personalRule(beneficiary,359.35,'2026-09-28')?.subcategory,'Condomínio Vale dos Pinheiros · parcela de acordo vigente');
+  assert.equal(personalRule(beneficiary,442.43,'2026-09-28')?.subcategory,'Condomínio Vale dos Pinheiros · segunda parcela de acordo');
+  assert.equal(personalRule(beneficiary,504.62,'2026-10-28')?.subcategory,'Condomínio Vale dos Pinheiros · tipo a conciliar');
+  assert.equal(personalRule(beneficiary,504.63,'2026-09-28')?.subcategory,'Condomínio Vale dos Pinheiros · tipo a conciliar');
 });
 test('visual dashboard supports private housingSchedule with no hard-coded financial values',()=>{
   const template=readFileSync(new URL('../src/pages/dashboard/index.astro',import.meta.url),'utf8');
