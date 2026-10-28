@@ -171,6 +171,7 @@
     document.querySelector('.fv-state-dot').classList.add('is-loaded');
     setBanner('Dados carregados neste dispositivo',partial?'Snapshot limitado aos lançamentos recentes; totais calculados sobre a amostra, não sobre o mês completo.':'Confira datas, saldos e conciliação antes de tomar decisões.', 'loaded');
   }
+  $('import-data').addEventListener('click',()=> $('finance-file').click());
   $('finance-file').addEventListener('change',async function(ev){
     const file=ev.target.files?.[0];if(!file)return;
     if(file.size > 15*1024*1024){setBanner('Arquivo grande demais','Limite de 15 MB nesta importação.','error');return;}
