@@ -9,7 +9,7 @@
   const safeWidth = (value) => Math.max(0, Math.min(100, Number(value) || 0));
   const defaultText = '<div class="fv-empty">Informação indisponível na fonte importada.</div>';
   const categories = ['Moradia','Alimentação','Saúde','Combustível','Veículo / operação','Veículo extraordinário','Telefonia','Educação','Assinaturas','Mobilidade','Seguros','Dívidas','Tarifas financeiras','Compras','Lazer','Cuidados pessoais','Pagamento de cartão','Transferência interna','Apoio familiar','Receita de trabalho','Crédito / financiamento','Outras entradas','Outros'];
-  const state = { snapshot:null, transactions:[], obligations:[], page:40, month:'', fileName:'', overrides:{} };
+  const state = { snapshot:null, transactions:[], obligations:[], housingHistory:[], page:40, month:'', fileName:'', overrides:{} };
   const today = () => { const f = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()); const d=Object.fromEntries(f.map(p=>[p.type,p.value])); return d.year+'-'+d.month+'-'+d.day; };
   const currentMonth = () => today().slice(0,7);
   const labelDate = (v) => { if (!v) return 'Data não informada'; const s=plain(v).slice(0,10);return /^\d{4}-\d\d-\d\d$/.test(s) ? s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4) : escapeHTML(s); };
@@ -101,6 +101,12 @@
     }).join('');
   }
   function renderOverview() {
+    if(!state.transactions.length && !(Array.isArray(state.snapshot?.accounts) && state.snapshot.accounts.length)) {
+      ['balance-value','work-value','spending-value','net-value','uber-value','ninety-nine-value','vehicle-value'].forEach(id=>$(id).textContent='—');
+      ['income-breakdown','expense-breakdown','daily-chart','budget-list'].forEach(id=>$(id).innerHTML=defaultText);
+      $('flow-details').innerHTML='<div><span>Fluxo bancário</span><strong>Não disponível nesta fonte</strong></div>';
+      return;
+    }
     const month = filteredMonth();
     const bank = month.filter(x => x.accountType === 'BANK');
     const inflows = sum(bank,x=>x.direction==='credit');
@@ -139,15 +145,42 @@
     $('ninety-nine-value').textContent=money(ninetynine);
     $('vehicle-value').textContent=money(vehicle);
   }
+  function renderHousing() {
+    const panel=$('housing-breakdown');
+    const history=state.housingHistory.filter(x=>/^\d{4}-\d{2}$/.test(plain(x.referenceMonth||x.month))).slice().sort((a,b)=>plain(a.referenceMonth||a.month).localeCompare(plain(b.referenceMonth||b.month)));
+    panel.hidden=!history.length;
+    if(!history.length){$('housing-comparison').innerHTML='';return;}
+    const source=Array.isArray(state.snapshot?.observedBankPayments)?state.snapshot.observedBankPayments:null;
+    const evidence=source?source.map(x=>({date:plain(x.postingDate||x.date).slice(0,10),amount:number(x.amountBRL??x.amount)})):
+      state.transactions.filter(x=>x.accountType==='BANK'&&x.direction==='debit'&&/CONDOM.*(VALE.*PINHEIROS|CONJ RES)/.test(normal(x.description+' '+x.merchant)))
+        .map(x=>({date:x.date,amount:x.amount}));
+    $('housing-comparison').innerHTML=history.map(record=>{
+      const month=plain(record.referenceMonth||record.month);
+      const regular=Math.max(0,Math.trunc(number(record.regularMonthlyObligations??record.regularCount)));
+      const agreements=Math.max(0,Math.trunc(number(record.agreementInstallments??record.agreementCount)));
+      const found=evidence.filter(x=>x.date.slice(0,7)===month);
+      const total=found.reduce((sum,x)=>sum+x.amount,0);
+      const label=month.slice(5,7)+'/'+month.slice(0,4);
+      const bankNote=found.length?
+        found.length+' lançamentos ao condomínio encontrados no arquivo, somando '+money(total)+'. Não é possível distribuir os valores entre mensalidade e acordos.':
+        'Não há lançamentos nominais localizados nesta fonte para o período; isso não comprova ausência de pagamento.';
+      return '<article class="fv-housing-card"><span class="fv-housing-month">'+escapeHTML(label)+'</span>'+
+        '<div class="fv-housing-counts"><div><span>Mensalidade normal</span><strong>'+regular+'</strong></div><div><span>Parcelas de acordo</span><strong>'+agreements+'</strong></div></div>'+
+        '<p>'+escapeHTML(bankNote)+'</p></article>';
+    }).join('');
+  }
   function renderObligations() {
     const items=state.obligations.slice().sort((a,b)=>plain(a.dueDate).localeCompare(plain(b.dueDate)));
     $('obligation-count').textContent=items.length+' compromissos';
     if (!items.length){$('obligation-list').innerHTML='<div class="fv-empty">Sem obrigações verificadas na fonte. Cadastre para montar o calendário.</div>';return;}
     $('obligation-list').innerHTML=items.map(x=>{
-      const amount=number(x.amount);
+      const amount=x.amount === null || x.amount === undefined ? null : number(x.amount);
       const status=x.paymentConfirmed===true?'paid':(x.status==='paid'||x.status==='review')?'review':'pending';
       const statusLabel=status==='paid'?'Quitação confirmada':status==='review'?'A conciliar':'Previsto / sem quitação comprovada';
-      return '<div class="fv-obligation"><div><strong>'+escapeHTML(x.name||x.description||'Compromisso')+'</strong><small>'+escapeHTML(x.category||'Categoria pendente')+' · Vencimento '+labelDate(x.dueDate)+'</small></div><b>'+money(amount)+'</b><span class="fv-status '+status+'">'+statusLabel+'</span></div>';
+      const kind=x.kind==='regular'||x.kind==='monthly'?'Mensalidade normal':x.kind==='agreement'?'Parcela de acordo':'Obrigação geral';
+      const competence=x.competence||x.referenceMonth;
+      const due=x.dueDate?'Vencimento '+labelDate(x.dueDate):'Vencimento não informado';
+      return '<div class="fv-obligation"><div><strong>'+escapeHTML(x.name||x.description||'Compromisso')+'</strong><small>'+escapeHTML(x.category||'Categoria pendente')+' · '+kind+' · '+due+(competence?' · Competência '+escapeHTML(competence):'')+'</small></div><b>'+(amount===null?'Valor não informado':money(amount))+'</b><span class="fv-status '+status+'">'+statusLabel+'</span></div>';
     }).join('');
   }
   function renderAccounts() {
@@ -196,15 +229,15 @@
     $('load-more').hidden=rows.length<=state.page;
   }
   function render() {
-    renderOverview();renderObligations();renderAccounts();updateFilters();listTransactions();
-    const months=[...new Set(state.transactions.map(x=>x.date.slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
+    renderOverview();renderObligations();renderHousing();renderAccounts();updateFilters();listTransactions();
+    const months=[...new Set([...state.transactions.map(x=>x.date.slice(0,7)),...state.housingHistory.map(x=>plain(x.referenceMonth||x.month))].filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
     const monthSel=$('month-select');const prev=state.month;
     monthSel.innerHTML=months.map(m=>'<option value="'+m+'" '+(m===prev?'selected':'')+'>'+m.slice(5,7)+'/'+m.slice(0,4)+'</option>').join('');
     $('period-label').textContent='Período de análise: '+(state.month?state.month.slice(5,7)+'/'+state.month.slice(0,4):'não selecionado');
     const meta=state.snapshot?.generatedAt||state.snapshot?.updatedAt;
     $('updated-label').textContent='Última sincronização da fonte: '+(meta?new Date(meta).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'não informada');
     const partial=!!state.snapshot?.transactionsRecent&&!state.snapshot?.transactions;
-    $('coverage-label').textContent=partial?'Cobertura PARCIAL: últimas '+state.transactions.length+' transações, não o extrato completo':'Cobertura: '+state.transactions.length+' lançamentos importados';
+    $('coverage-label').textContent=!state.transactions.length?'Apenas obrigações carregadas; fluxo bancário indisponível':partial?'Cobertura PARCIAL: últimas '+state.transactions.length+' transações, não o extrato completo':'Cobertura: '+state.transactions.length+' lançamentos importados';
     $('export-review').disabled=false;
     $('connection-state').textContent='Snapshot local carregado · não é sincronização ao vivo';
     document.querySelector('.fv-state-dot').classList.add('is-loaded');
@@ -217,25 +250,27 @@
     try {
       const snapshot=JSON.parse(await file.text());
       const rows=Array.isArray(snapshot.transactions)?snapshot.transactions:Array.isArray(snapshot.transactionsRecent)?snapshot.transactionsRecent:null;
-      if(!rows && !Array.isArray(snapshot.accounts))throw Error('O arquivo não possui contas ou transações reconhecíveis.');
+      const housing=Array.isArray(snapshot.housingSchedule)?snapshot.housingSchedule:(snapshot.type==='housing_obligation_reconciliation'&&Array.isArray(snapshot.history)?snapshot.history:[]);
+      if(!rows && !Array.isArray(snapshot.accounts) && !housing.length)throw Error('O arquivo não possui contas, transações ou histórico de obrigações reconhecíveis.');
       state.snapshot=snapshot;state.fileName=file.name;
       state.transactions=(rows||[]).map(normalizeRecord);
       state.obligations=Array.isArray(snapshot.obligations)?snapshot.obligations.map(x=>({...x})):[];
+      state.housingHistory=housing.map(x=>({...x}));
       state.overrides=snapshot.classificationOverrides && typeof snapshot.classificationOverrides==='object'?{...snapshot.classificationOverrides}:{};
       for (const tx of state.transactions)tx.category=updateCategory(tx);
-      const months=[...new Set(state.transactions.map(x=>x.date.slice(0,7)))].sort();
+      const months=[...new Set([...state.transactions.map(x=>x.date.slice(0,7)),...housing.map(x=>plain(x.referenceMonth||x.month))])].sort();
       state.month=months.includes(currentMonth())?currentMonth():(months[months.length-1]||currentMonth());
       state.page=40;render();
     }catch(e){setBanner('Não foi possível importar',plain(e.message||e),'error');}
     ev.target.value='';
   });
   $('clear-data').addEventListener('click',()=>{
-    state.snapshot=null;state.transactions=[];state.obligations=[];state.overrides={};state.month='';state.fileName='';state.page=40;
+    state.snapshot=null;state.transactions=[];state.obligations=[];state.housingHistory=[];state.overrides={};state.month='';state.fileName='';state.page=40;
     ['balance-value','work-value','spending-value','net-value','uber-value','ninety-nine-value','vehicle-value'].forEach(id=>$(id).textContent='—');
     ['income-breakdown','expense-breakdown','daily-chart','budget-list','obligation-list','account-list','card-debt-list','transaction-list'].forEach(id=>$(id).innerHTML=defaultText);
     $('connection-state').textContent='Modo privado · sem dados carregados';document.querySelector('.fv-state-dot').classList.remove('is-loaded');
     $('period-label').textContent='Período: não selecionado';$('updated-label').textContent='Última sincronização: não disponível';$('coverage-label').textContent='Cobertura: aguardando dados';
-    $('transaction-count').textContent='Sem lançamentos';$('export-review').disabled=true;$('month-select').innerHTML='';$('flow-details').innerHTML='';
+    $('transaction-count').textContent='Sem lançamentos';$('export-review').disabled=true;$('month-select').innerHTML='';$('flow-details').innerHTML='';$('housing-comparison').innerHTML='';$('housing-breakdown').hidden=true;
     setBanner('Sessão limpa','Informações importadas foram descartadas da memória desta página.','');
   });
   ['search-tx','filter-account','filter-category','filter-nature'].forEach(id=>$(id).addEventListener(id==='search-tx'?'input':'change',()=>{state.page=40;listTransactions();}));
@@ -252,11 +287,11 @@
     ev.preventDefault();const data=new FormData(ev.currentTarget);
     const name=plain(data.get('name')).trim(),amount=number(data.get('amount')),dueDate=plain(data.get('dueDate'));
     if(!name||!(amount>0)||!(/^\d{4}-\d\d-\d\d$/.test(dueDate)))return;
-    state.obligations.push({name,amount,dueDate,category:plain(data.get('category')),status:'pending',paymentConfirmed:false,source:'manual-session'});
+    state.obligations.push({name,amount,dueDate,category:plain(data.get('category')),kind:plain(data.get('kind')||'other'),status:'pending',paymentConfirmed:false,source:'manual-session'});
     renderObligations();ev.currentTarget.reset();
   });
   $('export-review').addEventListener('click',()=>{
-    const payload={schemaVersion:'2.0',exportedAt:new Date().toISOString(),sourceFileName:state.fileName,classificationOverrides:state.overrides,obligations:state.obligations,notes:'Correções locais pendentes de ingestão, sem alteração direta no Banco MCP'};
+    const payload={schemaVersion:'2.0',exportedAt:new Date().toISOString(),sourceFileName:state.fileName,classificationOverrides:state.overrides,obligations:state.obligations,housingSchedule:state.housingHistory,notes:'Correções locais pendentes de ingestão, sem alteração direta no Banco MCP'};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');a.href=url;a.download='financeiro-revisao-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
