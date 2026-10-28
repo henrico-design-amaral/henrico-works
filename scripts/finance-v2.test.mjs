@@ -20,7 +20,7 @@ test('PPF downpayment is extraordinary and date/amount-specific',()=>{
   assert.equal(personalRule('Transferência enviada|AP SOUND CENTRO AUTOMOTIVO LTDA',2100,'2026-10-14'),null);
 });
 test('condominium, gas, phone and supermarket have specific destinations',()=>{
-  assert.equal(personalRule('Pagamento efetuado|CONDOM CONJ RES VALE PINHEIROS',359.35)?.subcategory,'Condomínio Vale dos Pinheiros');
+  assert.equal(personalRule('Pagamento efetuado|CONDOM CONJ RES VALE PINHEIROS',359.35)?.subcategory,'Condomínio Vale dos Pinheiros · tipo a conciliar');
   assert.equal(personalRule('Pagamento efetuado|COMPANHIA DE GAS DE SP COMGAS',28.16)?.subcategory,'Gás / Comgás');
   assert.equal(personalRule('Transferência enviada pelo Pix|CLARO S A',204.15)?.category,'Telefonia');
   assert.equal(personalRule('Compra no débito|CESTTO TABOAO DA SERRA',60.94)?.category,'Alimentação');
@@ -48,4 +48,28 @@ test('public dashboard template does not embed tracked private snapshots',()=>{
   assert.ok(template.includes('id="month-select"'));
   assert.ok(template.includes('id="finance-file"'));
   assert.match(template,/noindex,nofollow,noarchive/);
+});
+
+test('Vale dos Pinheiros private ledger separates monthly charges from agreements without allocating any boleto',()=>{
+  const ledger=JSON.parse(readFileSync(new URL('../ops/finance/vale-dos-pinheiros-reconciliation-2026.json',import.meta.url),'utf8'));
+  const september=ledger.history.find(item=>item.referenceMonth==='2026-09');
+  const october=ledger.history.find(item=>item.referenceMonth==='2026-10');
+  assert.equal(september.regularMonthlyObligations,1);
+  assert.equal(september.agreementInstallments,2);
+  assert.equal(october.regularMonthlyObligations,1);
+  assert.equal(october.agreementInstallments,1);
+  assert.equal(september.agreementInstallments-october.agreementInstallments,1);
+  assert.equal(ledger.observedBankPayments.length,3);
+  assert.equal(Math.round(ledger.observedBankPayments.reduce((s,x)=>s+x.amountBRL,0)*100)/100,1306.40);
+  assert.ok(ledger.observedBankPayments.every(x=>x.paymentType==='unassigned'&&x.competence===null));
+  assert.equal(october.paidStatus,'unverified');
+});
+test('visual dashboard supports private housingSchedule with no hard-coded financial values',()=>{
+  const template=readFileSync(new URL('../src/pages/dashboard/index.astro',import.meta.url),'utf8');
+  const client=readFileSync(new URL('../public/scripts/finance-v2.js',import.meta.url),'utf8');
+  assert.match(template,/id="housing-comparison"/);
+  assert.match(client,/function renderHousing\(\)/);
+  assert.match(client,/snapshot\.housingSchedule/);
+  assert.match(client,/paymentConfirmed===true/);
+  assert.doesNotMatch(template,/Condomínio Vale dos Pinheiros|1\.306,40|359,35|442,43|504,62/);
 });
