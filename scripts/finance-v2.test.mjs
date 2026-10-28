@@ -50,7 +50,7 @@ test('public dashboard template does not embed tracked private snapshots',()=>{
   assert.match(template,/noindex,nofollow,noarchive/);
 });
 
-test('Vale dos Pinheiros private ledger separates monthly charges from agreements without allocating any boleto',()=>{
+test('Vale dos Pinheiros ledger assigns confirmed debit types without inventing boleto competence',()=>{
   const ledger=JSON.parse(readFileSync(new URL('../ops/finance/vale-dos-pinheiros-reconciliation-2026.json',import.meta.url),'utf8'));
   const september=ledger.history.find(item=>item.referenceMonth==='2026-09');
   const october=ledger.history.find(item=>item.referenceMonth==='2026-10');
