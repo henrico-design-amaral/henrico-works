@@ -151,10 +151,26 @@
     const history=state.housingHistory.filter(x=>/^\d{4}-\d{2}$/.test(plain(x.referenceMonth||x.month))).slice().sort((a,b)=>plain(a.referenceMonth||a.month).localeCompare(plain(b.referenceMonth||b.month)));
     panel.hidden=!history.length;
     if(!history.length){$('housing-comparison').innerHTML='';return;}
+    // The public app never contains amounts; every value below comes from a locally imported private file.
     const source=Array.isArray(state.snapshot?.observedBankPayments)?state.snapshot.observedBankPayments:null;
-    const evidence=source?source.map(x=>({date:plain(x.postingDate||x.date).slice(0,10),amount:number(x.amountBRL??x.amount)})):
+    const evidence=source?source.map(x=>({
+      date:plain(x.postingDate||x.date).slice(0,10),
+      amount:number(x.amountBRL??x.amount),
+      kind:plain(x.paymentType||''),
+      agreementInOctober:plain(x.agreementInOctober||'')
+    })):
       state.transactions.filter(x=>x.accountType==='BANK'&&x.direction==='debit'&&/CONDOM.*(VALE.*PINHEIROS|CONJ RES)/.test(normal(x.description+' '+x.merchant)))
-        .map(x=>({date:x.date,amount:x.amount}));
+        .map(x=>({date:x.date,amount:x.amount,kind:plain(x.original?.paymentType||x.original?.subcategory||''),agreementInOctober:''}));
+    function kindLabel(x) {
+      const kind=normal(x.kind);
+      if(kind==='REGULAR_MONTHLY_FEE'||kind.includes('MENSALIDADE NORMAL'))return 'Mensalidade normal';
+      if(kind==='AGREEMENT_INSTALLMENT'||kind.includes('ACORDO')){
+        if(x.agreementInOctober==='continues'||kind.includes('ACORDO VIGENTE'))return 'Acordo mantido em outubro';
+        if(x.agreementInOctober==='not_in_current_schedule'||kind.includes('SEGUNDA PARCELA'))return 'Segundo acordo · fora do calendário de outubro';
+        return 'Parcela de acordo';
+      }
+      return 'Tipo da cobrança a conciliar';
+    }
     $('housing-comparison').innerHTML=history.map(record=>{
       const month=plain(record.referenceMonth||record.month);
       const regular=Math.max(0,Math.trunc(number(record.regularMonthlyObligations??record.regularCount)));
@@ -163,11 +179,16 @@
       const total=found.reduce((sum,x)=>sum+x.amount,0);
       const label=month.slice(5,7)+'/'+month.slice(0,4);
       const bankNote=found.length?
-        found.length+' lançamentos ao condomínio encontrados no arquivo, somando '+money(total)+'. Não é possível distribuir os valores entre mensalidade e acordos.':
-        'Não há lançamentos nominais localizados nesta fonte para o período; isso não comprova ausência de pagamento.';
+        found.length+' débitos registrados neste mês, somando '+money(total)+'. Competência de cada boleto não confirmada.':
+        'Nenhum débito nominal localizado para este mês nesta fonte; ausência de registro não prova atraso.';
+      const detail=found.length?
+        '<div class="fv-housing-postings">'+found.map(x=>'<div><span>'+escapeHTML(kindLabel(x))+'</span><b>'+money(x.amount)+'</b></div>').join('')+'</div>':'';
+      const last=record.lastKnownAmountsFromSeptember;
+      const reference=last && last.confirmedOctoberValues===false?
+        '<p class="fv-housing-reference">Últimos valores observados, somente para referência: mensalidade '+money(last.regularMonthlyBRL)+' e acordo '+money(last.continuingAgreementBRL)+'. Total condicional '+money(last.illustrativeTotalIfUnchangedBRL)+', se os valores não tiverem mudado. Não representa boleto ou quitação de outubro.</p>':'';
       return '<article class="fv-housing-card"><span class="fv-housing-month">'+escapeHTML(label)+'</span>'+
         '<div class="fv-housing-counts"><div><span>Mensalidade normal</span><strong>'+regular+'</strong></div><div><span>Parcelas de acordo</span><strong>'+agreements+'</strong></div></div>'+
-        '<p>'+escapeHTML(bankNote)+'</p></article>';
+        '<p>'+escapeHTML(bankNote)+'</p>'+detail+reference+'</article>';
     }).join('');
   }
   function renderObligations() {
