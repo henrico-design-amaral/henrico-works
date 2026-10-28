@@ -85,6 +85,15 @@ test('Sept 28 condominium postings have user-confirmed individual purposes',()=>
   assert.equal(personalRule(beneficiary,504.62,'2026-10-28')?.subcategory,'Condomínio Vale dos Pinheiros · tipo a conciliar');
   assert.equal(personalRule(beneficiary,504.63,'2026-09-28')?.subcategory,'Condomínio Vale dos Pinheiros · tipo a conciliar');
 });
+test('dashboard respects bank subtype evidence without bundling the three personal payment amounts',()=>{
+  const client=readFileSync(new URL('../public/scripts/finance-v2.js',import.meta.url),'utf8');
+  assert.match(client,/subcategory:plain\(t\.subcategory\)/);
+  assert.match(client,/return 'Moradia · Condomínio mensal'/);
+  assert.match(client,/return 'Moradia · Acordo de condomínio'/);
+  assert.match(client,/paymentType/);
+  assert.match(client,/confirmedOctoberValues===false/);
+  assert.doesNotMatch(client,/504\.62|359\.35|442\.43|863\.97/);
+});
 test('visual dashboard supports private housingSchedule with no hard-coded financial values',()=>{
   const template=readFileSync(new URL('../src/pages/dashboard/index.astro',import.meta.url),'utf8');
   const client=readFileSync(new URL('../public/scripts/finance-v2.js',import.meta.url),'utf8');
