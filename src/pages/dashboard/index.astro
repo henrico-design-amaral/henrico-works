@@ -74,12 +74,21 @@ const canonicalURL = new URL('/dashboard/', Astro.site);
       <div class="fv-panel">
         <div class="fv-panel-top"><h3>Calendário financeiro</h3><span class="fv-chip" id="obligation-count">Nenhuma obrigação carregada</span></div>
         <div id="obligation-list" class="fv-obligations"><div class="fv-empty">Importe as obrigações no snapshot ou registre uma obrigação nesta sessão.</div></div>
+        <section class="fv-housing" id="housing-breakdown" aria-labelledby="housing-title" hidden>
+          <div class="fv-housing-head">
+            <h4 id="housing-title">Condomínio: mensalidade e acordos</h4>
+            <span class="fv-chip">Estrutura de obrigações, não quitação</span>
+          </div>
+          <div id="housing-comparison" class="fv-housing-grid"></div>
+          <p class="fv-annotation">A classificação por tipo depende da conciliação individual de cada boleto. Uma parcela a menos no mês não confirma a quitação formal do acordo.</p>
+        </section>
         <details class="fv-add"><summary>Adicionar compromisso nesta sessão</summary>
           <form id="obligation-form" class="fv-form">
             <label>Descrição<input name="name" required maxlength="90" placeholder="Ex.: condomínio"/></label>
             <label>Valor em R$<input name="amount" type="number" required min="0.01" step="0.01" placeholder="0,00"/></label>
             <label>Vencimento<input name="dueDate" type="date" required/></label>
             <label>Categoria<select name="category"><option>Moradia</option><option>Telefonia</option><option>Educação</option><option>Veículo</option><option>Dívidas</option><option>Assinaturas</option><option>Saúde</option><option>Outros</option></select></label>
+            <label>Tipo de compromisso<select name="kind"><option value="other">Obrigação geral</option><option value="regular">Mensalidade normal</option><option value="agreement">Parcela de acordo</option></select></label>
             <button class="fv-btn fv-btn-primary" type="submit">Registrar na sessão</button>
           </form>
         </details>
