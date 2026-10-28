@@ -42,7 +42,7 @@ const canonicalURL = new URL('/dashboard/', Astro.site);
     <section class="fv-heading" id="visao-geral" aria-labelledby="main-title">
       <div><p class="fv-overline">Gestão financeira · visão consolidada</p><h1 id="main-title">Controle o caixa.<br/><em>Entenda as decisões.</em></h1><p class="fv-description">Visão de entradas, despesas, repasses, cartão, parcelas e obrigações. Valores registrados, previstos e ainda não conciliados permanecem separados.</p></div>
       <div class="fv-load">
-        <label class="fv-btn fv-btn-primary" for="finance-file">Importar dados privados <span aria-hidden="true">↗</span></label>
+        <button class="fv-btn fv-btn-primary" id="import-data" type="button">Importar dados privados <span aria-hidden="true">↗</span></button>
         <input id="finance-file" type="file" accept=".json,application/json" aria-describedby="file-hint"/>
         <button class="fv-btn" id="clear-data" type="button">Limpar sessão</button>
         <small id="file-hint">O arquivo permanece neste dispositivo e apenas na memória desta aba.</small>
