@@ -8,20 +8,22 @@
   const number = (value) => { const n = typeof value === 'number' ? value : Number(plain(value).replace(',','.')); return Number.isFinite(n) ? n : 0; };
   const safeWidth = (value) => Math.max(0, Math.min(100, Number(value) || 0));
   const defaultText = '<div class="fv-empty">Informação indisponível na fonte importada.</div>';
-  const categories = ['Moradia','Alimentação','Saúde','Combustível','Veículo / operação','Veículo extraordinário','Telefonia','Educação','Assinaturas','Mobilidade','Seguros','Dívidas','Tarifas financeiras','Compras','Lazer','Cuidados pessoais','Pagamento de cartão','Transferência interna','Apoio familiar','Receita de trabalho','Outras entradas','Outros'];
+  const categories = ['Moradia','Alimentação','Saúde','Combustível','Veículo / operação','Veículo extraordinário','Telefonia','Educação','Assinaturas','Mobilidade','Seguros','Dívidas','Tarifas financeiras','Compras','Lazer','Cuidados pessoais','Pagamento de cartão','Transferência interna','Apoio familiar','Receita de trabalho','Crédito / financiamento','Outras entradas','Outros'];
   const state = { snapshot:null, transactions:[], obligations:[], page:40, month:'', fileName:'', overrides:{} };
   const today = () => { const f = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()); const d=Object.fromEntries(f.map(p=>[p.type,p.value])); return d.year+'-'+d.month+'-'+d.day; };
   const currentMonth = () => today().slice(0,7);
   const labelDate = (v) => { if (!v) return 'Data não informada'; const s=plain(v).slice(0,10);return /^\d{4}-\d\d-\d\d$/.test(s) ? s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4) : escapeHTML(s); };
   const sum = (items, predicate) => items.reduce((n,tx) => n + (predicate(tx) ? tx.amount : 0), 0);
   const cardPayment = (x) => x.cardPayment || x.category === 'Pagamento de cartão' || /PAGAMENTO DE FATURA|PAGAMENTO FATURA|DEBITO DE CARTAO|CREDIT CARD PAYMENT/.test(normal(x.description));
-  const isOwn = (x) => x.internalTransfer || x.category === 'Transferência interna' || x.category === 'Same person transfer';
+  const isBorrowing = (x) => /LIMITE CONVERTIDO|PIX NO CREDITO|VALOR ADICIONADO.*CARTAO/.test(normal(x.description));
+  const isOwn = (x) => !isBorrowing(x) && (x.internalTransfer || x.category === 'Transferência interna' || x.category === 'Same person transfer');
   const isAsset = (x) => x.assetTransfer === true || x.category === 'Reserva';
   const isWork = (x) => x.workIncome || (x.accountType === 'BANK' && x.direction === 'credit' && /UBER DO BRASIL|99 TECNOLOGIA|99APP|99 PAY|MOTORISTAOPS/.test(normal(x.description+' '+x.merchant)));
   const isFamily = (x) => x.familySupport === true || (x.accountType === 'BANK' && x.direction === 'credit' && /MARIA DO CARMO/.test(normal(x.description+' '+x.merchant)));
   function updateCategory(x) {
     if (state.overrides[x.key]) return state.overrides[x.key];
     const s = normal(x.description+' '+x.merchant);
+    if (isBorrowing(x)) return 'Crédito / financiamento';
     if (/DROGASIL|DROGARIA|FARMACIA|DROGA RAIA|WELLHUB|GYMPASS|DR\. CONSULTA|FM SERVICOS DE SAUDE/.test(s)) return 'Saúde';
     if (/ATACADAO|CESTTO|SACOLAO|SUPERMERC|PADARIA|MERCADO|MERC PQ|NE VILLE|OXXO|99FOOD|IFOOD|RESTAUR|LANCHONETE|ACAI 46|PASTEIS|SORVET|DOCES|CHURROS/.test(s)) return 'Alimentação';
     if (/AMAZON\.COM\.BR DIGITAL|AMAZON PRIME|AMAZONPRIMEBR|SPOTIFY|YOUTUBE PREMIUM|UBER \*ONE MEMBERSHIP|METRICOOL|OPENAI|CHATGPT|ELEVENLABS|BANCO MCP|GITHUB|MAGNIFIC/.test(s)) return 'Assinaturas';
@@ -89,8 +91,9 @@
     const categoriesOut = new Map();
     for(const x of spend) { const k=reclassify(x); categoriesOut.set(k,(categoriesOut.get(k)||0)+x.amount); }
     drawBars('expense-breakdown',[...categoriesOut]);
-    const otherCredits = sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&!isWork(x)&&!isFamily(x)&&!isAsset(x));
-    drawBars('income-breakdown', [['Trabalho / repasses',earned],['Apoio familiar identificado',family],['Outras origens externas (revisar)',otherCredits],['Transferências próprias (não é renda)',sum(bank,x=>x.direction==='credit'&&isOwn(x))]]);
+    const financing = sum(bank,x=>x.direction==='credit'&&isBorrowing(x));
+    const otherCredits = sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&!isWork(x)&&!isFamily(x)&&!isAsset(x)&&!isBorrowing(x));
+    drawBars('income-breakdown', [['Trabalho / repasses',earned],['Apoio familiar identificado',family],['Outras origens externas (revisar)',otherCredits],['Crédito tomado (não é renda)',financing],['Transferências próprias (não é renda)',sum(bank,x=>x.direction==='credit'&&isOwn(x))]]);
     const review = spend.filter(x=>['Outros','Compras','Transfers','Transfer - PIX'].includes(reclassify(x))).length;
     $('flow-details').innerHTML='<div><span>Movimentações próprias no recorte</span><strong>'+money(internal)+'</strong></div><div><span>Pagamentos de fatura no banco</span><strong>'+money(cardPay)+'</strong></div><div><span>Compras e saídas para revisar</span><strong>'+review+'</strong></div>';
     const uber = sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&(x.workSource==='Uber'||/UBER DO BRASIL|UBER TECNOLOGIA/.test(normal(x.description))));
@@ -106,7 +109,7 @@
     if (!items.length){$('obligation-list').innerHTML='<div class="fv-empty">Sem obrigações verificadas na fonte. Cadastre para montar o calendário.</div>';return;}
     $('obligation-list').innerHTML=items.map(x=>{
       const amount=number(x.amount);
-      const status=x.paymentConfirmed===true || x.status==='paid'&&x.paymentConfirmed!==false?'paid':x.status==='review'?'review':'pending';
+      const status=x.paymentConfirmed===true?'paid':(x.status==='paid'||x.status==='review')?'review':'pending';
       const statusLabel=status==='paid'?'Quitação confirmada':status==='review'?'A conciliar':'Previsto / sem quitação comprovada';
       return '<div class="fv-obligation"><div><strong>'+escapeHTML(x.name||x.description||'Compromisso')+'</strong><small>'+escapeHTML(x.category||'Categoria pendente')+' · Vencimento '+labelDate(x.dueDate)+'</small></div><b>'+money(amount)+'</b><span class="fv-status '+status+'">'+statusLabel+'</span></div>';
     }).join('');
