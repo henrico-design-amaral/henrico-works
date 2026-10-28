@@ -66,6 +66,40 @@
   }
   function accountLabel(x) { return x.account.replace(/\s+/g,' ').trim(); }
   function reclassify(x) { return state.overrides[x.key] || x.category; }
+  function drawDailyFlow(bank) {
+    const grouped = new Map();
+    for(const tx of bank) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(tx.date)) continue;
+      const g=grouped.get(tx.date)||{in:0,out:0};
+      if(tx.direction==='credit')g.in+=tx.amount;
+      else g.out+=tx.amount;
+      grouped.set(tx.date,g);
+    }
+    const rows=[...grouped.entries()].sort(([a],[b])=>a.localeCompare(b));
+    const holder=$('daily-chart');
+    if(!rows.length){holder.innerHTML=defaultText;return;}
+    const max=Math.max(...rows.map(([,v])=>Math.max(v.in,v.out)),1);
+    holder.innerHTML='<div class="fv-daily-columns">'+rows.map(([date,v])=>{
+      const label=labelDate(date),hIn=Math.max(2,Math.round(100*v.in/max)),hOut=Math.max(2,Math.round(100*v.out/max));
+      return '<div class="fv-daily-item" role="img" aria-label="'+escapeHTML(label+': entradas '+money(v.in)+', saídas '+money(v.out))+'"><div class="fv-daily-bars"><span class="fv-daily-in" style="height:'+hIn+'%" title="'+escapeHTML('Entradas '+money(v.in))+'"></span><span class="fv-daily-out" style="height:'+hOut+'%" title="'+escapeHTML('Saídas '+money(v.out))+'"></span></div><span>'+escapeHTML(date.slice(-2))+'</span></div>';
+    }).join('')+'</div><div class="fv-daily-key"><span><i class="fv-key-in"></i> Entradas</span><span><i class="fv-key-out"></i> Saídas</span></div>';
+  }
+  function drawBudget(spend) {
+    const holder=$('budget-list');
+    const s=state.snapshot||{};
+    const source=Array.isArray(s.budget)?s.budget:Array.isArray(s.budget?.items)?s.budget.items:Array.isArray(s.budgetItems)?s.budgetItems:[];
+    const items=source.filter(x=>!x.month||plain(x.month)===state.month);
+    if(!items.length){holder.innerHTML='<div class="fv-empty">Nenhuma linha de orçamento para esta competência no arquivo importado.</div>';return;}
+    const totals=new Map();
+    for(const x of spend){const cat=reclassify(x);totals.set(cat,(totals.get(cat)||0)+x.amount);}
+    holder.innerHTML=items.map(item=>{
+      const category=plain(item.category||item.name),limit=number(item.plannedAmount??item.planned??item.amount);
+      const used=totals.get(category)||0;
+      const percent=limit>0?Math.round(100*used/limit):0;
+      const over=limit>0&&used>limit;
+      return '<div class="fv-budget-item"><div class="fv-bar-label"><span>'+escapeHTML(item.name||category)+'</span><b>'+money(used)+' <small>/ '+money(limit)+'</small></b></div><div class="fv-bar-track" aria-hidden="true"><span class="'+(over?'fv-budget-over':'')+'" style="width:'+safeWidth(percent)+'%"></span></div><small>'+(limit===0?'Sem teto definido':(over?'Acima do previsto':'Dentro do limite da categoria'))+'</small></div>';
+    }).join('');
+  }
   function renderOverview() {
     const month = filteredMonth();
     const bank = month.filter(x => x.accountType === 'BANK');
@@ -91,6 +125,8 @@
     const categoriesOut = new Map();
     for(const x of spend) { const k=reclassify(x); categoriesOut.set(k,(categoriesOut.get(k)||0)+x.amount); }
     drawBars('expense-breakdown',[...categoriesOut]);
+    drawDailyFlow(bank);
+    drawBudget(spend);
     const financing = sum(bank,x=>x.direction==='credit'&&isBorrowing(x));
     const otherCredits = sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&!isWork(x)&&!isFamily(x)&&!isAsset(x)&&!isBorrowing(x));
     drawBars('income-breakdown', [['Trabalho / repasses',earned],['Apoio familiar identificado',family],['Outras origens externas (revisar)',otherCredits],['Crédito tomado (não é renda)',financing],['Transferências próprias (não é renda)',sum(bank,x=>x.direction==='credit'&&isOwn(x))]]);
