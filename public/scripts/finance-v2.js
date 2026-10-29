@@ -61,19 +61,21 @@
   function filteredMonth() { return state.transactions.filter(x => x.date.slice(0,7) === state.month && x.date <= today()); }
   function drawBars(target, entries) {
     const holder=$(target);
-    const list = entries.filter(item => item[1] > .005).sort((a,b)=>b[1]-a[1]);
-    if (!list.length) { holder.innerHTML=defaultText;return; }
-    const max = list[0][1] || 1;
-    holder.innerHTML = list.slice(0,12).map(([name,value]) =>
-      '<div class="fv-bar"><div class="fv-bar-label"><span>'+escapeHTML(name)+'</span><b>'+money(value)+'</b></div><div class="fv-bar-track" aria-hidden="true"><span style="width:'+safeWidth(100*value/max).toFixed(1)+'%"></span></div></div>'
-    ).join('');
+    const list=entries.filter(item=>item[1] > .005).sort((a,b)=>b[1]-a[1]);
+    if(!list.length){holder.innerHTML=defaultText;return;}
+    const max=list[0][1]||1;
+    const total=list.reduce((n,item)=>n+item[1],0);
+    holder.innerHTML=list.slice(0,12).map(([name,value])=>{
+      const share=total>0?(100*value/total).toLocaleString('pt-BR',{maximumFractionDigits:1}):'—';
+      return '<div class="fv-bar"><div class="fv-bar-label"><span>'+escapeHTML(name)+'</span><b>'+money(value)+'<small>'+share+'% do total exibido</small></b></div><div class="fv-bar-track" aria-hidden="true"><span style="width:'+safeWidth(100*value/max).toFixed(1)+'%"></span></div></div>';
+    }).join('');
   }
   function accountLabel(x) { return x.account.replace(/\s+/g,' ').trim(); }
   function reclassify(x) { return state.overrides[x.key] || x.category; }
   function drawDailyFlow(bank) {
-    const grouped = new Map();
-    for(const tx of bank) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(tx.date)) continue;
+    const grouped=new Map();
+    for(const tx of bank){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(tx.date))continue;
       const g=grouped.get(tx.date)||{in:0,out:0};
       if(tx.direction==='credit')g.in+=tx.amount;
       else g.out+=tx.amount;
@@ -83,10 +85,14 @@
     const holder=$('daily-chart');
     if(!rows.length){holder.innerHTML=defaultText;return;}
     const max=Math.max(...rows.map(([,v])=>Math.max(v.in,v.out)),1);
-    holder.innerHTML='<div class="fv-daily-columns">'+rows.map(([date,v])=>{
-      const label=labelDate(date),hIn=Math.max(2,Math.round(100*v.in/max)),hOut=Math.max(2,Math.round(100*v.out/max));
-      return '<div class="fv-daily-item" role="img" aria-label="'+escapeHTML(label+': entradas '+money(v.in)+', saídas '+money(v.out))+'"><div class="fv-daily-bars"><span class="fv-daily-in" style="height:'+hIn+'%" title="'+escapeHTML('Entradas '+money(v.in))+'"></span><span class="fv-daily-out" style="height:'+hOut+'%" title="'+escapeHTML('Saídas '+money(v.out))+'"></span></div><span>'+escapeHTML(date.slice(-2))+'</span></div>';
-    }).join('')+'</div><div class="fv-daily-key"><span><i class="fv-key-in"></i> Entradas</span><span><i class="fv-key-out"></i> Saídas</span></div>';
+    const chart=rows.length<2?'<p class="fv-empty">Há apenas um dia de movimentações nesta fonte; uma série temporal requer pelo menos dois dias.</p>':
+      '<div class="fv-daily-columns">'+rows.map(([date,v])=>{
+        const label=labelDate(date),hIn=v.in>0?Math.max(2,Math.round(100*v.in/max)):0,hOut=v.out>0?Math.max(2,Math.round(100*v.out/max)):0;
+        return '<div class="fv-daily-item" role="img" aria-label="'+escapeHTML(label+': entradas '+money(v.in)+', saídas '+money(v.out))+'"><div class="fv-daily-bars"><span class="fv-daily-in" style="height:'+hIn+'%" title="'+escapeHTML('Entradas '+money(v.in))+'"></span><span class="fv-daily-out" style="height:'+hOut+'%" title="'+escapeHTML('Saídas '+money(v.out))+'"></span></div><span>'+escapeHTML(date.slice(-2))+'</span></div>';
+      }).join('')+'</div><div class="fv-daily-key"><span><i class="fv-key-in"></i> Entradas</span><span><i class="fv-key-out"></i> Saídas</span></div>';
+    const alt='<details class="fv-chart-table"><summary>Conferir tabela com valores por dia</summary><table><thead><tr><th scope="col">Dia</th><th scope="col">Entradas</th><th scope="col">Saídas</th><th scope="col">Líquido</th></tr></thead><tbody>'+
+      rows.map(([date,v])=>'<tr><td>'+labelDate(date)+'</td><td>'+money(v.in)+'</td><td>'+money(v.out)+'</td><td>'+money(v.in-v.out)+'</td></tr>').join('')+'</tbody></table></details>';
+    holder.innerHTML=chart+alt;
   }
   function drawBudget(spend) {
     const holder=$('budget-list');
