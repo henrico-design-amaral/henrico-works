@@ -194,7 +194,6 @@
     $('uber-value').textContent=hasBankFlow?money(uber):'—';
     $('ninety-nine-value').textContent=hasBankFlow?money(ninetynine):'—';
     $('vehicle-value').textContent=month.length?money(vehicle):'—';
-    renderCommitmentSummary();
     const liquidity=state.snapshot?.liquidity;
     if(liquidity?.status==='confirmed'&&typeof liquidity.availableBRL==='number'&&Number.isFinite(liquidity.availableBRL)){
       $('free-cash-value').textContent=money(liquidity.availableBRL);
