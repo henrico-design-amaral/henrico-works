@@ -9,7 +9,7 @@
   const safeWidth = (value) => Math.max(0, Math.min(100, Number(value) || 0));
   const defaultText = '<div class="fv-empty">Informação indisponível na fonte importada.</div>';
   const categories = ['Moradia','Moradia · Condomínio mensal','Moradia · Acordo de condomínio','Alimentação','Saúde','Combustível','Veículo / operação','Veículo extraordinário','Telefonia','Educação','Assinaturas','Mobilidade','Seguros','Dívidas','Tarifas financeiras','Compras','Lazer','Cuidados pessoais','Pagamento de cartão','Transferência interna','Apoio familiar','Receita de trabalho','Crédito / financiamento','Outras entradas','Outros'];
-  const state = { snapshot:null, transactions:[], obligations:[], housingHistory:[], page:40, month:'', fileName:'', overrides:{} };
+  const state = { snapshot:null, transactions:[], obligations:[], housingHistory:[], page:40, month:'', dueDays:7, fileName:'', overrides:{} };
   const today = () => { const f = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()); const d=Object.fromEntries(f.map(p=>[p.type,p.value])); return d.year+'-'+d.month+'-'+d.day; };
   const currentMonth = () => today().slice(0,7);
   const labelDate = (v) => { if (!v) return 'Data não informada'; const s=plain(v).slice(0,10);return /^\d{4}-\d\d-\d\d$/.test(s) ? s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4) : escapeHTML(s); };
@@ -323,6 +323,7 @@
   function listTransactions() {
     const term=normal($('search-tx').value),account=$('filter-account').value,cat=$('filter-category').value,nature=$('filter-nature').value;
     const rows=state.transactions.filter(x=>{
+      if(state.month&&x.date.slice(0,7)!==state.month)return false;
       if(account&&accountLabel(x)!==account)return false;
       if(cat&&reclassify(x)!==cat)return false;
       if(nature==='review'&&!['Outros','Compras','Transfers','Transfer - PIX'].includes(reclassify(x)))return false;
@@ -348,20 +349,65 @@
     $('load-more').hidden=rows.length<=state.page;
   }
   function render() {
-    renderOverview();renderObligations();renderHousing();renderAccounts();updateFilters();listTransactions();
     const months=[...new Set([...state.transactions.map(x=>x.date.slice(0,7)),...state.housingHistory.map(x=>plain(x.referenceMonth||x.month))].filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
-    const monthSel=$('month-select');const prev=state.month;
-    monthSel.innerHTML=months.map(m=>'<option value="'+m+'" '+(m===prev?'selected':'')+'>'+m.slice(5,7)+'/'+m.slice(0,4)+'</option>').join('');
-    $('period-label').textContent='Período de análise: '+(state.month?state.month.slice(5,7)+'/'+state.month.slice(0,4):'não selecionado');
+    const monthSel=$('month-select');
+    if(!months.includes(state.month))state.month=months[0]||'';
+    monthSel.disabled=!months.length;
+    monthSel.innerHTML=months.length?months.map(m=>'<option value="'+m+'" '+(m===state.month?'selected':'')+'>'+m.slice(5,7)+'/'+m.slice(0,4)+'</option>').join(''):'<option value="">Sem período importado</option>';
+    $('period-label').textContent='Competência: '+(state.month?state.month.slice(5,7)+'/'+state.month.slice(0,4):'sem período');
     const meta=state.snapshot?.generatedAt||state.snapshot?.updatedAt;
-    $('updated-label').textContent='Última sincronização da fonte: '+(meta?new Date(meta).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'não informada');
-    const partial=!!state.snapshot?.transactionsRecent&&!state.snapshot?.transactions;
-    $('coverage-label').textContent=!state.transactions.length?'Apenas obrigações carregadas; fluxo bancário indisponível':partial?'Cobertura PARCIAL: últimas '+state.transactions.length+' transações, não o extrato completo':'Cobertura: '+state.transactions.length+' lançamentos importados';
+    const timestamp=Date.parse(meta||'');
+    $('updated-label').textContent='Atualização da fonte: '+(Number.isFinite(timestamp)?new Date(timestamp).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'não informada');
+    const partial=!!state.snapshot?.transactionsRecent&&!Array.isArray(state.snapshot?.transactions);
+    const age=Number.isFinite(timestamp)?Date.now()-timestamp:null;
+    const stale=age!==null&&age>72*3600000;
+    const quality=partial?'partial':stale?'stale':state.transactions.length||state.snapshot?.accounts?.length?'imported':'partial';
+    const qualityLabel={partial:'Cobertura parcial',stale:'Fonte desatualizada',imported:'Arquivo local importado'}[quality];
+    $('data-quality').dataset.quality=quality;
+    $('data-quality').textContent=qualityLabel;
+    $('coverage-label').textContent=!state.transactions.length?'Cobertura: sem extrato bancário completo':partial?
+      'Cobertura PARCIAL: '+state.transactions.length+' registros recentes':'Cobertura: '+state.transactions.length+' lançamentos importados';
+    renderOverview();
+    renderObligations();
+    renderHousing();
+    renderAccounts();
+    renderDecisionArea();
+    updateFilters();
+    listTransactions();
     $('export-review').disabled=false;
-    $('connection-state').textContent='Snapshot local carregado · não é sincronização ao vivo';
-    document.querySelector('.fv-state-dot').classList.add('is-loaded');
-    setBanner('Dados carregados neste dispositivo',partial?'Snapshot limitado aos lançamentos recentes; totais calculados sobre a amostra, não sobre o mês completo.':'Confira datas, saldos e conciliação antes de tomar decisões.', 'loaded');
+    $('connection-state').textContent='Arquivo local · sem conexão bancária nesta página';
+    const dot=document.querySelector('.fv-state-dot');
+    dot.classList.toggle('is-loaded',quality==='imported');
+    setBanner(qualityLabel,partial?
+      'A fonte inclui apenas um subconjunto recente. Os fluxos não equivalem necessariamente ao mês inteiro.':
+      stale?'Os valores dependem de uma atualização bancária antes de qualquer decisão de liquidez.':
+      'Dados locais importados. Verifique origem, cobertura e conciliação; nenhum arquivo foi enviado ao servidor.',
+      quality==='imported'?'loaded':'');
   }
+  $('privacy-toggle').addEventListener('click',()=>{
+    const hidden=document.body.dataset.privacy!=='on';
+    document.body.dataset.privacy=hidden?'on':'off';
+    const button=$('privacy-toggle');
+    button.setAttribute('aria-pressed',String(hidden));
+    button.setAttribute('aria-label',hidden?'Mostrar valores visíveis na tela':'Ocultar valores visíveis na tela');
+    button.textContent=hidden?'Mostrar valores':'Ocultar valores';
+  });
+  $('nav-toggle').addEventListener('click',()=>{
+    const show=$('nav-toggle').getAttribute('aria-expanded')!=='true';
+    $('nav-toggle').setAttribute('aria-expanded',String(show));
+    $('dashboard-nav').dataset.open=String(show);
+  });
+  document.addEventListener('keydown',ev=>{
+    if(ev.key==='Escape'&&$('nav-toggle').getAttribute('aria-expanded')==='true'){
+      $('nav-toggle').setAttribute('aria-expanded','false');
+      $('dashboard-nav').dataset.open='false';
+      $('nav-toggle').focus();
+    }
+  });
+  document.querySelectorAll('.fv-due-range').forEach(button=>button.addEventListener('click',()=>{
+    state.dueDays=Number(button.dataset.days)===30?30:7;
+    renderDecisionArea();
+  }));
   $('import-data').addEventListener('click',()=> $('finance-file').click());
   $('finance-file').addEventListener('change',async function(ev){
     const file=ev.target.files?.[0];if(!file)return;
@@ -384,30 +430,35 @@
     ev.target.value='';
   });
   $('clear-data').addEventListener('click',()=>{
-    state.snapshot=null;state.transactions=[];state.obligations=[];state.housingHistory=[];state.overrides={};state.month='';state.fileName='';state.page=40;
-    ['balance-value','work-value','spending-value','net-value','uber-value','ninety-nine-value','vehicle-value'].forEach(id=>$(id).textContent='—');
+    state.snapshot=null;state.transactions=[];state.obligations=[];state.housingHistory=[];state.overrides={};state.month='';state.dueDays=7;state.fileName='';state.page=40;
+    ['balance-value','inflows-value','outflows-value','net-value','work-value','commitments-value','next-due-value','uber-value','ninety-nine-value','vehicle-value'].forEach(id=>$(id).textContent='—');
+    $('free-cash-value').textContent='Não disponível';$('next-due-meta').textContent='Sem calendário importado.';$('commitments-meta').textContent='Valores declarados na fonte.';
     ['income-breakdown','expense-breakdown','daily-chart','budget-list','obligation-list','account-list','card-debt-list','transaction-list'].forEach(id=>$(id).innerHTML=defaultText);
     $('connection-state').textContent='Modo privado · sem dados carregados';document.querySelector('.fv-state-dot').classList.remove('is-loaded');
     $('period-label').textContent='Período: não selecionado';$('updated-label').textContent='Última sincronização: não disponível';$('coverage-label').textContent='Cobertura: aguardando dados';
-    $('transaction-count').textContent='Sem lançamentos';$('export-review').disabled=true;$('month-select').innerHTML='';$('flow-details').innerHTML='';$('housing-comparison').innerHTML='';$('housing-breakdown').hidden=true;
+    $('transaction-count').textContent='Sem lançamentos';$('export-review').disabled=true;$('month-select').disabled=true;$('month-select').innerHTML='<option value="">Sem dados</option>';$('flow-details').innerHTML='';$('housing-comparison').innerHTML='';$('housing-breakdown').hidden=true;
+    $('attention-list').innerHTML='<p class="fv-empty">Importe dados privados para avaliar pendências reais.</p>';
+    $('attention-count').textContent='Aguardando fonte';$('due-timeline').innerHTML='<p class="fv-empty">Nenhum calendário de obrigações carregado.</p>';
+    document.querySelectorAll('.fv-due-range').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.days)===7)));
+    $('data-quality').dataset.quality='empty';$('data-quality').textContent='Sem dados';
     setBanner('Sessão limpa','Informações importadas foram descartadas da memória desta página.','');
   });
   ['search-tx','filter-account','filter-category','filter-nature'].forEach(id=>$(id).addEventListener(id==='search-tx'?'input':'change',()=>{state.page=40;listTransactions();}));
-  $('month-select').addEventListener('change',ev=>{state.month=ev.target.value;renderOverview();$('period-label').textContent='Período de análise: '+state.month.slice(5,7)+'/'+state.month.slice(0,4);});
+  $('month-select').addEventListener('change',ev=>{state.month=ev.target.value;renderOverview();renderDecisionArea();listTransactions();$('period-label').textContent='Competência: '+state.month.slice(5,7)+'/'+state.month.slice(0,4);});
   $('load-more').addEventListener('click',()=>{state.page+=40;listTransactions();});
   $('transaction-list').addEventListener('change',ev=>{
     const target=ev.target;if(!(target instanceof HTMLSelectElement)||!target.dataset.key)return;
     state.overrides[target.dataset.key]=target.value;
     const tx=state.transactions.find(x=>x.key===target.dataset.key);
     if(tx)tx.category=target.value;
-    renderOverview();updateFilters();listTransactions();
+    renderOverview();renderDecisionArea();updateFilters();listTransactions();
   });
   $('obligation-form').addEventListener('submit',ev=>{
     ev.preventDefault();const data=new FormData(ev.currentTarget);
     const name=plain(data.get('name')).trim(),amount=number(data.get('amount')),dueDate=plain(data.get('dueDate'));
     if(!name||!(amount>0)||!(/^\d{4}-\d\d-\d\d$/.test(dueDate)))return;
     state.obligations.push({name,amount,dueDate,category:plain(data.get('category')),kind:plain(data.get('kind')||'other'),status:'pending',paymentConfirmed:false,source:'manual-session'});
-    renderObligations();ev.currentTarget.reset();
+    renderObligations();renderOverview();renderDecisionArea();ev.currentTarget.reset();
   });
   $('export-review').addEventListener('click',()=>{
     const payload={schemaVersion:'2.0',exportedAt:new Date().toISOString(),sourceFileName:state.fileName,classificationOverrides:state.overrides,obligations:state.obligations,housingSchedule:state.housingHistory,notes:'Correções locais pendentes de ingestão, sem alteração direta no Banco MCP'};
@@ -416,6 +467,7 @@
     const a=document.createElement('a');a.href=url;a.download='financeiro-revisao-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
   });
   document.querySelectorAll('.fv-nav a').forEach(link=>link.addEventListener('click',()=>{
+    $('nav-toggle').setAttribute('aria-expanded','false');$('dashboard-nav').dataset.open='false';
     document.querySelectorAll('.fv-nav a').forEach(a=>a.removeAttribute('aria-current'));
     link.setAttribute('aria-current','location');
   }));
