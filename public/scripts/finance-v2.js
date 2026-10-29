@@ -127,8 +127,10 @@
     if(!state.snapshot){
       emptyValues.forEach(id=>$(id).textContent='—');
       $('free-cash-value').textContent='Não disponível';
-      $('next-due-meta').textContent='Sem calendário importado.';
-      $('commitments-meta').textContent='Valores declarados na fonte, sem quitação comprovada.';
+      if(!state.obligations.length){
+        $('next-due-meta').textContent='Sem calendário importado.';
+        $('commitments-meta').textContent='Nenhuma obrigação importada ou registrada.';
+      }
       $('free-cash-meta').textContent='Somente valores de liquidez explicitamente confirmados.';
       ['income-breakdown','expense-breakdown','daily-chart','budget-list'].forEach(id=>$(id).innerHTML=defaultText);
       $('flow-details').innerHTML='<div><span>Fluxo bancário</span><strong>Não disponível nesta fonte</strong></div>';
