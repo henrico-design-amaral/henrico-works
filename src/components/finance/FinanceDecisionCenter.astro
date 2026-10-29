@@ -1,0 +1,24 @@
+<section class="fv-decision-area" aria-label="Prioridades e próximos vencimentos">
+  <article class="fv-panel fv-alert-panel" aria-labelledby="alerts-title">
+    <div class="fv-panel-top">
+      <div><span class="fv-overline">01 / Prioridades</span><h2 id="alerts-title">Precisa de atenção</h2></div>
+      <span class="fv-chip" id="attention-count">Aguardando fonte</span>
+    </div>
+    <div id="attention-list" class="fv-alert-list" aria-live="polite">
+      <p class="fv-empty">Importe dados privados para avaliar pendências reais e qualidade da informação.</p>
+    </div>
+  </article>
+  <article class="fv-panel fv-due-panel" aria-labelledby="due-title">
+    <div class="fv-panel-top fv-due-top">
+      <div><span class="fv-overline">02 / Agenda</span><h2 id="due-title">Próximos vencimentos</h2></div>
+      <div class="fv-due-switch" role="group" aria-label="Horizonte de vencimentos">
+        <button type="button" class="fv-due-range" data-days="7" aria-pressed="true">7 dias</button>
+        <button type="button" class="fv-due-range" data-days="30" aria-pressed="false">30 dias</button>
+      </div>
+    </div>
+    <div id="due-timeline" class="fv-due-list" aria-live="polite">
+      <p class="fv-empty">Nenhum calendário de obrigações carregado.</p>
+    </div>
+    <p class="fv-annotation">Provisionado não significa pago. Uma quitação exige confirmação vinculada à obrigação.</p>
+  </article>
+</section>
