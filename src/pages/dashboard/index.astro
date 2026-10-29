@@ -1,5 +1,7 @@
 ---
 import '../../styles/finance-v2.css';
+import FinanceCommandKpis from '../../components/finance/FinanceCommandKpis.astro';
+import FinanceDecisionCenter from '../../components/finance/FinanceDecisionCenter.astro';
 const canonicalURL = new URL('/dashboard/', Astro.site);
 ---
 <!doctype html>
@@ -26,8 +28,8 @@ const canonicalURL = new URL('/dashboard/', Astro.site);
 </header>
 <div class="fv-app">
   <aside class="fv-side" aria-label="Navegação principal">
-    <p class="fv-nav-label">Central de controle</p>
-    <nav class="fv-nav">
+    <div class="fv-side-head"><p class="fv-nav-label">Central de controle</p><button id="nav-toggle" class="fv-nav-toggle" type="button" aria-expanded="false" aria-controls="dashboard-nav">Seções <span aria-hidden="true">☰</span></button></div>
+    <nav class="fv-nav" id="dashboard-nav" aria-label="Seções financeiras">
       <a href="#visao-geral" aria-current="location"><span>01</span> Visão geral</a>
       <a href="#fluxo"><span>02</span> Fluxo & categorias</a>
       <a href="#compromissos"><span>03</span> Contas & parcelas</a>
@@ -40,22 +42,21 @@ const canonicalURL = new URL('/dashboard/', Astro.site);
   </aside>
   <main id="main-content" class="fv-main">
     <section class="fv-heading" id="visao-geral" aria-labelledby="main-title">
-      <div><p class="fv-overline">Gestão financeira · visão consolidada</p><h1 id="main-title">Controle o caixa.<br/><em>Entenda as decisões.</em></h1><p class="fv-description">Visão de entradas, despesas, repasses, cartão, parcelas e obrigações. Valores registrados, previstos e ainda não conciliados permanecem separados.</p></div>
+      <div class="fv-heading-main"><p class="fv-overline">HenricoOPS / Centro financeiro pessoal</p><h1 id="main-title">Visão financeira</h1><p class="fv-description">Quanto existe, o que movimentou e quais compromissos exigem atenção. Provisão, pagamento e caixa disponível são medidas diferentes.</p></div>
       <div class="fv-load">
-        <button class="fv-btn fv-btn-primary" id="import-data" type="button">Importar dados privados <span aria-hidden="true">↗</span></button>
+        <div class="fv-load-actions">
+          <button id="privacy-toggle" class="fv-btn fv-privacy-btn" type="button" aria-pressed="false" aria-label="Ocultar valores visíveis na tela">Ocultar valores</button>
+          <button class="fv-btn fv-btn-primary" id="import-data" type="button">Importar arquivo <span aria-hidden="true">↗</span></button>
+          <button class="fv-btn" id="clear-data" type="button">Limpar sessão</button>
+        </div>
         <input id="finance-file" type="file" accept=".json,application/json" aria-describedby="file-hint"/>
-        <button class="fv-btn" id="clear-data" type="button">Limpar sessão</button>
-        <small id="file-hint">O arquivo permanece neste dispositivo e apenas na memória desta aba.</small>
+        <small id="file-hint">Dados importados localmente, apenas na memória desta aba. Ocultar valores é um recurso visual, não autenticação.</small>
       </div>
     </section>
-    <div class="fv-banner" id="data-banner" role="status" aria-live="polite"><strong>Fonte não carregada</strong><span>Por segurança, esta página estática não incorpora saldos, extratos, CPF ou credenciais. Importe um snapshot privado para ativar os painéis.</span></div>
-    <div class="fv-section-tools"><label class="fv-period-select">Competência <select id="month-select" aria-label="Selecionar competência mensal"><option value="">Sem dados</option></select></label><span id="period-label">Período: não selecionado</span><span id="updated-label">Última sincronização: não disponível</span><span id="coverage-label">Cobertura: aguardando dados</span></div>
-    <section class="fv-kpis" aria-label="Indicadores principais">
-      <article class="fv-kpi fv-kpi-lead"><span>Saldo bancário informado</span><strong id="balance-value">—</strong><small>Saldo de contas conectadas, não equivale a caixa livre.</small></article>
-      <article class="fv-kpi"><span>Entradas de trabalho</span><strong id="work-value">—</strong><small>Repasses reconhecidos, separados de apoio e PIX próprios.</small></article>
-      <article class="fv-kpi"><span>Saídas de consumo</span><strong id="spending-value">—</strong><small>Sem duplicar transferências e pagamentos de cartão.</small></article>
-      <article class="fv-kpi"><span>Fluxo bancário líquido</span><strong id="net-value">—</strong><small>Entradas menos saídas, com cobertura indicada abaixo.</small></article>
-    </section>
+    <div class="fv-banner" id="data-banner" data-status="empty" role="status" aria-live="polite"><strong>Sem dados importados</strong><span>Esta versão não contém dados pessoais no HTML e não faz sincronização bancária. Importe um arquivo privado para examinar indicadores locais.</span></div>
+    <div class="fv-section-tools"><label class="fv-period-select">Competência <select id="month-select" aria-label="Selecionar competência mensal" disabled><option value="">Sem dados</option></select></label><span id="period-label">Período: não selecionado</span><span id="updated-label">Atualização da fonte: não disponível</span><span id="coverage-label">Cobertura: aguardando dados</span><span id="data-quality" class="fv-quality" data-quality="empty">Sem dados</span></div>
+    <FinanceCommandKpis />
+    <FinanceDecisionCenter />
     <section class="fv-section" id="fluxo" aria-labelledby="fluxo-title">
       <div class="fv-section-heading"><div><span class="fv-overline">02 / Fluxo de caixa</span><h2 id="fluxo-title">Origem e destino</h2></div><p>Registros financeiros não são sinônimo de renda ou despesa. Veja a natureza de cada valor.</p></div>
       <div class="fv-grid-2">
