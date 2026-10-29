@@ -304,14 +304,21 @@
   }
   function renderAccounts() {
     const accounts=Array.isArray(state.snapshot?.accounts)?state.snapshot.accounts:[];
-    $('account-list').innerHTML=accounts.length?accounts.map(x=>
-      '<div class="fv-row"><div><strong>'+escapeHTML(x.institution||x.bank||x.name||'Conta')+'</strong><small>'+escapeHTML(x.name||'')+' · '+(x.type==='CREDIT'?'Cartão de crédito':'Conta bancária')+'</small></div><b>'+(x.type==='BANK'?money(x.balance):'Cartão')+'</b></div>'
-    ).join(''):defaultText;
+    const declaredMoney=(v)=>v!==null&&v!==undefined&&plain(v).trim()!==''&&Number.isFinite(Number(v))?money(v):null;
+    $('account-list').innerHTML=accounts.length?accounts.map(x=>{
+      const bank=plain(x.type).toUpperCase()==='BANK';
+      const amount=bank?declaredMoney(x.balance):null;
+      return '<div class="fv-row"><div><strong>'+escapeHTML(x.institution||x.bank||x.name||'Instituição não informada')+'</strong><small>'+escapeHTML(x.name||'')+' · '+(bank?'Conta bancária':'Cartão de crédito')+'</small></div><b>'+(bank?(amount||'Saldo não informado'):'Fatura na seção ao lado')+'</b></div>';
+    }).join(''):defaultText;
     const bills=Array.isArray(state.snapshot?.bills)?state.snapshot.bills:[];
     const loans=Array.isArray(state.snapshot?.loans)?state.snapshot.loans:[];
-    const bs=bills.map(x=>'<div class="fv-row"><div><strong>'+escapeHTML(x.bank||x.name||'Fatura')+'</strong><small>Vencimento '+labelDate(x.dueDate)+' · '+escapeHTML(x.status||x.payment_status||'A verificar')+'</small></div><b>'+money(x.totalAmount??x.amount)+'</b></div>');
-    const ls=loans.map(x=>'<div class="fv-row"><div><strong>'+escapeHTML(x.name||x.productName||'Empréstimo')+'</strong><small>'+escapeHTML(x.status||'Contrato')+' · Saldo contratual informado</small></div><b>'+money(x.outstandingBalance??x.contractOutstandingBalance)+'</b></div>');
-    $('card-debt-list').innerHTML=bs.concat(ls).join('')||'<div class="fv-empty">O total oficial da fatura e o calendário contratual não constam deste arquivo. Lançamentos pendentes do cartão não são uma fatura fechada.</div>';
+    const bs=bills.map(x=>
+      '<div class="fv-row"><div><strong>'+escapeHTML(x.bank||x.name||'Fatura')+'</strong><small>Vencimento '+labelDate(x.dueDate)+' · '+escapeHTML(x.status||x.payment_status||'A verificar')+'</small></div><b>'+escapeHTML(declaredMoney(x.totalAmount??x.amount)||'Valor oficial não informado')+'</b></div>'
+    );
+    const ls=loans.map(x=>
+      '<div class="fv-row"><div><strong>'+escapeHTML(x.name||x.productName||'Empréstimo')+'</strong><small>'+escapeHTML(x.status||'Contrato')+' · Saldo contratual informado na fonte, se disponível</small></div><b>'+escapeHTML(declaredMoney(x.outstandingBalance??x.contractOutstandingBalance)||'Saldo não informado')+'</b></div>'
+    );
+    $('card-debt-list').innerHTML=bs.concat(ls).join('')||'<div class="fv-empty">O valor oficial da fatura e o calendário contratual não constam deste arquivo. Compras futuras não são uma fatura fechada.</div>';
   }
   function updateFilters() {
     const acc=new Set(state.transactions.map(accountLabel).filter(Boolean));
