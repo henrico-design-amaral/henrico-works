@@ -111,49 +111,137 @@
     }).join('');
   }
   function renderOverview() {
-    if(!state.transactions.length && !(Array.isArray(state.snapshot?.accounts) && state.snapshot.accounts.length)) {
-      ['balance-value','work-value','spending-value','net-value','uber-value','ninety-nine-value','vehicle-value'].forEach(id=>$(id).textContent='—');
+    const emptyValues=['balance-value','inflows-value','outflows-value','net-value','work-value','commitments-value','next-due-value','uber-value','ninety-nine-value','vehicle-value'];
+    if(!state.snapshot){
+      emptyValues.forEach(id=>$(id).textContent='—');
+      $('free-cash-value').textContent='Não disponível';
+      $('next-due-meta').textContent='Sem calendário importado.';
+      $('commitments-meta').textContent='Valores declarados na fonte, sem quitação comprovada.';
+      $('free-cash-meta').textContent='Somente valores de liquidez explicitamente confirmados.';
       ['income-breakdown','expense-breakdown','daily-chart','budget-list'].forEach(id=>$(id).innerHTML=defaultText);
       $('flow-details').innerHTML='<div><span>Fluxo bancário</span><strong>Não disponível nesta fonte</strong></div>';
       return;
     }
-    const month = filteredMonth();
-    const bank = month.filter(x => x.accountType === 'BANK');
-    const inflows = sum(bank,x=>x.direction==='credit');
-    const outflows = sum(bank,x=>x.direction==='debit');
-    const cashNet = inflows - outflows;
-    const earned = sum(bank,x=>x.direction==='credit' && isWork(x) && !isOwn(x));
-    const family = sum(bank,x=>x.direction==='credit' && isFamily(x) && !isOwn(x));
-    const internal = sum(bank,x=>isOwn(x));
-    const cardPay = sum(bank,x=>x.direction==='debit' && cardPayment(x));
-    const spend = month.filter(x=>!isOwn(x)&&!isAsset(x)&&
-      ((x.accountType==='BANK' && x.direction==='debit'&&!cardPayment(x)) ||
+    const month=filteredMonth();
+    const bank=month.filter(x=>x.accountType==='BANK');
+    const hasBankFlow=bank.length>0;
+    const inflows=sum(bank,x=>x.direction==='credit');
+    const outflows=sum(bank,x=>x.direction==='debit');
+    const cashNet=inflows-outflows;
+    const earned=sum(bank,x=>x.direction==='credit'&&isWork(x)&&!isOwn(x));
+    const family=sum(bank,x=>x.direction==='credit'&&isFamily(x)&&!isOwn(x));
+    const internal=sum(bank,x=>isOwn(x));
+    const cardPay=sum(bank,x=>x.direction==='debit'&&cardPayment(x));
+    const spend=month.filter(x=>!isOwn(x)&&!isAsset(x)&&!cardPayment(x)&&
+      ((x.accountType==='BANK'&&x.direction==='debit')||
        (x.accountType==='CREDIT'&&x.direction==='credit')));
-    const totalSpent = spend.reduce((n,x)=>n+x.amount,0);
-    const summary = state.snapshot?.summary || {};
-    const accounts = Array.isArray(state.snapshot?.accounts) ? state.snapshot.accounts : [];
-    const accountBalance = accounts.filter(a=>a.type==='BANK').reduce((n,a)=>n+number(a.balance),0);
-    const safeBalance = accounts.length ? accountBalance : (typeof summary.bankBalanceTotal==='number' ? summary.bankBalanceTotal : null);
-    $('balance-value').textContent = safeBalance === null ? '—' : money(safeBalance);
-    $('work-value').textContent = money(earned);
-    $('spending-value').textContent = money(totalSpent);
-    $('net-value').textContent = money(cashNet);
-    const categoriesOut = new Map();
-    for(const x of spend) { const k=reclassify(x); categoriesOut.set(k,(categoriesOut.get(k)||0)+x.amount); }
+    const totalSpent=spend.reduce((n,x)=>n+x.amount,0);
+    const summary=state.snapshot?.summary||{};
+    const accounts=Array.isArray(state.snapshot?.accounts)?state.snapshot.accounts:[];
+    const bankAccounts=accounts.filter(a=>plain(a.type).toUpperCase()==='BANK');
+    const withBalance=bankAccounts.filter(a=>a.balance!==null&&a.balance!==undefined&&Number.isFinite(Number(a.balance)));
+    const bankBalance=withBalance.reduce((n,a)=>n+number(a.balance),0);
+    const safeBalance=withBalance.length?(withBalance.length===bankAccounts.length?bankBalance:null):
+      (typeof summary.bankBalanceTotal==='number'&&Number.isFinite(summary.bankBalanceTotal)?summary.bankBalanceTotal:null);
+    $('balance-value').textContent=safeBalance===null?'—':money(safeBalance);
+    $('balance-meta').textContent=bankAccounts.length&&withBalance.length<bankAccounts.length?
+      'Fonte incompleta: alguns saldos bancários não foram informados.':'Saldo declarado na fonte importada; não é caixa operacional livre.';
+    $('inflows-value').textContent=hasBankFlow?money(inflows):'—';
+    $('outflows-value').textContent=hasBankFlow?money(outflows):'—';
+    $('net-value').textContent=hasBankFlow?money(cashNet):'—';
+    $('work-value').textContent=hasBankFlow?money(earned):'—';
+    $('inflows-meta').textContent='Total bruto do extrato, incluindo transferências próprias e apoio; não é renda.';
+    $('outflows-meta').textContent='Total bruto do extrato, incluindo pagamento de fatura e PIX próprios.';
+    $('net-meta').textContent='Variação bancária no recorte importado, não lucro pessoal.';
+    const categoriesOut=new Map();
+    for(const x of spend){const k=reclassify(x);categoriesOut.set(k,(categoriesOut.get(k)||0)+x.amount);}
     drawBars('expense-breakdown',[...categoriesOut]);
     drawDailyFlow(bank);
-    drawBudget(spend);
-    const financing = sum(bank,x=>x.direction==='credit'&&isBorrowing(x));
-    const otherCredits = sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&!isWork(x)&&!isFamily(x)&&!isAsset(x)&&!isBorrowing(x));
-    drawBars('income-breakdown', [['Trabalho / repasses',earned],['Apoio familiar identificado',family],['Outras origens externas (revisar)',otherCredits],['Crédito tomado (não é renda)',financing],['Transferências próprias (não é renda)',sum(bank,x=>x.direction==='credit'&&isOwn(x))]]);
-    const review = spend.filter(x=>['Outros','Compras','Transfers','Transfer - PIX'].includes(reclassify(x))).length;
-    $('flow-details').innerHTML='<div><span>Movimentações próprias no recorte</span><strong>'+money(internal)+'</strong></div><div><span>Pagamentos de fatura no banco</span><strong>'+money(cardPay)+'</strong></div><div><span>Compras e saídas para revisar</span><strong>'+review+'</strong></div>';
-    const uber = sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&(x.workSource==='Uber'||/UBER DO BRASIL|UBER TECNOLOGIA/.test(normal(x.description))));
-    const ninetynine = sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&(x.workSource==='99'||/99 TECNOLOGIA|99PAY/.test(normal(x.description))));
-    const vehicle = [...categoriesOut].filter(([name])=>['Combustível','Veículo / operação','Veículo extraordinário','Mobilidade','Seguros'].includes(name)).reduce((n,[,value])=>n+value,0);
-    $('uber-value').textContent=money(uber);
-    $('ninety-nine-value').textContent=money(ninetynine);
-    $('vehicle-value').textContent=money(vehicle);
+    if(month.length)drawBudget(spend);
+    else $('budget-list').innerHTML='<div class="fv-empty">Sem lançamentos deste mês para confrontar com o orçamento. Não é possível declarar gasto zero.</div>';
+    if(hasBankFlow){
+      const financing=sum(bank,x=>x.direction==='credit'&&isBorrowing(x));
+      const otherCredits=sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&!isWork(x)&&!isFamily(x)&&!isAsset(x)&&!isBorrowing(x));
+      drawBars('income-breakdown',[
+        ['Trabalho / repasses',earned],
+        ['Apoio familiar identificado',family],
+        ['Outras origens externas (revisar)',otherCredits],
+        ['Crédito tomado (não é renda)',financing],
+        ['Transferências próprias (não é renda)',sum(bank,x=>x.direction==='credit'&&isOwn(x))]
+      ]);
+    }else $('income-breakdown').innerHTML=defaultText;
+    const review=spend.filter(x=>['Outros','Compras','Transfers','Transfer - PIX'].includes(reclassify(x))).length;
+    $('flow-details').innerHTML=hasBankFlow?
+      '<div><span>Transferências próprias identificadas</span><strong>'+money(internal)+'</strong></div>'+
+      '<div><span>Pagamentos de fatura no banco</span><strong>'+money(cardPay)+'</strong></div>'+
+      '<div><span>Lançamentos de consumo a revisar</span><strong>'+review+'</strong></div>':
+      '<div><span>Movimentação bancária</span><strong>Não disponível no mês selecionado</strong></div>';
+    const uber=sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&(x.workSource==='Uber'||/UBER DO BRASIL|UBER TECNOLOGIA/.test(normal(x.description))));
+    const ninetynine=sum(bank,x=>x.direction==='credit'&&!isOwn(x)&&(x.workSource==='99'||/99 TECNOLOGIA|99PAY/.test(normal(x.description))));
+    const vehicle=[...categoriesOut].filter(([name])=>['Combustível','Veículo / operação','Veículo extraordinário','Mobilidade','Seguros'].includes(name)).reduce((n,[,value])=>n+value,0);
+    $('uber-value').textContent=hasBankFlow?money(uber):'—';
+    $('ninety-nine-value').textContent=hasBankFlow?money(ninetynine):'—';
+    $('vehicle-value').textContent=month.length?money(vehicle):'—';
+    const unsettled=state.obligations.filter(x=>x.paymentConfirmed!==true);
+    const withAmount=unsettled.filter(x=>x.amount!==null&&x.amount!==undefined&&Number.isFinite(Number(x.amount)));
+    $('commitments-value').textContent=withAmount.length?money(withAmount.reduce((n,x)=>n+number(x.amount),0)):'—';
+    $('commitments-meta').textContent=unsettled.length?(withAmount.length<unsettled.length?
+      'Somente valores informados; há compromissos sem montante.':'Obrigações registradas, sem quitação comprovada; não é despesa realizada.'):'Nenhuma obrigação futura carregada nesta fonte.';
+    const upcoming=unsettled.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(plain(x.dueDate))&&plain(x.dueDate)>=today()).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+    const next=upcoming[0];
+    $('next-due-value').textContent=next?labelDate(next.dueDate):'—';
+    $('next-due-meta').textContent=next?plain(next.name||next.description||'Compromisso')+' · '+(next.amount===undefined||next.amount===null?'valor não informado':money(next.amount)):'Sem vencimento futuro informado neste calendário.';
+    const liquidity=state.snapshot?.liquidity;
+    if(liquidity?.status==='confirmed'&&typeof liquidity.availableBRL==='number'&&Number.isFinite(liquidity.availableBRL)){
+      $('free-cash-value').textContent=money(liquidity.availableBRL);
+      $('free-cash-meta').textContent='Liquidez declarada como confirmada no arquivo importado; verifique a fonte.';
+    }else{
+      $('free-cash-value').textContent='Não disponível';
+      $('free-cash-meta').textContent='Saldo bancário menos provisões não constitui automaticamente caixa livre.';
+    }
+  }
+  function daysFromToday(iso){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(plain(iso)))return null;
+    const current=today();
+    return Math.round((Date.parse(iso+'T12:00:00Z')-Date.parse(current+'T12:00:00Z'))/86400000);
+  }
+  function renderDecisionArea(){
+    const alerts=[];
+    const imported=!!state.snapshot;
+    const partial=!!state.snapshot?.transactionsRecent&&!Array.isArray(state.snapshot?.transactions);
+    const month=filteredMonth();
+    const review=month.filter(x=>['Outros','Compras','Transfers','Transfer - PIX'].includes(reclassify(x))).length;
+    const unconfirmed=state.obligations.filter(x=>x.paymentConfirmed!==true);
+    const expired=unconfirmed.filter(x=>{const d=daysFromToday(x.dueDate);return d!==null&&d<0;});
+    const near=unconfirmed.filter(x=>{const d=daysFromToday(x.dueDate);return d!==null&&d>=0&&d<=7;});
+    if(partial)alerts.push({level:'critical',title:'Extrato incompleto',note:'A fonte contém apenas transações recentes. Entradas e saídas não representam necessariamente o mês inteiro.'});
+    if(expired.length)alerts.push({level:'critical',title:'Vencimento anterior sem conciliação',note:expired.length+' compromisso(s) com data passada e sem pagamento individualmente confirmado. Isso não prova inadimplência.'});
+    if(near.length)alerts.push({level:'warning',title:'Compromissos até 7 dias',note:near.length+' vencimento(s) próximos sem quitação comprovada. Confira boleto, saldo reservado e comprovante.'});
+    if(review)alerts.push({level:'warning',title:'Classificações pendentes',note:review+' lançamento(s) com categoria genérica no período selecionado. Revise antes de interpretar o orçamento.'});
+    const timestamp=Date.parse(state.snapshot?.generatedAt||state.snapshot?.updatedAt||'');
+    if(imported&&Number.isFinite(timestamp)&&Date.now()-timestamp>72*3600000){
+      alerts.push({level:'warning',title:'Arquivo desatualizado',note:'A origem tem mais de 72 horas. Não utilizar esse saldo como disponibilidade atual sem verificar o banco.'});
+    }
+    if(imported&&!state.transactions.length&&!state.obligations.length)
+      alerts.push({level:'warning',title:'Cobertura financeira limitada',note:'Não há transações nem obrigações importadas. O saldo isolado não permite avaliar fluxo, dívidas ou gastos.'});
+    const chosen=alerts.slice(0,3);
+    const root=$('attention-list');
+    $('attention-count').textContent=!imported?'Aguardando fonte':chosen.length?chosen.length+' sinais para revisar':'Nenhum alerta detectado';
+    root.innerHTML=!imported?'<p class="fv-empty">Importe dados privados para avaliar pendências reais e qualidade da informação.</p>':
+      chosen.length?chosen.map(x=>
+        '<div class="fv-alert-item" data-level="'+x.level+'"><i class="fv-alert-marker" aria-hidden="true"></i><div><strong>'+escapeHTML(x.title)+'</strong><p>'+escapeHTML(x.note)+'</p></div></div>'
+      ).join(''):'<p class="fv-empty">Nenhum alerta automático nesta fonte. Isso não garante ausência de obrigações externas.</p>';
+    const due=state.obligations.filter(x=>{const d=daysFromToday(x.dueDate);return d!==null&&d>=0&&d<=state.dueDays;})
+      .sort((a,b)=>plain(a.dueDate).localeCompare(plain(b.dueDate)));
+    $('due-timeline').innerHTML=!imported?'<p class="fv-empty">Nenhum calendário carregado.</p>':
+      !state.obligations.length?'<p class="fv-empty">Nenhum compromisso cadastrado na fonte importada.</p>':
+      !due.length?'<p class="fv-empty">Nenhum vencimento identificado nos próximos '+state.dueDays+' dias nesta fonte.</p>':
+      due.slice(0,7).map(x=>{
+        const amt=x.amount===undefined||x.amount===null?'Valor não informado':money(x.amount);
+        const status=x.paymentConfirmed===true?'Quitação confirmada':x.status==='paid'?'Marcado como pago, sem comprovação':'Previsto / não conciliado';
+        return '<div class="fv-due-item"><time class="fv-due-date" datetime="'+escapeHTML(x.dueDate)+'">'+escapeHTML(x.dueDate.slice(8,10)+'/'+x.dueDate.slice(5,7))+'</time><div><strong>'+escapeHTML(x.name||x.description||'Compromisso')+'</strong><small>'+escapeHTML(status)+'</small></div><b class="fv-due-amount">'+escapeHTML(amt)+'</b></div>';
+      }).join('');
+    document.querySelectorAll('.fv-due-range').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.days)===state.dueDays)));
   }
   function renderHousing() {
     const panel=$('housing-breakdown');
