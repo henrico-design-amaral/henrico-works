@@ -105,3 +105,44 @@ A v2 também aceita \`transactionsRecent\` do antigo snapshot do Banco, sinaliza
 6. Após gates e merge, confirmar deploy e verificar online a rota. Merge de PR **não é** prova de publicação por si só.
 
 Não alterar as outras rotas, repositórios ou contas externas como consequência automática desta implementação.
+
+## Auditoria do briefing FINANCE_DASHBOARD_V2 — 29/10/2026
+
+**Escopo:** henrico-design-amaral/henrico-works, PR #45, branch feat/finance-dashboard-v2-secure-20261028, rota /dashboard/. O briefing não autoriza deployment, merge, alteração de saldos, reclassificações bancárias ou novas credenciais.
+
+### Fase 0 — inventário e risco P0
+
+- A rota legada em main ainda importa financeSnapshot e bankSnapshot.generated.json durante a compilação Astro estática. **Bloqueio P0 para publicação de informação sensível.** noindex e referrer não são controle de acesso.
+- A V2 mantém cifras privadas fora do HTML e importa JSON somente por interação local. Essa arquitetura não é um aplicativo autenticado, nem efetua sincronização bancária.
+- A rota V2 usa src/styles/finance-v2.css e public/scripts/finance-v2.js, e não carrega os antigos arquivos finance-dashboard.css, finance-control.css e finance-dashboard-kpi-fix.css. Componentes Astro históricos permanecem preservados.
+- O PowerShell enviado é um inicializador de briefing/branch/CLI, não é a UI e não foi executado. A implementação foi realizada diretamente no GitHub.
+- Nenhum dado bancário real, credencial, snapshot privado ou saldo pessoal foi incorporado a fixtures de desenvolvimento.
+
+### Fases 1–2 — implementação controlada
+
+| Necessidade | Implementação na branch |
+|---|---|
+| Situação financeira | Cabeçalho compacto Visão financeira, quatro KPIs bancários, faixa complementar de trabalho, compromissos, próximo vencimento e caixa livre confirmado |
+| Classificação contábil | Movimento bancário bruto separado de trabalho; transferências próprias não viram renda; pagamento de cartão não duplica consumo |
+| Qualidade da fonte | Estado local, parcial/desatualizado, atualização da origem, ausência explícita de dados; nunca transformar valor desconhecido em zero |
+| Próximos passos | Até três alertas derivados da fonte; agenda filtrável para 7/30 dias, sem presumir quitação ou inadimplência |
+| Gráficos | Barras por categoria com participação calculada; evolução diária e tabela de dados acessível; série gráfica requer dois ou mais dias |
+| Interação | Importação e limpeza local, filtro mensal funcional, categorias revisáveis, menu mobile colapsável e ocultação apenas visual de valores |
+| Arquitetura | Componentes Astro FinanceCommandKpis e FinanceDecisionCenter; estilos dedicados; JS de cálculo separado da marca |
+| Escopo | Percentuais de caixinhas e outros fatos operacionais do MotoristaOPS não foram inseridos no financeiro pessoal |
+
+### Fase 3 — validação
+
+- npm run test inclui os testes de regras existentes e regressões com DOM e transações **inteiramente sintéticos**: fluxos brutos versus trabalho, cartão, períodos, dados parciais, privacidade visual, saldos ausentes, compromissos manuais e vencimentos.
+- GitHub Actions Validate Astro e QA Build Artifact executam npm run test, npm run check e npm run build. A conclusão válida precisa ser a do commit HEAD da branch, não de commit intermediário.
+- **QA visual pendente:** não há captura de tela renderizada desta branch. Testes efetivos em 360/390/768/1024/1440 px, contraste, foco/teclado integral e screenshots sintéticos precisam ser realizados antes do merge. Não declarar inspeção visual apenas por leitura de CSS.
+- **Backend autenticado pendente:** ingestão privada, autorização por proprietário, sessão validada e isolamento da API continuam bloqueadores de uma versão com dados vivos.
+- Não houve publicação, merge, edição do Banco MCP nem movimentação financeira neste trabalho.
+
+### Fase 4 — gate de publicação
+
+1. Confirmar ausência de PII e dados privados no artefato dist/dashboard/index.html e nos scripts distribuídos.
+2. Conferir manualmente a primeira dobra, responsividade 360–1440 px, contraste, teclado, estados vazios e partial source com fixture sintética.
+3. Validar que Caixa livre confirmado só é exibido mediante entrada explícita de liquidez confirmada na fonte local; nunca inventar caixa a partir do saldo bancário ou de caixinhas.
+4. Não confundir máscara visual de privacidade com autenticação. A sincronização contínua só pode ser proposta após segurança server-side comprovada.
+5. Não realizar merge ou deploy antes de concluir QA visual, a resolução do risco P0 e aprovação do operador.
