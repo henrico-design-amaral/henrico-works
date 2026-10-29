@@ -231,7 +231,7 @@
       alerts.push({level:'warning',title:'Cobertura financeira limitada',note:'Não há transações nem obrigações importadas. O saldo isolado não permite avaliar fluxo, dívidas ou gastos.'});
     const chosen=alerts.slice(0,3);
     const root=$('attention-list');
-    $('attention-count').textContent=!imported?'Aguardando fonte':chosen.length?chosen.length+' sinais para revisar':'Nenhum alerta detectado';
+    $('attention-count').textContent=!imported?'Aguardando fonte':chosen.length?(chosen.length===1?'1 sinal para revisar':chosen.length+' sinais para revisar'):'Nenhum alerta detectado';
     root.innerHTML=!imported?'<p class="fv-empty">Importe dados privados para avaliar pendências reais e qualidade da informação.</p>':
       chosen.length?chosen.map(x=>
         '<div class="fv-alert-item" data-level="'+x.level+'"><i class="fv-alert-marker" aria-hidden="true"></i><div><strong>'+escapeHTML(x.title)+'</strong><p>'+escapeHTML(x.note)+'</p></div></div>'
