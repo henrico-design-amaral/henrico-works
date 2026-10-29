@@ -19,19 +19,19 @@
   const isOwn = (x) => !isBorrowing(x) && (x.internalTransfer || x.category === 'Transferência interna' || x.category === 'Same person transfer');
   const isAsset = (x) => x.assetTransfer === true || x.category === 'Reserva';
   const isWork = (x) => x.workIncome || (x.accountType === 'BANK' && x.direction === 'credit' && /UBER DO BRASIL|99 TECNOLOGIA|99APP|99 PAY|MOTORISTAOPS/.test(normal(x.description+' '+x.merchant)));
-  const isFamily = (x) => x.familySupport === true || (x.accountType === 'BANK' && x.direction === 'credit' && /MARIA DO CARMO/.test(normal(x.description+' '+x.merchant)));
+  const isFamily = (x) => x.accountType === 'BANK' && x.direction === 'credit' && (x.familySupport === true || x.category === 'Apoio familiar');
   function updateCategory(x) {
     if (state.overrides[x.key]) return state.overrides[x.key];
     const s = normal(x.description+' '+x.merchant);
     if (isBorrowing(x)) return 'Crédito / financiamento';
     if (['Moradia · Condomínio mensal','Moradia · Acordo de condomínio'].includes(x.category)) return x.category;
     const subcategory=normal(x.subcategory);
-    if(subcategory.includes('CONDOMINIO VALE DOS PINHEIROS')&&subcategory.includes('MENSALIDADE NORMAL'))return 'Moradia · Condomínio mensal';
-    if(subcategory.includes('CONDOMINIO VALE DOS PINHEIROS')&&subcategory.includes('ACORDO'))return 'Moradia · Acordo de condomínio';
+    if(subcategory.includes('CONDOMINIO')&&subcategory.includes('MENSALIDADE NORMAL'))return 'Moradia · Condomínio mensal';
+    if(subcategory.includes('CONDOMINIO')&&subcategory.includes('ACORDO'))return 'Moradia · Acordo de condomínio';
     if (/DROGASIL|DROGARIA|FARMACIA|DROGA RAIA|WELLHUB|GYMPASS|DR\. CONSULTA|FM SERVICOS DE SAUDE/.test(s)) return 'Saúde';
     if (/ATACADAO|CESTTO|SACOLAO|SUPERMERC|PADARIA|MERCADO|MERC PQ|NE VILLE|OXXO|99FOOD|IFOOD|RESTAUR|LANCHONETE|ACAI 46|PASTEIS|SORVET|DOCES|CHURROS/.test(s)) return 'Alimentação';
     if (/AMAZON\.COM\.BR DIGITAL|AMAZON PRIME|AMAZONPRIMEBR|SPOTIFY|YOUTUBE PREMIUM|UBER \*ONE MEMBERSHIP|METRICOOL|OPENAI|CHATGPT|ELEVENLABS|BANCO MCP|GITHUB|MAGNIFIC/.test(s)) return 'Assinaturas';
-    if (/CONDOM CONJ RES VALE|CONDOMINIO|COMGAS|ENEL|SABESP/.test(s)) return 'Moradia';
+    if (/CONDOM|COMGAS|ENEL|SABESP/.test(s)) return 'Moradia';
     if (/AUTO POSTO|ABASTEC|ESTRELA DE DAVI|IPIRANGA|SHELL|GAS STATION|COMBUST/.test(s)) return 'Combustível';
     if (/LAVA RAPIDO|CENTRO AUTOMOTIVO|REPARACAO MECANICA/.test(s)) return 'Veículo / operação';
     if (/SEM PARAR|ESTACIONAM|SENAPARK|GARAGE STOP|ZUL 2|PEDAGIO/.test(s)) return 'Mobilidade';
@@ -261,7 +261,7 @@
       kind:plain(x.paymentType||''),
       agreementInOctober:plain(x.agreementInOctober||'')
     })):
-      state.transactions.filter(x=>x.accountType==='BANK'&&x.direction==='debit'&&/CONDOM.*(VALE.*PINHEIROS|CONJ RES)/.test(normal(x.description+' '+x.merchant)))
+      state.transactions.filter(x=>x.accountType==='BANK'&&x.direction==='debit'&&(normal(x.subcategory).includes('CONDOMINIO')||normal(x.description+' '+x.merchant).includes('CONDOM')))
         .map(x=>({date:x.date,amount:x.amount,kind:plain(x.original?.paymentType||x.original?.subcategory||''),agreementInOctober:''}));
     function kindLabel(x) {
       const kind=normal(x.kind);
