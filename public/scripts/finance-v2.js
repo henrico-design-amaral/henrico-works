@@ -110,8 +110,20 @@
       return '<div class="fv-budget-item"><div class="fv-bar-label"><span>'+escapeHTML(item.name||category)+'</span><b>'+money(used)+' <small>/ '+money(limit)+'</small></b></div><div class="fv-bar-track" aria-hidden="true"><span class="'+(over?'fv-budget-over':'')+'" style="width:'+safeWidth(percent)+'%"></span></div><small>'+(limit===0?'Sem teto definido':(over?'Acima do previsto':'Dentro do limite da categoria'))+'</small></div>';
     }).join('');
   }
+  function renderCommitmentSummary(){
+    const unsettled=state.obligations.filter(x=>x.paymentConfirmed!==true);
+    const withAmount=unsettled.filter(x=>x.amount!==null&&x.amount!==undefined&&Number.isFinite(Number(x.amount)));
+    $('commitments-value').textContent=withAmount.length?money(withAmount.reduce((n,x)=>n+number(x.amount),0)):'—';
+    $('commitments-meta').textContent=unsettled.length?(withAmount.length<unsettled.length?
+      'Somente valores informados; há compromissos sem montante.':'Obrigações registradas, sem quitação comprovada; não é despesa realizada.'):'Nenhuma obrigação futura carregada nesta fonte.';
+    const upcoming=unsettled.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(plain(x.dueDate))&&plain(x.dueDate)>=today()).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+    const next=upcoming[0];
+    $('next-due-value').textContent=next?labelDate(next.dueDate):'—';
+    $('next-due-meta').textContent=next?plain(next.name||next.description||'Compromisso')+' · '+(next.amount===undefined||next.amount===null?'valor não informado':money(next.amount)):'Sem vencimento futuro informado neste calendário.';
+  }
   function renderOverview() {
-    const emptyValues=['balance-value','inflows-value','outflows-value','net-value','work-value','commitments-value','next-due-value','uber-value','ninety-nine-value','vehicle-value'];
+    const emptyValues=['balance-value','inflows-value','outflows-value','net-value','work-value','uber-value','ninety-nine-value','vehicle-value'];
+    renderCommitmentSummary();
     if(!state.snapshot){
       emptyValues.forEach(id=>$(id).textContent='—');
       $('free-cash-value').textContent='Não disponível';
@@ -182,15 +194,7 @@
     $('uber-value').textContent=hasBankFlow?money(uber):'—';
     $('ninety-nine-value').textContent=hasBankFlow?money(ninetynine):'—';
     $('vehicle-value').textContent=month.length?money(vehicle):'—';
-    const unsettled=state.obligations.filter(x=>x.paymentConfirmed!==true);
-    const withAmount=unsettled.filter(x=>x.amount!==null&&x.amount!==undefined&&Number.isFinite(Number(x.amount)));
-    $('commitments-value').textContent=withAmount.length?money(withAmount.reduce((n,x)=>n+number(x.amount),0)):'—';
-    $('commitments-meta').textContent=unsettled.length?(withAmount.length<unsettled.length?
-      'Somente valores informados; há compromissos sem montante.':'Obrigações registradas, sem quitação comprovada; não é despesa realizada.'):'Nenhuma obrigação futura carregada nesta fonte.';
-    const upcoming=unsettled.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(plain(x.dueDate))&&plain(x.dueDate)>=today()).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
-    const next=upcoming[0];
-    $('next-due-value').textContent=next?labelDate(next.dueDate):'—';
-    $('next-due-meta').textContent=next?plain(next.name||next.description||'Compromisso')+' · '+(next.amount===undefined||next.amount===null?'valor não informado':money(next.amount)):'Sem vencimento futuro informado neste calendário.';
+    renderCommitmentSummary();
     const liquidity=state.snapshot?.liquidity;
     if(liquidity?.status==='confirmed'&&typeof liquidity.availableBRL==='number'&&Number.isFinite(liquidity.availableBRL)){
       $('free-cash-value').textContent=money(liquidity.availableBRL);
@@ -207,7 +211,7 @@
   }
   function renderDecisionArea(){
     const alerts=[];
-    const imported=!!state.snapshot;
+    const imported=!!state.snapshot||state.obligations.length>0;
     const partial=!!state.snapshot?.transactionsRecent&&!Array.isArray(state.snapshot?.transactions);
     const month=filteredMonth();
     const review=month.filter(x=>['Outros','Compras','Transfers','Transfer - PIX'].includes(reclassify(x))).length;
