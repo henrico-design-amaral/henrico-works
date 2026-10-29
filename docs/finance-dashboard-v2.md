@@ -135,7 +135,7 @@ Não alterar as outras rotas, repositórios ou contas externas como consequênci
 
 - npm run test inclui os testes de regras existentes e regressões com DOM e transações **inteiramente sintéticos**: fluxos brutos versus trabalho, cartão, períodos, dados parciais, privacidade visual, saldos ausentes, compromissos manuais e vencimentos.
 - GitHub Actions Validate Astro e QA Build Artifact executam npm run test, npm run check e npm run build. A conclusão válida precisa ser a do commit HEAD da branch, não de commit intermediário.
-- **QA visual pendente:** não há captura de tela renderizada desta branch. Testes efetivos em 360/390/768/1024/1440 px, contraste, foco/teclado integral e screenshots sintéticos precisam ser realizados antes do merge. Não declarar inspeção visual apenas por leitura de CSS.
+- **QA visual automatizado concluído em branch:** workflow Finance V2 Visual QA (Synthetic Only), execução 40968010291, aprovado em 360/390/768/1024/1440 px; 10 capturas PNG sintéticas, importação local, controles de privacidade, menu mobile, filtro de vencimentos, preferências de motion e ausência de overflow horizontal/erros JS. A primeira dobra foi inspecionada visualmente nas capturas desktop 1440 e mobile 390/360. **Ainda pendentes** auditoria manual aprofundada de contraste WCAG AA, leitura por tecnologia assistiva e aceitação de uso em dispositivo real.
 - **Backend autenticado pendente:** ingestão privada, autorização por proprietário, sessão validada e isolamento da API continuam bloqueadores de uma versão com dados vivos.
 - Não houve publicação, merge, edição do Banco MCP nem movimentação financeira neste trabalho.
 
