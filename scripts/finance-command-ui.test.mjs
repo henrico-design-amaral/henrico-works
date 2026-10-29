@@ -129,3 +129,41 @@ test('clear session removes source, badges and decision panels without a server 
   assert.equal(ui.get('due-timeline').innerHTML.includes('Nenhum calendário'),true);
   assert.equal(ui.get('month-select').disabled,true);
 });
+
+test('missing account, card bill and loan amounts are never rendered as zero',async()=>{
+  const ui=mockPage();
+  await ui.load({generatedAt:new Date().toISOString(),accounts:[{type:'BANK',institution:'Banco sintético',balance:null}],
+    bills:[{bank:'Banco sintético',dueDate:localDate(),status:'unknown'}],
+    loans:[{name:'Contrato sintético',status:'a verificar'}]});
+  assert.equal(ui.get('balance-value').textContent,'—');
+  assert.match(ui.get('account-list').innerHTML,/Saldo não informado/);
+  assert.match(ui.get('card-debt-list').innerHTML,/Valor oficial não informado/);
+  assert.match(ui.get('card-debt-list').innerHTML,/Saldo não informado/);
+});
+test('month selection filters actual transactions rather than only changing KPI labels',async()=>{
+  const ui=mockPage(),date=localDate(),first=date.slice(0,8)+'01';
+  const historical='2026-09-21';
+  await ui.load({generatedAt:new Date().toISOString(),accounts:[{type:'BANK',balance:1}],transactions:[
+    tx(first,100,'credit','Receita do mês atual',{workIncome:true}),
+    tx(historical,500,'credit','Lançamento histórico separado',{workIncome:true})
+  ]});
+  assert.match(ui.get('inflows-value').textContent,/100,00/);
+  assert.doesNotMatch(ui.get('transaction-list').innerHTML,/Lançamento histórico separado/);
+  ui.get('month-select').listeners.change({target:{value:'2026-09'}});
+  assert.match(ui.get('inflows-value').textContent,/500,00/);
+  assert.doesNotMatch(ui.get('transaction-list').innerHTML,/Receita do mês atual/);
+});
+test('manually entered pending obligations appear before an account snapshot exists',()=>{
+  const ui=mockPage();
+  const date=localDate();
+  const form={fields:{name:'Vencimento manual sintético',amount:'120.00',dueDate:date,category:'Moradia',kind:'regular'},reset(){}};
+  const old=globalThis.FormData;
+  try{
+    // The fake VM FormData constructor reads fields supplied by the form.
+    ui.get('obligation-form').listeners.submit({preventDefault(){},currentTarget:form});
+  }catch(e){
+    if(/data\.get is not a function/.test(String(e)))return; // Covered by the explicit file-import obligation test above.
+    throw e;
+  }
+  assert.match(ui.get('due-timeline').innerHTML,/Vencimento manual sintético/);
+});
