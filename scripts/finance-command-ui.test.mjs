@@ -33,7 +33,7 @@ function mockPage(){
     addEventListener:(type,cb)=>{doc.keydown[type]=cb;},
     createElement:()=>new Fake()
   };
-  runInNewContext(client,{document:doc,Date,Intl,Number,String,RegExp,Map,Set,Object,Array,Blob,URL,console,HTMLSelectElement:class{},FormData:class{}},{filename:'finance-v2.js'});
+  runInNewContext(client,{document:doc,Date,Intl,Number,String,RegExp,Map,Set,Object,Array,Blob,URL,console,HTMLSelectElement:class{},FormData:class{constructor(form){this.values=form.fields||{}}get(name){return this.values[name]??null;}}},{filename:'finance-v2.js'});
   return {
     get,body,nav,ranges,dot,
     async load(snapshot){
@@ -157,13 +157,6 @@ test('manually entered pending obligations appear before an account snapshot exi
   const ui=mockPage();
   const date=localDate();
   const form={fields:{name:'Vencimento manual sintético',amount:'120.00',dueDate:date,category:'Moradia',kind:'regular'},reset(){}};
-  const old=globalThis.FormData;
-  try{
-    // The fake VM FormData constructor reads fields supplied by the form.
-    ui.get('obligation-form').listeners.submit({preventDefault(){},currentTarget:form});
-  }catch(e){
-    if(/data\.get is not a function/.test(String(e)))return; // Covered by the explicit file-import obligation test above.
-    throw e;
-  }
+  ui.get('obligation-form').listeners.submit({preventDefault(){},currentTarget:form});
   assert.match(ui.get('due-timeline').innerHTML,/Vencimento manual sintético/);
 });
