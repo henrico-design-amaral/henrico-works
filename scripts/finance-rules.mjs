@@ -4,6 +4,28 @@ const norm = (value) => String(value ?? '')
   .toUpperCase();
 
 export const PERSONAL_RULES = [
+
+  // Merchant rules are purpose classifications, NOT independent proof of a paid invoice.
+  // User-confirmed mapping of three bank debits posted on 2026-09-28.
+  // Posting date and purpose are known; invoice competence is not confirmed.
+  { id:'housing-condominium-regular-20260928', direction:'debit', containsAny:['CONDOM CONJ RES VALE PINHEIROS','CONDOMINIO CONJ RES VALE DOS PINHEIROS'], amount:504.62, amountTolerance:0.001, datePrefix:'2026-09-28', category:'Moradia', subcategory:'Condomínio Vale dos Pinheiros · mensalidade normal', confidence:'confirmed', note:'Maior valor dos três boletos, mensalidade normal, conforme confirmação expressa do usuário. Competência do boleto não verificada.' },
+  { id:'housing-condominium-agreement-current-20260928', direction:'debit', containsAny:['CONDOM CONJ RES VALE PINHEIROS','CONDOMINIO CONJ RES VALE DOS PINHEIROS'], amount:359.35, amountTolerance:0.001, datePrefix:'2026-09-28', category:'Moradia', subcategory:'Condomínio Vale dos Pinheiros · parcela de acordo vigente', confidence:'confirmed', note:'Menor valor dos três boletos, referente ao acordo que continua previsto em outubro; valor atual do boleto não foi confirmado.' },
+  { id:'housing-condominium-agreement-prior-20260928', direction:'debit', containsAny:['CONDOM CONJ RES VALE PINHEIROS','CONDOMINIO CONJ RES VALE DOS PINHEIROS'], amount:442.43, amountTolerance:0.001, datePrefix:'2026-09-28', category:'Moradia', subcategory:'Condomínio Vale dos Pinheiros · segunda parcela de acordo', confidence:'high', note:'Parcela de segundo acordo de setembro; não compõe os dois pagamentos recorrentes informados para outubro. Não inferir quitação do acordo.' },
+  { id:'housing-condominium-vale', direction:'debit', containsAny:['CONDOM CONJ RES VALE PINHEIROS','CONDOMINIO CONJ RES VALE DOS PINHEIROS'], category:'Moradia', subcategory:'Condomínio Vale dos Pinheiros · tipo a conciliar', confidence:'high', note:'Um boleto pode corresponder à mensalidade normal ou a uma parcela de acordo. A estrutura mensal é registrada separadamente; não atribuir tipo, valor ou competência a este lançamento sem evidência individual.' },
+  { id:'housing-comgas', direction:'debit', containsAny:['COMPANHIA DE GAS DE SP COMGAS','COMPANHIA DE GAS DE SAO PAULO COMGAS','COMGAS'], category:'Moradia', subcategory:'Gás / Comgás', confidence:'high' },
+  { id:'housing-enel', direction:'debit', containsAny:['ENEL DISTRIBUICAO','ELETROPAULO'], category:'Moradia', subcategory:'Energia elétrica', confidence:'high' },
+  { id:'vehicle-ppf-downpayment-20261014', direction:'debit', containsAny:['AP SOUND CENTRO AUTOMOTIVO'], amount:2000, amountTolerance:0.01, datePrefix:'2026-10-14', category:'Veículo extraordinário', subcategory:'Entrada do PPF · veículo', confidence:'confirmed', note:'Natureza extraordinária confirmada pelo usuário. Não incorporar a manutenção mensal recorrente.' },
+  { id:'vehicle-centro-automotivo-pinz', direction:'debit', containsAny:['CENTRO AUTOMOTIVO PINZ'], category:'Veículo / operação', subcategory:'Serviço automotivo · natureza a detalhar', confidence:'high' },
+  { id:'vehicle-renato-reparacao', direction:'debit', containsAny:['RENATO AZEVEDO MARTINS REPARACAO MECANICA'], category:'Veículo / operação', subcategory:'Reparação mecânica', confidence:'high' },
+  { id:'transport-sem-parar', direction:'debit', containsAny:['SEM PARAR INSTITUICAO DE PAGAMENTO'], category:'Mobilidade', subcategory:'Sem Parar · composição da fatura a verificar', confidence:'high' },
+  { id:'mobile-claro', direction:'debit', containsAny:['CLARO S A','CLARO S.A.'], category:'Telefonia', subcategory:'Claro / telefonia', confidence:'high' },
+  { id:'telecom-rede-taboao', direction:'debit', containsAny:['REDE TABOAO TELECOM'], category:'Telefonia', subcategory:'Telecomunicações / internet', confidence:'high' },
+  { id:'market-atacadao-cestto', direction:'debit', containsAny:['ATACADAO','CESTTO TABOAO','MERC PQ PINHEIROS','OXXO CASTE'], category:'Alimentação', subcategory:'Mercado / conveniência', confidence:'high' },
+  { id:'food-bakeries-and-snacks', direction:'debit', containsAny:['PASTEIS MITANI','SORVETES LAC','MZCHURROS','SUPER DOCES MARINGA','NE VILLE PAES','PADARIA BELAS ARTES','LANCHONETEPRA'], category:'Alimentação', subcategory:'Lanches / padaria', confidence:'high' },
+  { id:'medical-fm-servicos', direction:'debit', containsAny:['FM SERVICOS DE SAUDE'], category:'Saúde', subcategory:'Serviços de saúde', confidence:'high' },
+  { id:'health-drogasil', direction:'debit', containsAny:['DROGASIL','FARMACIADOPOV'], category:'Saúde', subcategory:'Farmácia', confidence:'high' },
+  { id:'food-conveniencias-sao', direction:'debit', containsAny:['CONVENIENCIASSAO'], category:'Alimentação', subcategory:'Conveniência', confidence:'high' },
+
   { id:'rent-lessandra', direction:'debit', containsAny:['MARIA LESSANDRA TORRES','LESSANDRA TORRES','ALESSANDRA'], amount:1250, amountTolerance:2, category:'Moradia', subcategory:'Aluguel', confidence:'confirmed', note:'Aluguel mensal: Pix de aproximadamente R$ 1.250 para Lessandra.' },
   { id:'emergency-reserve-transfer', direction:'debit', containsAny:['CAIXINHA','RESERVA DE EMERGENCIA','RESERVA EMERGENCIA','APLICACAO RDB','APLICAÇÃO RDB'], category:'Reserva', subcategory:'Reserva de emergência', assetTransfer:true, confidence:'confirmed', note:'Aporte para patrimônio; não é despesa de consumo.' },
   { id:'food-acai46', direction:'debit', containsAny:['ACAI 46','K46'], category:'Alimentação', subcategory:'Açaí / lanches', confidence:'confirmed' },

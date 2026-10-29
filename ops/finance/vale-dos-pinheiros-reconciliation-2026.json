@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0",
+  "type": "housing_obligation_reconciliation",
+  "project": "henrico-works / financeiro",
+  "beneficiary": "Condomínio Conj. Residencial Vale dos Pinheiros",
+  "classification": {
+    "category": "Moradia",
+    "postingType": "boleto/pagamento ao condomínio",
+    "debitCategory": "Moradia · Condomínio (mensalidade regular / parcelas de acordo identificadas individualmente)"
+  },
+  "observedBankPayments": [
+    {
+      "postingDate": "2026-09-28",
+      "amountBRL": 359.35,
+      "beneficiary": "Condomínio Conj. Residencial Vale dos Pinheiros",
+      "paymentType": "agreement_installment",
+      "competence": null,
+      "evidence": "Banco MCP/Open Finance debit record",
+      "paymentSubtype": "Acordo que permanece no calendário de outubro",
+      "agreementInOctober": "continues",
+      "allocationSource": "user-confirmed 2026-10-28",
+      "allocationConfidence": "confirmed"
+    },
+    {
+      "postingDate": "2026-09-28",
+      "amountBRL": 442.43,
+      "beneficiary": "Condomínio Conj. Residencial Vale dos Pinheiros",
+      "paymentType": "agreement_installment",
+      "competence": null,
+      "evidence": "Banco MCP/Open Finance debit record",
+      "paymentSubtype": "Segundo acordo que deixa de compor o calendário de outubro",
+      "agreementInOctober": "not_in_current_schedule",
+      "allocationSource": "user-confirmed 2026-10-28 (inferred from the two agreements reported in September and one remaining in October)",
+      "allocationConfidence": "contextually_supported",
+      "note": "Não afirmar quitação formal ou encerramento contratual a partir desta redução."
+    },
+    {
+      "postingDate": "2026-09-28",
+      "amountBRL": 504.62,
+      "beneficiary": "Condomínio Conj. Residencial Vale dos Pinheiros",
+      "paymentType": "regular_monthly_fee",
+      "competence": null,
+      "evidence": "Banco MCP/Open Finance debit record",
+      "paymentSubtype": "Mensalidade normal do condomínio",
+      "agreementInOctober": null,
+      "allocationSource": "user-confirmed 2026-10-28",
+      "allocationConfidence": "confirmed"
+    }
+  ],
+  "history": [
+    {
+      "referenceMonth": "2026-09",
+      "regularMonthlyObligations": 1,
+      "agreementInstallments": 2,
+      "source": "user-confirmed 2026-10-28",
+      "certainty": "user_confirmed_count_and_payment_types",
+      "individualAmounts": {
+        "regularMonthlyBankPaymentBRL": 504.62,
+        "agreementBankPaymentsBRL": [
+          359.35,
+          442.43
+        ],
+        "totalPostedBRL": 1306.4
+      },
+      "dueDates": null,
+      "note": "Três pagamentos registrados em 28/09: R$ 504,62 mensalidade regular; R$ 359,35 e R$ 442,43 parcelas de acordo. Tipos confirmados pelo usuário; competência efetiva de cada boleto ainda não comprovada."
+    },
+    {
+      "referenceMonth": "2026-10",
+      "regularMonthlyObligations": 1,
+      "agreementInstallments": 1,
+      "source": "user-confirmed 2026-10-28",
+      "certainty": "user_confirmed_count_and_continuing_agreement",
+      "individualAmounts": null,
+      "dueDates": null,
+      "paidStatus": "unverified",
+      "note": "Uma mensalidade normal e um acordo ativo (o de menor valor entre os três pagamentos anteriores). Valores de outubro não confirmados por boleto ou pagamento; uso dos valores anteriores apenas como referência, sem marcar como quitado.",
+      "lastKnownAmountsFromSeptember": {
+        "regularMonthlyBRL": 504.62,
+        "continuingAgreementBRL": 359.35,
+        "noLongerScheduledAgreementBRL": 442.43,
+        "illustrativeTotalIfUnchangedBRL": 863.97,
+        "confirmedOctoberValues": false
+      }
+    }
+  ],
+  "safeguards": [
+    "Não marcar obrigações de outubro como pagas sem vínculo com transação do banco e competência.",
+    "Não registrar um acordo como extinto ou quitado apenas porque sua parcela deixou de integrar as obrigações correntes.",
+    "Não incorporar estes dados pessoais ao HTML estático, script de frontend público ou snapshot sob public/.",
+    "Manter categorias Moradia/Mensalidade de condomínio e Moradia/Acordo de condomínio separadas no orçamento, sem dupla contagem.",
+    "Os pagamentos de 28/09 foram classificados individualmente por finalidade segundo o titular; não presumir que a competência do boleto seja setembro.",
+    "A parcela de R$ 442,43 deixa de integrar a composição informada para outubro; não inferir quitação do acordo ou economia realizada sem confirmação do novo boleto.",
+    "R$ 504,62 e R$ 359,35 são os últimos valores observados para obrigações que permanecem em outubro, não valores atuais de boletos confirmados. A soma R$ 863,97 é referência condicional, não obrigação oficial.",
+    "Correções deste arquivo são restritas ao repositório privado e jamais podem ser compiladas diretamente na página pública."
+  ]
+}

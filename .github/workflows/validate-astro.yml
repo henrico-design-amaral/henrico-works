@@ -32,11 +32,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Financial rules tests
+        run: npm run test
+
       - name: Astro check
         run: npm run check
 
       - name: Build
         run: npm run build
+
+      - name: Block bank data from static Finance V2 artifact
+        run: node scripts/check-finance-public-artifact.mjs
 
       - name: PHP syntax check
         run: php -l public/api/squadboard.php

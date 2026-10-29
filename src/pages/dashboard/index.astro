@@ -1,101 +1,139 @@
 ---
-import '../../styles/global.css';
-import '../../styles/finance-dashboard.css';
-import '../../styles/finance-control.css';
-import '../../styles/finance-dashboard-kpi-fix.css';
-import FinanceKpis from '../../components/finance/FinanceKpis.astro';
-import FinanceCashflow from '../../components/finance/FinanceCashflow.astro';
-import FinanceCreditCard from '../../components/finance/FinanceCreditCard.astro';
-import FinanceDebts from '../../components/finance/FinanceDebts.astro';
-import FinancePlan from '../../components/finance/FinancePlan.astro';
-import FinanceControl from '../../components/finance/FinanceControl.astro';
-import FinanceTransactions from '../../components/finance/FinanceTransactions.astro';
-import FinanceEducation from '../../components/finance/FinanceEducation.astro';
-import { debtSummary, snapshotMeta } from '../../data/financeSnapshot';
-import bankSnapshot from '../../data/bankSnapshot.generated.json';
-
+import '../../styles/finance-v2.css';
+import FinanceCommandKpis from '../../components/finance/FinanceCommandKpis.astro';
+import FinanceDecisionCenter from '../../components/finance/FinanceDecisionCenter.astro';
 const canonicalURL = new URL('/dashboard/', Astro.site);
-const brl = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
-const bankReady = bankSnapshot.status === 'ok';
-const updatedLabel = bankReady && bankSnapshot.generatedAt
-  ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(new Date(bankSnapshot.generatedAt))
-  : snapshotMeta.updatedAt;
 ---
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Dashboard financeiro pessoal de Henrico: fluxo de caixa, cartão de crédito, dívidas, planejamento e educação financeira." />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="theme-color" content="#F8F4EE" />
-  <link rel="canonical" href={canonicalURL} />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <title>Dashboard financeiro — henrico.works</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="robots" content="noindex,nofollow,noarchive"/>
+  <meta name="referrer" content="no-referrer"/>
+  <meta name="theme-color" content="#F8F4EE"/>
+  <meta name="description" content="Ambiente privado de controle financeiro com conciliação e gestão de compromissos."/>
+  <link rel="canonical" href={canonicalURL}/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <title>Financeiro · Central de controle | henrico.works</title>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Ir para conteúdo principal</a>
-
-  <header class="finance-topbar">
-    <div class="finance-shell finance-topbar-inner">
-      <a class="finance-brand" href="/" aria-label="Voltar para henrico.works">henrico.works</a>
-      <nav class="fd-nav" aria-label="Navegação do financeiro">
-        <a href="#visao-geral">Visão geral</a>
-        <a href="#fluxo">Fluxo</a>
-        <a href="#cartao">Cartão</a>
-        <a href="#dividas">Dívidas</a>
-        <a href="#plano">Plano</a>
-        <a href="#controle">Controle</a>
-        <a href="#movimentacoes">Movimentações</a>
-        <a href="#educacao">Educação</a>
-      </nav>
-      <div class="sync-state" aria-label="Estado do painel">
-        <span class="sync-dot" aria-hidden="true"></span>
-        {bankReady ? `Banco sincronizado · ${updatedLabel}` : `Snapshot ${updatedLabel}`}
-      </div>
-    </div>
-  </header>
-
-  <main id="main-content" class="finance-shell">
-    <section class="fd-hero" aria-labelledby="finance-title">
-      <div class="fd-hero-copy">
-        <p class="fd-eyebrow">Financeiro pessoal · acesso direto</p>
-        <h1 id="finance-title">Seu dinheiro, sem adivinhação.</h1>
-        <p class="fd-hero-lead">Entradas, saídas, cartão, dívidas, caixa livre, prioridades e evolução financeira em um único lugar. O objetivo é simples: entender o que acontece com cada real antes de tomar a próxima decisão grande.</p>
-        <div class="fd-hero-meta">
-          <span><b>{debtSummary.records}</b> registros de dívida</span>
-          <span><b>{brl(debtSummary.knownOfferTotal)}</b> em ofertas conhecidas</span>
-          <span><b>Banco MCP</b> {bankReady ? 'sincronizado' : 'aguardando ingestão'}</span>
+<a class="fv-skip" href="#main-content">Ir para conteúdo</a>
+<header class="fv-top">
+  <div class="fv-top-inner">
+    <a href="/" class="fv-brand" aria-label="Voltar para o henrico.works">henrico<span>.works</span></a>
+    <span class="fv-top-product">/ Financeiro</span>
+    <span class="fv-top-state"><span class="fv-state-dot" aria-hidden="true"></span><span id="connection-state">Modo privado · sem dados carregados</span></span>
+  </div>
+</header>
+<div class="fv-app">
+  <aside class="fv-side" aria-label="Navegação principal">
+    <div class="fv-side-head"><p class="fv-nav-label">Central de controle</p><button id="nav-toggle" class="fv-nav-toggle" type="button" aria-expanded="false" aria-controls="dashboard-nav">Seções <span aria-hidden="true">☰</span></button></div>
+    <nav class="fv-nav" id="dashboard-nav" aria-label="Seções financeiras">
+      <a href="#visao-geral" aria-current="location"><span>01</span> Visão geral</a>
+      <a href="#fluxo"><span>02</span> Fluxo & categorias</a>
+      <a href="#compromissos"><span>03</span> Contas & parcelas</a>
+      <a href="#operacao"><span>04</span> Operação Uber</a>
+      <a href="#contas"><span>05</span> Bancos & cartão</a>
+      <a href="#extrato"><span>06</span> Extrato & revisão</a>
+      <a href="#seguranca"><span>07</span> Fonte & segurança</a>
+    </nav>
+    <div class="fv-side-bottom"><span>HENRICOOPS / FINANCEIRO</span><small>Dados distintos de MotoristaOPS.<br/>Sem rastreadores ou envio de arquivos.</small></div>
+  </aside>
+  <main id="main-content" class="fv-main">
+    <section class="fv-heading" id="visao-geral" aria-labelledby="main-title">
+      <div class="fv-heading-main"><p class="fv-overline">HenricoOPS / Centro financeiro pessoal</p><h1 id="main-title">Visão financeira</h1><p class="fv-description">Quanto existe, o que movimentou e quais compromissos exigem atenção. Provisão, pagamento e caixa disponível são medidas diferentes.</p></div>
+      <div class="fv-load">
+        <div class="fv-load-actions">
+          <button id="privacy-toggle" class="fv-btn fv-privacy-btn" type="button" aria-pressed="false" aria-label="Ocultar valores visíveis na tela">Ocultar valores</button>
+          <button class="fv-btn fv-btn-primary" id="import-data" type="button">Importar arquivo <span aria-hidden="true">↗</span></button>
+          <button class="fv-btn" id="clear-data" type="button">Limpar sessão</button>
         </div>
+        <input id="finance-file" type="file" accept=".json,application/json" aria-describedby="file-hint"/>
+        <small id="file-hint">Dados importados localmente, apenas na memória desta aba. Ocultar valores é um recurso visual, não autenticação.</small>
       </div>
-      <aside class="fd-hero-aside">
-        <p class="fd-eyebrow">Regra atual</p>
-        <strong>Dívida antes do carro.</strong>
-        <p>Primeiro organizar fluxo, estabilizar despesas, cartão e compromissos recorrentes, quitar pendências e construir margem. Depois voltamos à decisão do próximo veículo com números reais.</p>
-        <div class="fd-hero-status">
-          <span>Base financeira</span><b>ativa</b>
-          <span>Transações</span><b>{bankReady ? 'sincronizadas' : 'pendentes'}</b>
-          <span>Plano de dívida</span><b>em andamento</b>
-        </div>
-      </aside>
     </section>
-
-    <FinanceKpis />
-    <FinanceCashflow />
-    <FinanceCreditCard />
-    <FinanceDebts />
-    <FinancePlan />
-    <FinanceControl />
-    <FinanceTransactions />
-    <FinanceEducation />
+    <div class="fv-banner" id="data-banner" data-status="empty" role="status" aria-live="polite"><strong>Sem dados importados</strong><span>Esta versão não contém dados pessoais no HTML e não faz sincronização bancária. Importe um arquivo privado para examinar indicadores locais.</span></div>
+    <div class="fv-section-tools"><label class="fv-period-select">Competência <select id="month-select" aria-label="Selecionar competência mensal" disabled><option value="">Sem dados</option></select></label><span id="period-label">Período: não selecionado</span><span id="updated-label">Atualização da fonte: não disponível</span><span id="coverage-label">Cobertura: aguardando dados</span><span id="data-quality" class="fv-quality" data-quality="empty">Sem dados</span></div>
+    <FinanceCommandKpis />
+    <FinanceDecisionCenter />
+    <section class="fv-section" id="fluxo" aria-labelledby="fluxo-title">
+      <div class="fv-section-heading"><div><span class="fv-overline">02 / Fluxo de caixa</span><h2 id="fluxo-title">Origem e destino</h2></div><p>Registros financeiros não são sinônimo de renda ou despesa. Veja a natureza de cada valor.</p></div>
+      <div class="fv-grid-2">
+        <article class="fv-panel"><div class="fv-panel-top"><h3>De onde veio</h3><span class="fv-chip">Entradas</span></div><div id="income-breakdown" class="fv-bars fv-empty">Importe um snapshot para visualizar.</div></article>
+        <article class="fv-panel"><div class="fv-panel-top"><h3>Para onde foi</h3><span class="fv-chip">Consumo</span></div><div id="expense-breakdown" class="fv-bars fv-empty">Importe um snapshot para visualizar.</div></article>
+      </div>
+      <div class="fv-grid-2 fv-timeline-grid">
+        <article class="fv-panel"><div class="fv-panel-top"><h3>Evolução diária de caixa</h3><span class="fv-chip">Créditos × débitos bancários</span></div><div id="daily-chart" class="fv-daily-scroll" role="region" tabindex="0" aria-label="Gráfico diário de entradas e saídas, rolável horizontalmente"><div class="fv-empty">Dados ainda não carregados.</div></div><p class="fv-annotation">Valores de caixa por data bancária. O tamanho da barra indica o valor, não o lucro do dia.</p></article>
+        <article class="fv-panel"><div class="fv-panel-top"><h3>Orçamento × realizado</h3><span class="fv-chip">Competência mensal</span></div><div id="budget-list" class="fv-bars"><div class="fv-empty">O orçamento precisa estar presente no arquivo privado.</div></div><p class="fv-annotation">O realizado vem dos lançamentos classificados; valores não conciliados podem alterar os saldos.</p></article>
+      </div>
+      <div class="fv-micro-grid" id="flow-details"><div><span>Transferências próprias</span><strong>—</strong></div><div><span>Pagamentos de fatura</span><strong>—</strong></div><div><span>Lançamentos para revisar</span><strong>—</strong></div></div>
+      <p class="fv-annotation">Compras no cartão entram na competência de consumo; o pagamento da fatura é saída de caixa, não uma segunda despesa. Movimentações entre suas contas não são receitas.</p>
+    </section>
+    <section class="fv-section" id="compromissos" aria-labelledby="comp-title">
+      <div class="fv-section-heading"><div><span class="fv-overline">03 / Compromissos</span><h2 id="comp-title">Pago, previsto, a confirmar</h2></div><p>Uma saída do extrato confirma transferência, mas a quitação da obrigação exige conciliação de valor, destinatário e competência.</p></div>
+      <div class="fv-panel">
+        <div class="fv-panel-top"><h3>Calendário financeiro</h3><span class="fv-chip" id="obligation-count">Nenhuma obrigação carregada</span></div>
+        <div id="obligation-list" class="fv-obligations"><div class="fv-empty">Importe as obrigações no snapshot ou registre uma obrigação nesta sessão.</div></div>
+        <section class="fv-housing" id="housing-breakdown" aria-labelledby="housing-title" hidden>
+          <div class="fv-housing-head">
+            <h4 id="housing-title">Condomínio: mensalidade e acordos</h4>
+            <span class="fv-chip">Estrutura de obrigações, não quitação</span>
+          </div>
+          <div id="housing-comparison" class="fv-housing-grid"></div>
+          <p class="fv-annotation">A classificação por tipo depende da conciliação individual de cada boleto. Uma parcela a menos no mês não confirma a quitação formal do acordo.</p>
+        </section>
+        <details class="fv-add"><summary>Adicionar compromisso nesta sessão</summary>
+          <form id="obligation-form" class="fv-form">
+            <label>Descrição<input name="name" required maxlength="90" placeholder="Ex.: condomínio"/></label>
+            <label>Valor em R$<input name="amount" type="number" required min="0.01" step="0.01" placeholder="0,00"/></label>
+            <label>Vencimento<input name="dueDate" type="date" required/></label>
+            <label>Categoria<select name="category"><option>Moradia</option><option>Telefonia</option><option>Educação</option><option>Veículo</option><option>Dívidas</option><option>Assinaturas</option><option>Saúde</option><option>Outros</option></select></label>
+            <label>Tipo de compromisso<select name="kind"><option value="other">Obrigação geral</option><option value="regular">Mensalidade normal</option><option value="agreement">Parcela de acordo</option></select></label>
+            <button class="fv-btn fv-btn-primary" type="submit">Registrar na sessão</button>
+          </form>
+        </details>
+      </div>
+    </section>
+    <section class="fv-section" id="operacao" aria-labelledby="op-title">
+      <div class="fv-section-heading"><div><span class="fv-overline">04 / Operação</span><h2 id="op-title">Uber, 99 e veículo</h2></div><p>Repasse bancário é dinheiro creditado. Faturamento bruto, viagens, quilômetros e horas exigem dados da plataforma para conciliação.</p></div>
+      <div class="fv-grid-3">
+        <article class="fv-stat"><span>Repasses Uber identificados</span><strong id="uber-value">—</strong><small>Créditos com destinatário/origem reconhecível</small></article>
+        <article class="fv-stat"><span>Repasses 99 identificados</span><strong id="ninety-nine-value">—</strong><small>Não inclui transferências genéricas sem identificação</small></article>
+        <article class="fv-stat"><span>Custos de veículo identificados</span><strong id="vehicle-value">—</strong><small>Combustível e despesas automotivas na base carregada</small></article>
+      </div>
+      <div class="fv-panel fv-operation-note"><strong>Lucro operacional:</strong> <span>não calculável apenas pelos depósitos bancários. Para fechar essa métrica, concilie viagens, taxas, quilômetros, combustível, manutenção, financiamento e custos extraordinários.</span></div>
+    </section>
+    <section class="fv-section" id="contas" aria-labelledby="accounts-title">
+      <div class="fv-section-heading"><div><span class="fv-overline">05 / Instituições</span><h2 id="accounts-title">Contas, cartões e dívidas</h2></div><p>Valores de cartão e parcelas são apresentados com sua origem e data da última atualização. Limite de cartão não integra saldo disponível.</p></div>
+      <div class="fv-grid-2"><article class="fv-panel"><div class="fv-panel-top"><h3>Contas e cartões</h3></div><div id="account-list" class="fv-rows"><div class="fv-empty">Aguardando dados.</div></div></article>
+      <article class="fv-panel"><div class="fv-panel-top"><h3>Conciliação de dívidas e faturas</h3></div><div id="card-debt-list" class="fv-rows"><div class="fv-empty">Sem informação importada para esta seção.</div></div></article></div>
+    </section>
+    <section class="fv-section" id="extrato" aria-labelledby="tx-title">
+      <div class="fv-section-heading"><div><span class="fv-overline">06 / Auditoria</span><h2 id="tx-title">Extrato classificado</h2></div><p>Busque destinatários, confira categorias e exporte correções para posterior ingestão no sistema privado.</p></div>
+      <div class="fv-panel fv-ledger">
+        <div class="fv-filters">
+          <label>Pesquisar<input id="search-tx" type="search" placeholder="Estabelecimento, destinatário ou descrição"/></label>
+          <label>Conta<select id="filter-account"><option value="">Todas as contas</option></select></label>
+          <label>Categoria<select id="filter-category"><option value="">Todas as categorias</option></select></label>
+          <label>Natureza<select id="filter-nature"><option value="">Todas</option><option value="credit">Entradas</option><option value="debit">Saídas</option><option value="review">Para revisar</option></select></label>
+        </div>
+        <div class="fv-ledger-top"><span id="transaction-count">Sem lançamentos</span><button id="export-review" class="fv-btn" type="button" disabled>Exportar classificação privada</button></div>
+        <div id="transaction-list" class="fv-ledger-rows"><p class="fv-empty">Importe o snapshot para pesquisar os lançamentos.</p></div>
+        <div class="fv-ledger-bottom"><span id="page-info"></span><button id="load-more" class="fv-btn" type="button" hidden>Exibir mais lançamentos</button></div>
+      </div>
+    </section>
+    <section class="fv-section" id="seguranca" aria-labelledby="sec-title">
+      <div class="fv-section-heading"><div><span class="fv-overline">07 / Transparência</span><h2 id="sec-title">Dados, confiança e limites</h2></div></div>
+      <div class="fv-security-grid">
+        <div><strong>Proteção da origem</strong><p>Esta versão estática não contém extratos financeiros ou credenciais. Importar um arquivo não o transmite ao site; os dados permanecem em memória e são descartados ao recarregar.</p></div>
+        <div><strong>Qualidade da informação</strong><p>Classificações distinguidas em confirmadas, reconhecidas por estabelecimento e pendentes de revisão. Contas não conciliadas não são marcadas como pagas por aproximação.</p></div>
+        <div><strong>Integração definitiva</strong><p>O acesso contínuo entre dispositivos exige fonte privada com autenticação, autorização por usuário e API protegida. Até essa conexão existir, a importação local é explícita.</p></div>
+      </div>
+    </section>
+    <footer class="fv-footer"><span>Henrico Works · Financeiro</span><span>Instrumento de decisão, não comprovante bancário</span><a href="#visao-geral">Voltar ao topo ↑</a></footer>
   </main>
-
-  <footer class="finance-footer">
-    <div class="finance-shell fd-footer-inner">
-      <span>henrico.works / financeiro pessoal</span>
-      <span>{bankReady ? 'Banco MCP + Neon henrico-finance' : snapshotMeta.source}</span>
-      <span>noindex · acesso direto nesta fase</span>
-    </div>
-  </footer>
+</div>
+<script src="/scripts/finance-v2.js" defer></script>
 </body>
 </html>
