@@ -1,276 +1,18 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-29T08:33:42.252Z",
+  "generatedAt": "2026-10-29T16:12:28.229Z",
   "period": {
     "from": "2026-07-31",
     "to": "2026-10-29",
     "monthFrom": "2026-10-01"
   },
-  "providerStatus": {
-    "ok": true,
-    "degraded": true,
-    "indicator": "minor",
-    "description": "11 conector(es) degradado(s) • 11 incidente(s) aberto(s)",
-    "status_page_url": "https://status.pluggy.ai",
-    "incidents_unavailable": false,
-    "degraded_components": [
-      {
-        "name": "Bradesco — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "603",
-        "product": "dados"
-      },
-      {
-        "name": "Inter — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "823",
-        "product": "dados"
-      },
-      {
-        "name": "Inter Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "824",
-        "product": "dados"
-      },
-      {
-        "name": "Itaú Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "618",
-        "product": "dados"
-      },
-      {
-        "name": "Monte Bravo — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "795",
-        "product": "dados"
-      },
-      {
-        "name": "Neon — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "689",
-        "product": "dados"
-      },
-      {
-        "name": "PicPay — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "651",
-        "product": "dados"
-      },
-      {
-        "name": "Santander Empresas — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "221",
-        "product": "dados"
-      },
-      {
-        "name": "Sicredi — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "661",
-        "product": "dados"
-      },
-      {
-        "name": "Sicredi Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "627",
-        "product": "dados"
-      },
-      {
-        "name": "XP Banking — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "602",
-        "product": "dados"
-      }
-    ],
-    "open_incidents": [
-      {
-        "name": "Inter - Instabilidade no fluxo de consentimento via QR Code e App-to-App",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "Inter",
-          "Inter Empresas"
-        ],
-        "connector_ids": [
-          "823",
-          "824"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-28T16:19:09.066706+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Santander Empresas",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Santander Empresas"
-        ],
-        "connector_ids": [
-          "221"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-28T11:55:58.836385+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Inter | Compras parceladas sendo retornadas incorretamente",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Inter"
-        ],
-        "connector_ids": [
-          "823"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-23T18:06:15.827385+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Itaú | Transações ausentes e divergências de data ",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Itaú Empresas"
-        ],
-        "connector_ids": [
-          "618"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-20T14:02:14.796881+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Monte Bravo — Desempenho degradado",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Monte Bravo"
-        ],
-        "connector_ids": [
-          "795"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-15T06:56:07.131132+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "PicPay - Transações de cartão de crédito não sendo retornada",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "PicPay"
-        ],
-        "connector_ids": [
-          "651"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-02T15:50:58.981914+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "XP Banking - Transação de conta corrente não retornando",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "XP Banking"
-        ],
-        "connector_ids": [
-          "602"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-02T13:31:48.4217+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Neon",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Neon"
-        ],
-        "connector_ids": [
-          "689"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-09T08:55:46.917275+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Sicredi - Histórico anterior à conexão não disponível",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Sicredi Empresas",
-          "Sicredi"
-        ],
-        "connector_ids": [
-          "627",
-          "661"
-        ],
-        "product": "dados",
-        "started_at": "2026-08-14T20:09:26.950598+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "XP Banking - Compras parceladas não sendo retornadas",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "XP Banking"
-        ],
-        "connector_ids": [
-          "602"
-        ],
-        "product": "dados",
-        "started_at": "2026-07-23T13:40:41.70654+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Bradesco - Transações de conta corrente não sendo retornada",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "Bradesco"
-        ],
-        "connector_ids": [
-          "603"
-        ],
-        "product": "dados",
-        "started_at": "2026-07-22T21:01:22.090382+00:00",
-        "shortlink": ""
-      }
-    ],
-    "your_connected_banks": [
-      "C6 Bank",
-      "Nubank"
-    ],
-    "your_banks_affected": [],
-    "note": "Instabilidade no provedor de Open Finance. Se houver incidente nos seus bancos (your_banks_affected), o dado incompleto é causa upstream — reconectar não resolve até normalizar."
-  },
+  "providerStatus": null,
   "connections": [
+    {
+      "connectorId": "612",
+      "connectorName": "Nubank",
+      "status": "UPDATED"
+    },
     {
       "connectorId": "626",
       "connectorName": "C6 Bank",
@@ -284,8 +26,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-10-28T14:08:12.525Z",
-        "lastUpdatedAt": "2026-10-28T14:08:12.519Z",
+        "updatedAt": "2026-10-29T14:09:09.172Z",
+        "lastUpdatedAt": "2026-10-29T14:09:09.161Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -323,109 +65,10 @@
         },
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
       }
-    },
-    {
-      "connectorId": "612",
-      "connectorName": "Nubank",
-      "status": "UPDATED",
-      "detail": {
-        "id": "2351b7c1-e4a9-41cf-ae04-745bb8b99476",
-        "status": "UPDATED",
-        "executionStatus": "PARTIAL_SUCCESS",
-        "connector": {
-          "id": 612,
-          "name": "Nubank"
-        },
-        "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-10-28T18:10:03.697Z",
-        "lastUpdatedAt": "2026-10-28T18:10:03.694Z",
-        "products": [
-          "ACCOUNTS",
-          "CREDIT_CARDS",
-          "TRANSACTIONS",
-          "INVESTMENTS",
-          "IDENTITY",
-          "INVESTMENTS_TRANSACTIONS",
-          "PAYMENT_DATA",
-          "BROKERAGE_NOTE",
-          "LOANS"
-        ],
-        "statusDetail": {
-          "accounts": {
-            "warnings": [],
-            "isUpdated": true,
-            "lastUpdatedAt": "2026-10-28T18:10:03.694Z"
-          },
-          "creditCards": {
-            "warnings": [
-              {
-                "message": "Open Finance monthly rate limit reached (HTTP 423) on product 'creditCards', number 9275. The product could not be updated.",
-                "providerMessage": "Access to this resource is temporarily unavailable because the participant has reached the operational limit.",
-                "code": "004"
-              }
-            ],
-            "isUpdated": false,
-            "lastUpdatedAt": "2026-10-16T01:44:05.483Z"
-          },
-          "transactions": {
-            "warnings": [],
-            "isUpdated": true,
-            "lastUpdatedAt": "2026-10-28T18:10:03.694Z"
-          },
-          "investmentsTransactions": null,
-          "investments": {
-            "warnings": [
-              {
-                "message": "Open Finance monthly rate limit reached (HTTP 423) on product 'investments', number 5b06eab4-d846-45aa-bec6-c67d1da1e1fb624cb3f2-ccd9-4259-aa3c-61b07f0d2b6b. The product could not be updated.",
-                "providerMessage": "Access to this resource is temporarily unavailable because the participant has reached the operational limit.",
-                "code": "004"
-              }
-            ],
-            "isUpdated": false,
-            "lastUpdatedAt": "2026-10-27T06:48:47.296Z"
-          },
-          "identity": {
-            "warnings": [],
-            "isUpdated": true,
-            "lastUpdatedAt": "2026-10-28T18:10:03.694Z"
-          },
-          "paymentData": null,
-          "loans": {
-            "warnings": [],
-            "isUpdated": true,
-            "lastUpdatedAt": "2026-10-28T18:10:03.694Z"
-          }
-        },
-        "consent": {
-          "id": "bd93c372-ebcb-4dd7-a81b-b9a36830a82e",
-          "products": [
-            "ACCOUNTS",
-            "CREDIT_CARDS",
-            "TRANSACTIONS",
-            "INVESTMENTS",
-            "IDENTITY",
-            "INVESTMENTS_TRANSACTIONS",
-            "PAYMENT_DATA",
-            "BROKERAGE_NOTE",
-            "LOANS"
-          ],
-          "open_finance_permissions_granted": [
-            "REGISTRATION_ALL",
-            "ACCOUNTS_ALL",
-            "CREDIT_CARDS_ALL",
-            "CREDIT_OPERATIONS_ALL",
-            "INVESTMENTS_ALL"
-          ],
-          "created_at": "2026-09-16T00:43:00.561Z",
-          "expires_at": null,
-          "revoked_at": null
-        },
-        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
-      }
     }
   ],
   "summary": {
-    "bankBalanceTotal": 540.12,
+    "bankBalanceTotal": 303.55,
     "openCardBills": 142.45,
     "monthInflows": 16122.48,
     "monthOutflows": 16427.379999999994,
@@ -503,6 +146,20 @@
   ],
   "accounts": [
     {
+      "institution": "Nubank",
+      "name": "gold",
+      "type": "CREDIT",
+      "balance": 395.16,
+      "currency": "BRL"
+    },
+    {
+      "institution": "Nubank",
+      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
+      "type": "BANK",
+      "balance": 303.55,
+      "currency": "BRL"
+    },
+    {
       "institution": "C6 Bank",
       "name": "Bandeirado",
       "type": "CREDIT",
@@ -514,20 +171,6 @@
       "name": "C6 BANK",
       "type": "BANK",
       "balance": 0,
-      "currency": "BRL"
-    },
-    {
-      "institution": "Nubank",
-      "name": "gold",
-      "type": "CREDIT",
-      "balance": 395.16,
-      "currency": "BRL"
-    },
-    {
-      "institution": "Nubank",
-      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
-      "type": "BANK",
-      "balance": 540.12,
       "currency": "BRL"
     }
   ],
@@ -4744,15 +4387,11 @@
       "workIncome": false
     }
   ],
-  "warnings": [],
+  "warnings": [
+    "Provider status: provider/status: HTTP 404",
+    "Status Nubank: connections/status: Pluggy rate-limit: limite do provedor atingido (2 req/s por aplicação, fila cheia). Tente de novo em ~1 s."
+  ],
   "investments": [
-    {
-      "institution": "C6 Bank",
-      "name": "CDB - BANCO C6 S.A.",
-      "issuer": "BANCO C6 S.A.",
-      "type": "FIXED_INCOME",
-      "value": 2.12
-    },
     {
       "institution": "Nubank",
       "name": "VGHF11",
@@ -4829,6 +4468,13 @@
       "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
       "type": "FIXED_INCOME",
       "value": 0
+    },
+    {
+      "institution": "C6 Bank",
+      "name": "CDB - BANCO C6 S.A.",
+      "issuer": "BANCO C6 S.A.",
+      "type": "FIXED_INCOME",
+      "value": 2.12
     }
   ],
   "emergencyReserve": {
