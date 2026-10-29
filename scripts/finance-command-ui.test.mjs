@@ -19,6 +19,7 @@ function mockPage(){
     addEventListener(type,callback){this.listeners[type]=callback;}
     setAttribute(k,v){this.attributes[k]=String(v);}
     getAttribute(k){return this.attributes[k]??null;}
+    removeAttribute(k){delete this.attributes[k];}
     focus(){this.focused=true;}
   }
   const els=new Map(), get=id=>{if(!els.has(id))els.set(id,new Fake());return els.get(id)};
