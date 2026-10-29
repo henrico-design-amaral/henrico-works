@@ -1,0 +1,46 @@
+name: Finance V2 Visual QA (Synthetic Only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/pages/dashboard/**'
+      - 'src/styles/finance-v2.css'
+      - 'src/components/finance/FinanceCommand*.astro'
+      - 'src/components/finance/FinanceDecision*.astro'
+      - 'public/scripts/finance-v2.js'
+      - 'scripts/finance-visual-qa.mjs'
+      - '.github/workflows/finance-v2-visual-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install site dependencies
+        run: npm ci
+      - name: Build static route (no private data import)
+        run: npm run build
+      - name: Install isolated browser runner for synthetic QA
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Execute browser checks at five viewports
+        run: node scripts/finance-visual-qa.mjs
+      - name: Attach synthetic screenshots for manual visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: finance-v2-visual-qa-synthetic
+          path: qa-artifacts/finance-v2/
+          if-no-files-found: warn
+          retention-days: 7
