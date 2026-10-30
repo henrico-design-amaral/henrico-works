@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-29T21:13:25.230Z",
+  "generatedAt": "2026-10-30T01:05:25.408Z",
   "period": {
     "from": "2026-07-31",
     "to": "2026-10-29",
@@ -297,6 +297,30 @@
           "BROKERAGE_NOTE",
           "LOANS"
         ],
+        "consent": {
+          "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
+          "products": [
+            "ACCOUNTS",
+            "CREDIT_CARDS",
+            "TRANSACTIONS",
+            "INVESTMENTS",
+            "IDENTITY",
+            "INVESTMENTS_TRANSACTIONS",
+            "PAYMENT_DATA",
+            "BROKERAGE_NOTE",
+            "LOANS"
+          ],
+          "open_finance_permissions_granted": [
+            "REGISTRATION_ALL",
+            "ACCOUNTS_ALL",
+            "CREDIT_CARDS_ALL",
+            "CREDIT_OPERATIONS_ALL",
+            "INVESTMENTS_ALL"
+          ],
+          "created_at": "2026-09-16T03:18:36.869Z",
+          "expires_at": null,
+          "revoked_at": null
+        },
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
       }
     },
@@ -366,12 +390,36 @@
             "lastUpdatedAt": "2026-10-29T19:27:42.410Z"
           }
         },
+        "consent": {
+          "id": "bd93c372-ebcb-4dd7-a81b-b9a36830a82e",
+          "products": [
+            "ACCOUNTS",
+            "CREDIT_CARDS",
+            "TRANSACTIONS",
+            "INVESTMENTS",
+            "IDENTITY",
+            "INVESTMENTS_TRANSACTIONS",
+            "PAYMENT_DATA",
+            "BROKERAGE_NOTE",
+            "LOANS"
+          ],
+          "open_finance_permissions_granted": [
+            "REGISTRATION_ALL",
+            "ACCOUNTS_ALL",
+            "CREDIT_CARDS_ALL",
+            "CREDIT_OPERATIONS_ALL",
+            "INVESTMENTS_ALL"
+          ],
+          "created_at": "2026-09-16T00:43:00.561Z",
+          "expires_at": null,
+          "revoked_at": null
+        },
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
       }
     }
   ],
   "summary": {
-    "bankBalanceTotal": 303.55,
+    "bankBalanceTotal": 144.13,
     "openCardBills": 142.45,
     "monthInflows": 16584.699999999997,
     "monthOutflows": 16800.739999999998,
@@ -473,7 +521,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 303.55,
+      "balance": 144.13,
       "currency": "BRL"
     }
   ],
@@ -4552,29 +4600,6 @@
       "workIncome": false
     },
     {
-      "date": "2026-08-04T00:29:15.429Z",
-      "description": "Compra no débito|Amazon.com.br Digital",
-      "merchant": "",
-      "amount": 34.9,
-      "originalAmount": 34.9,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Streaming / digital",
-      "confidence": "confirmed",
-      "classificationSource": "personal:streaming-amazon-digital",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
       "date": "2026-08-02T03:20:26.821Z",
       "description": "IOF de \"Openai *Chatgpt Subscr\"",
       "merchant": "openai",
@@ -4642,162 +4667,10 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-07-31T23:07:48.926Z",
-      "description": "Compra no débito|Amazon.com.br Digital",
-      "merchant": "",
-      "amount": 10,
-      "originalAmount": 10,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Streaming / digital",
-      "confidence": "confirmed",
-      "classificationSource": "personal:streaming-amazon-digital",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-07-31T12:21:40.819Z",
-      "description": "Compra no débito|EBN*CanvapaAAAHIP",
-      "merchant": "",
-      "amount": 5,
-      "originalAmount": 5,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Design / conteúdo",
-      "confidence": "confirmed",
-      "classificationSource": "personal:work-design-canva",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "warnings": [],
-  "investments": [
-    {
-      "institution": "C6 Bank",
-      "name": "CDB - BANCO C6 S.A.",
-      "issuer": "BANCO C6 S.A.",
-      "type": "FIXED_INCOME",
-      "value": 2.12
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 122.36
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 76.48
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 158.05
-    },
-    {
-      "institution": "Nubank",
-      "name": "VGHF11",
-      "issuer": "VALORA HEDGE FUND FDO. INV. IMOB.",
-      "type": "EQUITY",
-      "value": 11.64
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    }
-  ],
+  "investments": [],
   "emergencyReserve": {
     "target": 3000,
     "dailyMin": 30,
