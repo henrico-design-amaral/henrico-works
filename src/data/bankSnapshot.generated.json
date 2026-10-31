@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-31T05:49:06.994Z",
+  "generatedAt": "2026-10-31T12:38:58.355Z",
   "period": {
     "from": "2026-08-02",
     "to": "2026-10-31",
@@ -10,7 +10,7 @@
     "ok": true,
     "degraded": true,
     "indicator": "minor",
-    "description": "14 conector(es) degradado(s) • 14 incidente(s) aberto(s)",
+    "description": "15 conector(es) degradado(s) • 15 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -52,6 +52,14 @@
         "group": false,
         "group_id": null,
         "connector_id": "824",
+        "product": "dados"
+      },
+      {
+        "name": "Itaú Empresas — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "218",
         "product": "dados"
       },
       {
@@ -128,6 +136,20 @@
       }
     ],
     "open_incidents": [
+      {
+        "name": "Itaú Empresas — Desempenho degradado",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Itaú Empresas"
+        ],
+        "connector_ids": [
+          "218"
+        ],
+        "product": "dados",
+        "started_at": "2026-10-31T10:56:01.443742+00:00",
+        "shortlink": ""
+      },
       {
         "name": "Safra Financeira — Desempenho degradado",
         "impact": "minor",
