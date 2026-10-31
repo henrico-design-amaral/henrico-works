@@ -1,16 +1,16 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-30T23:51:59.721Z",
+  "generatedAt": "2026-10-31T05:49:06.994Z",
   "period": {
-    "from": "2026-08-01",
-    "to": "2026-10-30",
+    "from": "2026-08-02",
+    "to": "2026-10-31",
     "monthFrom": "2026-10-01"
   },
   "providerStatus": {
     "ok": true,
     "degraded": true,
     "indicator": "minor",
-    "description": "13 conector(es) degradado(s) • 13 incidente(s) aberto(s)",
+    "description": "14 conector(es) degradado(s) • 14 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -87,6 +87,14 @@
         "product": "dados"
       },
       {
+        "name": "Safra Financeira — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "711",
+        "product": "dados"
+      },
+      {
         "name": "Santander Empresas — dados",
         "status": "partial_outage",
         "group": false,
@@ -120,6 +128,20 @@
       }
     ],
     "open_incidents": [
+      {
+        "name": "Safra Financeira — Desempenho degradado",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Safra Financeira"
+        ],
+        "connector_ids": [
+          "711"
+        ],
+        "product": "dados",
+        "started_at": "2026-10-31T03:56:15.299638+00:00",
+        "shortlink": ""
+      },
       {
         "name": "Instabilidade no conector Caixa Economica Federal ",
         "impact": "minor",
@@ -468,7 +490,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 100.13,
+    "bankBalanceTotal": 75.33,
     "openCardBills": 142.45,
     "monthInflows": 16584.699999999997,
     "monthOutflows": 16960.159999999996,
@@ -570,7 +592,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 100.13,
+      "balance": 75.33,
       "currency": "BRL"
     }
   ],
@@ -4693,56 +4715,17 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-08-01T19:55:57.001Z",
-      "description": "Dl*Google Gigu D",
-      "merchant": "",
-      "amount": 12.9,
-      "originalAmount": 12.9,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Digital / streaming",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-08-01T17:17:07.001Z",
-      "description": "Openai *Chatgpt Subscr",
-      "merchant": "openai",
-      "amount": 270.62,
-      "originalAmount": 51.25,
-      "currencyCode": "USD",
-      "amountInAccountCurrency": 270.62,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "IA / ChatGPT",
-      "confidence": "confirmed",
-      "classificationSource": "personal:work-ai-openai",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "warnings": [],
   "investments": [
+    {
+      "institution": "C6 Bank",
+      "name": "CDB - BANCO C6 S.A.",
+      "issuer": "BANCO C6 S.A.",
+      "type": "FIXED_INCOME",
+      "value": 2.12
+    },
     {
       "institution": "Nubank",
       "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
