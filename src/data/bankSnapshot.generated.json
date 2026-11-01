@@ -1,16 +1,16 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-01T01:14:18.754Z",
+  "generatedAt": "2026-11-01T07:37:49.809Z",
   "period": {
-    "from": "2026-08-02",
-    "to": "2026-10-31",
-    "monthFrom": "2026-10-01"
+    "from": "2026-08-03",
+    "to": "2026-11-01",
+    "monthFrom": "2026-11-01"
   },
   "providerStatus": {
     "ok": true,
     "degraded": true,
     "indicator": "minor",
-    "description": "15 conector(es) degradado(s) • 15 incidente(s) aberto(s)",
+    "description": "14 conector(es) degradado(s) • 14 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -52,14 +52,6 @@
         "group": false,
         "group_id": null,
         "connector_id": "824",
-        "product": "dados"
-      },
-      {
-        "name": "Itaú Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "218",
         "product": "dados"
       },
       {
@@ -136,20 +128,6 @@
       }
     ],
     "open_incidents": [
-      {
-        "name": "Itaú Empresas — Desempenho degradado",
-        "impact": "minor",
-        "status": "monitoring",
-        "components": [
-          "Itaú Empresas"
-        ],
-        "connector_ids": [
-          "218"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-31T10:56:01.443742+00:00",
-        "shortlink": ""
-      },
       {
         "name": "Safra Financeira — Desempenho degradado",
         "impact": "minor",
@@ -509,80 +487,35 @@
   "summary": {
     "bankBalanceTotal": 17.53,
     "openCardBills": 142.45,
-    "monthInflows": 16584.699999999997,
-    "monthOutflows": 17076.759999999995,
-    "monthNet": -492.0599999999977,
-    "workIncome": 4603,
-    "familySupport": 6400,
-    "internalTransfers": 4218.2,
-    "reserveContributions": 356.86,
-    "spendingTotal": 17168.259999999995,
-    "unclassifiedExpenses": 6596.539999999999
+    "monthInflows": 0,
+    "monthOutflows": 0,
+    "monthNet": 0,
+    "workIncome": 0,
+    "familySupport": 0,
+    "internalTransfers": 0,
+    "reserveContributions": 0,
+    "spendingTotal": 0,
+    "unclassifiedExpenses": 0
   },
   "incomeBySource": [
     {
       "label": "Receita de trabalho",
-      "value": 4603
+      "value": 0
     },
     {
       "label": "Apoio familiar",
-      "value": 6400
+      "value": 0
     },
     {
       "label": "Outras entradas",
-      "value": 5581.7
+      "value": 0
     },
     {
       "label": "Transferências próprias",
-      "value": 4218.2
+      "value": 0
     }
   ],
-  "expensesByCategory": [
-    {
-      "label": "Outros",
-      "value": 6596.539999999999
-    },
-    {
-      "label": "Veículo / operação",
-      "value": 2416.78
-    },
-    {
-      "label": "Compras",
-      "value": 1775.9700000000005
-    },
-    {
-      "label": "Moradia",
-      "value": 1606.69
-    },
-    {
-      "label": "Alimentação",
-      "value": 985.8799999999998
-    },
-    {
-      "label": "Educação",
-      "value": 980
-    },
-    {
-      "label": "Assinaturas",
-      "value": 897.3799999999998
-    },
-    {
-      "label": "Combustível",
-      "value": 792.3900000000001
-    },
-    {
-      "label": "Mobilidade",
-      "value": 563.8399999999999
-    },
-    {
-      "label": "Saúde",
-      "value": 442.78999999999996
-    },
-    {
-      "label": "Cuidados pessoais",
-      "value": 110
-    }
-  ],
+  "expensesByCategory": [],
   "accounts": [
     {
       "institution": "C6 Bank",
@@ -4709,29 +4642,6 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-08-02T03:20:26.821Z",
-      "description": "IOF de \"Openai *Chatgpt Subscr\"",
-      "merchant": "openai",
-      "amount": 9.47,
-      "originalAmount": 9.47,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "IA / ChatGPT",
-      "confidence": "confirmed",
-      "classificationSource": "personal:work-ai-openai",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "warnings": [],
@@ -4847,7 +4757,7 @@
     "dailyMin": 30,
     "dailyMax": 50,
     "balance": null,
-    "monthlyDeposits": 356.86,
+    "monthlyDeposits": 0,
     "name": "Reserva de emergência",
     "institution": "Nubank",
     "source": "user-plan",
