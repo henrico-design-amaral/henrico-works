@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-10-31T21:39:11.677Z",
+  "generatedAt": "2026-11-01T01:14:18.754Z",
   "period": {
     "from": "2026-08-02",
     "to": "2026-10-31",
@@ -139,7 +139,7 @@
       {
         "name": "Itaú Empresas — Desempenho degradado",
         "impact": "minor",
-        "status": "investigating",
+        "status": "monitoring",
         "components": [
           "Itaú Empresas"
         ],
@@ -507,7 +507,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 27.53,
+    "bankBalanceTotal": 17.53,
     "openCardBills": 142.45,
     "monthInflows": 16584.699999999997,
     "monthOutflows": 17076.759999999995,
@@ -609,7 +609,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 27.53,
+      "balance": 17.53,
       "currency": "BRL"
     }
   ],
