@@ -1,0 +1,50 @@
+---
+import { operationalDataSources } from '../../data/financeSnapshot';
+---
+<section class="fd-section" id="fontes" aria-labelledby="sources-title">
+  <div class="fd-section-head">
+    <div>
+      <p class="fd-eyebrow">Fontes operacionais</p>
+      <h2 id="sources-title">De onde vêm os dados de trabalho.</h2>
+    </div>
+    <p>Fontes externas usadas para validar corridas, ganhos e fechamento operacional.</p>
+  </div>
+
+  <div class="fd-education-layout">
+    <div class="fd-rules-list">
+      {operationalDataSources.map((source, index) => (
+        <article class="fd-rule-line">
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <div>
+            <h3>{source.provider} · {source.label}</h3>
+            <p>{source.detail}</p>
+            <p><a href={source.url} rel="noreferrer">Abrir fonte autenticada</a></p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <aside class="fd-panel fd-health-card">
+      <p class="fd-eyebrow">Estado da validação</p>
+      <h3>Histórico Uber</h3>
+      <div class="fd-health-list">
+        {operationalDataSources.map((source) => (
+          <>
+            <div class="fd-health-row">
+              <div><strong>Acesso</strong><span>{source.access}</span></div>
+              <b>{source.status}</b>
+            </div>
+            <div class="fd-health-row">
+              <div><strong>Período verificado</strong><span>{source.verifiedRange}</span></div>
+              <b>amostra</b>
+            </div>
+            <div class="fd-health-row">
+              <div><strong>Validação total</strong><span>{source.validation}</span></div>
+              <b>pendente</b>
+            </div>
+          </>
+        ))}
+      </div>
+    </aside>
+  </div>
+</section>
