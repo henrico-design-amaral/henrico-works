@@ -152,6 +152,19 @@ export const debtComposition = [
   { label: 'Mercado Pago', value: 386.00, share: 1.12 }
 ];
 
+export const operationalDataSources = [
+  {
+    provider: 'Uber Driver',
+    label: 'Histórico de corridas e ganhos',
+    url: 'https://drivers.uber.com/earnings/activities',
+    access: 'autenticado',
+    status: 'parcial',
+    verifiedRange: '26/10/2026–02/11/2026',
+    detail: 'Fonte canônica operacional da Uber. A página autenticada expõe eventos por semana com categoria, data/hora, ganho e link individual da corrida.',
+    validation: 'Histórico completo ainda não validado: no modo atual de chat o navegador permite leitura da aba aberta, mas não permite trocar o intervalo de datas nem acionar Carregar mais.'
+  }
+] as const;
+
 export const moneyInChannels = [
   { label: 'Receita de trabalho', detail: 'Uber, 99, particular e outros serviços', value: null },
   { label: 'Apoio familiar', detail: 'Depósitos familiares identificados separadamente', value: null },
