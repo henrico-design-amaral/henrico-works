@@ -11,6 +11,7 @@ import FinancePlan from '../../components/finance/FinancePlan.astro';
 import FinanceControl from '../../components/finance/FinanceControl.astro';
 import FinanceTransactions from '../../components/finance/FinanceTransactions.astro';
 import FinanceEducation from '../../components/finance/FinanceEducation.astro';
+import FinanceSources from '../../components/finance/FinanceSources.astro';
 import { debtSummary, snapshotMeta } from '../../data/financeSnapshot';
 import bankSnapshot from '../../data/bankSnapshot.generated.json';
 
@@ -47,6 +48,7 @@ const updatedLabel = bankReady && bankSnapshot.generatedAt
         <a href="#plano">Plano</a>
         <a href="#controle">Controle</a>
         <a href="#movimentacoes">Movimentações</a>
+        <a href="#fontes">Fontes</a>
         <a href="#educacao">Educação</a>
       </nav>
       <div class="sync-state" aria-label="Estado do painel">
@@ -87,6 +89,7 @@ const updatedLabel = bankReady && bankSnapshot.generatedAt
     <FinancePlan />
     <FinanceControl />
     <FinanceTransactions />
+    <FinanceSources />
     <FinanceEducation />
   </main>
 
