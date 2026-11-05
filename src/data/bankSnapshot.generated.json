@@ -1,417 +1,13 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-05T15:32:28.584Z",
+  "generatedAt": "2026-11-05T22:03:57.975Z",
   "period": {
     "from": "2026-08-07",
     "to": "2026-11-05",
     "monthFrom": "2026-11-01"
   },
-  "providerStatus": {
-    "ok": true,
-    "degraded": true,
-    "indicator": "minor",
-    "description": "15 conector(es) degradado(s) • 15 incidente(s) aberto(s)",
-    "status_page_url": "https://status.pluggy.ai",
-    "incidents_unavailable": false,
-    "degraded_components": [
-      {
-        "name": "Bradesco — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "603",
-        "product": "dados"
-      },
-      {
-        "name": "Caixa Economica Federal  — dados",
-        "status": "major_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "219",
-        "product": "dados"
-      },
-      {
-        "name": "Caixa Economica Federal Empresas — dados",
-        "status": "major_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "216",
-        "product": "dados"
-      },
-      {
-        "name": "Inter — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "823",
-        "product": "dados"
-      },
-      {
-        "name": "Inter Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "824",
-        "product": "dados"
-      },
-      {
-        "name": "Itaú Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "618",
-        "product": "dados"
-      },
-      {
-        "name": "Mercado Bitcoin — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "282",
-        "product": "dados"
-      },
-      {
-        "name": "Neon — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "689",
-        "product": "dados"
-      },
-      {
-        "name": "PicPay — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "651",
-        "product": "dados"
-      },
-      {
-        "name": "RecargaPay — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "767",
-        "product": "dados"
-      },
-      {
-        "name": "Safra Financeira — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "711",
-        "product": "dados"
-      },
-      {
-        "name": "Santander Empresas — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "221",
-        "product": "dados"
-      },
-      {
-        "name": "Sicredi — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "661",
-        "product": "dados"
-      },
-      {
-        "name": "Sicredi Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "627",
-        "product": "dados"
-      },
-      {
-        "name": "XP Banking — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "602",
-        "product": "dados"
-      }
-    ],
-    "open_incidents": [
-      {
-        "name": "Instabilidade no conector RecargaPay",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "RecargaPay"
-        ],
-        "connector_ids": [
-          "767"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-03T18:56:57.633881+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Mercado Bitcoin",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Mercado Bitcoin"
-        ],
-        "connector_ids": [
-          "282"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-03T03:55:36.121901+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Safra Financeira — Desempenho degradado",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Safra Financeira"
-        ],
-        "connector_ids": [
-          "711"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-31T03:56:15.299638+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Caixa Economica Federal ",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "Caixa Economica Federal "
-        ],
-        "connector_ids": [
-          "219"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-30T10:55:36.812332+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Caixa Economica Federal Empresas",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "Caixa Economica Federal Empresas"
-        ],
-        "connector_ids": [
-          "216"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-30T07:55:48.421106+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Inter - Instabilidade no fluxo de consentimento via QR Code e App-to-App",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "Inter",
-          "Inter Empresas"
-        ],
-        "connector_ids": [
-          "823",
-          "824"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-28T16:19:09.066706+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Santander Empresas",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Santander Empresas"
-        ],
-        "connector_ids": [
-          "221"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-28T11:55:58.836385+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Inter | Compras parceladas sendo retornadas incorretamente",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Inter"
-        ],
-        "connector_ids": [
-          "823"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-23T18:06:15.827385+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Itaú | Transações ausentes e divergências de data ",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Itaú Empresas"
-        ],
-        "connector_ids": [
-          "618"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-20T14:02:14.796881+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "PicPay - Transações de cartão de crédito não sendo retornada",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "PicPay"
-        ],
-        "connector_ids": [
-          "651"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-02T15:50:58.981914+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "XP Banking - Transação de conta corrente não retornando",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "XP Banking"
-        ],
-        "connector_ids": [
-          "602"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-02T13:31:48.4217+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Neon",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Neon"
-        ],
-        "connector_ids": [
-          "689"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-09T08:55:46.917275+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Sicredi - Histórico anterior à conexão não disponível",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Sicredi Empresas",
-          "Sicredi"
-        ],
-        "connector_ids": [
-          "627",
-          "661"
-        ],
-        "product": "dados",
-        "started_at": "2026-08-14T20:09:26.950598+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "XP Banking - Compras parceladas não sendo retornadas",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "XP Banking"
-        ],
-        "connector_ids": [
-          "602"
-        ],
-        "product": "dados",
-        "started_at": "2026-07-23T13:40:41.70654+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Bradesco - Transações de conta corrente não sendo retornada",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "Bradesco"
-        ],
-        "connector_ids": [
-          "603"
-        ],
-        "product": "dados",
-        "started_at": "2026-07-22T21:01:22.090382+00:00",
-        "shortlink": ""
-      }
-    ],
-    "your_connected_banks": [
-      "Nubank",
-      "C6 Bank"
-    ],
-    "your_banks_affected": [],
-    "note": "Instabilidade no provedor de Open Finance. Se houver incidente nos seus bancos (your_banks_affected), o dado incompleto é causa upstream — reconectar não resolve até normalizar."
-  },
+  "providerStatus": null,
   "connections": [
-    {
-      "connectorId": "612",
-      "connectorName": "Nubank",
-      "status": "UPDATED",
-      "detail": {
-        "id": "2351b7c1-e4a9-41cf-ae04-745bb8b99476",
-        "status": "UPDATED",
-        "executionStatus": "SUCCESS",
-        "connector": {
-          "id": 612,
-          "name": "Nubank"
-        },
-        "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-11-04T21:23:18.644Z",
-        "lastUpdatedAt": "2026-11-04T21:23:18.637Z",
-        "products": [
-          "ACCOUNTS",
-          "CREDIT_CARDS",
-          "TRANSACTIONS",
-          "INVESTMENTS",
-          "IDENTITY",
-          "INVESTMENTS_TRANSACTIONS",
-          "PAYMENT_DATA",
-          "BROKERAGE_NOTE",
-          "LOANS"
-        ],
-        "consent": {
-          "id": "bd93c372-ebcb-4dd7-a81b-b9a36830a82e",
-          "products": [
-            "ACCOUNTS",
-            "CREDIT_CARDS",
-            "TRANSACTIONS",
-            "INVESTMENTS",
-            "IDENTITY",
-            "INVESTMENTS_TRANSACTIONS",
-            "PAYMENT_DATA",
-            "BROKERAGE_NOTE",
-            "LOANS"
-          ],
-          "open_finance_permissions_granted": [
-            "REGISTRATION_ALL",
-            "ACCOUNTS_ALL",
-            "CREDIT_CARDS_ALL",
-            "CREDIT_OPERATIONS_ALL",
-            "INVESTMENTS_ALL"
-          ],
-          "created_at": "2026-09-16T00:43:00.561Z",
-          "expires_at": null,
-          "revoked_at": null
-        },
-        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
-      }
-    },
     {
       "connectorId": "626",
       "connectorName": "C6 Bank",
@@ -438,36 +34,17 @@
           "BROKERAGE_NOTE",
           "LOANS"
         ],
-        "consent": {
-          "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
-          "products": [
-            "ACCOUNTS",
-            "CREDIT_CARDS",
-            "TRANSACTIONS",
-            "INVESTMENTS",
-            "IDENTITY",
-            "INVESTMENTS_TRANSACTIONS",
-            "PAYMENT_DATA",
-            "BROKERAGE_NOTE",
-            "LOANS"
-          ],
-          "open_finance_permissions_granted": [
-            "REGISTRATION_ALL",
-            "ACCOUNTS_ALL",
-            "CREDIT_CARDS_ALL",
-            "CREDIT_OPERATIONS_ALL",
-            "INVESTMENTS_ALL"
-          ],
-          "created_at": "2026-09-16T03:18:36.869Z",
-          "expires_at": null,
-          "revoked_at": null
-        },
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
       }
+    },
+    {
+      "connectorId": "612",
+      "connectorName": "Nubank",
+      "status": "UPDATED"
     }
   ],
   "summary": {
-    "bankBalanceTotal": 43.71,
+    "bankBalanceTotal": 9.61,
     "openCardBills": 118.87,
     "monthInflows": 0,
     "monthOutflows": 0,
@@ -500,20 +77,6 @@
   "expensesByCategory": [],
   "accounts": [
     {
-      "institution": "Nubank",
-      "name": "gold",
-      "type": "CREDIT",
-      "balance": 480.98,
-      "currency": "BRL"
-    },
-    {
-      "institution": "Nubank",
-      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
-      "type": "BANK",
-      "balance": 43.71,
-      "currency": "BRL"
-    },
-    {
       "institution": "C6 Bank",
       "name": "Bandeirado",
       "type": "CREDIT",
@@ -526,19 +89,29 @@
       "type": "BANK",
       "balance": 0,
       "currency": "BRL"
+    },
+    {
+      "institution": "Nubank",
+      "name": "gold",
+      "type": "CREDIT",
+      "balance": 480.98,
+      "currency": "BRL"
+    },
+    {
+      "institution": "Nubank",
+      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
+      "type": "BANK",
+      "balance": 9.61,
+      "currency": "BRL"
     }
   ],
   "transactionsRecent": [],
   "digitalTransactions90d": [],
-  "warnings": [],
+  "warnings": [
+    "Provider status: provider/status: HTTP 404",
+    "Status Nubank: connections/status: Pluggy rate-limit: limite do provedor atingido (2 req/s por aplicação, fila cheia). Tente de novo em ~2 s."
+  ],
   "investments": [
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
     {
       "institution": "Nubank",
       "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
@@ -558,7 +131,7 @@
       "name": "VGHF11",
       "issuer": "VALORA HEDGE FUND FDO. INV. IMOB.",
       "type": "EQUITY",
-      "value": 8.4
+      "value": 8.1
     },
     {
       "institution": "Nubank",
@@ -631,11 +204,11 @@
       "value": 0
     },
     {
-      "institution": "C6 Bank",
-      "name": "CDB - BANCO C6 S.A.",
-      "issuer": "BANCO C6 S.A.",
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
       "type": "FIXED_INCOME",
-      "value": 2.13
+      "value": 0
     }
   ],
   "emergencyReserve": {
