@@ -1,16 +1,16 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-06T02:31:32.927Z",
+  "generatedAt": "2026-11-06T10:59:32.174Z",
   "period": {
-    "from": "2026-08-07",
-    "to": "2026-11-05",
+    "from": "2026-08-08",
+    "to": "2026-11-06",
     "monthFrom": "2026-11-01"
   },
   "providerStatus": {
     "ok": true,
     "degraded": true,
     "indicator": "minor",
-    "description": "16 conector(es) degradado(s) • 16 incidente(s) aberto(s)",
+    "description": "14 conector(es) degradado(s) • 16 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -20,22 +20,6 @@
         "group": false,
         "group_id": null,
         "connector_id": "603",
-        "product": "dados"
-      },
-      {
-        "name": "Caixa Economica Federal  — dados",
-        "status": "major_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "219",
-        "product": "dados"
-      },
-      {
-        "name": "Caixa Economica Federal Empresas — dados",
-        "status": "major_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "216",
         "product": "dados"
       },
       {
@@ -204,12 +188,8 @@
         "name": "Instabilidade no conector Caixa Economica Federal ",
         "impact": "minor",
         "status": "identified",
-        "components": [
-          "Caixa Economica Federal "
-        ],
-        "connector_ids": [
-          "219"
-        ],
+        "components": [],
+        "connector_ids": [],
         "product": "dados",
         "started_at": "2026-10-30T10:55:36.812332+00:00",
         "shortlink": ""
@@ -218,12 +198,8 @@
         "name": "Instabilidade no conector Caixa Economica Federal Empresas",
         "impact": "minor",
         "status": "identified",
-        "components": [
-          "Caixa Economica Federal Empresas"
-        ],
-        "connector_ids": [
-          "216"
-        ],
+        "components": [],
+        "connector_ids": [],
         "product": "dados",
         "started_at": "2026-10-30T07:55:48.421106+00:00",
         "shortlink": ""
@@ -394,8 +370,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-11-05T15:26:08.465Z",
-        "lastUpdatedAt": "2026-11-05T15:26:08.459Z",
+        "updatedAt": "2026-11-06T06:47:11.389Z",
+        "lastUpdatedAt": "2026-11-06T06:47:11.378Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -447,8 +423,8 @@
           "name": "Nubank"
         },
         "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-11-05T21:24:17.530Z",
-        "lastUpdatedAt": "2026-11-05T21:24:17.520Z",
+        "updatedAt": "2026-11-06T06:47:23.954Z",
+        "lastUpdatedAt": "2026-11-06T06:47:23.947Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -460,13 +436,37 @@
           "BROKERAGE_NOTE",
           "LOANS"
         ],
+        "consent": {
+          "id": "bd93c372-ebcb-4dd7-a81b-b9a36830a82e",
+          "products": [
+            "ACCOUNTS",
+            "CREDIT_CARDS",
+            "TRANSACTIONS",
+            "INVESTMENTS",
+            "IDENTITY",
+            "INVESTMENTS_TRANSACTIONS",
+            "PAYMENT_DATA",
+            "BROKERAGE_NOTE",
+            "LOANS"
+          ],
+          "open_finance_permissions_granted": [
+            "REGISTRATION_ALL",
+            "ACCOUNTS_ALL",
+            "CREDIT_CARDS_ALL",
+            "CREDIT_OPERATIONS_ALL",
+            "INVESTMENTS_ALL"
+          ],
+          "created_at": "2026-09-16T00:43:00.561Z",
+          "expires_at": null,
+          "revoked_at": null
+        },
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
       }
     }
   ],
   "summary": {
     "bankBalanceTotal": 9.61,
-    "openCardBills": 442.48,
+    "openCardBills": 118.87,
     "monthInflows": 2536.8100000000004,
     "monthOutflows": 2901.6800000000003,
     "monthNet": -364.8699999999999,
