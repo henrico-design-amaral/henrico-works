@@ -1,12 +1,339 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-06T23:14:38.890Z",
+  "generatedAt": "2026-11-07T02:51:38.072Z",
   "period": {
     "from": "2026-08-08",
     "to": "2026-11-06",
     "monthFrom": "2026-11-01"
   },
-  "providerStatus": null,
+  "providerStatus": {
+    "ok": true,
+    "degraded": true,
+    "indicator": "minor",
+    "description": "13 conector(es) degradado(s) • 15 incidente(s) aberto(s)",
+    "status_page_url": "https://status.pluggy.ai",
+    "incidents_unavailable": false,
+    "degraded_components": [
+      {
+        "name": "Bradesco — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "603",
+        "product": "dados"
+      },
+      {
+        "name": "Inter — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "823",
+        "product": "dados"
+      },
+      {
+        "name": "Inter Empresas — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "824",
+        "product": "dados"
+      },
+      {
+        "name": "Mercado Bitcoin — dados",
+        "status": "partial_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "282",
+        "product": "dados"
+      },
+      {
+        "name": "Neon — dados",
+        "status": "partial_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "689",
+        "product": "dados"
+      },
+      {
+        "name": "PicPay — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "651",
+        "product": "dados"
+      },
+      {
+        "name": "RecargaPay — dados",
+        "status": "partial_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "767",
+        "product": "dados"
+      },
+      {
+        "name": "Safra Financeira — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "711",
+        "product": "dados"
+      },
+      {
+        "name": "Santander Empresas — dados",
+        "status": "partial_outage",
+        "group": false,
+        "group_id": null,
+        "connector_id": "221",
+        "product": "dados"
+      },
+      {
+        "name": "Sicoob Empresas — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "628",
+        "product": "dados"
+      },
+      {
+        "name": "Sicredi — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "661",
+        "product": "dados"
+      },
+      {
+        "name": "Sicredi Empresas — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "627",
+        "product": "dados"
+      },
+      {
+        "name": "XP Banking — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "602",
+        "product": "dados"
+      }
+    ],
+    "open_incidents": [
+      {
+        "name": "Sicoob - Conta corrente não sendo retornada",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Sicoob Empresas"
+        ],
+        "connector_ids": [
+          "628"
+        ],
+        "product": "dados",
+        "started_at": "2026-11-05T19:29:28.146662+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Instabilidade no conector RecargaPay",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "RecargaPay"
+        ],
+        "connector_ids": [
+          "767"
+        ],
+        "product": "dados",
+        "started_at": "2026-11-03T18:56:57.633881+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Instabilidade no conector Mercado Bitcoin",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Mercado Bitcoin"
+        ],
+        "connector_ids": [
+          "282"
+        ],
+        "product": "dados",
+        "started_at": "2026-11-03T03:55:36.121901+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Safra Financeira — Desempenho degradado",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Safra Financeira"
+        ],
+        "connector_ids": [
+          "711"
+        ],
+        "product": "dados",
+        "started_at": "2026-10-31T03:56:15.299638+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Instabilidade no conector Caixa Economica Federal ",
+        "impact": "minor",
+        "status": "identified",
+        "components": [],
+        "connector_ids": [],
+        "product": "dados",
+        "started_at": "2026-10-30T10:55:36.812332+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Instabilidade no conector Caixa Economica Federal Empresas",
+        "impact": "minor",
+        "status": "identified",
+        "components": [],
+        "connector_ids": [],
+        "product": "dados",
+        "started_at": "2026-10-30T07:55:48.421106+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Inter - Instabilidade no fluxo de consentimento via QR Code e App-to-App",
+        "impact": "minor",
+        "status": "identified",
+        "components": [
+          "Inter",
+          "Inter Empresas"
+        ],
+        "connector_ids": [
+          "823",
+          "824"
+        ],
+        "product": "dados",
+        "started_at": "2026-10-28T16:19:09.066706+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Instabilidade no conector Santander Empresas",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Santander Empresas"
+        ],
+        "connector_ids": [
+          "221"
+        ],
+        "product": "dados",
+        "started_at": "2026-10-28T11:55:58.836385+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Inter | Compras parceladas sendo retornadas incorretamente",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Inter"
+        ],
+        "connector_ids": [
+          "823"
+        ],
+        "product": "dados",
+        "started_at": "2026-10-23T18:06:15.827385+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "PicPay - Transações de cartão de crédito não sendo retornada",
+        "impact": "minor",
+        "status": "identified",
+        "components": [
+          "PicPay"
+        ],
+        "connector_ids": [
+          "651"
+        ],
+        "product": "dados",
+        "started_at": "2026-10-02T15:50:58.981914+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "XP Banking - Transação de conta corrente não retornando",
+        "impact": "minor",
+        "status": "identified",
+        "components": [
+          "XP Banking"
+        ],
+        "connector_ids": [
+          "602"
+        ],
+        "product": "dados",
+        "started_at": "2026-10-02T13:31:48.4217+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Instabilidade no conector Neon",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Neon"
+        ],
+        "connector_ids": [
+          "689"
+        ],
+        "product": "dados",
+        "started_at": "2026-09-09T08:55:46.917275+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Sicredi - Histórico anterior à conexão não disponível",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Sicredi Empresas",
+          "Sicredi"
+        ],
+        "connector_ids": [
+          "627",
+          "661"
+        ],
+        "product": "dados",
+        "started_at": "2026-08-14T20:09:26.950598+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "XP Banking - Compras parceladas não sendo retornadas",
+        "impact": "minor",
+        "status": "identified",
+        "components": [
+          "XP Banking"
+        ],
+        "connector_ids": [
+          "602"
+        ],
+        "product": "dados",
+        "started_at": "2026-07-23T13:40:41.70654+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Bradesco - Transações de conta corrente não sendo retornada",
+        "impact": "minor",
+        "status": "identified",
+        "components": [
+          "Bradesco"
+        ],
+        "connector_ids": [
+          "603"
+        ],
+        "product": "dados",
+        "started_at": "2026-07-22T21:01:22.090382+00:00",
+        "shortlink": ""
+      }
+    ],
+    "your_connected_banks": [
+      "C6 Bank",
+      "Nubank"
+    ],
+    "your_banks_affected": [],
+    "note": "Instabilidade no provedor de Open Finance. Se houver incidente nos seus bancos (your_banks_affected), o dado incompleto é causa upstream — reconectar não resolve até normalizar."
+  },
   "connections": [
     {
       "connectorId": "626",
@@ -4346,9 +4673,7 @@
       "workIncome": false
     }
   ],
-  "warnings": [
-    "Provider status: provider/status: resposta HTTP 502 sem JSON válido"
-  ],
+  "warnings": [],
   "investments": [
     {
       "institution": "C6 Bank",
