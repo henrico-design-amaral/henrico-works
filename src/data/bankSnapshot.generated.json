@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-08T07:25:55.486Z",
+  "generatedAt": "2026-11-08T15:18:48.102Z",
   "period": {
     "from": "2026-08-10",
     "to": "2026-11-08",
@@ -328,13 +328,18 @@
       }
     ],
     "your_connected_banks": [
-      "C6 Bank",
-      "Nubank"
+      "Nubank",
+      "C6 Bank"
     ],
     "your_banks_affected": [],
     "note": "Instabilidade no provedor de Open Finance. Se houver incidente nos seus bancos (your_banks_affected), o dado incompleto é causa upstream — reconectar não resolve até normalizar."
   },
   "connections": [
+    {
+      "connectorId": "612",
+      "connectorName": "Nubank",
+      "status": "UPDATED"
+    },
     {
       "connectorId": "626",
       "connectorName": "C6 Bank",
@@ -348,8 +353,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-11-07T08:53:24.776Z",
-        "lastUpdatedAt": "2026-11-07T08:53:24.774Z",
+        "updatedAt": "2026-11-08T14:25:20.019Z",
+        "lastUpdatedAt": "2026-11-08T14:25:20.011Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -361,66 +366,13 @@
           "BROKERAGE_NOTE",
           "LOANS"
         ],
-        "consent": {
-          "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
-          "products": [
-            "ACCOUNTS",
-            "CREDIT_CARDS",
-            "TRANSACTIONS",
-            "INVESTMENTS",
-            "IDENTITY",
-            "INVESTMENTS_TRANSACTIONS",
-            "PAYMENT_DATA",
-            "BROKERAGE_NOTE",
-            "LOANS"
-          ],
-          "open_finance_permissions_granted": [
-            "REGISTRATION_ALL",
-            "ACCOUNTS_ALL",
-            "CREDIT_CARDS_ALL",
-            "CREDIT_OPERATIONS_ALL",
-            "INVESTMENTS_ALL"
-          ],
-          "created_at": "2026-09-16T03:18:36.869Z",
-          "expires_at": null,
-          "revoked_at": null
-        },
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
-      }
-    },
-    {
-      "connectorId": "612",
-      "connectorName": "Nubank",
-      "status": "UPDATED",
-      "detail": {
-        "id": "2351b7c1-e4a9-41cf-ae04-745bb8b99476",
-        "status": "UPDATED",
-        "executionStatus": "SUCCESS",
-        "connector": {
-          "id": 612,
-          "name": "Nubank"
-        },
-        "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-11-07T08:53:37.072Z",
-        "lastUpdatedAt": "2026-11-07T08:53:37.067Z",
-        "products": [
-          "ACCOUNTS",
-          "CREDIT_CARDS",
-          "TRANSACTIONS",
-          "INVESTMENTS",
-          "IDENTITY",
-          "INVESTMENTS_TRANSACTIONS",
-          "PAYMENT_DATA",
-          "BROKERAGE_NOTE",
-          "LOANS"
-        ],
-        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
       }
     }
   ],
   "summary": {
     "bankBalanceTotal": 1191.34,
-    "openCardBills": 561.35,
+    "openCardBills": 442.48,
     "monthInflows": 3747.31,
     "monthOutflows": 4091.4900000000002,
     "monthNet": -344.1800000000003,
@@ -477,20 +429,6 @@
   ],
   "accounts": [
     {
-      "institution": "C6 Bank",
-      "name": "Bandeirado",
-      "type": "CREDIT",
-      "balance": -0.3,
-      "currency": "BRL"
-    },
-    {
-      "institution": "C6 Bank",
-      "name": "C6 BANK",
-      "type": "BANK",
-      "balance": 6.06,
-      "currency": "BRL"
-    },
-    {
       "institution": "Nubank",
       "name": "gold",
       "type": "CREDIT",
@@ -502,6 +440,20 @@
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
       "balance": 1185.28,
+      "currency": "BRL"
+    },
+    {
+      "institution": "C6 Bank",
+      "name": "Bandeirado",
+      "type": "CREDIT",
+      "balance": -0.3,
+      "currency": "BRL"
+    },
+    {
+      "institution": "C6 Bank",
+      "name": "C6 BANK",
+      "type": "BANK",
+      "balance": 6.06,
       "currency": "BRL"
     }
   ],
@@ -553,7 +505,7 @@
       "workIncome": true
     },
     {
-      "date": "2026-11-06T20:37:14.000Z",
+      "date": "2026-11-06T20:37:13.000Z",
       "description": "DEBITO DE CARTAO",
       "merchant": "",
       "amount": 120,
@@ -622,7 +574,7 @@
       "workIncome": false
     },
     {
-      "date": "2026-11-06T16:09:21.000Z",
+      "date": "2026-11-06T16:09:20.000Z",
       "description": "DEBITO DE CARTAO",
       "merchant": "",
       "amount": 5,
@@ -668,7 +620,7 @@
       "workIncome": false
     },
     {
-      "date": "2026-11-06T15:43:12.000Z",
+      "date": "2026-11-06T15:43:10.000Z",
       "description": "Pix enviado para Maria Nerlane Silva Santos",
       "merchant": "",
       "amount": 83.94,
@@ -691,7 +643,7 @@
       "workIncome": false
     },
     {
-      "date": "2026-11-06T15:28:20.000Z",
+      "date": "2026-11-06T15:28:22.000Z",
       "description": "Pix recebido de JOSE LUIZ CAVALCANTE PEREIRA",
       "merchant": "",
       "amount": 250,
@@ -4649,114 +4601,11 @@
       "workIncome": false
     }
   ],
-  "warnings": [],
-  "investments": [
-    {
-      "institution": "C6 Bank",
-      "name": "CDB - BANCO C6 S.A.",
-      "issuer": "BANCO C6 S.A.",
-      "type": "FIXED_INCOME",
-      "value": 2.13
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "VGHF11",
-      "issuer": "VALORA HEDGE FUND FDO. INV. IMOB.",
-      "type": "EQUITY",
-      "value": 8.26
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    },
-    {
-      "institution": "Nubank",
-      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
-      "type": "FIXED_INCOME",
-      "value": 0
-    }
+  "warnings": [
+    "Status Nubank: connections/status: Limite temporário de requisições do Open Finance (rate-limit de 2 req/s por aplicação no provedor). Os dados NÃO foram lidos: isto não quer dizer que não existam registros. Tente de novo em ~6 s. Detalhe: Pluggy rate-limit: limite do provedor atingido (2 req/s por aplicação, fila cheia). Tente de novo em ~6 s.",
+    "Transações C6 Bank/Bandeirado: transactions/list: Limite temporário de requisições do Open Finance (rate-limit de 2 req/s por aplicação no provedor). Os dados NÃO foram lidos: isto não quer dizer que não existam registros. Tente de novo em ~6 s. Detalhe: Pluggy rate-limit: limite do provedor atingido (2 req/s por aplicação, fila cheia). Tente de novo em ~6 s."
   ],
+  "investments": [],
   "emergencyReserve": {
     "target": 3000,
     "dailyMin": 30,
