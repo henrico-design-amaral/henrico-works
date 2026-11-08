@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-08T00:41:22.996Z",
+  "generatedAt": "2026-11-08T07:25:55.486Z",
   "period": {
-    "from": "2026-08-09",
-    "to": "2026-11-07",
+    "from": "2026-08-10",
+    "to": "2026-11-08",
     "monthFrom": "2026-11-01"
   },
   "providerStatus": {
@@ -414,36 +414,12 @@
           "BROKERAGE_NOTE",
           "LOANS"
         ],
-        "consent": {
-          "id": "bd93c372-ebcb-4dd7-a81b-b9a36830a82e",
-          "products": [
-            "ACCOUNTS",
-            "CREDIT_CARDS",
-            "TRANSACTIONS",
-            "INVESTMENTS",
-            "IDENTITY",
-            "INVESTMENTS_TRANSACTIONS",
-            "PAYMENT_DATA",
-            "BROKERAGE_NOTE",
-            "LOANS"
-          ],
-          "open_finance_permissions_granted": [
-            "REGISTRATION_ALL",
-            "ACCOUNTS_ALL",
-            "CREDIT_CARDS_ALL",
-            "CREDIT_OPERATIONS_ALL",
-            "INVESTMENTS_ALL"
-          ],
-          "created_at": "2026-09-16T00:43:00.561Z",
-          "expires_at": null,
-          "revoked_at": null
-        },
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
       }
     }
   ],
   "summary": {
-    "bankBalanceTotal": 1391.34,
+    "bankBalanceTotal": 1191.34,
     "openCardBills": 561.35,
     "monthInflows": 3747.31,
     "monthOutflows": 4091.4900000000002,
@@ -525,7 +501,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 1385.28,
+      "balance": 1185.28,
       "currency": "BRL"
     }
   ],
