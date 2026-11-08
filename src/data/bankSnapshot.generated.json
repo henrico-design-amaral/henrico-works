@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-08T19:46:31.325Z",
+  "generatedAt": "2026-11-08T23:46:46.776Z",
   "period": {
     "from": "2026-08-10",
     "to": "2026-11-08",
@@ -338,55 +338,7 @@
     {
       "connectorId": "626",
       "connectorName": "C6 Bank",
-      "status": "UPDATED",
-      "detail": {
-        "id": "ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c",
-        "status": "UPDATED",
-        "executionStatus": "SUCCESS",
-        "connector": {
-          "id": 626,
-          "name": "C6 Bank"
-        },
-        "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-11-08T14:25:20.019Z",
-        "lastUpdatedAt": "2026-11-08T14:25:20.011Z",
-        "products": [
-          "ACCOUNTS",
-          "CREDIT_CARDS",
-          "TRANSACTIONS",
-          "INVESTMENTS",
-          "IDENTITY",
-          "INVESTMENTS_TRANSACTIONS",
-          "PAYMENT_DATA",
-          "BROKERAGE_NOTE",
-          "LOANS"
-        ],
-        "consent": {
-          "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
-          "products": [
-            "ACCOUNTS",
-            "CREDIT_CARDS",
-            "TRANSACTIONS",
-            "INVESTMENTS",
-            "IDENTITY",
-            "INVESTMENTS_TRANSACTIONS",
-            "PAYMENT_DATA",
-            "BROKERAGE_NOTE",
-            "LOANS"
-          ],
-          "open_finance_permissions_granted": [
-            "REGISTRATION_ALL",
-            "ACCOUNTS_ALL",
-            "CREDIT_CARDS_ALL",
-            "CREDIT_OPERATIONS_ALL",
-            "INVESTMENTS_ALL"
-          ],
-          "created_at": "2026-09-16T03:18:36.869Z",
-          "expires_at": null,
-          "revoked_at": null
-        },
-        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
-      }
+      "status": "UPDATED"
     },
     {
       "connectorId": "612",
@@ -443,7 +395,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 1191.34,
+    "bankBalanceTotal": 1099.54,
     "openCardBills": 561.35,
     "monthInflows": 5447.310000000001,
     "monthOutflows": 4630.45,
@@ -529,7 +481,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 1185.28,
+      "balance": 1093.48,
       "currency": "BRL"
     }
   ],
@@ -4700,7 +4652,9 @@
       "workIncome": false
     }
   ],
-  "warnings": [],
+  "warnings": [
+    "Status C6 Bank: connections/status: Limite temporário de requisições do Open Finance (rate-limit de 2 req/s por aplicação no provedor). Os dados NÃO foram lidos: isto não quer dizer que não existam registros. Tente de novo em ~6 s. Detalhe: Pluggy rate-limit: limite do provedor atingido (2 req/s por aplicação, fila cheia). Tente de novo em ~6 s."
+  ],
   "investments": [
     {
       "institution": "C6 Bank",
