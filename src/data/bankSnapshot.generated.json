@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-08T23:46:46.776Z",
+  "generatedAt": "2026-11-09T06:41:21.638Z",
   "period": {
-    "from": "2026-08-10",
-    "to": "2026-11-08",
+    "from": "2026-08-11",
+    "to": "2026-11-09",
     "monthFrom": "2026-11-01"
   },
   "providerStatus": {
@@ -338,7 +338,55 @@
     {
       "connectorId": "626",
       "connectorName": "C6 Bank",
-      "status": "UPDATED"
+      "status": "UPDATED",
+      "detail": {
+        "id": "ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c",
+        "status": "UPDATED",
+        "executionStatus": "SUCCESS",
+        "connector": {
+          "id": 626,
+          "name": "C6 Bank"
+        },
+        "createdAt": "2026-09-16T03:18:00.291Z",
+        "updatedAt": "2026-11-08T14:25:20.019Z",
+        "lastUpdatedAt": "2026-11-08T14:25:20.011Z",
+        "products": [
+          "ACCOUNTS",
+          "CREDIT_CARDS",
+          "TRANSACTIONS",
+          "INVESTMENTS",
+          "IDENTITY",
+          "INVESTMENTS_TRANSACTIONS",
+          "PAYMENT_DATA",
+          "BROKERAGE_NOTE",
+          "LOANS"
+        ],
+        "consent": {
+          "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
+          "products": [
+            "ACCOUNTS",
+            "CREDIT_CARDS",
+            "TRANSACTIONS",
+            "INVESTMENTS",
+            "IDENTITY",
+            "INVESTMENTS_TRANSACTIONS",
+            "PAYMENT_DATA",
+            "BROKERAGE_NOTE",
+            "LOANS"
+          ],
+          "open_finance_permissions_granted": [
+            "REGISTRATION_ALL",
+            "ACCOUNTS_ALL",
+            "CREDIT_CARDS_ALL",
+            "CREDIT_OPERATIONS_ALL",
+            "INVESTMENTS_ALL"
+          ],
+          "created_at": "2026-09-16T03:18:36.869Z",
+          "expires_at": null,
+          "revoked_at": null
+        },
+        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
+      }
     },
     {
       "connectorId": "612",
@@ -4604,57 +4652,9 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-08-10T12:23:02.001Z",
-      "description": "Ebn*Canva04966",
-      "merchant": "",
-      "amount": 98,
-      "originalAmount": 98,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Design / conteúdo",
-      "confidence": "confirmed",
-      "classificationSource": "personal:work-design-canva",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-08-10T11:30:50.001Z",
-      "description": "Amazon Servicos de Var",
-      "merchant": "",
-      "amount": 19.9,
-      "originalAmount": 19.9,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Digital / streaming",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · gold",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
-  "warnings": [
-    "Status C6 Bank: connections/status: Limite temporário de requisições do Open Finance (rate-limit de 2 req/s por aplicação no provedor). Os dados NÃO foram lidos: isto não quer dizer que não existam registros. Tente de novo em ~6 s. Detalhe: Pluggy rate-limit: limite do provedor atingido (2 req/s por aplicação, fila cheia). Tente de novo em ~6 s."
-  ],
+  "warnings": [],
   "investments": [
     {
       "institution": "C6 Bank",
