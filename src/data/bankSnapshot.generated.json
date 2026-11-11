@@ -1,16 +1,16 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-10T23:27:00.202Z",
+  "generatedAt": "2026-11-11T06:32:32.684Z",
   "period": {
-    "from": "2026-08-12",
-    "to": "2026-11-10",
+    "from": "2026-08-13",
+    "to": "2026-11-11",
     "monthFrom": "2026-11-01"
   },
   "providerStatus": {
     "ok": true,
     "degraded": true,
-    "indicator": "major",
-    "description": "14 conector(es) degradado(s) • 14 incidente(s) aberto(s)",
+    "indicator": "minor",
+    "description": "12 conector(es) degradado(s) • 12 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -20,14 +20,6 @@
         "group": false,
         "group_id": null,
         "connector_id": "603",
-        "product": "dados"
-      },
-      {
-        "name": "Cora — dados",
-        "status": "major_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "250",
         "product": "dados"
       },
       {
@@ -44,14 +36,6 @@
         "group": false,
         "group_id": null,
         "connector_id": "824",
-        "product": "dados"
-      },
-      {
-        "name": "Itaú — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "601",
         "product": "dados"
       },
       {
@@ -128,34 +112,6 @@
       }
     ],
     "open_incidents": [
-      {
-        "name": "Indisponibilidade Não Programada — ITAÚ UNIBANCO S.A.",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Itaú"
-        ],
-        "connector_ids": [
-          "601"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-10T17:40:51.886117+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Cora — Conector indisponível",
-        "impact": "major",
-        "status": "monitoring",
-        "components": [
-          "Cora"
-        ],
-        "connector_ids": [
-          "250"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-10T05:56:09.059366+00:00",
-        "shortlink": ""
-      },
       {
         "name": "Sicoob - Conta corrente não sendo retornada",
         "impact": "minor",
@@ -445,7 +401,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 72.29,
+    "bankBalanceTotal": 32.29,
     "openCardBills": 561.35,
     "monthInflows": 8503.73,
     "monthOutflows": 8505.919999999998,
@@ -535,7 +491,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 66.23,
+      "balance": 26.23,
       "currency": "BRL"
     }
   ],
@@ -4658,29 +4614,6 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-08-12T00:33:38.683Z",
-      "description": "Compra no débito via NuPay|EBW*Spotify",
-      "merchant": "",
-      "amount": 12.9,
-      "originalAmount": 12.9,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Streaming",
-      "confidence": "confirmed",
-      "classificationSource": "personal:streaming-spotify",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "warnings": [],
@@ -4691,6 +4624,104 @@
       "issuer": "BANCO C6 S.A.",
       "type": "FIXED_INCOME",
       "value": 2.13
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "VGHF11",
+      "issuer": "VALORA HEDGE FUND FDO. INV. IMOB.",
+      "type": "EQUITY",
+      "value": 8.26
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
+    },
+    {
+      "institution": "Nubank",
+      "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
+      "type": "FIXED_INCOME",
+      "value": 0
     }
   ],
   "emergencyReserve": {
