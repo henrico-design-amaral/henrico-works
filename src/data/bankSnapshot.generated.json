@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-11T15:19:53.480Z",
+  "generatedAt": "2026-11-11T22:05:53.459Z",
   "period": {
     "from": "2026-08-13",
     "to": "2026-11-11",
@@ -10,16 +10,24 @@
     "ok": true,
     "degraded": true,
     "indicator": "minor",
-    "description": "13 conector(es) degradado(s) • 13 incidente(s) aberto(s)",
+    "description": "14 conector(es) degradado(s) • 16 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
       {
         "name": "Bradesco — dados",
-        "status": "degraded_performance",
+        "status": "partial_outage",
         "group": false,
         "group_id": null,
         "connector_id": "603",
+        "product": "dados"
+      },
+      {
+        "name": "Bradesco Empresas — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "609",
         "product": "dados"
       },
       {
@@ -121,9 +129,49 @@
     ],
     "open_incidents": [
       {
-        "name": "Necton — Desempenho degradado",
+        "name": "Bradesco - Documento da contraparte zerado em transações Pix",
         "impact": "minor",
         "status": "investigating",
+        "components": [
+          "Bradesco",
+          "Bradesco Empresas"
+        ],
+        "connector_ids": [
+          "603",
+          "609"
+        ],
+        "product": "dados",
+        "started_at": "2026-11-11T19:35:28.116691+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Indisponibilidade Não Programada — BCO C6 S.A.",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [],
+        "connector_ids": [],
+        "product": "dados",
+        "started_at": "2026-11-11T17:40:52.515877+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Indisponibilidade Não Programada — Banco Bradesco SA",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Bradesco"
+        ],
+        "connector_ids": [
+          "603"
+        ],
+        "product": "dados",
+        "started_at": "2026-11-11T17:40:52.121158+00:00",
+        "shortlink": ""
+      },
+      {
+        "name": "Necton — Desempenho degradado",
+        "impact": "minor",
+        "status": "monitoring",
         "components": [
           "Necton"
         ],
@@ -308,13 +356,42 @@
       }
     ],
     "your_connected_banks": [
-      "Nubank",
-      "C6 Bank"
+      "C6 Bank",
+      "Nubank"
     ],
     "your_banks_affected": [],
     "note": "Instabilidade no provedor de Open Finance. Se houver incidente nos seus bancos (your_banks_affected), o dado incompleto é causa upstream — reconectar não resolve até normalizar."
   },
   "connections": [
+    {
+      "connectorId": "626",
+      "connectorName": "C6 Bank",
+      "status": "UPDATED",
+      "detail": {
+        "id": "ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c",
+        "status": "UPDATED",
+        "executionStatus": "SUCCESS",
+        "connector": {
+          "id": 626,
+          "name": "C6 Bank"
+        },
+        "createdAt": "2026-09-16T03:18:00.291Z",
+        "updatedAt": "2026-11-11T14:51:25.574Z",
+        "lastUpdatedAt": "2026-11-11T14:51:25.567Z",
+        "products": [
+          "ACCOUNTS",
+          "CREDIT_CARDS",
+          "TRANSACTIONS",
+          "INVESTMENTS",
+          "IDENTITY",
+          "INVESTMENTS_TRANSACTIONS",
+          "PAYMENT_DATA",
+          "BROKERAGE_NOTE",
+          "LOANS"
+        ],
+        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
+      }
+    },
     {
       "connectorId": "612",
       "connectorName": "Nubank",
@@ -328,8 +405,8 @@
           "name": "Nubank"
         },
         "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-11-10T18:48:35.126Z",
-        "lastUpdatedAt": "2026-11-10T18:48:35.122Z",
+        "updatedAt": "2026-11-11T21:51:01.354Z",
+        "lastUpdatedAt": "2026-11-11T21:51:01.332Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -343,24 +420,19 @@
         ],
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
       }
-    },
-    {
-      "connectorId": "626",
-      "connectorName": "C6 Bank",
-      "status": "UPDATED"
     }
   ],
   "summary": {
     "bankBalanceTotal": 21.3,
-    "openCardBills": 442.48,
+    "openCardBills": 118.87,
     "monthInflows": 8503.73,
-    "monthOutflows": 8505.919999999998,
-    "monthNet": -2.1899999999986903,
+    "monthOutflows": 8856.909999999996,
+    "monthNet": -353.17999999999665,
     "workIncome": 4002.23,
     "familySupport": 3550,
     "internalTransfers": 600,
     "reserveContributions": 0,
-    "spendingTotal": 8410.259999999998,
+    "spendingTotal": 8761.249999999998,
     "unclassifiedExpenses": 6099.719999999999
   },
   "incomeBySource": [
@@ -388,7 +460,7 @@
     },
     {
       "label": "Compras",
-      "value": 640.48
+      "value": 680.48
     },
     {
       "label": "Saúde",
@@ -397,6 +469,10 @@
     {
       "label": "Assinaturas",
       "value": 326.1
+    },
+    {
+      "label": "Mobilidade",
+      "value": 310.99
     },
     {
       "label": "Educação",
@@ -417,20 +493,6 @@
   ],
   "accounts": [
     {
-      "institution": "Nubank",
-      "name": "gold",
-      "type": "CREDIT",
-      "balance": 480.98,
-      "currency": "BRL"
-    },
-    {
-      "institution": "Nubank",
-      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
-      "type": "BANK",
-      "balance": 15.24,
-      "currency": "BRL"
-    },
-    {
       "institution": "C6 Bank",
       "name": "BANDEIRADO",
       "type": "CREDIT",
@@ -443,9 +505,92 @@
       "type": "BANK",
       "balance": 6.06,
       "currency": "BRL"
+    },
+    {
+      "institution": "Nubank",
+      "name": "gold",
+      "type": "CREDIT",
+      "balance": 480.98,
+      "currency": "BRL"
+    },
+    {
+      "institution": "Nubank",
+      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
+      "type": "BANK",
+      "balance": 15.24,
+      "currency": "BRL"
     }
   ],
   "transactionsRecent": [
+    {
+      "date": "2026-11-11T14:05:37.241Z",
+      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
+      "merchant": "",
+      "amount": 10.99,
+      "originalAmount": 10.99,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Mobilidade",
+      "subcategory": "Transporte por app",
+      "confidence": "confirmed",
+      "classificationSource": "personal:transport-uber-trip",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-11-11T00:13:32.456Z",
+      "description": "Compra no débito|ED COM EVOLUTION CORPO",
+      "merchant": "",
+      "amount": 40,
+      "originalAmount": 40,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-11-10T22:20:46.430Z",
+      "description": "Transferência enviada pelo Pix|TRANSFER VIP EXECUTIVE CHAUFFEUR SERVICES LTDA",
+      "merchant": "",
+      "amount": 300,
+      "originalAmount": 300,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Mobilidade",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-11-10T17:48:23.482Z",
       "description": "Compra no débito|COCO BAMBU ALPHAVILLE",
@@ -3136,75 +3281,6 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-10-24T19:47:14.408Z",
-      "description": "Transferência Recebida|MARIA DO CARMO AMARAL PEREIRA",
-      "merchant": "",
-      "amount": 200,
-      "originalAmount": 200,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "credit",
-      "category": "Apoio familiar",
-      "subcategory": "",
-      "confidence": "confirmed",
-      "classificationSource": "family-rule",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": true,
-      "workIncome": false
-    },
-    {
-      "date": "2026-10-24T14:45:01.186Z",
-      "description": "Compra no débito|PASTEIS MITANI",
-      "merchant": "",
-      "amount": 65,
-      "originalAmount": 65,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Compras",
-      "subcategory": "",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-10-24T13:36:10.253Z",
-      "description": "Compra no débito|MERC PQ PINHEIROS",
-      "merchant": "",
-      "amount": 9.78,
-      "originalAmount": 9.78,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Compras",
-      "subcategory": "",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "digitalTransactions90d": [
@@ -4566,10 +4642,15 @@
       "workIncome": false
     }
   ],
-  "warnings": [
-    "Status C6 Bank: connections/status: Muitas consultas ao Open Finance agora: limite temporário do provedor (rate-limit de 2 req/s por aplicação, dividido entre todos os clientes). Os dados NÃO foram lidos: isto não quer dizer que não existam registros. Tente de novo em ~6 s. Não é bug da conexão nem da plataforma: não chame report_bug por isto, espere e repita. Detalhe: Pluggy rate-limit: limite do provedor atingido (2 req/s por aplicação, fila cheia). Tente de novo em ~6 s."
-  ],
+  "warnings": [],
   "investments": [
+    {
+      "institution": "C6 Bank",
+      "name": "CDB - BANCO C6 S.A.",
+      "issuer": "BANCO C6 S.A.",
+      "type": "FIXED_INCOME",
+      "value": 2.13
+    },
     {
       "institution": "Nubank",
       "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
@@ -4589,7 +4670,7 @@
       "name": "VGHF11",
       "issuer": "VALORA HEDGE FUND FDO. INV. IMOB.",
       "type": "EQUITY",
-      "value": 8.26
+      "value": 7.76
     },
     {
       "institution": "Nubank",
