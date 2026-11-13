@@ -1,16 +1,16 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-13T01:08:11.644Z",
+  "generatedAt": "2026-11-13T08:04:38.496Z",
   "period": {
-    "from": "2026-08-14",
-    "to": "2026-11-12",
+    "from": "2026-08-15",
+    "to": "2026-11-13",
     "monthFrom": "2026-11-01"
   },
   "providerStatus": {
     "ok": true,
     "degraded": true,
     "indicator": "minor",
-    "description": "21 conector(es) degradado(s) • 20 incidente(s) aberto(s)",
+    "description": "19 conector(es) degradado(s) • 18 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -52,22 +52,6 @@
         "group": false,
         "group_id": null,
         "connector_id": "824",
-        "product": "dados"
-      },
-      {
-        "name": "Itaú — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "601",
-        "product": "dados"
-      },
-      {
-        "name": "Itaú Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "218",
         "product": "dados"
       },
       {
@@ -199,20 +183,6 @@
         "shortlink": ""
       },
       {
-        "name": "Indisponibilidade Não Programada — ITAÚ UNIBANCO S.A.",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Itaú"
-        ],
-        "connector_ids": [
-          "601"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-12T17:40:53.026072+00:00",
-        "shortlink": ""
-      },
-      {
         "name": "Indisponibilidade Não Programada — BANCO DO BRASIL S.A.",
         "impact": "minor",
         "status": "investigating",
@@ -224,20 +194,6 @@
         ],
         "product": "dados",
         "started_at": "2026-11-12T17:40:52.04031+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Itaú Empresas — Desempenho degradado",
-        "impact": "minor",
-        "status": "monitoring",
-        "components": [
-          "Itaú Empresas"
-        ],
-        "connector_ids": [
-          "218"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-12T17:09:08.223845+00:00",
         "shortlink": ""
       },
       {
@@ -4805,29 +4761,6 @@
       "assetTransfer": false,
       "account": "Nubank · gold",
       "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-08-14T23:27:28.015Z",
-      "description": "Compra no débito|Amazon.com.br Digital",
-      "merchant": "",
-      "amount": 19.99,
-      "originalAmount": 19.99,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Streaming / digital",
-      "confidence": "confirmed",
-      "classificationSource": "personal:streaming-amazon-digital",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
