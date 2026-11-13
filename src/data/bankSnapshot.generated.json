@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-13T08:04:38.496Z",
+  "generatedAt": "2026-11-13T16:29:53.812Z",
   "period": {
     "from": "2026-08-15",
     "to": "2026-11-13",
@@ -10,18 +10,10 @@
     "ok": true,
     "degraded": true,
     "indicator": "minor",
-    "description": "19 conector(es) degradado(s) • 18 incidente(s) aberto(s)",
+    "description": "18 conector(es) degradado(s) • 17 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
-      {
-        "name": "Banco do Brasil — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "611",
-        "product": "dados"
-      },
       {
         "name": "Bradesco — dados",
         "status": "degraded_performance",
@@ -180,20 +172,6 @@
         ],
         "product": "dados",
         "started_at": "2026-11-12T17:40:53.502725+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Indisponibilidade Não Programada — BANCO DO BRASIL S.A.",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Banco do Brasil"
-        ],
-        "connector_ids": [
-          "611"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-12T17:40:52.04031+00:00",
         "shortlink": ""
       },
       {
@@ -432,66 +410,13 @@
       }
     ],
     "your_connected_banks": [
-      "C6 Bank",
-      "Nubank"
+      "Nubank",
+      "C6 Bank"
     ],
     "your_banks_affected": [],
     "note": "Instabilidade no provedor de Open Finance. Se houver incidente nos seus bancos (your_banks_affected), o dado incompleto é causa upstream — reconectar não resolve até normalizar."
   },
   "connections": [
-    {
-      "connectorId": "626",
-      "connectorName": "C6 Bank",
-      "status": "UPDATED",
-      "detail": {
-        "id": "ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c",
-        "status": "UPDATED",
-        "executionStatus": "SUCCESS",
-        "connector": {
-          "id": 626,
-          "name": "C6 Bank"
-        },
-        "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-11-12T14:52:09.016Z",
-        "lastUpdatedAt": "2026-11-12T14:52:09.013Z",
-        "products": [
-          "ACCOUNTS",
-          "CREDIT_CARDS",
-          "TRANSACTIONS",
-          "INVESTMENTS",
-          "IDENTITY",
-          "INVESTMENTS_TRANSACTIONS",
-          "PAYMENT_DATA",
-          "BROKERAGE_NOTE",
-          "LOANS"
-        ],
-        "consent": {
-          "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
-          "products": [
-            "ACCOUNTS",
-            "CREDIT_CARDS",
-            "TRANSACTIONS",
-            "INVESTMENTS",
-            "IDENTITY",
-            "INVESTMENTS_TRANSACTIONS",
-            "PAYMENT_DATA",
-            "BROKERAGE_NOTE",
-            "LOANS"
-          ],
-          "open_finance_permissions_granted": [
-            "REGISTRATION_ALL",
-            "ACCOUNTS_ALL",
-            "CREDIT_CARDS_ALL",
-            "CREDIT_OPERATIONS_ALL",
-            "INVESTMENTS_ALL"
-          ],
-          "created_at": "2026-09-16T03:18:36.869Z",
-          "expires_at": null,
-          "revoked_at": null
-        },
-        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
-      }
-    },
     {
       "connectorId": "612",
       "connectorName": "Nubank",
@@ -544,17 +469,70 @@
         },
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
       }
+    },
+    {
+      "connectorId": "626",
+      "connectorName": "C6 Bank",
+      "status": "UPDATED",
+      "detail": {
+        "id": "ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c",
+        "status": "UPDATED",
+        "executionStatus": "SUCCESS",
+        "connector": {
+          "id": 626,
+          "name": "C6 Bank"
+        },
+        "createdAt": "2026-09-16T03:18:00.291Z",
+        "updatedAt": "2026-11-13T14:53:10.888Z",
+        "lastUpdatedAt": "2026-11-13T14:53:10.887Z",
+        "products": [
+          "ACCOUNTS",
+          "CREDIT_CARDS",
+          "TRANSACTIONS",
+          "INVESTMENTS",
+          "IDENTITY",
+          "INVESTMENTS_TRANSACTIONS",
+          "PAYMENT_DATA",
+          "BROKERAGE_NOTE",
+          "LOANS"
+        ],
+        "consent": {
+          "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
+          "products": [
+            "ACCOUNTS",
+            "CREDIT_CARDS",
+            "TRANSACTIONS",
+            "INVESTMENTS",
+            "IDENTITY",
+            "INVESTMENTS_TRANSACTIONS",
+            "PAYMENT_DATA",
+            "BROKERAGE_NOTE",
+            "LOANS"
+          ],
+          "open_finance_permissions_granted": [
+            "REGISTRATION_ALL",
+            "ACCOUNTS_ALL",
+            "CREDIT_CARDS_ALL",
+            "CREDIT_OPERATIONS_ALL",
+            "INVESTMENTS_ALL"
+          ],
+          "created_at": "2026-09-16T03:18:36.869Z",
+          "expires_at": null,
+          "revoked_at": null
+        },
+        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
+      }
     }
   ],
   "summary": {
-    "bankBalanceTotal": 20.41,
+    "bankBalanceTotal": 39.71,
     "openCardBills": 561.35,
-    "monthInflows": 8799.789999999999,
+    "monthInflows": 8713.73,
     "monthOutflows": 9067.799999999997,
-    "monthNet": -268.0099999999984,
+    "monthNet": -354.0699999999979,
     "workIncome": 4002.23,
     "familySupport": 3650,
-    "internalTransfers": 600,
+    "internalTransfers": 686.06,
     "reserveContributions": 0,
     "spendingTotal": 8972.14,
     "unclassifiedExpenses": 6099.719999999999
@@ -570,11 +548,11 @@
     },
     {
       "label": "Outras entradas",
-      "value": 1147.56
+      "value": 1061.5
     },
     {
       "label": "Transferências próprias",
-      "value": 600
+      "value": 686.06
     }
   ],
   "expensesByCategory": [
@@ -617,6 +595,20 @@
   ],
   "accounts": [
     {
+      "institution": "Nubank",
+      "name": "gold",
+      "type": "CREDIT",
+      "balance": 480.98,
+      "currency": "BRL"
+    },
+    {
+      "institution": "Nubank",
+      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
+      "type": "BANK",
+      "balance": 39.71,
+      "currency": "BRL"
+    },
+    {
       "institution": "C6 Bank",
       "name": "BANDEIRADO",
       "type": "CREDIT",
@@ -628,20 +620,6 @@
       "name": "C6 BANK",
       "type": "BANK",
       "balance": 0,
-      "currency": "BRL"
-    },
-    {
-      "institution": "Nubank",
-      "name": "gold",
-      "type": "CREDIT",
-      "balance": 480.98,
-      "currency": "BRL"
-    },
-    {
-      "institution": "Nubank",
-      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
-      "type": "BANK",
-      "balance": 20.41,
       "currency": "BRL"
     }
   ],
@@ -794,16 +772,39 @@
       "amountInAccountCurrency": null,
       "accountCurrency": "BRL",
       "direction": "credit",
-      "category": "Outras entradas",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "unclassified-credit",
+      "category": "Transferência interna",
+      "subcategory": "Entre contas próprias",
+      "confidence": "high",
+      "classificationSource": "cross-account-reconciliation",
       "workSource": "",
       "cardPayment": false,
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
-      "internalTransfer": false,
+      "internalTransfer": true,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-11-12T16:05:33.000Z",
+      "description": "Pix enviado para Carlos Henrico Amaral de Assis",
+      "merchant": "",
+      "amount": 86.06,
+      "originalAmount": 86.06,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Transferência interna",
+      "subcategory": "Entre contas próprias",
+      "confidence": "high",
+      "classificationSource": "cross-account-reconciliation",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "C6 Bank · C6 BANK",
+      "accountType": "BANK",
+      "internalTransfer": true,
       "familySupport": false,
       "workIncome": false
     },
@@ -854,7 +855,7 @@
       "workIncome": false
     },
     {
-      "date": "2026-11-12T14:32:53.000Z",
+      "date": "2026-11-12T14:32:54.000Z",
       "description": "Pix recebido de JOSE LUIZ CAVALCANTE PEREIRA",
       "merchant": "",
       "amount": 80,
@@ -3382,29 +3383,6 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-10-26T23:04:34.481Z",
-      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA",
-      "merchant": "Uber",
-      "amount": 209.19,
-      "originalAmount": 209.19,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "credit",
-      "category": "Receita de trabalho",
-      "subcategory": "UBER",
-      "confidence": "high",
-      "classificationSource": "work-source",
-      "workSource": "UBER",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": true
     }
   ],
   "digitalTransactions90d": [
@@ -4768,13 +4746,6 @@
   ],
   "warnings": [],
   "investments": [
-    {
-      "institution": "C6 Bank",
-      "name": "CDB - BANCO C6 S.A.",
-      "issuer": "BANCO C6 S.A.",
-      "type": "FIXED_INCOME",
-      "value": 2.13
-    },
     {
       "institution": "Nubank",
       "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
