@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-11-14T22:28:53.312Z",
+  "generatedAt": "2026-11-15T02:43:10.450Z",
   "period": {
     "from": "2026-08-16",
     "to": "2026-11-14",
@@ -10,7 +10,7 @@
     "ok": true,
     "degraded": true,
     "indicator": "minor",
-    "description": "18 conector(es) degradado(s) • 17 incidente(s) aberto(s)",
+    "description": "17 conector(es) degradado(s) • 16 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -52,14 +52,6 @@
         "group": false,
         "group_id": null,
         "connector_id": "282",
-        "product": "dados"
-      },
-      {
-        "name": "Midway — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "688",
         "product": "dados"
       },
       {
@@ -160,20 +152,6 @@
       }
     ],
     "open_incidents": [
-      {
-        "name": "Indisponibilidade Não Programada — MIDWAY S.A. - SCFI",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Midway"
-        ],
-        "connector_ids": [
-          "688"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-12T17:40:53.502725+00:00",
-        "shortlink": ""
-      },
       {
         "name": "Unicred - Transações de conta corrente não retornadas (indisponibilidade persistente)",
         "impact": "minor",
@@ -525,7 +503,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 35.21,
+    "bankBalanceTotal": 15.22,
     "openCardBills": 561.35,
     "monthInflows": 8941.83,
     "monthOutflows": 9281.099999999997,
@@ -619,7 +597,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 35.21,
+      "balance": 15.22,
       "currency": "BRL"
     }
   ],
