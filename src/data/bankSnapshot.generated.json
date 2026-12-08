@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-07T11:38:55.359Z",
+  "generatedAt": "2026-12-08T02:06:47.738Z",
   "period": {
     "from": "2026-09-08",
     "to": "2026-12-07",
@@ -10,18 +10,10 @@
     "ok": true,
     "degraded": true,
     "indicator": "major",
-    "description": "23 conector(es) degradado(s) • 24 incidente(s) aberto(s)",
+    "description": "22 conector(es) degradado(s) • 24 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
-      {
-        "name": "Banco Bmg Empresas — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "666",
-        "product": "dados"
-      },
       {
         "name": "Bradesco — dados",
         "status": "degraded_performance",
@@ -201,6 +193,22 @@
     ],
     "open_incidents": [
       {
+        "name": "Bradesco PF e PJ (Open Finance) | Ausência de transações dos dias 01/12 e 02/12",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Bradesco",
+          "Bradesco Empresas"
+        ],
+        "connector_ids": [
+          "603",
+          "609"
+        ],
+        "product": "dados",
+        "started_at": "2026-12-07T21:20:14.80703+00:00",
+        "shortlink": ""
+      },
+      {
         "name": "Sicredi Empresas – Novas conexões sem conta corrente",
         "impact": "minor",
         "status": "investigating",
@@ -277,12 +285,12 @@
         "impact": "minor",
         "status": "investigating",
         "components": [
-          "Sicoob Empresas",
-          "Sicoob"
+          "Sicoob",
+          "Sicoob Empresas"
         ],
         "connector_ids": [
-          "628",
-          "658"
+          "658",
+          "628"
         ],
         "product": "dados",
         "started_at": "2026-12-02T18:57:17.537152+00:00",
@@ -342,20 +350,6 @@
         ],
         "product": "dados",
         "started_at": "2026-11-27T19:16:44.02801+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Banco Bmg Empresas",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Banco Bmg Empresas"
-        ],
-        "connector_ids": [
-          "666"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-26T09:55:58.469702+00:00",
         "shortlink": ""
       },
       {
@@ -585,8 +579,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-12-06T16:02:11.146Z",
-        "lastUpdatedAt": "2026-12-06T16:02:11.145Z",
+        "updatedAt": "2026-12-07T16:03:07.907Z",
+        "lastUpdatedAt": "2026-12-07T16:03:07.897Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -602,7 +596,7 @@
           "accounts": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-12-06T16:02:11.145Z"
+            "lastUpdatedAt": "2026-12-07T16:03:07.897Z"
           },
           "creditCards": {
             "warnings": [],
@@ -612,24 +606,24 @@
           "transactions": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-12-06T16:02:11.145Z"
+            "lastUpdatedAt": "2026-12-07T16:03:07.897Z"
           },
           "investmentsTransactions": null,
           "investments": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-12-06T16:02:11.145Z"
+            "lastUpdatedAt": "2026-12-07T16:03:07.897Z"
           },
           "identity": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-12-06T16:02:11.145Z"
+            "lastUpdatedAt": "2026-12-07T16:03:07.897Z"
           },
           "paymentData": null,
           "loans": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-12-06T16:02:11.145Z"
+            "lastUpdatedAt": "2026-12-07T16:03:07.897Z"
           }
         },
         "consent": {
@@ -672,8 +666,8 @@
           "name": "Nubank"
         },
         "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-12-07T00:29:18.917Z",
-        "lastUpdatedAt": "2026-12-07T00:29:18.906Z",
+        "updatedAt": "2026-12-08T00:30:23.792Z",
+        "lastUpdatedAt": "2026-12-08T00:30:23.784Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -714,22 +708,22 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 503.61,
+    "bankBalanceTotal": 204.53,
     "openCardBills": 226.69,
-    "monthInflows": 5562.76,
-    "monthOutflows": 5099.69,
-    "monthNet": 463.0700000000006,
-    "workIncome": 1397.2299999999998,
+    "monthInflows": 5567.76,
+    "monthOutflows": 5393.7699999999995,
+    "monthNet": 173.9900000000007,
+    "workIncome": 1402.2299999999998,
     "familySupport": 1350,
     "internalTransfers": 0,
     "reserveContributions": 0,
-    "spendingTotal": 4824.490000000001,
+    "spendingTotal": 5148.469999999999,
     "unclassifiedExpenses": 1720.53
   },
   "incomeBySource": [
     {
       "label": "Receita de trabalho",
-      "value": 1397.2299999999998
+      "value": 1402.2299999999998
     },
     {
       "label": "Apoio familiar",
@@ -759,11 +753,11 @@
     },
     {
       "label": "Saúde",
-      "value": 270.29
+      "value": 564.37
     },
     {
       "label": "Assinaturas",
-      "value": 250.60000000000002
+      "value": 280.5
     },
     {
       "label": "Alimentação",
@@ -789,18 +783,110 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 503.61,
+      "balance": 204.53,
       "currency": "BRL"
     },
     {
       "institution": "Nubank",
       "name": "platinum",
       "type": "CREDIT",
-      "balance": 289.14,
+      "balance": 398.29,
       "currency": "BRL"
     }
   ],
   "transactionsRecent": [
+    {
+      "date": "2026-12-07T22:27:32.558Z",
+      "description": "Compra no débito|DROGASIL1808",
+      "merchant": "",
+      "amount": 174.18,
+      "originalAmount": 174.18,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Saúde",
+      "subcategory": "Farmácia",
+      "confidence": "confirmed",
+      "classificationSource": "personal:health-pharmacy",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-07T12:32:39.909Z",
+      "description": "Compra no débito|Wellhub Melissa Amaral",
+      "merchant": "",
+      "amount": 119.9,
+      "originalAmount": 119.9,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Saúde",
+      "subcategory": "Academia",
+      "confidence": "confirmed",
+      "classificationSource": "personal:health-wellhub",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-07T12:18:57.213Z",
+      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA                   .",
+      "merchant": "Uber",
+      "amount": 5,
+      "originalAmount": 5,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "credit",
+      "category": "Receita de trabalho",
+      "subcategory": "UBER",
+      "confidence": "high",
+      "classificationSource": "work-source",
+      "workSource": "UBER",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": true
+    },
+    {
+      "date": "2026-12-07T01:42:40.001Z",
+      "description": "Banco Mcp",
+      "merchant": "",
+      "amount": 29.9,
+      "originalAmount": 29.9,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Assinaturas",
+      "subcategory": "Financeiro / Open Finance",
+      "confidence": "confirmed",
+      "classificationSource": "personal:work-finance-banco-mcp",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · platinum",
+      "accountType": "CREDIT",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-12-06T15:43:11.275Z",
       "description": "Compra no débito|NE VILLE PAES E DOCES",
@@ -3468,101 +3554,32 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-11-23T05:07:51.227Z",
-      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
-      "merchant": "",
-      "amount": 54.91,
-      "originalAmount": 54.91,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Mobilidade",
-      "subcategory": "Transporte por app",
-      "confidence": "confirmed",
-      "classificationSource": "personal:transport-uber-trip",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-22T22:48:23.688Z",
-      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA",
-      "merchant": "Uber",
-      "amount": 1508.52,
-      "originalAmount": 1508.52,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "credit",
-      "category": "Receita de trabalho",
-      "subcategory": "UBER",
-      "confidence": "high",
-      "classificationSource": "work-source",
-      "workSource": "UBER",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": true
-    },
-    {
-      "date": "2026-11-22T12:30:26.768Z",
-      "description": "Compra no débito|B91 PAY",
-      "merchant": "",
-      "amount": 48,
-      "originalAmount": 48,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Compras",
-      "subcategory": "",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-22T12:28:48.215Z",
-      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA",
-      "merchant": "Uber",
-      "amount": 50.5,
-      "originalAmount": 50.5,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "credit",
-      "category": "Receita de trabalho",
-      "subcategory": "UBER",
-      "confidence": "high",
-      "classificationSource": "work-source",
-      "workSource": "UBER",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": true
     }
   ],
   "digitalTransactions90d": [
+    {
+      "date": "2026-12-07T01:42:40.001Z",
+      "description": "Banco Mcp",
+      "merchant": "",
+      "amount": 29.9,
+      "originalAmount": 29.9,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Assinaturas",
+      "subcategory": "Financeiro / Open Finance",
+      "confidence": "confirmed",
+      "classificationSource": "personal:work-finance-banco-mcp",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · platinum",
+      "accountType": "CREDIT",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-12-05T21:01:55.001Z",
       "description": "Google Ads6793677323",
