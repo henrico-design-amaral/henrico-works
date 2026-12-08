@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-08T02:06:47.738Z",
+  "generatedAt": "2026-12-08T13:18:37.878Z",
   "period": {
-    "from": "2026-09-08",
-    "to": "2026-12-07",
+    "from": "2026-09-09",
+    "to": "2026-12-08",
     "monthFrom": "2026-12-01"
   },
   "providerStatus": {
@@ -579,8 +579,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-12-07T16:03:07.907Z",
-        "lastUpdatedAt": "2026-12-07T16:03:07.897Z",
+        "updatedAt": "2026-12-08T06:40:29.295Z",
+        "lastUpdatedAt": "2026-12-08T06:40:29.285Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -596,7 +596,7 @@
           "accounts": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-12-07T16:03:07.897Z"
+            "lastUpdatedAt": "2026-12-08T06:40:29.285Z"
           },
           "creditCards": {
             "warnings": [],
@@ -606,24 +606,24 @@
           "transactions": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-12-07T16:03:07.897Z"
+            "lastUpdatedAt": "2026-12-08T06:40:29.285Z"
           },
           "investmentsTransactions": null,
           "investments": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-12-07T16:03:07.897Z"
+            "lastUpdatedAt": "2026-12-08T06:40:29.285Z"
           },
           "identity": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-12-07T16:03:07.897Z"
+            "lastUpdatedAt": "2026-12-08T06:40:29.285Z"
           },
           "paymentData": null,
           "loans": {
             "warnings": [],
             "isUpdated": true,
-            "lastUpdatedAt": "2026-12-07T16:03:07.897Z"
+            "lastUpdatedAt": "2026-12-08T06:40:29.285Z"
           }
         },
         "consent": {
@@ -666,8 +666,8 @@
           "name": "Nubank"
         },
         "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-12-08T00:30:23.792Z",
-        "lastUpdatedAt": "2026-12-08T00:30:23.784Z",
+        "updatedAt": "2026-12-08T06:40:37.553Z",
+        "lastUpdatedAt": "2026-12-08T06:40:37.548Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -711,13 +711,13 @@
     "bankBalanceTotal": 204.53,
     "openCardBills": 226.69,
     "monthInflows": 5567.76,
-    "monthOutflows": 5393.7699999999995,
-    "monthNet": 173.9900000000007,
+    "monthOutflows": 5403.7699999999995,
+    "monthNet": 163.9900000000007,
     "workIncome": 1402.2299999999998,
     "familySupport": 1350,
     "internalTransfers": 0,
     "reserveContributions": 0,
-    "spendingTotal": 5148.469999999999,
+    "spendingTotal": 5158.469999999999,
     "unclassifiedExpenses": 1720.53
   },
   "incomeBySource": [
@@ -761,7 +761,7 @@
     },
     {
       "label": "Alimentação",
-      "value": 231.01999999999998
+      "value": 241.01999999999998
     }
   ],
   "accounts": [
@@ -795,6 +795,29 @@
     }
   ],
   "transactionsRecent": [
+    {
+      "date": "2026-12-08T01:00:21.585Z",
+      "description": "Transferência enviada pelo Pix|IFOOD.COM AGENCIA DE RESTAURANTES ONLINE S.A.",
+      "merchant": "",
+      "amount": 10,
+      "originalAmount": 10,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Alimentação",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-12-07T22:27:32.558Z",
       "description": "Compra no débito|DROGASIL1808",
@@ -3531,29 +3554,6 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-11-23T09:22:18.185Z",
-      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
-      "merchant": "",
-      "amount": 44.47,
-      "originalAmount": 44.47,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Mobilidade",
-      "subcategory": "Transporte por app",
-      "confidence": "confirmed",
-      "classificationSource": "personal:transport-uber-trip",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "digitalTransactions90d": [
@@ -5120,29 +5120,6 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-09-08T18:20:43.001Z",
-      "description": "Openai *Chatgpt Subscr",
-      "merchant": "openai",
-      "amount": 268.26,
-      "originalAmount": 50.72,
-      "currencyCode": "USD",
-      "amountInAccountCurrency": 268.26,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "IA / ChatGPT",
-      "confidence": "confirmed",
-      "classificationSource": "personal:work-ai-openai",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · platinum",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "warnings": [],
@@ -5194,7 +5171,7 @@
       "name": "VGHF11",
       "issuer": "VALORA HEDGE FUND FDO. INV. IMOB.",
       "type": "EQUITY",
-      "value": 8
+      "value": 8.06
     },
     {
       "institution": "Nubank",
