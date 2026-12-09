@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-08T13:18:37.878Z",
+  "generatedAt": "2026-12-09T00:46:09.630Z",
   "period": {
     "from": "2026-09-09",
     "to": "2026-12-08",
@@ -10,7 +10,7 @@
     "ok": true,
     "degraded": true,
     "indicator": "major",
-    "description": "22 conector(es) degradado(s) • 24 incidente(s) aberto(s)",
+    "description": "22 conector(es) degradado(s) • 25 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -192,6 +192,22 @@
       }
     ],
     "open_incidents": [
+      {
+        "name": "Unicred - Cartões de crédito não retornados em novas conexões",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Unicred",
+          "Unicred Empresas"
+        ],
+        "connector_ids": [
+          "663",
+          "670"
+        ],
+        "product": "dados",
+        "started_at": "2026-12-08T14:13:58.161426+00:00",
+        "shortlink": ""
+      },
       {
         "name": "Bradesco PF e PJ (Open Finance) | Ausência de transações dos dias 01/12 e 02/12",
         "impact": "minor",
@@ -708,7 +724,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 204.53,
+    "bankBalanceTotal": 186.12,
     "openCardBills": 226.69,
     "monthInflows": 5567.76,
     "monthOutflows": 5403.7699999999995,
@@ -783,7 +799,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 204.53,
+      "balance": 186.12,
       "currency": "BRL"
     },
     {
