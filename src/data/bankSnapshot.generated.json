@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-09T00:46:09.630Z",
+  "generatedAt": "2026-12-09T12:50:52.081Z",
   "period": {
-    "from": "2026-09-09",
-    "to": "2026-12-08",
+    "from": "2026-09-10",
+    "to": "2026-12-09",
     "monthFrom": "2026-12-01"
   },
   "providerStatus": {
