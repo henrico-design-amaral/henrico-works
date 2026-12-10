@@ -1,19 +1,35 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-09T12:50:52.081Z",
+  "generatedAt": "2026-12-10T04:12:01.523Z",
   "period": {
-    "from": "2026-09-10",
-    "to": "2026-12-09",
+    "from": "2026-09-11",
+    "to": "2026-12-10",
     "monthFrom": "2026-12-01"
   },
   "providerStatus": {
     "ok": true,
     "degraded": true,
     "indicator": "major",
-    "description": "22 conector(es) degradado(s) • 25 incidente(s) aberto(s)",
+    "description": "23 conector(es) degradado(s) • 25 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
+      {
+        "name": "Banco do Brasil — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "611",
+        "product": "dados"
+      },
+      {
+        "name": "Banco do Brasil Empresas — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "662",
+        "product": "dados"
+      },
       {
         "name": "Bradesco — dados",
         "status": "degraded_performance",
@@ -92,14 +108,6 @@
         "group": false,
         "group_id": null,
         "connector_id": "688",
-        "product": "dados"
-      },
-      {
-        "name": "Necton Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "992",
         "product": "dados"
       },
       {
@@ -192,6 +200,22 @@
       }
     ],
     "open_incidents": [
+      {
+        "name": "Banco do Brasil - Transações de conta corrente com descrição genérica, sem recebedor ou estabelecimento",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Banco do Brasil",
+          "Banco do Brasil Empresas"
+        ],
+        "connector_ids": [
+          "611",
+          "662"
+        ],
+        "product": "dados",
+        "started_at": "2026-12-09T15:04:04.962584+00:00",
+        "shortlink": ""
+      },
       {
         "name": "Unicred - Cartões de crédito não retornados em novas conexões",
         "impact": "minor",
@@ -310,20 +334,6 @@
         ],
         "product": "dados",
         "started_at": "2026-12-02T18:57:17.537152+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Necton Empresas — Desempenho degradado",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Necton Empresas"
-        ],
-        "connector_ids": [
-          "992"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-01T23:56:45.458601+00:00",
         "shortlink": ""
       },
       {
@@ -589,14 +599,14 @@
       "detail": {
         "id": "ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c",
         "status": "UPDATED",
-        "executionStatus": "PARTIAL_SUCCESS",
+        "executionStatus": "SUCCESS",
         "connector": {
           "id": 626,
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-12-08T06:40:29.295Z",
-        "lastUpdatedAt": "2026-12-08T06:40:29.285Z",
+        "updatedAt": "2026-12-09T14:12:40.845Z",
+        "lastUpdatedAt": "2026-12-09T14:12:40.841Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -608,40 +618,6 @@
           "BROKERAGE_NOTE",
           "LOANS"
         ],
-        "statusDetail": {
-          "accounts": {
-            "warnings": [],
-            "isUpdated": true,
-            "lastUpdatedAt": "2026-12-08T06:40:29.285Z"
-          },
-          "creditCards": {
-            "warnings": [],
-            "isUpdated": false,
-            "lastUpdatedAt": "2026-11-29T10:19:52.602Z"
-          },
-          "transactions": {
-            "warnings": [],
-            "isUpdated": true,
-            "lastUpdatedAt": "2026-12-08T06:40:29.285Z"
-          },
-          "investmentsTransactions": null,
-          "investments": {
-            "warnings": [],
-            "isUpdated": true,
-            "lastUpdatedAt": "2026-12-08T06:40:29.285Z"
-          },
-          "identity": {
-            "warnings": [],
-            "isUpdated": true,
-            "lastUpdatedAt": "2026-12-08T06:40:29.285Z"
-          },
-          "paymentData": null,
-          "loans": {
-            "warnings": [],
-            "isUpdated": true,
-            "lastUpdatedAt": "2026-12-08T06:40:29.285Z"
-          }
-        },
         "consent": {
           "id": "d4b4cb4d-260f-45ff-8a30-41a5f86be434",
           "products": [
@@ -682,8 +658,8 @@
           "name": "Nubank"
         },
         "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-12-08T06:40:37.553Z",
-        "lastUpdatedAt": "2026-12-08T06:40:37.548Z",
+        "updatedAt": "2026-12-09T18:16:34.754Z",
+        "lastUpdatedAt": "2026-12-09T18:16:34.753Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -725,16 +701,16 @@
   ],
   "summary": {
     "bankBalanceTotal": 186.12,
-    "openCardBills": 226.69,
-    "monthInflows": 5567.76,
-    "monthOutflows": 5403.7699999999995,
-    "monthNet": 163.9900000000007,
+    "openCardBills": 108.11999999999999,
+    "monthInflows": 5767.76,
+    "monthOutflows": 5622.179999999999,
+    "monthNet": 145.58000000000084,
     "workIncome": 1402.2299999999998,
-    "familySupport": 1350,
+    "familySupport": 1550,
     "internalTransfers": 0,
     "reserveContributions": 0,
-    "spendingTotal": 5158.469999999999,
-    "unclassifiedExpenses": 1720.53
+    "spendingTotal": 5456.129999999999,
+    "unclassifiedExpenses": 1774.05
   },
   "incomeBySource": [
     {
@@ -743,7 +719,7 @@
     },
     {
       "label": "Apoio familiar",
-      "value": 1350
+      "value": 1550
     },
     {
       "label": "Outras entradas",
@@ -757,7 +733,7 @@
   "expensesByCategory": [
     {
       "label": "Outros",
-      "value": 1720.53
+      "value": 1774.05
     },
     {
       "label": "Mobilidade",
@@ -765,19 +741,19 @@
     },
     {
       "label": "Compras",
-      "value": 1071.71
+      "value": 1161.71
     },
     {
       "label": "Saúde",
       "value": 564.37
     },
     {
-      "label": "Assinaturas",
-      "value": 280.5
+      "label": "Alimentação",
+      "value": 395.15999999999997
     },
     {
-      "label": "Alimentação",
-      "value": 241.01999999999998
+      "label": "Assinaturas",
+      "value": 280.5
     }
   ],
   "accounts": [
@@ -812,6 +788,98 @@
   ],
   "transactionsRecent": [
     {
+      "date": "2026-12-08T21:30:57.074Z",
+      "description": "Transferência enviada pelo Pix|IGREJA EVANGELICA FAMILIA",
+      "merchant": "",
+      "amount": 53.52,
+      "originalAmount": 53.52,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Outros",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "fallback",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-08T20:17:39.606Z",
+      "description": "Compra no débito|ACAI 46 PARQUE PINHE",
+      "merchant": "",
+      "amount": 74.89,
+      "originalAmount": 74.89,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Alimentação",
+      "subcategory": "Açaí / lanches",
+      "confidence": "confirmed",
+      "classificationSource": "personal:food-acai46",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-08T20:02:51.034Z",
+      "description": "Compra no débito|GPWASHCONVENIENCI",
+      "merchant": "",
+      "amount": 90,
+      "originalAmount": 90,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-08T17:12:50.493Z",
+      "description": "Transferência Recebida|MARIA DO CARMO AMARAL PEREIRA",
+      "merchant": "",
+      "amount": 200,
+      "originalAmount": 200,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "credit",
+      "category": "Apoio familiar",
+      "subcategory": "",
+      "confidence": "confirmed",
+      "classificationSource": "family-rule",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": true,
+      "workIncome": false
+    },
+    {
       "date": "2026-12-08T01:00:21.585Z",
       "description": "Transferência enviada pelo Pix|IFOOD.COM AGENCIA DE RESTAURANTES ONLINE S.A.",
       "merchant": "",
@@ -830,6 +898,29 @@
       "assetTransfer": false,
       "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
       "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-08T00:09:52.001Z",
+      "description": "Ifd*Master Delivery",
+      "merchant": "",
+      "amount": 79.25,
+      "originalAmount": 79.25,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Alimentação",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · platinum",
+      "accountType": "CREDIT",
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
@@ -3455,121 +3546,6 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-11-23T14:56:11.977Z",
-      "description": "Compra no débito|ROD RAF CENTER",
-      "merchant": "",
-      "amount": 81.95,
-      "originalAmount": 81.95,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Compras",
-      "subcategory": "",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-23T11:14:57.885Z",
-      "description": "Compra no débito|AUTO POSTO PQ DAS ESME",
-      "merchant": "",
-      "amount": 292.45,
-      "originalAmount": 292.45,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Combustível",
-      "subcategory": "",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-23T10:26:59.084Z",
-      "description": "Transferência enviada pelo Pix|Melissa de Oliveira Amaral",
-      "merchant": "",
-      "amount": 100,
-      "originalAmount": 100,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Outros",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "fallback",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-23T09:29:02.094Z",
-      "description": "Estorno - Compra no débito",
-      "merchant": "",
-      "amount": 44.47,
-      "originalAmount": 44.47,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "credit",
-      "category": "Outras entradas",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "unclassified-credit",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-23T09:28:39.629Z",
-      "description": "Compra no débito|Uber UBER *TRIP HELP.U",
-      "merchant": "",
-      "amount": 72.49,
-      "originalAmount": 72.49,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Mobilidade",
-      "subcategory": "Transporte por app",
-      "confidence": "confirmed",
-      "classificationSource": "personal:transport-uber-trip",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "digitalTransactions90d": [
@@ -5113,29 +5089,6 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-09-10T12:20:12.001Z",
-      "description": "Amazon Servicos de Var",
-      "merchant": "",
-      "amount": 19.9,
-      "originalAmount": 19.9,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Digital / streaming",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · platinum",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "warnings": [],
@@ -5187,7 +5140,7 @@
       "name": "VGHF11",
       "issuer": "VALORA HEDGE FUND FDO. INV. IMOB.",
       "type": "EQUITY",
-      "value": 8.06
+      "value": 8.14
     },
     {
       "institution": "Nubank",
