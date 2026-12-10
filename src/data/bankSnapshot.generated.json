@@ -1,596 +1,12 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-10T04:12:01.523Z",
+  "generatedAt": "2026-12-10T19:45:54.906Z",
   "period": {
     "from": "2026-09-11",
     "to": "2026-12-10",
     "monthFrom": "2026-12-01"
   },
-  "providerStatus": {
-    "ok": true,
-    "degraded": true,
-    "indicator": "major",
-    "description": "23 conector(es) degradado(s) • 25 incidente(s) aberto(s)",
-    "status_page_url": "https://status.pluggy.ai",
-    "incidents_unavailable": false,
-    "degraded_components": [
-      {
-        "name": "Banco do Brasil — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "611",
-        "product": "dados"
-      },
-      {
-        "name": "Banco do Brasil Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "662",
-        "product": "dados"
-      },
-      {
-        "name": "Bradesco — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "603",
-        "product": "dados"
-      },
-      {
-        "name": "Bradesco Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "609",
-        "product": "dados"
-      },
-      {
-        "name": "C6 Bank — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "626",
-        "product": "dados"
-      },
-      {
-        "name": "C6 Bank Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "726",
-        "product": "dados"
-      },
-      {
-        "name": "Caixa Previdência — dados",
-        "status": "major_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "246",
-        "product": "dados"
-      },
-      {
-        "name": "Íon — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "677",
-        "product": "dados"
-      },
-      {
-        "name": "Itaú Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "218",
-        "product": "dados"
-      },
-      {
-        "name": "Itaú Emps — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "786",
-        "product": "dados"
-      },
-      {
-        "name": "Mercado Bitcoin — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "282",
-        "product": "dados"
-      },
-      {
-        "name": "Midway — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "688",
-        "product": "dados"
-      },
-      {
-        "name": "Neon — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "689",
-        "product": "dados"
-      },
-      {
-        "name": "PicPay — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "651",
-        "product": "dados"
-      },
-      {
-        "name": "RecargaPay — dados",
-        "status": "partial_outage",
-        "group": false,
-        "group_id": null,
-        "connector_id": "767",
-        "product": "dados"
-      },
-      {
-        "name": "Safra Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "697",
-        "product": "dados"
-      },
-      {
-        "name": "Safra Financeira — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "711",
-        "product": "dados"
-      },
-      {
-        "name": "Sicoob — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "658",
-        "product": "dados"
-      },
-      {
-        "name": "Sicoob Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "628",
-        "product": "dados"
-      },
-      {
-        "name": "Sicredi — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "661",
-        "product": "dados"
-      },
-      {
-        "name": "Sicredi Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "627",
-        "product": "dados"
-      },
-      {
-        "name": "Unicred — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "663",
-        "product": "dados"
-      },
-      {
-        "name": "Unicred Empresas — dados",
-        "status": "degraded_performance",
-        "group": false,
-        "group_id": null,
-        "connector_id": "670",
-        "product": "dados"
-      }
-    ],
-    "open_incidents": [
-      {
-        "name": "Banco do Brasil - Transações de conta corrente com descrição genérica, sem recebedor ou estabelecimento",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Banco do Brasil",
-          "Banco do Brasil Empresas"
-        ],
-        "connector_ids": [
-          "611",
-          "662"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-09T15:04:04.962584+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Unicred - Cartões de crédito não retornados em novas conexões",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Unicred",
-          "Unicred Empresas"
-        ],
-        "connector_ids": [
-          "663",
-          "670"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-08T14:13:58.161426+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Bradesco PF e PJ (Open Finance) | Ausência de transações dos dias 01/12 e 02/12",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Bradesco",
-          "Bradesco Empresas"
-        ],
-        "connector_ids": [
-          "603",
-          "609"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-07T21:20:14.80703+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Sicredi Empresas – Novas conexões sem conta corrente",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Sicredi Empresas"
-        ],
-        "connector_ids": [
-          "627"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-04T20:40:52.377984+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "C6 Bank - Faturas de cartão de crédito retornadas sem o campo payments",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "C6 Bank",
-          "C6 Bank Empresas"
-        ],
-        "connector_ids": [
-          "626",
-          "726"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-04T13:40:18.647458+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Caixa Previdência — Conector indisponível",
-        "impact": "major",
-        "status": "identified",
-        "components": [
-          "Caixa Previdência"
-        ],
-        "connector_ids": [
-          "246"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-03T19:39:28.935232+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Íon",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Íon"
-        ],
-        "connector_ids": [
-          "677"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-03T17:56:05.27715+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Itaú Emps",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Itaú Emps"
-        ],
-        "connector_ids": [
-          "786"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-03T17:56:04.678497+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Sicoob - Pagamentos e encargos de faturas de cartão indisponíveis",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Sicoob",
-          "Sicoob Empresas"
-        ],
-        "connector_ids": [
-          "658",
-          "628"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-02T18:57:17.537152+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Itaú Empresas - Falhas de conexão e sincronização por exigência de habilitação do iToken",
-        "impact": "minor",
-        "status": "monitoring",
-        "components": [
-          "Itaú Empresas"
-        ],
-        "connector_ids": [
-          "218"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-01T19:21:05.016197+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Midway — Desempenho degradado",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Midway"
-        ],
-        "connector_ids": [
-          "688"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-01T16:56:26.712251+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Sicoob - Novas conexões concluídas sem retorno da conta corrente",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Sicoob Empresas"
-        ],
-        "connector_ids": [
-          "628"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-27T19:16:44.02801+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Sicoob - Lançamentos pendentes removidos sem retorno da transação efetivada",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Sicoob Empresas",
-          "Sicoob"
-        ],
-        "connector_ids": [
-          "628",
-          "658"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-24T19:48:27.079414+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Banco do Nordeste do Brasil Empresas",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [],
-        "connector_ids": [],
-        "product": "dados",
-        "started_at": "2026-11-24T14:56:01.070441+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Unicred - Transações de conta corrente não retornadas (indisponibilidade persistente)",
-        "impact": "minor",
-        "status": "monitoring",
-        "components": [
-          "Unicred",
-          "Unicred Empresas"
-        ],
-        "connector_ids": [
-          "663",
-          "670"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-12T16:43:02.415521+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Sicoob - Transações de conta corrente duplicadas (lançamento futuro e efetivado)",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Sicoob Empresas",
-          "Sicoob"
-        ],
-        "connector_ids": [
-          "628",
-          "658"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-12T16:12:55.741841+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Safra - Transações de conta corrente deletadas de forma intermitente",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Safra Empresas"
-        ],
-        "connector_ids": [
-          "697"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-12T16:07:15.993466+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Bradesco - Documento da contraparte zerado em transações Pix",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Bradesco",
-          "Bradesco Empresas"
-        ],
-        "connector_ids": [
-          "603",
-          "609"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-11T19:35:28.116691+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector RecargaPay",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "RecargaPay"
-        ],
-        "connector_ids": [
-          "767"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-03T18:56:57.633881+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Mercado Bitcoin",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Mercado Bitcoin"
-        ],
-        "connector_ids": [
-          "282"
-        ],
-        "product": "dados",
-        "started_at": "2026-11-03T03:55:36.121901+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Safra Financeira — Desempenho degradado",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Safra Financeira"
-        ],
-        "connector_ids": [
-          "711"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-31T03:56:15.299638+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "PicPay - Transações de cartão de crédito não sendo retornada",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "PicPay"
-        ],
-        "connector_ids": [
-          "651"
-        ],
-        "product": "dados",
-        "started_at": "2026-10-02T15:50:58.981914+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Instabilidade no conector Neon",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Neon"
-        ],
-        "connector_ids": [
-          "689"
-        ],
-        "product": "dados",
-        "started_at": "2026-09-09T08:55:46.917275+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Sicredi - Histórico anterior à conexão não disponível",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "Sicredi Empresas",
-          "Sicredi"
-        ],
-        "connector_ids": [
-          "627",
-          "661"
-        ],
-        "product": "dados",
-        "started_at": "2026-08-14T20:09:26.950598+00:00",
-        "shortlink": ""
-      },
-      {
-        "name": "Bradesco - Transações de conta corrente não sendo retornada",
-        "impact": "minor",
-        "status": "identified",
-        "components": [
-          "Bradesco"
-        ],
-        "connector_ids": [
-          "603"
-        ],
-        "product": "dados",
-        "started_at": "2026-07-22T21:01:22.090382+00:00",
-        "shortlink": ""
-      }
-    ],
-    "your_connected_banks": [
-      "C6 Bank",
-      "Nubank"
-    ],
-    "your_banks_affected": [
-      {
-        "name": "C6 Bank - Faturas de cartão de crédito retornadas sem o campo payments",
-        "impact": "minor",
-        "status": "investigating",
-        "components": [
-          "C6 Bank",
-          "C6 Bank Empresas"
-        ],
-        "connector_ids": [
-          "626",
-          "726"
-        ],
-        "product": "dados",
-        "started_at": "2026-12-04T13:40:18.647458+00:00",
-        "shortlink": ""
-      }
-    ],
-    "note": "Instabilidade no provedor de Open Finance. Se houver incidente nos seus bancos (your_banks_affected), o dado incompleto é causa upstream — reconectar não resolve até normalizar."
-  },
+  "providerStatus": null,
   "connections": [
     {
       "connectorId": "626",
@@ -605,8 +21,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-12-09T14:12:40.845Z",
-        "lastUpdatedAt": "2026-12-09T14:12:40.841Z",
+        "updatedAt": "2026-12-10T14:14:13.389Z",
+        "lastUpdatedAt": "2026-12-10T14:14:13.386Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -658,8 +74,8 @@
           "name": "Nubank"
         },
         "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-12-09T18:16:34.754Z",
-        "lastUpdatedAt": "2026-12-09T18:16:34.753Z",
+        "updatedAt": "2026-12-10T18:17:04.662Z",
+        "lastUpdatedAt": "2026-12-10T18:17:04.659Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -700,22 +116,22 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 186.12,
+    "bankBalanceTotal": 565.39,
     "openCardBills": 108.11999999999999,
-    "monthInflows": 5767.76,
-    "monthOutflows": 5622.179999999999,
-    "monthNet": 145.58000000000084,
-    "workIncome": 1402.2299999999998,
+    "monthInflows": 6527.4,
+    "monthOutflows": 5967.549999999999,
+    "monthNet": 559.8500000000004,
+    "workIncome": 2161.87,
     "familySupport": 1550,
     "internalTransfers": 0,
     "reserveContributions": 0,
-    "spendingTotal": 5456.129999999999,
-    "unclassifiedExpenses": 1774.05
+    "spendingTotal": 5801.499999999999,
+    "unclassifiedExpenses": 1824.05
   },
   "incomeBySource": [
     {
       "label": "Receita de trabalho",
-      "value": 1402.2299999999998
+      "value": 2161.87
     },
     {
       "label": "Apoio familiar",
@@ -733,15 +149,15 @@
   "expensesByCategory": [
     {
       "label": "Outros",
-      "value": 1774.05
+      "value": 1824.05
+    },
+    {
+      "label": "Compras",
+      "value": 1457.08
     },
     {
       "label": "Mobilidade",
       "value": 1280.34
-    },
-    {
-      "label": "Compras",
-      "value": 1161.71
     },
     {
       "label": "Saúde",
@@ -775,7 +191,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 186.12,
+      "balance": 565.39,
       "currency": "BRL"
     },
     {
@@ -787,6 +203,121 @@
     }
   ],
   "transactionsRecent": [
+    {
+      "date": "2026-12-10T17:33:57.993Z",
+      "description": "Compra no débito|COMERCIAL PHILADELPHIA",
+      "merchant": "",
+      "amount": 254.57,
+      "originalAmount": 254.57,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-10T17:14:43.813Z",
+      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA",
+      "merchant": "Uber",
+      "amount": 759.64,
+      "originalAmount": 759.64,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "credit",
+      "category": "Receita de trabalho",
+      "subcategory": "UBER",
+      "confidence": "high",
+      "classificationSource": "work-source",
+      "workSource": "UBER",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": true
+    },
+    {
+      "date": "2026-12-10T12:16:12.563Z",
+      "description": "Compra no débito|POSTO RALPHA",
+      "merchant": "",
+      "amount": 20.9,
+      "originalAmount": 20.9,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-10T11:28:41.323Z",
+      "description": "Compra no débito|AMAZON SERVICOS DE VAR",
+      "merchant": "",
+      "amount": 19.9,
+      "originalAmount": 19.9,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-10T11:15:37.355Z",
+      "description": "Transferência enviada pelo Pix|Melissa de Oliveira Amaral",
+      "merchant": "",
+      "amount": 50,
+      "originalAmount": 50,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Outros",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "fallback",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-12-08T21:30:57.074Z",
       "description": "Transferência enviada pelo Pix|IGREJA EVANGELICA FAMILIA",
@@ -3431,124 +2962,32 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-11-23T20:59:43.041Z",
-      "description": "Transferência Recebida|YVO ALVES DA SILVA",
-      "merchant": "",
-      "amount": 300,
-      "originalAmount": 300,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "credit",
-      "category": "Outras entradas",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "unclassified-credit",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-23T20:27:08.606Z",
-      "description": "Compra no débito|Amazon.com.br Digital",
-      "merchant": "",
-      "amount": 29.9,
-      "originalAmount": 29.9,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Streaming / digital",
-      "confidence": "confirmed",
-      "classificationSource": "personal:streaming-amazon-digital",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-23T18:54:16.692Z",
-      "description": "Transferência enviada pelo Pix|PIX Marketplace",
-      "merchant": "",
-      "amount": 25.74,
-      "originalAmount": 25.74,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Alimentação",
-      "subcategory": "",
-      "confidence": "medium",
-      "classificationSource": "merchant-fallback",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-23T15:31:01.348Z",
-      "description": "Transferência enviada pelo Pix|ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S A",
-      "merchant": "",
-      "amount": 176.27,
-      "originalAmount": 176.27,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Outros",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "fallback",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-23T15:29:36.070Z",
-      "description": "Pagamento efetuado|SUHAI SEGURADORA SA",
-      "merchant": "",
-      "amount": 454.42,
-      "originalAmount": 454.42,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Outros",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "fallback",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "digitalTransactions90d": [
+    {
+      "date": "2026-12-10T11:28:41.323Z",
+      "description": "Compra no débito|AMAZON SERVICOS DE VAR",
+      "merchant": "",
+      "amount": 19.9,
+      "originalAmount": 19.9,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-12-07T01:42:40.001Z",
       "description": "Banco Mcp",
@@ -5091,7 +4530,9 @@
       "workIncome": false
     }
   ],
-  "warnings": [],
+  "warnings": [
+    "Provider status: provider/status: HTTP 404"
+  ],
   "investments": [
     {
       "institution": "C6 Bank",
@@ -5140,7 +4581,7 @@
       "name": "VGHF11",
       "issuer": "VALORA HEDGE FUND FDO. INV. IMOB.",
       "type": "EQUITY",
-      "value": 8.14
+      "value": 7.96
     },
     {
       "institution": "Nubank",
