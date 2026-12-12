@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-12T04:15:21.930Z",
+  "generatedAt": "2026-12-12T19:48:36.137Z",
   "period": {
     "from": "2026-09-13",
     "to": "2026-12-12",
@@ -279,12 +279,12 @@
         "impact": "minor",
         "status": "identified",
         "components": [
-          "Sicoob Empresas",
-          "Sicoob"
+          "Sicoob",
+          "Sicoob Empresas"
         ],
         "connector_ids": [
-          "628",
-          "658"
+          "658",
+          "628"
         ],
         "product": "dados",
         "started_at": "2026-12-02T18:57:17.537152+00:00",
@@ -454,8 +454,8 @@
       }
     ],
     "your_connected_banks": [
-      "C6 Bank",
-      "Nubank"
+      "Nubank",
+      "C6 Bank"
     ],
     "your_banks_affected": [
       {
@@ -479,6 +479,105 @@
   },
   "connections": [
     {
+      "connectorId": "612",
+      "connectorName": "Nubank",
+      "status": "UPDATED",
+      "detail": {
+        "id": "2351b7c1-e4a9-41cf-ae04-745bb8b99476",
+        "status": "UPDATED",
+        "executionStatus": "PARTIAL_SUCCESS",
+        "connector": {
+          "id": 612,
+          "name": "Nubank"
+        },
+        "createdAt": "2026-09-16T00:42:09.623Z",
+        "updatedAt": "2026-12-12T06:41:34.717Z",
+        "lastUpdatedAt": "2026-12-12T06:41:34.685Z",
+        "products": [
+          "ACCOUNTS",
+          "CREDIT_CARDS",
+          "TRANSACTIONS",
+          "INVESTMENTS",
+          "IDENTITY",
+          "INVESTMENTS_TRANSACTIONS",
+          "PAYMENT_DATA",
+          "BROKERAGE_NOTE",
+          "LOANS"
+        ],
+        "statusDetail": {
+          "accounts": {
+            "warnings": [],
+            "isUpdated": true,
+            "lastUpdatedAt": "2026-12-12T06:41:34.685Z"
+          },
+          "creditCards": {
+            "warnings": [
+              {
+                "message": "Open Finance monthly rate limit reached (HTTP 423) on product 'creditCards', number 9275. The product could not be updated.",
+                "providerMessage": "Access to this resource is temporarily unavailable because the participant has reached the operational limit.",
+                "code": "004"
+              }
+            ],
+            "isUpdated": false,
+            "lastUpdatedAt": "2026-12-11T18:18:01.347Z"
+          },
+          "transactions": {
+            "warnings": [],
+            "isUpdated": true,
+            "lastUpdatedAt": "2026-12-12T06:41:34.685Z"
+          },
+          "investmentsTransactions": null,
+          "investments": {
+            "warnings": [
+              {
+                "message": "Open Finance monthly rate limit reached (HTTP 423) on product 'investments', number 5b06eab4-d846-45aa-bec6-c67d1da1e1fb624cb3f2-ccd9-4259-aa3c-61b07f0d2b6b. The product could not be updated.",
+                "providerMessage": "Access to this resource is temporarily unavailable because the participant has reached the operational limit.",
+                "code": "004"
+              }
+            ],
+            "isUpdated": false,
+            "lastUpdatedAt": "2026-12-11T18:18:01.347Z"
+          },
+          "identity": {
+            "warnings": [],
+            "isUpdated": true,
+            "lastUpdatedAt": "2026-12-12T06:41:34.685Z"
+          },
+          "paymentData": null,
+          "loans": {
+            "warnings": [],
+            "isUpdated": true,
+            "lastUpdatedAt": "2026-12-12T06:41:34.685Z"
+          }
+        },
+        "consent": {
+          "id": "bd93c372-ebcb-4dd7-a81b-b9a36830a82e",
+          "products": [
+            "ACCOUNTS",
+            "CREDIT_CARDS",
+            "TRANSACTIONS",
+            "INVESTMENTS",
+            "IDENTITY",
+            "INVESTMENTS_TRANSACTIONS",
+            "PAYMENT_DATA",
+            "BROKERAGE_NOTE",
+            "LOANS"
+          ],
+          "open_finance_permissions_granted": [
+            "REGISTRATION_ALL",
+            "ACCOUNTS_ALL",
+            "CREDIT_CARDS_ALL",
+            "CREDIT_OPERATIONS_ALL",
+            "INVESTMENTS_ALL"
+          ],
+          "created_at": "2026-09-16T00:43:00.561Z",
+          "expires_at": null,
+          "revoked_at": null
+        },
+        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
+      }
+    },
+    {
       "connectorId": "626",
       "connectorName": "C6 Bank",
       "status": "UPDATED",
@@ -491,8 +590,8 @@
           "name": "C6 Bank"
         },
         "createdAt": "2026-09-16T03:18:00.291Z",
-        "updatedAt": "2026-12-11T14:18:11.062Z",
-        "lastUpdatedAt": "2026-12-11T14:18:11.048Z",
+        "updatedAt": "2026-12-12T06:41:31.695Z",
+        "lastUpdatedAt": "2026-12-12T06:41:31.686Z",
         "products": [
           "ACCOUNTS",
           "CREDIT_CARDS",
@@ -530,78 +629,25 @@
         },
         "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=ac02c0ee-96dc-40eb-b6d2-9e5b4e37506c&field_bank_id=626"
       }
-    },
-    {
-      "connectorId": "612",
-      "connectorName": "Nubank",
-      "status": "UPDATED",
-      "detail": {
-        "id": "2351b7c1-e4a9-41cf-ae04-745bb8b99476",
-        "status": "UPDATED",
-        "executionStatus": "SUCCESS",
-        "connector": {
-          "id": 612,
-          "name": "Nubank"
-        },
-        "createdAt": "2026-09-16T00:42:09.623Z",
-        "updatedAt": "2026-12-11T18:18:01.349Z",
-        "lastUpdatedAt": "2026-12-11T18:18:01.347Z",
-        "products": [
-          "ACCOUNTS",
-          "CREDIT_CARDS",
-          "TRANSACTIONS",
-          "INVESTMENTS",
-          "IDENTITY",
-          "INVESTMENTS_TRANSACTIONS",
-          "PAYMENT_DATA",
-          "BROKERAGE_NOTE",
-          "LOANS"
-        ],
-        "consent": {
-          "id": "bd93c372-ebcb-4dd7-a81b-b9a36830a82e",
-          "products": [
-            "ACCOUNTS",
-            "CREDIT_CARDS",
-            "TRANSACTIONS",
-            "INVESTMENTS",
-            "IDENTITY",
-            "INVESTMENTS_TRANSACTIONS",
-            "PAYMENT_DATA",
-            "BROKERAGE_NOTE",
-            "LOANS"
-          ],
-          "open_finance_permissions_granted": [
-            "REGISTRATION_ALL",
-            "ACCOUNTS_ALL",
-            "CREDIT_CARDS_ALL",
-            "CREDIT_OPERATIONS_ALL",
-            "INVESTMENTS_ALL"
-          ],
-          "created_at": "2026-09-16T00:43:00.561Z",
-          "expires_at": null,
-          "revoked_at": null
-        },
-        "reconnect_url": "https://app.mcp.ai/connect/mi_VHu4NqzLn1N8yAaI?u=usr_jpvrynph04yi&flow=quick&update_item=2351b7c1-e4a9-41cf-ae04-745bb8b99476&field_bank_id=612"
-      }
     }
   ],
   "summary": {
-    "bankBalanceTotal": 247.63,
+    "bankBalanceTotal": 207.58,
     "openCardBills": 108.11999999999999,
-    "monthInflows": 6527.4,
-    "monthOutflows": 6409.36,
-    "monthNet": 118.03999999999996,
-    "workIncome": 2161.87,
+    "monthInflows": 7238.06,
+    "monthOutflows": 6471.0199999999995,
+    "monthNet": 767.0400000000009,
+    "workIncome": 2770.58,
     "familySupport": 1550,
     "internalTransfers": 0,
     "reserveContributions": 0,
-    "spendingTotal": 6243.3099999999995,
+    "spendingTotal": 6304.97,
     "unclassifiedExpenses": 1824.05
   },
   "incomeBySource": [
     {
       "label": "Receita de trabalho",
-      "value": 2161.87
+      "value": 2770.58
     },
     {
       "label": "Apoio familiar",
@@ -609,7 +655,7 @@
     },
     {
       "label": "Outras entradas",
-      "value": 2815.5299999999997
+      "value": 2917.4799999999996
     },
     {
       "label": "Transferências próprias",
@@ -627,7 +673,7 @@
     },
     {
       "label": "Compras",
-      "value": 1492.08
+      "value": 1540.8400000000001
     },
     {
       "label": "Saúde",
@@ -639,7 +685,7 @@
     },
     {
       "label": "Assinaturas",
-      "value": 280.5
+      "value": 293.4
     },
     {
       "label": "Combustível",
@@ -647,6 +693,20 @@
     }
   ],
   "accounts": [
+    {
+      "institution": "Nubank",
+      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
+      "type": "BANK",
+      "balance": 207.58,
+      "currency": "BRL"
+    },
+    {
+      "institution": "Nubank",
+      "name": "platinum",
+      "type": "CREDIT",
+      "balance": 273.29,
+      "currency": "BRL"
+    },
     {
       "institution": "C6 Bank",
       "name": "C6 BANK",
@@ -660,23 +720,124 @@
       "type": "CREDIT",
       "balance": -0.3,
       "currency": "BRL"
-    },
-    {
-      "institution": "Nubank",
-      "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
-      "type": "BANK",
-      "balance": 247.63,
-      "currency": "BRL"
-    },
-    {
-      "institution": "Nubank",
-      "name": "platinum",
-      "type": "CREDIT",
-      "balance": 273.29,
-      "currency": "BRL"
     }
   ],
   "transactionsRecent": [
+    {
+      "date": "2026-12-12T06:39:26.034Z",
+      "description": "Transferência Recebida|UBER DO BRASIL TECNOLOGIA LTDA",
+      "merchant": "Uber",
+      "amount": 608.71,
+      "originalAmount": 608.71,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "credit",
+      "category": "Receita de trabalho",
+      "subcategory": "UBER",
+      "confidence": "high",
+      "classificationSource": "work-source",
+      "workSource": "UBER",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": true
+    },
+    {
+      "date": "2026-12-12T04:44:43.130Z",
+      "description": "Compra no débito|REDE INTEGRADA",
+      "merchant": "",
+      "amount": 30.78,
+      "originalAmount": 30.78,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-12T04:36:12.021Z",
+      "description": "Compra no débito|REDE INTEGRADA",
+      "merchant": "",
+      "amount": 17.98,
+      "originalAmount": 17.98,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Compras",
+      "subcategory": "",
+      "confidence": "provider",
+      "classificationSource": "mcp-category",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-12T03:27:22.891Z",
+      "description": "Transferência Recebida|CARLOS HENRICO AMARAL DE ASSIS",
+      "merchant": "",
+      "amount": 101.95,
+      "originalAmount": 101.95,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "credit",
+      "category": "Outras entradas",
+      "subcategory": "",
+      "confidence": "fallback",
+      "classificationSource": "unclassified-credit",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
+    {
+      "date": "2026-12-12T00:33:38.708Z",
+      "description": "Compra no débito via NuPay|EBW*Spotify",
+      "merchant": "",
+      "amount": 12.9,
+      "originalAmount": 12.9,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Assinaturas",
+      "subcategory": "Streaming",
+      "confidence": "confirmed",
+      "classificationSource": "personal:streaming-spotify",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-12-11T14:56:23.358Z",
       "description": "Compra no débito|99Food *KFC Shop. Tabo",
@@ -3321,124 +3482,32 @@
       "internalTransfer": false,
       "familySupport": false,
       "workIncome": false
-    },
-    {
-      "date": "2026-11-24T17:34:41.244Z",
-      "description": "Transferência enviada pelo Pix|GOOGLE BRASIL INTERNET LTDA.",
-      "merchant": "",
-      "amount": 40,
-      "originalAmount": 40,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Moradia",
-      "subcategory": "",
-      "confidence": "medium",
-      "classificationSource": "merchant-fallback",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-24T17:16:26.001Z",
-      "description": "Facebk* Nsxq6end34",
-      "merchant": "",
-      "amount": 42.66,
-      "originalAmount": 42.66,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Digital / streaming",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · platinum",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-24T17:14:25.001Z",
-      "description": "Facebk* 2r5b7e6d34",
-      "merchant": "",
-      "amount": 13.18,
-      "originalAmount": 13.18,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Digital / streaming",
-      "confidence": "provider",
-      "classificationSource": "mcp-category",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · platinum",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-24T16:27:20.092Z",
-      "description": "Transferência enviada pelo Pix|Melissa de Oliveira Amaral",
-      "merchant": "",
-      "amount": 110,
-      "originalAmount": 110,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Outros",
-      "subcategory": "",
-      "confidence": "fallback",
-      "classificationSource": "fallback",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
-      "accountType": "BANK",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
-    },
-    {
-      "date": "2026-11-24T15:38:50.001Z",
-      "description": "Google Cloud Rwx4hn",
-      "merchant": "",
-      "amount": 50,
-      "originalAmount": 50,
-      "currencyCode": "BRL",
-      "amountInAccountCurrency": null,
-      "accountCurrency": "BRL",
-      "direction": "debit",
-      "category": "Assinaturas",
-      "subcategory": "Infraestrutura / cloud",
-      "confidence": "confirmed",
-      "classificationSource": "personal:work-cloud-google",
-      "workSource": "",
-      "cardPayment": false,
-      "assetTransfer": false,
-      "account": "Nubank · platinum",
-      "accountType": "CREDIT",
-      "internalTransfer": false,
-      "familySupport": false,
-      "workIncome": false
     }
   ],
   "digitalTransactions90d": [
+    {
+      "date": "2026-12-12T00:33:38.708Z",
+      "description": "Compra no débito via NuPay|EBW*Spotify",
+      "merchant": "",
+      "amount": 12.9,
+      "originalAmount": 12.9,
+      "currencyCode": "BRL",
+      "amountInAccountCurrency": null,
+      "accountCurrency": "BRL",
+      "direction": "debit",
+      "category": "Assinaturas",
+      "subcategory": "Streaming",
+      "confidence": "confirmed",
+      "classificationSource": "personal:streaming-spotify",
+      "workSource": "",
+      "cardPayment": false,
+      "assetTransfer": false,
+      "account": "Nubank · Nu Pagamentos S.A. - Instituição de Pagamento",
+      "accountType": "BANK",
+      "internalTransfer": false,
+      "familySupport": false,
+      "workIncome": false
+    },
     {
       "date": "2026-12-10T11:28:41.323Z",
       "description": "Compra no débito|AMAZON SERVICOS DE VAR",
@@ -4961,13 +5030,6 @@
   "warnings": [],
   "investments": [
     {
-      "institution": "C6 Bank",
-      "name": "CDB - BANCO C6 S.A.",
-      "issuer": "BANCO C6 S.A.",
-      "type": "FIXED_INCOME",
-      "value": 2.16
-    },
-    {
       "institution": "Nubank",
       "name": "CDB - NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
       "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
@@ -5064,6 +5126,13 @@
       "issuer": "NU FINANCEIRA S.A. - SOCIEDADE DE CREDITO, FINANCIAMENTO E INVESTIMENTO",
       "type": "FIXED_INCOME",
       "value": 0
+    },
+    {
+      "institution": "C6 Bank",
+      "name": "CDB - BANCO C6 S.A.",
+      "issuer": "BANCO C6 S.A.",
+      "type": "FIXED_INCOME",
+      "value": 2.16
     }
   ],
   "emergencyReserve": {
