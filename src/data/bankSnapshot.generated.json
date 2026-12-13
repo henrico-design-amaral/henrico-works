@@ -1,16 +1,16 @@
 {
   "status": "ok",
-  "generatedAt": "2026-12-12T19:48:36.137Z",
+  "generatedAt": "2026-12-13T08:38:23.024Z",
   "period": {
-    "from": "2026-09-13",
-    "to": "2026-12-12",
+    "from": "2026-09-14",
+    "to": "2026-12-13",
     "monthFrom": "2026-12-01"
   },
   "providerStatus": {
     "ok": true,
     "degraded": true,
     "indicator": "major",
-    "description": "19 conector(es) degradado(s) • 19 incidente(s) aberto(s)",
+    "description": "20 conector(es) degradado(s) • 20 incidente(s) aberto(s)",
     "status_page_url": "https://status.pluggy.ai",
     "incidents_unavailable": false,
     "degraded_components": [
@@ -28,6 +28,14 @@
         "group": false,
         "group_id": null,
         "connector_id": "662",
+        "product": "dados"
+      },
+      {
+        "name": "Banco Mercantil — dados",
+        "status": "degraded_performance",
+        "group": false,
+        "group_id": null,
+        "connector_id": "742",
         "product": "dados"
       },
       {
@@ -168,6 +176,20 @@
       }
     ],
     "open_incidents": [
+      {
+        "name": "Banco Mercantil — Desempenho degradado",
+        "impact": "minor",
+        "status": "investigating",
+        "components": [
+          "Banco Mercantil"
+        ],
+        "connector_ids": [
+          "742"
+        ],
+        "product": "dados",
+        "started_at": "2026-12-13T05:56:13.882303+00:00",
+        "shortlink": ""
+      },
       {
         "name": "Pague Veloz Serasa Empresas — Desempenho degradado",
         "impact": "minor",
@@ -632,7 +654,7 @@
     }
   ],
   "summary": {
-    "bankBalanceTotal": 207.58,
+    "bankBalanceTotal": 16.27,
     "openCardBills": 108.11999999999999,
     "monthInflows": 7238.06,
     "monthOutflows": 6471.0199999999995,
@@ -697,7 +719,7 @@
       "institution": "Nubank",
       "name": "Nu Pagamentos S.A. - Instituição de Pagamento",
       "type": "BANK",
-      "balance": 207.58,
+      "balance": 16.27,
       "currency": "BRL"
     },
     {
